@@ -1,0 +1,27 @@
+[
+  {
+    "url": "/index.html",
+    "status": 200,
+    "sha256": "42a1fec7a6da65046a4c0f98a72d39ab1060719ffeda7a53248305154a818754"
+  },
+  {
+    "url": "/sw.js",
+    "status": 200,
+    "sha256": "52cb0afd54eade7c772f310025a0039bfc22e6ffe6961fffb35f5ec59a9c01ff"
+  },
+  {
+    "url": "/_expo/static/js/web/__common-c274283e4f06f201946822c54e057719-transaction-theme-99-20261124-aprende-prizes-c8d090a2fc72-aprende-premio-texto-10a49acfa403-aprende-visible-4b44c73564f2-history-delete-0cbce3f7e262-methods-read-next-3f70bd203c49-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-fund-history-delete-2c7d5b0225ce-transactions-funds-learn-120f4569f755-learn-escoge-537468a712ff-learn-celebracion-5575220b3c6d-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-budget-simulation-95a384e6d949-goal-race-3f110220090b-goal-destination-46b289c4f0f0-goal-progress-delete-6369104c45e8-goal-calendar-66d42a885fa1-learn-count-7e8d0b32d0be-goal-initial-f6948df2a7fe-dictation-history-325ab4897468-debt-simulators-703f3e1fb3d9-learn-debt-refinements-4753f0fa0311-meaning-compact-566e95e4d8eb-simulator-access-4ad8a019b601-bills-shared-e000ce583201-ira-025956bb5970-ira-edit-d8c38a519d63-ira-delete-08a31eb0f784-debt-calendar-026254761a70-debt-delete-5920a2598011-security-perf-347d24f7521c-futuristic-e31a2a2f60ea-futuristic-e65675390a31-futuristic-polish-2a9db9764806-futuristic-polish-41313cac7cb6-futuristic-polish-dd64ed47ba34-futuristic-polish-cbea37bdb937-futuristic-polish-330f6973b685-home-direct-scan-5f44886f8b4f.js",
+    "status": 200,
+    "sha256": "db442e2fa0aa367dff3746e8db73ff1bafe7d5a5532a55804186cea68238300b"
+  },
+  {
+    "url": "/_expo/static/js/web/money-c0c10e5102942c1c7e34d2ea4147c96f-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-goal-initial-f6948df2a7fe-dictation-history-325ab4897468-home-direct-scan-5f44886f8b4f.js",
+    "status": 200,
+    "sha256": "e886eae578bb080ffa2f130c6df677c35557cd95334adac0c7e5c69d88d05444"
+  },
+  {
+    "url": "/_expo/static/js/web/documents-d2efa75032df29c71d72b1bf574458db-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5.js",
+    "status": 200,
+    "sha256": "d0d284e7df2092fbcbe830cb969359ec26fb0a88b901f4e22b1410c6297cfc3b"
+  }
+]

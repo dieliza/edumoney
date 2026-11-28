@@ -1,0 +1,18 @@
+{
+  "buildName": "home-direct-scan-5f44886f8b4f",
+  "baseVersion": 166,
+  "modifiedFactories": [
+    821
+  ],
+  "added": [
+    50010
+  ],
+  "protectedModules": 1472,
+  "workerBytes": 66938798,
+  "lazyReviewAsset": "/_expo/static/js/web/documents-d2efa75032df29c71d72b1bf574458db-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5.js",
+  "loaderId": 5,
+  "sourceChecksums": {
+    "src/ui/HomeVoiceEntry.tsx": "22fcf9c10cfec4221648a14346d83bb97305138b505a9940f46e3bb945f14bde",
+    "src/ui/HomeScanButton.web.tsx": "bff273251f8b467f469b47686f93f163912186283072ba523722658209d0e44c"
+  }
+}

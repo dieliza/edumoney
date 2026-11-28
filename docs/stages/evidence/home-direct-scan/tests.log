@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/home-direct-scan.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  18:51:12
+   Duration  924ms (tests 80%, transform 14%, import 6%, worker 1%)
+

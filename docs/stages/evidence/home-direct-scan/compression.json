@@ -1,0 +1,171 @@
+{
+  "tool": "zopfli0.2.3.post1; build-time only",
+  "workerBytes": 66938798,
+  "rawSaved": 368430,
+  "assets": [
+    {
+      "url": "/_expo/static/js/web/__common-c274283e4f06f201946822c54e057719-transaction-theme-99-20261124-aprende-prizes-c8d090a2fc72-aprende-premio-texto-10a49acfa403-aprende-visible-4b44c73564f2-history-delete-0cbce3f7e262-methods-read-next-3f70bd203c49-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-fund-history-delete-2c7d5b0225ce-transactions-funds-learn-120f4569f755-learn-escoge-537468a712ff-learn-celebracion-5575220b3c6d-crash-boat-d6648470a1d2-recovery2.js",
+      "savedBytes": 15845
+    },
+    {
+      "url": "/_expo/static/js/web/__common-c274283e4f06f201946822c54e057719-transaction-theme-99-20261124-aprende-prizes-c8d090a2fc72-aprende-premio-texto-10a49acfa403-aprende-visible-4b44c73564f2-history-delete-0cbce3f7e262-methods-read-next-3f70bd203c49-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-fund-history-delete-2c7d5b0225ce-transactions-funds-learn-120f4569f755.js",
+      "savedBytes": 15904
+    },
+    {
+      "url": "/_expo/static/js/web/__common-c274283e4f06f201946822c54e057719-transaction-theme-99-20261124-aprende-prizes-c8d090a2fc72-aprende-premio-texto-10a49acfa403-aprende-visible-4b44c73564f2-history-delete-0cbce3f7e262-methods-read-next-3f70bd203c49-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-fund-history-delete-2c7d5b0225ce.js",
+      "savedBytes": 15944
+    },
+    {
+      "url": "/_expo/static/js/web/sql-wasm-inline-7f1e92f4b981c166419deea7227d458a.js",
+      "savedBytes": 13500
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-goal-race-3f110220090b-goal-race-fix-626c290d2855-goal-progress-delete-6369104c45e8-goal-calendar-66d42a885fa1-goal-initial-f6948df2a7fe-dictation-history-325ab4897468-debt-simulators-703f3e1fb3d9-learn-debt-refinements-4753f0fa0311-simulator-access-4ad8a019b601-bills-shared-e000ce583201-ira-025956bb5970-debt-delete-5920a2598011-home-direct-scan-5f44886f8b4f.js",
+      "savedBytes": 9233
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5.js",
+      "savedBytes": 9238
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530.js",
+      "savedBytes": 9095
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1.js",
+      "savedBytes": 9143
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293.js",
+      "savedBytes": 9248
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c.js",
+      "savedBytes": 9171
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82.js",
+      "savedBytes": 9078
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4.js",
+      "savedBytes": 9193
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92.js",
+      "savedBytes": 9238
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b.js",
+      "savedBytes": 9046
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4.js",
+      "savedBytes": 9124
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a.js",
+      "savedBytes": 9013
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331.js",
+      "savedBytes": 9005
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856.js",
+      "savedBytes": 9148
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1.js",
+      "savedBytes": 9051
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26.js",
+      "savedBytes": 9075
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3.js",
+      "savedBytes": 9130
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2.js",
+      "savedBytes": 9042
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde.js",
+      "savedBytes": 9117
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82.js",
+      "savedBytes": 8999
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb.js",
+      "savedBytes": 9035
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d.js",
+      "savedBytes": 9083
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308.js",
+      "savedBytes": 9017
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f.js",
+      "savedBytes": 9029
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d.js",
+      "savedBytes": 9093
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2-admin-recovery-54c5ae63e7c3-registro-correo-7003787519-crash-boat-d6648470a1d2-recovery2.js",
+      "savedBytes": 8380
+    },
+    {
+      "url": "/_expo/static/js/web/index-576f39d629bf3fa4dd6968c3d8670f3c-business20261122-commercial20261122r2-homesplit20261122-contrast20261122-switch88-capture89-graphics90-controls91-scope92-payroll96-history97-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-transactions-route-cache-v2.js",
+      "savedBytes": 8493
+    },
+    {
+      "url": "/ocr/worker.min.js",
+      "savedBytes": 1577
+    },
+    {
+      "url": "/ocr/tesseract-core-lstm.js",
+      "savedBytes": 1372
+    },
+    {
+      "url": "/business-help-75f8cb590f40fd06.js",
+      "savedBytes": 1128
+    },
+    {
+      "url": "/_expo/static/js/web/money-c0c10e5102942c1c7e34d2ea4147c96f-transaction-theme-99-20261124-universal-search-a0e20e746e99.js",
+      "savedBytes": 461
+    },
+    {
+      "url": "/_expo/static/js/web/money-0bc42db8682e035200f554197f6cc3db.js",
+      "savedBytes": 450
+    },
+    {
+      "url": "/_expo/static/js/web/money-1e59517d1422e945237115091313877e.js",
+      "savedBytes": 480
+    },
+    {
+      "url": "/_expo/static/js/web/documents-d2efa75032df29c71d72b1bf574458db-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f.js",
+      "savedBytes": 493
+    },
+    {
+      "url": "/_expo/static/js/web/business-payroll-646f19a9df00ab9c09f239562146ef68.js",
+      "savedBytes": 422
+    },
+    {
+      "url": "/_expo/static/js/web/money-1e8753813b184ce84a5e4acb840de0ca.js",
+      "savedBytes": 447
+    },
+    {
+      "url": "/ocr/tesseract-core-lstm.wasm",
+      "savedBytes": 55890
+    }
+  ]
+}
