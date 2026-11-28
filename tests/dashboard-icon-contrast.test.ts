@@ -1,0 +1,7 @@
+import {readFileSync} from 'node:fs';
+import postcss from 'postcss';
+import {expect,it} from 'vitest';
+const css=readFileSync('src/ui/dashboard/light-icons.css','utf8'),sheet=postcss.parse(css);
+function contrast(a:string,b:string){const lum=(s:string)=>{const v=s.match(/../g)!.map(h=>parseInt(h,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return v[0]*.2126+v[1]*.7152+v[2]*.0722;};const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+it('el micrófono, el escáner y el historial tienen trazos contrastantes sobre cristal claro',()=>{expect(contrast('00646c','edfffe')).toBeGreaterThan(4.5);expect(contrast('00646c','dff0ef')).toBeGreaterThan(4.5);for(const id of ['home-voice-button','open-documents','home-my-dictations'])expect(css).toContain(`[data-testid=${id}]`);let dark=0;sheet.walkDecls(d=>{expect(['fill','stroke']).toContain(d.prop);expect(d.important).toBe(true);if(d.value==='#00646c')dark++;});expect(dark).toBeGreaterThanOrEqual(5);});
+it('se limita a Claro y Automático resuelto a Claro; conserva blanco durante el dictado activo',()=>{sheet.walkRules(rule=>expect(rule.selector.startsWith('body:has(.em-future[data-theme=light])')).toBe(true));let active=0;sheet.walkRules(rule=>{if(rule.selector.includes('[aria-selected=true]'))rule.walkDecls(d=>{expect(d.value).toBe('#ffffff');active++;});});expect(active).toBe(2);expect(contrast('ffffff','80314d')).toBeGreaterThan(4.5);});

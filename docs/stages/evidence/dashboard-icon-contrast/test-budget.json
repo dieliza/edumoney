@@ -1,0 +1,11 @@
+{
+  "limit": 100,
+  "previous_conservative": 91,
+  "unit_executions": 3,
+  "package_checks": 2,
+  "production_checks_planned": 3,
+  "conservative_total_after_production": 99,
+  "credential_preparation": "no test cases executed",
+  "production_checks_passed": 3,
+  "conservative_total": 99
+}

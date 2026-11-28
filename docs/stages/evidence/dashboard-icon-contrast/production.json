@@ -1,0 +1,9 @@
+{
+  "passed": [
+    "HTML links the new contrast stylesheet and current build",
+    "Served stylesheet exactly matches validated light/automatic and active-state rules",
+    "Canonical update includes the stylesheet and retains notification/activation handlers"
+  ],
+  "total": 3,
+  "build": "icon-contrast-63795de3ebf5"
+}

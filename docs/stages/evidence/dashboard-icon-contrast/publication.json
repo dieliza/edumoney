@@ -1,0 +1,10 @@
+{
+  "version": 166,
+  "status": "succeeded",
+  "source_commit": "e47796d9dd221bf36691499e0b2bf247978f0237",
+  "version_id": "appgprj_6af65a2177c48191b95b917e1ca2a2f0~appgver_92d08efee8b881919453eac8193a5794",
+  "deployment_id": "appgdep_6b0ae4a51d00819194a3f4cfcc1828ae",
+  "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site",
+  "env_revision": 4,
+  "production_checks_passed": 3
+}

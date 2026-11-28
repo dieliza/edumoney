@@ -1,0 +1,10 @@
+/* Automatic resolves through data-theme=light. Target SVG shapes, not browser-normalized colors. */
+body:has(.em-future[data-theme=light]) [data-testid=home-voice-button] svg rect{fill:#00646c!important}
+body:has(.em-future[data-theme=light]) [data-testid=home-voice-button] svg path{stroke:#00646c!important}
+body:has(.em-future[data-theme=light]) [data-testid=open-documents] svg path{stroke:#00646c!important}
+body:has(.em-future[data-theme=light]) [data-testid=home-my-dictations] svg path{stroke:#00646c!important}
+body:has(.em-future[data-theme=light]) [data-testid=home-my-dictations] svg rect{fill:#00646c!important;stroke:#00646c!important}
+body:has(.em-future[data-theme=light]) [data-testid=home-my-dictations] svg circle{stroke:#946300!important}
+/* Active recording has a dark background. */
+body:has(.em-future[data-theme=light]) [data-testid=home-voice-button][aria-selected=true] svg rect{fill:#ffffff!important}
+body:has(.em-future[data-theme=light]) [data-testid=home-voice-button][aria-selected=true] svg path{stroke:#ffffff!important}

@@ -1,0 +1,14 @@
+{
+  "buildName": "icon-contrast-63795de3ebf5",
+  "iconPath": "/themes/dashboard-light-icons-63795de3ebf5.css",
+  "baseVersion": 165,
+  "modifiedFactories": [],
+  "added": [],
+  "protectedModules": 1473,
+  "workerBytes": 66981184,
+  "report": [
+    {
+      "sharedDependencyRelocation": []
+    }
+  ]
+}
