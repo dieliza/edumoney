@@ -1,0 +1,3 @@
+PASS reproduced published post-login crash: r is not a function
+PASS complete published dashboard mount effect, incoming commit, read-only snapshots and cleanup
+PASS failed store reads stay handled without throwing from mount
