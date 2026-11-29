@@ -1,0 +1,1 @@
+PASS all appearance overrides require aria-selected=true; exactly one account is selected in either state; inactive appearance untouched; light/automatic/dark rules and reduced motion retained.
