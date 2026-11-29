@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/business-screen-refresh.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  01:07:05
+   Duration  379ms (tests 53%, transform 33%, import 12%, worker 2%)
+

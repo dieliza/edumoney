@@ -35,6 +35,6 @@ export function FundTransfers({scope,kind,fundId,month,allowTransfer=false,openT
  {rows.slice(0,limit).map(t=><View key={t.id} style={{gap:6,paddingVertical:10}}><FundBody style={{fontWeight:'700'}}>{transferEndpoint(t.fromId,data?.funds??[])} → {transferEndpoint(t.toId,data?.funds??[])} · {formatMoney(t.amountCents)}</FundBody><FundBody muted>{t.date} · {t.reversedAt?'Eliminada / revertida':'Confirmada'}</FundBody>{t.description?<FundBody>{t.description}</FundBody>:null}<View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}><TransactionLink title="Editar" testID={`fund-transfer-edit-${t.id}`} onPress={()=>{setEditing(false);setEditor({initial:t});}}/>{!t.reversedAt?<ActionButton title={busyId===t.id?'Eliminando…':'Eliminar'} icon="trash-outline" testID={`fund-transfer-delete-${t.id}`} secondary onPress={()=>void remove(t)}/>:null}</View></View>)}
  {rows.length>limit?<TransactionLink title="Ver más transferencias" onPress={()=>setLimit(v=>v+30)}/>:null}
  </FundSheet>:null}
- {editor&&store&&calculation.summary?<TransferEditor key={editor.initial?.id??'new'} store={store} scope={scope} funds={calculation.summary.funds} availableCents={calculation.summary.available} {...editor} close={()=>setEditor(null)} saved={saved}/>:null}
+ {editor&&store&&calculation.summary?<TransferEditor key={editor.initial?.id??'new'} store={store} scope={scope} funds={calculation.summary.funds} availableCents={calculation.summary.available} to={editor.initial?undefined:fundId} {...editor} close={()=>setEditor(null)} saved={saved}/>:null}
  </View>;
 }

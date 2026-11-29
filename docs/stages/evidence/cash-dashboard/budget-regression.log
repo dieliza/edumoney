@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/budget-transfer-only.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  00:56:44
+   Duration  570ms (tests 52%, transform 33%, import 15%, worker 1%)
+

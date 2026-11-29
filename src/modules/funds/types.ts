@@ -13,4 +13,7 @@ export type TransferInput=Pick<FundTransfer,'id'|'scope'|'fromId'|'toId'|'amount
 export interface FundEvent {entityId:string;action:string;beforeJson:string;reason:string;recordedAt:string}
 export interface FundData {funds:Fund[];transfers:FundTransfer[];locations:MoneyLocation[];movements:LedgerMovement[];legacy:LegacyAllocation[];events:FundEvent[]}
 export interface LegacyAllocation {movementId:string;fundId:string;amountCents:number;date:string}
-export interface FundsSummary {ira?:number;restricted?:number;available:number;total:number;savings:number;emergency:number;budget:number;funds:Fund[];asOf:string;scope:AccountScope}
+/** Dedicated cash wallet uses the existing liquid-fund storage and atomic transfers. */
+export const cashFundId=(scope:AccountScope)=>'fund:'+scope+':cash';
+export const isCashFund=(f:Pick<Fund,'id'|'scope'>)=>f.id===cashFundId(f.scope);
+export interface FundsSummary {cash?:number;ira?:number;restricted?:number;available:number;total:number;savings:number;emergency:number;budget:number;funds:Fund[];asOf:string;scope:AccountScope}

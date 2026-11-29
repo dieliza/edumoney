@@ -1,0 +1,103 @@
+{
+  "tool": "zopfli0.2.3.post1; build-time only",
+  "workerBytes": 66936058,
+  "rawSaved": 9220,
+  "assets": [
+    {
+      "url": "/_expo/static/js/web/money-c0c10e5102942c1c7e34d2ea4147c96f-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f.js",
+      "savedBytes": 481
+    },
+    {
+      "url": "/_expo/static/js/web/business-planning-198aace74ec44c1cb346ab328ceb19ed.js",
+      "savedBytes": 488
+    },
+    {
+      "url": "/_expo/static/js/web/money-c0c10e5102942c1c7e34d2ea4147c96f-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2.js",
+      "savedBytes": 437
+    },
+    {
+      "url": "/_expo/static/js/web/money-c0c10e5102942c1c7e34d2ea4147c96f-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-goal-initial-f6948df2a7fe.js",
+      "savedBytes": 438
+    },
+    {
+      "url": "/_expo/static/js/web/money-c0c10e5102942c1c7e34d2ea4147c96f-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-goal-initial-f6948df2a7fe-dictation-history-325ab4897468-home-direct-scan-5f44886f8b4f.js",
+      "savedBytes": 428
+    },
+    {
+      "url": "/_expo/static/js/web/money-c0c10e5102942c1c7e34d2ea4147c96f-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-goal-initial-f6948df2a7fe-dictation-history-325ab4897468.js",
+      "savedBytes": 430
+    },
+    {
+      "url": "/_expo/static/js/web/income-documents-c1b089cd3f1ef3f502586b3de5804328.js",
+      "savedBytes": 525
+    },
+    {
+      "url": "/_expo/static/js/web/documents-d2efa75032df29c71d72b1bf574458db-transaction-theme-99-20261124-universal-search-a0e20e746e99.js",
+      "savedBytes": 393
+    },
+    {
+      "url": "/_expo/static/js/web/documents-9d2c1dd88ab812d226540d356ee719c6.js",
+      "savedBytes": 388
+    },
+    {
+      "url": "/_expo/static/js/web/my-debts-1a3af37c5967b799f0c8c0b64c0f742b-transaction-theme-99-20261124-universal-search-a0e20e746e99.js",
+      "savedBytes": 408
+    },
+    {
+      "url": "/_expo/static/js/web/my-debts-1a3af37c5967b799f0c8c0b64c0f742b.js",
+      "savedBytes": 370
+    },
+    {
+      "url": "/_expo/static/js/web/my-debts-1a3af37c5967b799f0c8c0b64c0f742b-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-debt-simulators-703f3e1fb3d9.js",
+      "savedBytes": 394
+    },
+    {
+      "url": "/_expo/static/js/web/my-debts-1a3af37c5967b799f0c8c0b64c0f742b-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-debt-simulators-703f3e1fb3d9-learn-debt-refinements-4753f0fa0311.js",
+      "savedBytes": 379
+    },
+    {
+      "url": "/_expo/static/js/web/my-debts-1a3af37c5967b799f0c8c0b64c0f742b-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-debt-simulators-703f3e1fb3d9-learn-debt-refinements-4753f0fa0311-debt-delete-5920a2598011.js",
+      "savedBytes": 379
+    },
+    {
+      "url": "/_expo/static/js/web/my-debts-34a29f9b1d69af0b4905bed5f0a0fb7b.js",
+      "savedBytes": 394
+    },
+    {
+      "url": "/_expo/static/js/web/business-ledger-29cc3e1bd94f3e2af7320b204f89e0da-transaction-theme-99-20261124-universal-search-a0e20e746e99.js",
+      "savedBytes": 316
+    },
+    {
+      "url": "/_expo/static/js/web/goals-217ca93e3da271d7289be4cda4a8e992-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-goal-race-3f110220090b-goal-race-fix-626c290d2855-goal-progress-delete-6369104c45e8-goal-calendar-66d42a885fa1-goal-initial-f6948df2a7fe.js",
+      "savedBytes": 403
+    },
+    {
+      "url": "/_expo/static/js/web/business-ledger-aaf1d72ad10944369067b1cc4f970222.js",
+      "savedBytes": 301
+    },
+    {
+      "url": "/_expo/static/js/web/business-ledger-464c6f5e74244ac076880eac106fb936.js",
+      "savedBytes": 276
+    },
+    {
+      "url": "/_expo/static/js/web/goals-217ca93e3da271d7289be4cda4a8e992-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-goal-race-3f110220090b-goal-race-fix-626c290d2855-goal-progress-delete-6369104c45e8-goal-calendar-66d42a885fa1.js",
+      "savedBytes": 363
+    },
+    {
+      "url": "/_expo/static/js/web/goals-217ca93e3da271d7289be4cda4a8e992-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82-progress-route-288175f34fde-crash-boat-d6648470a1d2-recovery2-accounts-required-d07dadc516c3-account-simple-dcb32d7a8a26-calendar-biometric-3188abc4a7c1-calendar-biometric-style-92fcba83d856-recovery-direct-e44b5966e331-login-no-legacy-b2043405259a-monthly-budget-ad667c500eb4-budget-refinements-6128d8fe143b-budget-refinements-9a11afcaea92-budget-decimals-28dbbbeb45a4-budget-schedules-ec0806a6ba82-budget-funded-f8e32ed2ff7c-budget-help-32028f863293-transfer-destination-b8d08e9f75c1-annual-contribution-fix-4578a8d0c530-budget-shortcut-rows-6dec8e2ba8d5-goal-race-3f110220090b-goal-race-fix-626c290d2855-goal-progress-delete-6369104c45e8.js",
+      "savedBytes": 358
+    },
+    {
+      "url": "/_expo/static/js/web/business-ledger-0ff8b4869fff3d5bf997cc85b2fb0960.js",
+      "savedBytes": 267
+    },
+    {
+      "url": "/_expo/static/js/web/goals-217ca93e3da271d7289be4cda4a8e992-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f.js",
+      "savedBytes": 292
+    },
+    {
+      "url": "/_expo/static/js/web/goals-217ca93e3da271d7289be4cda4a8e992-transaction-theme-99-20261124-universal-search-a0e20e746e99-funds-trial-facc5058306d-funds-help-3fb59bc0002f-funds-transfer-only-d4e27f8ba308-history-footer-7c4c4885086d-goal-details-68782b16c5cb-progress-mount-24eeb29cab82.js",
+      "savedBytes": 312
+    }
+  ]
+}

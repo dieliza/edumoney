@@ -1,0 +1,33 @@
+{
+  "buildName": "cash-dashboard-2850f92923b3",
+  "baseVersion": 167,
+  "modifiedFactories": [
+    794,
+    33000,
+    21014,
+    21024,
+    21027,
+    21028,
+    21011,
+    21007,
+    21010,
+    50004,
+    50005
+  ],
+  "added": [],
+  "protectedModules": 1463,
+  "workerBytes": 66928504,
+  "sourceChecksums": {
+    "src/modules/business/BusinessScreen.tsx": "00d221483f5d63b7b2ac343d0f262a6c6de38f4bed727def7bff7dacc6ad9ce6",
+    "src/modules/budget/domain.ts": "75d2609e768e95de799605cbcfad5009311e5a4977a249f1c5243315d2648db0",
+    "src/ui/FundsSummary.tsx": "8acb992789e6908a8303802bfd568d6c8c94b6b3d59486e0829f1abe061b75de",
+    "src/modules/funds/FundsScreen.tsx": "d464c8ca11ec1cc2ce9ffd1d30225ff114fe098a008069367460c2c104e7eddc",
+    "src/modules/funds/FundTransfers.tsx": "23b35827bf8f70323f49bf6eb62eafcb508a685fb473c5c5a02a74a79596b861",
+    "src/modules/funds/history.ts": "0bc84377484d7516f6644f3ea8116ecdbdfe1a312c3cc3fb9a3ef88e326a4f8f",
+    "src/modules/funds/types.ts": "a8f0eb9a7b0bfe2e8f976fbcde4305d0c800582e628b78aeb1919c87d894587f",
+    "src/modules/funds/read.ts": "ac3393edb062f15d07bc338dd1a83523c357390ebf09e6d928b3dc41db242bed",
+    "src/modules/funds/domain.ts": "fa5ef5aa2c078297faf0ea8f1da0d501db15d6e06332d282c17d2878d543a9da",
+    "src/ui/dashboard/FuturisticFunds.web.tsx": "8d1bcf1a5a7dba7b030ae01e8cb9d8ddf5d713ae158d73e22d3ddf2921d06e7d",
+    "src/ui/dashboard/styles.ts": "c6c46800f9db380d61d3c4dfbc786adae9470325f64cc01272fa319dda5b82f3"
+  }
+}

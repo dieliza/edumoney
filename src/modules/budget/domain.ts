@@ -3,6 +3,7 @@ import {cents,addAmounts} from '../../core/money';
 import {UserInputError} from '../../core/errors';
 import {nextOccurrence,validDate,validMonth} from '../money/domain';
 import {nextBillDate} from '../bills/domain';
+import {isCashFund} from '../funds/types';
 import {fundSummary,cashDelta} from '../funds/domain';
 import type {BudgetContext,BudgetPlan,BudgetReport,Allocation,BudgetKind,AnnualExpense} from './types';
 const sum=(v:number[])=>addAmounts(...v.map(cents));
@@ -59,7 +60,7 @@ export function pieData(report:BudgetReport,mode:'planned'|'used'){const values=
 export function asAvailableBalance(plan:BudgetPlan):BudgetPlan{return {...plan,incomeBasis:'available',projectedCents:null};}
 
 /** Shared classification for monthly progress and contribution recommendations. */
-export function allocationForFund(p:BudgetPlan,c:BudgetContext,id:string){const rows=leaves(p.rows),f=c.funds.funds.find(f=>f.id===id&&f.scope===p.scope),a=p.annual.find(a=>a.fundId===id);return rows.find(r=>r.fundIds.includes(id))??rows.find(r=>allocationFundId(p,r)===id)??(f?.kind==='savings'||f?.kind==='emergency'?rows.find(r=>r.kind==='savings'):a?(rows.find(r=>!!a.categoryId&&r.ledgerIds.includes(a.categoryId))??rows.find(r=>r.kind==='unexpected')??rows.find(r=>r.kind==='needs')):undefined);}
+export function allocationForFund(p:BudgetPlan,c:BudgetContext,id:string){const rows=leaves(p.rows),f=c.funds.funds.find(f=>f.id===id&&f.scope===p.scope),a=p.annual.find(a=>a.fundId===id);return rows.find(r=>r.fundIds.includes(id))??rows.find(r=>allocationFundId(p,r)===id)??(f&&!isCashFund(f)&&(f.kind==='savings'||f.kind==='emergency')?rows.find(r=>r.kind==='savings'):a?(rows.find(r=>!!a.categoryId&&r.ledgerIds.includes(a.categoryId))??rows.find(r=>r.kind==='unexpected')??rows.find(r=>r.kind==='needs')):undefined);}
 export function allocationUsage(p:BudgetPlan,c:BudgetContext,start:string,end:string){
  const effective=leaves(p.rows),used=new Map(effective.map(r=>[r.id,0])),needs=effective.find(r=>r.kind==='needs')??(p.distributionMode==='scheduled'?undefined:effective.find(r=>r.kind==='custom')),debt=effective.find(r=>r.kind==='debt')??needs;let unassigned=0;
  const add=(r:Allocation|undefined,n:number,actual=false)=>{if(r)used.set(r.id,sum([used.get(r.id)??0,n]));else if(actual&&p.distributionMode==='scheduled')unassigned=sum([unassigned,n]);};

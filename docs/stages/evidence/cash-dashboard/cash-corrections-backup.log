@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/cash-wallet.test.ts -t correcting|survives
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 5 skipped (7)
+   Start at  00:54:51
+   Duration  557ms (transform 50%, tests 30%, import 18%, worker 2%)
+

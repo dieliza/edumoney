@@ -3,6 +3,7 @@ import {addAmounts,cents} from '../../core/money';
 import {validDate} from '../money/domain';
 import type {AccountScope} from '../money/accountScope';
 import type {LedgerMovement} from '../money/types';
+import {isCashFund} from './types';
 import type {FundData,FundsSummary,FundTransfer,TransferInput} from './types';
 const sum=(values:number[])=>addAmounts(...values.map(cents));
 export function cashDelta(m:LedgerMovement){if(m.deletedAt)return 0;if(m.kind==='income'||m.kind==='loan')return m.amountCents;if(m.kind==='expense')return m.paymentMethod==='credit'?0:-m.amountCents;if(m.kind==='debt_payment'||m.kind==='goal_contribution')return -m.amountCents;return 0;}
@@ -19,11 +20,12 @@ export function fundSummary(data:FundData,scope:AccountScope,asOf:string):FundsS
  const transfers=data.transfers.filter(t=>t.scope===scope&&!t.reversedAt&&t.date<=asOf);
  const funds=data.funds.filter(f=>f.scope===scope).map(f=>{const legacyCents=sum(data.legacy.filter(p=>p.fundId===f.id&&p.date<=asOf).map(p=>p.amountCents));return {...f,legacyCents,balanceCents:sum([f.openingCents,legacyCents,...transfers.flatMap(t=>[...(t.toId===f.id?[t.amountCents]:[]),...(t.fromId===f.id?[-t.amountCents]:[])])])};});
  const available=sum([...data.movements.filter(m=>(scope==='business'?m.useKind==='business':m.useKind!=='business')&&m.date<=asOf).map(cashDelta),...transfers.flatMap(t=>[...(t.toId===null?[t.amountCents]:[]),...(t.fromId===null?[-t.amountCents]:[])])]);
- const savings=sum(funds.filter(f=>f.kind==='savings'&&!f.restricted).map(f=>f.balanceCents)),emergency=sum(funds.filter(f=>f.kind==='emergency'&&!f.restricted).map(f=>f.balanceCents)),budget=sum(funds.filter(f=>f.kind==='budget'&&!f.restricted).map(f=>f.balanceCents));
+ const savings=sum(funds.filter(f=>f.kind==='savings'&&!f.restricted&&!isCashFund(f)).map(f=>f.balanceCents)),emergency=sum(funds.filter(f=>f.kind==='emergency'&&!f.restricted).map(f=>f.balanceCents)),budget=sum(funds.filter(f=>f.kind==='budget'&&!f.restricted).map(f=>f.balanceCents));
+ const cash=sum(funds.filter(isCashFund).map(f=>f.balanceCents));
  const restricted=sum(funds.filter(f=>f.restricted).map(f=>f.balanceCents));
  // The IRA card is the current restricted asset, not net transfers (which can be negative after withdrawing opening assets).
  const ira=restricted;
- return {ira,restricted,available,total:sum([available,savings,emergency,budget,restricted]),savings,emergency,budget,funds,scope,asOf};
+ return {cash,ira,restricted,available,total:sum([available,cash,savings,emergency,budget,restricted]),savings,emergency,budget,funds,scope,asOf};
 }
 export function validateTransfer(p:TransferInput,today:string){
  if(!p.id||p.id.length>160||!['personal','business'].includes(p.scope)||p.fromId===p.toId||!validDate(p.date)||p.date>today||cents(p.amountCents)<=0||p.description.length>240)throw new UserInputError('Revisa origen y destino distintos, importe positivo y fecha no futura.');

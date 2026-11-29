@@ -32,6 +32,7 @@ body:has(.em-future) :is([data-testid=theme-dark],[data-testid=theme-light])>[ar
 body:has(.em-future) div:has(>[data-testid=universal-search-open]):has(>[data-testid=notification-bell]){background:var(--hud-panel)!important;border:1px solid var(--hud-edge)!important;border-radius:48px!important;padding:4px 12px!important;gap:8px!important;width:fit-content!important;max-width:100%;margin-left:auto;align-self:flex-end;box-shadow:inset 0 0 18px #1de9e91a!important}
 body:has(.em-future) :is([data-testid=universal-search-open],[data-testid=notification-bell],[data-testid=theme-picker-open],[data-testid=header-charts],[data-testid=open-side-menu]){appearance:none!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:50%!important;min-width:44px;min-height:44px}
 body:has(.em-future) :is([data-testid=theme-picker-open],[data-testid=header-charts])>div{color:var(--hud-aqua)!important}
+.em-moon{position:absolute;right:4%;top:55px;width:clamp(24px,4vw,48px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d7e9f4 60%,#a6c2d4);box-shadow:0 0 24px #d9f4ff88;opacity:var(--night);transition:opacity 55s linear}
 /* Personal / Commercial / Transactions: one family of glass pills and selected emerald. */
 body:has(.em-future) [data-testid=home-account-controls] :is([role=tab],[data-testid=home-transactions]){background:var(--hud-panel)!important;background-image:none!important;border:1px solid var(--hud-edge)!important;border-radius:48px!important;min-height:64px!important;box-shadow:inset 0 0 20px #14d6de20!important;display:flex!important;flex-direction:row!important;gap:10px!important;align-items:center!important;justify-content:center!important;color:var(--hud-ink)!important}
 body:has(.em-future) [data-testid=home-account-controls] :is([role=tab],[data-testid=home-transactions]) [dir=auto]{color:var(--hud-ink)!important;font-size:clamp(14px,2vw,21px)!important;font-weight:700!important;text-shadow:none!important}
@@ -68,4 +69,9 @@ body:has(.em-future) [role=tablist]:has([aria-label="Mi dinero"]) [aria-selected
  body:has(.em-future) div:has(>[data-testid=universal-search-open]):has(>[data-testid=notification-bell]){width:100%!important;box-sizing:border-box;gap:0!important}
 }
 @media(prefers-reduced-motion:reduce){.em-lighthouse-beam{animation:none!important;will-change:auto;transform:rotate(180deg)}.em-morro img,.em-night-tint,.em-dusk-tint,.em-lights{transition:none!important}.em-future button:active{transform:none}}
+/* Account context: distinct selected colors, with the existing selected semantics. */
+body [data-testid=home-account-controls] [data-testid=home-account-personal][aria-selected=true]{background:linear-gradient(125deg,#00896b,#004738)!important;border:2px solid #68edb1!important;box-shadow:0 0 12px #00c98d44!important}
+body [data-testid=home-account-controls] [data-testid=home-account-commercial][aria-selected=true]{background:linear-gradient(125deg,#7642b1,#482478)!important;border:2px solid #ddb5ff!important;box-shadow:0 0 12px #a970ea55!important}
+body [data-testid=home-account-controls] [aria-selected=true] [dir=auto]{color:#fff!important}
+@media(prefers-reduced-motion:reduce){.em-moon{transition:none}}
 `;
