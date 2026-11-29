@@ -1,0 +1,1 @@
+PASS CSS parse, known cascade specificity (0,5,2) > (0,4,0), neutral selected/unselected, light and reduced-motion scopes; no text blur or transaction button changes. Rules: 7

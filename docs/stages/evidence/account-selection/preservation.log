@@ -1,0 +1,1 @@
+PASS 19740 original JS routes unchanged; existing content shards unchanged; server code identical outside static route metadata and guarded static content import.
