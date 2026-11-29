@@ -1,0 +1,92 @@
+{
+  "baseVersion": 170,
+  "buildName": "live-account-sync-a1addad4eb10",
+  "workerBytes": 66944389,
+  "report": [
+    {
+      "file": "src/ui/syncSafety.web.ts",
+      "id": 50020,
+      "sha256": "49524faafa4fb1d5082035f39e28248b3a4983322e529719e077efe613862a34",
+      "imports": {},
+      "trim": false
+    },
+    {
+      "file": "src/web/sync.ts",
+      "id": 50021,
+      "sha256": "f65c0c5e381bf7c2cba6244be3efdf899e0620dbc8992f63c97fdfdccca76e99",
+      "imports": {
+        "./syncRevision": 1164,
+        "./syncErrors": 874,
+        "../core/http": 1163,
+        "@noble/hashes/sha2.js": 1154,
+        "@noble/hashes/utils.js": 1157,
+        "./syncRuntime": 1165,
+        "../modules/money/localStore": 798,
+        "../modules/backup/store": 887,
+        "../modules/backup/cryptoCore": 888,
+        "./syncSettings": 1166
+      },
+      "trim": true
+    },
+    {
+      "file": "src/ui/AutoSyncHost.tsx",
+      "id": 861,
+      "sha256": "583b614944dad17092b251eeca6296aeca28d52d67ae7c01bae36e4576b90172",
+      "imports": {
+        "react": 13,
+        "react-native": {
+          "AppState": 214,
+          "Pressable": 246,
+          "Text": 189,
+          "View": 110
+        },
+        "expo-router": 790,
+        "../storage/changeEvents": 871,
+        "../web/sync": 872,
+        "../web/autoSyncController": 862,
+        "../web/autoSyncStatus": 873,
+        "./syncExit": 863,
+        "./syncSafety": 50020,
+        "react/jsx-runtime": 7
+      },
+      "trim": false
+    },
+    {
+      "file": "src/web/autoSyncController.ts",
+      "id": 862,
+      "sha256": "d2fd07d089bda1cdaa8ceebb709890c8fad484e9401bceb5d9a2d1e254c79f8b",
+      "imports": {
+        "./syncErrors": 874
+      },
+      "trim": false
+    },
+    {
+      "file": "src/web/accountService.js",
+      "id": 32010,
+      "sha256": "c625e00363a0e46b4b5f882a031b2cf393303e2d8894b2e0e4efd8b9dea2ee0e",
+      "changedFunctions": [
+        "enroll",
+        "openAccountRecords",
+        "newRecoveredWorkspace"
+      ]
+    },
+    {
+      "file": "src/modules/money/LedgerScreen.tsx",
+      "id": 820,
+      "sha256": "67b9634e17a3c86aa5c9a84db1d61120cd613daf127d25eef265643cb9804f02",
+      "patch": "Read-only commit subscription; no bill materialization loop"
+    }
+  ],
+  "modified": [
+    861,
+    862,
+    872,
+    32010,
+    820
+  ],
+  "added": [
+    50020,
+    50021
+  ],
+  "protectedModules": 1469
+}

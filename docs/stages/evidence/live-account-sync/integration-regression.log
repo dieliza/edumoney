@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/auto-sync-host-live.test.ts tests/account-live-sync.test.ts tests/web-sync-client.test.ts tests/recovery-workspace.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  4 passed (4)
+      Tests  8 passed (8)
+   Start at  15:25:48
+   Duration  22.55s (tests 99%, import 1%)
+

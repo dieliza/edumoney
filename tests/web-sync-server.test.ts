@@ -48,3 +48,4 @@ it('no convierte comodines, listas ni revisiones mal formadas en autorización p
  for(const tag of ['*','W/*','W/W/"1"','W/"1", "2"','W/1','"bad/value"'])expect((await handleSync(req('PUT',{'If-Match':tag},encrypted),env)).status).toBe(428);
  expect(await (await handleSync(req(),env)).text()).toBe(encrypted);
 });
+it('conditional polling returns no encrypted payload until the object revision changes',async()=>{const env={BUCKET:bucket()},put=await handleSync(req('PUT',{'If-None-Match':'*'},encrypted),env),etag=put.headers.get('ETag')!;const same=await handleSync(req('GET',{'If-None-Match':'W/'+etag}),env);expect(same.status).toBe(304);expect(await same.text()).toBe('');const updated=await handleSync(req('PUT',{'If-Match':etag},encrypted),env);expect(updated.status).toBe(204);const changed=await handleSync(req('GET',{'If-None-Match':etag}),env);expect(changed.status).toBe(200);expect(await changed.text()).toBe(encrypted);});

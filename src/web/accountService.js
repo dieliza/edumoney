@@ -1,4 +1,5 @@
 import * as vault from './vault';
+import {configureAccountSync,synchronize} from './sync';
 import {hasBiometric,unlockBiometric} from './biometrics';
 let clientPromise,identity=null,localOnly=false;
 const ORIGIN='https://edumoney-web.diegoluissantospabon.chatgpt.site';
@@ -19,11 +20,13 @@ async function workspaceKey(){
  if(!result.ok)throw Error('No pudimos abrir la protección de tu cuenta. Conserva tus datos e inténtalo más tarde.');const key=await result.text();if(!/^[a-f0-9]{64}$/.test(key))throw Error('La respuesta de protección no es válida.');return {user,key};
 }
 async function wrappingKey(password,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
-async function enroll(user,key,password){
+async function enroll(user,key,password,fresh=false){
  await vault.verifyWebPassword(key);const fingerprint=await vault.webVaultFingerprint(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
  const aad=new TextEncoder().encode(`edumoney-offline-account-v1:${user.id}:${fingerprint}`),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},await wrappingKey(password,salt),new TextEncoder().encode(key));
  await vault.writeWebAccountBinding({version:1,userId:user.id,emailHash:await emailHash(user.email),fingerprint,offline:{salt:base64(salt),iv:base64(iv),ciphertext:base64(cipher)}});
  try{localStorage.setItem('edu-email-owner',user.id);localStorage.removeItem('edu-recovery-unlinked-v1');sessionStorage.removeItem('edu-email-once');}catch{/* Binding in IndexedDB remains authoritative for this client. */}
+ await configureAccountSync(user.id,key,fresh);
+ if(fresh){try{await synchronize({automatic:true,canReceive:()=>true});}catch{/* Keep access available; the sync host retries without replacing local edits. */}}
  identity={id:user.id,email:user.email,admin:user.app_metadata?.edumoney_admin===true};localOnly=false;
 }
 function workspaceMismatch(message){return Object.assign(Error(message),{code:'ACCOUNT_WORKSPACE_MISMATCH'});}
@@ -42,7 +45,7 @@ async function signinAccountFlow(email,password){
 async function openAccountRecords(user,password){
  try{await ensureOwner(user);}catch(error){if(error?.code==='ACCOUNT_WORKSPACE_MISMATCH')return newRecoveredWorkspace(user,password);throw error;}
  const scoped=await workspaceKey();if(scoped.user.id!==user.id)throw Error('La sesión cambió. Vuelve a iniciar sesión.');const key=scoped.key;
- if(!await vault.hasWebVault()){await vault.unlockWebVault(key);await enroll(user,key,password);return {ready:true};}
+ if(!await vault.hasWebVault()){await vault.unlockWebVault(key);await enroll(user,key,password,true);return {ready:true};}
  if(vault.isWebVaultUnlocked()){
   try{await vault.verifyWebPassword(key);}catch{await vault.changeUnlockedWebPassword(key);}await enroll(user,key,password);return {ready:true};
  }
@@ -58,9 +61,10 @@ async function openAccountRecords(user,password){
 
 async function newRecoveredWorkspace(user,password){
  await vault.selectRecoveredWebWorkspace(user.id);
+ const fresh=!await vault.hasWebVault();
  const scoped=await workspaceKey();if(scoped.user.id!==user.id)throw Error('La sesión cambió. Vuelve a entrar con tu contraseña nueva.');
  if(!vault.isWebVaultUnlocked())await vault.unlockWebVault(scoped.key);
- await enroll(user,scoped.key,password);await vault.persistRecoveredWebWorkspace(user.id);
+ await enroll(user,scoped.key,password,fresh);await vault.persistRecoveredWebWorkspace(user.id);
  return {ready:true,previousRecordsPreserved:true};
 }
 async function linkLegacyAccountFlow(previous,password){const {user,key}=await workspaceKey();await ensureOwner(user);if(!vault.isWebVaultUnlocked())await vault.unlockWebVault(previous);await vault.changeUnlockedWebPassword(key);await enroll(user,key,password);return {ready:true};}

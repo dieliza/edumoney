@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/auto-sync-controller.test.ts tests/web-sync-client.test.ts tests/web-sync-server.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  3 passed (3)
+      Tests  16 passed (16)
+   Start at  15:12:26
+   Duration  12.79s (tests 97%, transform 1%, import 1%)
+

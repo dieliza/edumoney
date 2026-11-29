@@ -11,6 +11,8 @@ export async function handleSync(request, env) {
   if (request.method === 'GET') {
     const object = await env.BUCKET.get(key); if (!object) return reply('No hay copia sincronizada.', 404);
     if (object.customMetadata?.deleted === '1') return reply('Este enlace fue eliminado. Crea otro enlace para sincronizar.', 410);
+    const incoming=request.headers.get('If-None-Match')?.replace(/^W\//,'');
+    if(incoming===object.httpEtag)return new Response(null,{status:304,headers:{ETag:object.httpEtag,'X-EduMoney-Sync-Version':object.httpEtag,'Cache-Control':'no-store, no-transform'}});
     return new Response(object.body, { headers: { 'Content-Type': 'application/json', ETag: object.httpEtag, 'X-EduMoney-Sync-Version':object.httpEtag, 'Cache-Control': 'no-store, no-transform', 'X-Content-Type-Options': 'nosniff' } });
   }
   if (!['PUT', 'DELETE'].includes(request.method)) return reply('Método no permitido.', 405);

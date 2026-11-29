@@ -1,0 +1,29 @@
+import { expect, it, vi } from 'vitest';
+import { IDBFactory } from 'fake-indexeddb';
+import { cents } from '../src/core/money';
+import type { LedgerMovement } from '../src/modules/money/types';
+import { handleSync } from '../web-server/sync.mjs';
+
+
+ it('links a verified account across fresh devices and pulls without closing either app',async()=>{
+  const rows = new Map<string, { bytes: Uint8Array; tag: string }>(); let version = 0;
+  const BUCKET = { async get(key: string) { const r = rows.get(key); return r ? { body: new Blob([new Uint8Array(r.bytes)]).stream(), httpEtag: r.tag } : null; }, async put(key: string, bytes: Uint8Array, options: { onlyIf: Headers }) { const old = rows.get(key); if (options.onlyIf.get('If-None-Match') === '*' && old || options.onlyIf.has('If-Match') && old?.tag !== options.onlyIf.get('If-Match')) return null; const tag = `"${(++version).toString(16)}"`; rows.set(key, { bytes, tag }); return { httpEtag: tag }; } };
+  vi.stubGlobal('fetch', async (path: string, init: RequestInit) => {const result=await handleSync(new Request(new URL(path, 'https://edumoney.test'), init), { BUCKET });if(init?.method!=='PUT'&&result.status===200){const h=new Headers(result.headers);h.set('ETag','W/'+h.get('ETag'));return new Response(result.body,{status:result.status,headers:h});}return result;});
+  vi.stubGlobal('isSecureContext', true); vi.stubGlobal('navigator', { locks: { request: async (_n: string, _o: unknown, f: (lock: object) => Promise<void>) => f({}) }, storage: { persist: async () => true } });
+  async function device() { vi.resetModules(); const idb = new IDBFactory(); vi.stubGlobal('indexedDB', idb); const vault = await import('../src/web/vault'); await vault.unlockWebVault('Contraseña-FICTICIA-2026'); const sync = await import('../src/web/sync'); const { getMoneyStore } = await import('../src/modules/money/localStore'); return { idb, sync, store: await getMoneyStore() }; }
+
+ const account='FICTICIO-account',key='1'.repeat(64),a=await device();await a.sync.configureAccountSync(account,key,true);const code=(await a.sync.syncSettings())!.code;await a.sync.synchronize({automatic:true,canReceive:()=>true});
+ const entry=(id:string,kind:'income'|'expense',amount:number):LedgerMovement=>({id,idempotencyKey:id,kind,amountCents:cents(amount),currency:'USD',date:'2026-11-13',description:'FICTICIO '+id,categoryId:null,paymentMethod:'cash',taxReview:false,useKind:'personal',grossCents:null,withholdingCents:null,createdAt:'2026-11-13T00:00:00Z',updatedAt:'2026-11-13T00:00:00Z',deletedAt:null,incomeType:'manual',scheduleId:null,occurrenceDate:null,version:1});
+ await a.store.create(entry('income-a','income',10000));await a.sync.synchronize({automatic:true,canReceive:()=>true});
+ const b=await device();await b.sync.configureAccountSync(account,key,true);expect((await b.sync.syncSettings())!.code).toBe(code);await b.sync.synchronize({automatic:true,canReceive:()=>true});expect((await b.store.snapshot()).movements).toHaveLength(1);
+ await b.store.create(entry('expense-b','expense',2000));await b.sync.synchronize({automatic:true,canReceive:()=>true});
+ vi.stubGlobal('indexedDB',a.idb);const deferred=await a.sync.synchronize({automatic:true,canReceive:()=>false});expect(deferred.deferred).toBe(true);expect((await a.store.snapshot()).movements).toHaveLength(1);await a.sync.synchronize({automatic:true,canReceive:()=>true});expect((await a.store.snapshot()).movements).toHaveLength(2);const unchangedVersion=version;await a.sync.synchronize({automatic:true,canReceive:()=>true});expect(version).toBe(unchangedVersion);expect((await a.store.snapshot()).movements).toHaveLength(2);
+ vi.stubGlobal('indexedDB',b.idb);await b.store.create(entry('remote-race','expense',5));await b.sync.synchronize({automatic:true});vi.stubGlobal('indexedDB',a.idb);const fetcher=globalThis.fetch;let injected=false;vi.stubGlobal('fetch',async(input:RequestInfo|URL,init?:RequestInit)=>{const reply=await fetcher(input,init);if(!injected&&(!init?.method||init.method==='GET')&&reply.status===200){injected=true;await a.store.create(entry('during-fetch','expense',5));}return reply;});await expect(a.sync.synchronize({automatic:true,canReceive:()=>true})).rejects.toThrow('cambiaron');expect((await a.store.snapshot()).movements.some(m=>m.id==='during-fetch')).toBe(true);expect((await a.store.snapshot()).movements.some(m=>m.id==='remote-race')).toBe(false);vi.stubGlobal('fetch',fetcher);
+ const settings=await a.sync.syncSettings();await a.sync.configureAccountSync(account,key);expect(await a.sync.syncSettings()).toEqual(settings);
+ expect(await a.sync.accountPairingCode('other-account',key)).not.toBe(code);expect(await a.sync.accountPairingCode(account,'2'.repeat(64))).not.toBe(code);
+ await a.sync.connectCode('EDUMONEY1.'+'3'.repeat(64)+'.'+'4'.repeat(64));await a.sync.configureAccountSync(account,key);expect((await a.sync.syncSettings())!.mode).toBe('manual');
+ await a.sync.disconnectSync();await a.sync.configureAccountSync(account,key);expect(await a.sync.syncSettings()).toBeUndefined();await a.sync.activateBackup();const replacement=await a.sync.syncSettings();expect(replacement?.mode).toBe('manual');await a.sync.configureAccountSync(account,key);expect(await a.sync.syncSettings()).toEqual(replacement);
+ vi.stubGlobal('indexedDB',b.idb);await b.store.create(entry('local-b','expense',10));await b.sync.synchronize({automatic:true});
+ const c=await device();await c.store.create(entry('unlinked-local-c','income',50));await c.sync.configureAccountSync(account,key,false);const conflict=await c.sync.synchronize({automatic:true,canReceive:()=>true});expect(conflict.conflict).toBeTruthy();expect((await c.store.snapshot()).movements.map(m=>m.id)).toEqual(['unlinked-local-c']);
+ expect(new TextDecoder().decode([...rows.values()][0].bytes)).not.toContain('FICTICIO');vi.unstubAllGlobals();
+ },45000);

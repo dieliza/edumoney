@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/account-live-sync.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:31:35
+   Duration  10.06s (tests 99%, import 1%, transform 1%)
+

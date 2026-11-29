@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/auto-sync-controller.test.ts tests/web-sync-server.test.ts -t foreground poll|deferred incoming|conditional polling
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  2 passed (2)
+      Tests  3 passed | 15 skipped (18)
+   Start at  15:16:02
+   Duration  566ms (transform 40%, tests 36%, import 18%, worker 6%)
+

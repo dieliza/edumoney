@@ -1,0 +1,16 @@
+import {AutoSyncHost} from '../src/ui/AutoSyncHost';
+import {afterEach,beforeEach,expect,it,vi} from 'vitest';
+const h=vi.hoisted(()=>({effect:null as any,sync:vi.fn(),foreground:true,safe:true,commit:null as any,active:null as any,stop:vi.fn(),remove:vi.fn(),detach:vi.fn(),changed:vi.fn()}));
+vi.mock('react',()=>({useEffect:(fn:unknown)=>{h.effect=fn;},useSyncExternalStore:()=>({state:'waiting'})}));
+vi.mock('react-native',()=>({AppState:{addEventListener:(_name:string,fn:unknown)=>{h.active=fn;return {remove:h.remove};}},Pressable:'Pressable',Text:'Text',View:'View'}));
+vi.mock('expo-router',()=>({router:{push:vi.fn()}}));
+vi.mock('../src/storage/changeEvents',()=>({onDataCommitted:(fn:unknown)=>{h.commit=fn;return h.stop;}}));
+vi.mock('../src/web/sync',()=>({syncSettings:async()=>({code:'FICTICIO',automatic:true}),synchronize:h.sync}));
+vi.mock('../src/web/autoSyncStatus',()=>({autoSyncSnapshot:()=>({state:'waiting'}),subscribeAutoSync:()=>()=>{},updateAutoSync:h.changed}));
+vi.mock('../src/ui/syncExit',()=>({attachSyncExit:()=>h.detach}));
+vi.mock('../src/ui/syncSafety',()=>({canSyncForeground:()=>h.foreground,canReceiveSync:()=>h.safe}));
+beforeEach(()=>{vi.useFakeTimers();vi.clearAllMocks();h.foreground=true;h.safe=true;h.sync.mockResolvedValue({message:'ok'});});
+afterEach(()=>vi.useRealTimers());
+it('polls for incoming data on an idle foreground device after a clean initial sync',async()=>{AutoSyncHost();const stop=h.effect();await vi.advanceTimersByTimeAsync(500);expect(h.sync).toHaveBeenCalledOnce();await vi.advanceTimersByTimeAsync(15000);expect(h.sync).toHaveBeenCalledTimes(2);const options=h.sync.mock.calls[0][0];expect(options.automatic).toBe(true);expect(options.uploadOnly).toBeUndefined();expect(options.canReceive()).toBe(true);h.safe=false;expect(options.canReceive()).toBe(false);stop();expect(options.canReceive()).toBe(false);});
+it('does not poll hidden devices and resumes promptly on activation',async()=>{AutoSyncHost();const stop=h.effect();await vi.advanceTimersByTimeAsync(500);h.foreground=false;await vi.advanceTimersByTimeAsync(30000);expect(h.sync).toHaveBeenCalledOnce();h.foreground=true;h.active('active');await vi.advanceTimersByTimeAsync(100);expect(h.sync).toHaveBeenCalledTimes(2);stop();});
+it('unmounting cancels scheduled work and all subscriptions',async()=>{AutoSyncHost();const stop=h.effect();stop();await vi.advanceTimersByTimeAsync(30000);expect(h.sync).not.toHaveBeenCalled();expect(h.stop).toHaveBeenCalledOnce();expect(h.remove).toHaveBeenCalledOnce();expect(h.detach).toHaveBeenCalledOnce();});

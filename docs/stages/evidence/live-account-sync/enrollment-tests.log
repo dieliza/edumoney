@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/account-sync-enrollment.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:29:16
+   Duration  941ms (import 64%, transform 32%, tests 3%, worker 1%)
+

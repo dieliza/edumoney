@@ -1,3 +1,4 @@
+import {onDataCommitted} from '../../storage/changeEvents';
 import {announceSaved} from '../../ui/saveFeedback';
 import {HomeVoiceEntry} from '../../ui/HomeVoiceEntry';
 import {MoneyOverview} from '../../ui/MoneyOverview';
@@ -63,8 +64,9 @@ export default function LedgerScreen({initialSection,initialMonth,initialMovemen
         };
         const reload = () => { void load().catch(() => { if (active) setError('No pudimos cargar tus registros cifrados. Cierra y vuelve a abrir la app.'); }); };
         reload();
+        const stop=onDataCommitted(()=>{void getMoneyStore().then(async s=>{const snapshot=await s.snapshot(true);if(active){setStore(s);setData(snapshot);}}).catch(()=>{if(active)setError('No pudimos actualizar tus registros. Vuelve a abrir esta sección.');});});
         const subscription = AppState.addEventListener('change', state => { if (state === 'active') reload(); });
-        return () => { active = false; subscription.remove(); };
+        return () => { active = false; stop(); subscription.remove(); };
     }, [focused]);
     async function refresh() { if (store)
         setData(await store.snapshot(true)); }
