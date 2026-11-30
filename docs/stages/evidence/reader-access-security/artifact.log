@@ -1,0 +1,4 @@
+PASS complete packaged reader module resolves actual dependency IDs and attaches only the session header
+PASS exact packaged HTTP handler rejects unauthenticated POST before storage or provider
+PASS unchanged deployed login handler verifies Auth and reads own status before opening workspace
+PASS all precache resources exist; canonical and historical SW aliases, push and safe activation preserved

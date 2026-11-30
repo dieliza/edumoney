@@ -1,3 +1,4 @@
+import {authorizeReceiptRequest} from './receipt-auth.mjs';
 import {sharedReaderKey,sharedReaderStatus,reserveSharedReading} from './shared-reader.mjs';
 // Adaptado del flujo de api/_lib/receipt-reader.js de PR Budget
 // avazquez404/pr-fun-explore@3d108af34a6b3b13b7556ab5866a42ed8ff66b7c.
@@ -92,10 +93,12 @@ export function extractAnthropicProposal(data){
 }
 const messages={api_key:'Introduce una clave válida de Anthropic en Configuración → Lector de recibos.',consent:'Confirma el envío de esta foto a Anthropic.',invalid_image:'Selecciona una foto JPG o PNG de hasta 3,5 MB después de prepararla.',not_document:'La imagen no se identificó como recibo, cheque o talonario.',unreadable:'Anthropic no pudo leer el importe principal con claridad. No se guardó nada; revisa la foto o completa los datos manualmente.',currency:'La moneda no se identificó como USD. Revisa la imagen y completa el registro manualmente.',quota:'Se alcanzó un límite de Anthropic. No se reintentó ni se cambió de modelo. Intenta más tarde o elige lectura local.',credits:'La cuenta de Anthropic no tiene saldo suficiente. Revisa la facturación en Anthropic Console. No se guardó nada ni se reintentó la lectura.',invalid_result:'Anthropic devolvió campos que no se pudieron validar. No se guardó nada.',timeout:'La lectura tardó más de lo permitido. No se guardó nada ni se reintentó automáticamente. Puedes intentarlo más tarde.',schema_rejected:'Anthropic rechazó el formato de lectura de EduMoney. Tu clave puede estar bien; no la cambies. Informa este error para corregir el formato.',provider_request:'Anthropic rechazó la solicitud de lectura. La conexión de la clave no garantiza que acepte este documento. No se guardó nada.',model_unavailable:'Anthropic no encontró Haiku 5.5 para esta solicitud. No se cambió de modelo ni proveedor.',provider_permission:'Anthropic rechazó los permisos de lectura de esta cuenta. Revisa el acceso a Messages API en Anthropic Console.',provider_busy:'Anthropic está temporalmente saturado. Intenta más tarde; no se reintentó ni se generó otro cargo automáticamente.',unavailable:'No se pudo completar la comunicación con Anthropic. No se guardó nada. Intenta de nuevo más tarde.'};
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
-export async function handleAnthropicReader(request,_env={},fetcher=fetch){
+export async function handleAnthropicReader(request,_env={},fetcher=fetch,authorize=authorizeReceiptRequest){
  const origin=request.headers.get('Origin');if(origin&&origin!==new URL(request.url).origin)return json({message:'Origen no permitido.'},403);
  if(request.method==='GET')return json({...await sharedReaderStatus(_env),requiresOwnKey:false,storesPhoto:false});
  if(request.method!=='POST')return json({message:'Método no permitido.'},405);
+ const permission=await authorize(request,_env,fetcher);
+ if(permission!==200)return json({message:permission===503?'No pudimos verificar tu sesión. Reintenta cuando haya conexión.':'Inicia sesión con tu cuenta verificada de EduMoney para leer la foto.'},permission);
  const managed=request.headers.get('X-EduMoney-Reader')==='shared';
  try{
   const key=managed?await sharedReaderKey(_env):request.headers.get('X-Anthropic-Key')??'';if(!key||!/^sk-ant-[A-Za-z0-9_-]{20,249}$/.test(key)){if(!managed)throw new AnthropicReadError('api_key');return json({code:'reader_disabled',message:'El lector de fotos no está disponible. El propietario puede configurarlo; tus datos se conservan.'},503);}

@@ -2,7 +2,9 @@ import {expect,it,vi} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {handleSharedReader,sharedReaderKey,reserveSharedReading} from '../web-server/shared-reader.mjs';
 import {eduSeal} from '../web-server/owner-security.mjs';
-import {handleAnthropicReader} from '../web-server/anthropic-reader.mjs';
+import {handleAnthropicReader as authenticatedReaderFixture} from '../web-server/anthropic-reader.mjs';
+// Parsing/provider tests assume an authorized session; authorization itself uses the real default in receipt-auth.test.ts.
+const handleAnthropicReader=(request:Request,env:object={},fetcher:typeof fetch=fetch)=>authenticatedReaderFixture(request,env,fetcher,async()=>200);
 const key='sk-ant-FICTICIA_COMPARTIDA_1234567890';
 function fixture(){const rows=new Map<string,{value:string;tag:string}>();let rev=0;const BUCKET={async get(k:string){const r=rows.get(k);return r?{httpEtag:r.tag,json:async()=>JSON.parse(r.value)}:null;},async put(k:string,value:string,opts:{onlyIf?:Headers}={}){const old=rows.get(k);if(opts.onlyIf?.get('If-None-Match')==='*'&&old||opts.onlyIf?.has('If-Match')&&old?.tag!==opts.onlyIf.get('If-Match'))return null;const tag=`"${++rev}"`;rows.set(k,{value,tag});return {httpEtag:tag};}};return {rows,env:{BUCKET,EDUCATION_OWNER_EMAIL:'owner@example.test',EDUCATION_VAULT_KEY:'b'.repeat(64)}};}
 const req=(body?:object,owner=false)=>new Request(`https://edu.test/api/receipt-service${owner?'/admin':''}`,{method:body?'POST':'GET',headers:{...(owner?{'oai-authenticated-user-email':'owner@example.test'}:{}),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});

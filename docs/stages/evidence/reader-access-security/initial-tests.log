@@ -1,0 +1,145 @@
+
+ RUN  v5.1.0 /workspace/edumoney
+
+ ❯ tests/anthropic-reader.test.ts (21 tests | 9 failed) 149ms
+   × envía una sola foto a Haiku 5.5 mediante Messages API sin Google ni historial 58ms
+   × rechaza una carga excesiva sin enviar la foto 62ms
+   × cuota agotada produce un único intento y ningún modelo alternativo 1ms
+   × una clave inválida no aparece en el error devuelto 1ms
+   × no convierte invalid json en campos ni guarda resultados parciales 2ms
+   × no convierte refusal en campos ni guarda resultados parciales 2ms
+   × no convierte truncated en campos ni guarda resultados parciales 1ms
+   × saldo insuficiente (400) conserva un error claro sin reintentar 1ms
+   × saldo insuficiente (402) conserva un error claro sin reintentar 1ms
+ ❯ tests/receipt-auth.test.ts (18 tests | 3 failed) 61ms
+   × accepts a verified active account and binds its status query to the verified ID 7ms
+   × accepts a verified active account and binds its status query to the verified ID 1ms
+   × authorizes before accessing the shared key and invoking the provider 7ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/anthropic-reader.test.ts > envía una sola foto a Haiku 5.5 mediante Messages API sin Google ni historial
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ tests/anthropic-reader.test.ts:10:204
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/anthropic-reader.test.ts > rechaza una carga excesiva sin enviar la foto
+AssertionError: expected 401 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 401
+
+ ❯ tests/anthropic-reader.test.ts:16:220
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/anthropic-reader.test.ts > cuota agotada produce un único intento y ningún modelo alternativo
+AssertionError: expected 401 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 401
+
+ ❯ tests/anthropic-reader.test.ts:17:214
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/anthropic-reader.test.ts > una clave inválida no aparece en el error devuelto
+AssertionError: expected 401 to be 503 // Object.is equality
+
+- Expected
++ Received
+
+- 503
++ 401
+
+ ❯ tests/anthropic-reader.test.ts:18:231
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/anthropic-reader.test.ts > no convierte invalid json en campos ni guarda resultados parciales
+ FAIL  tests/anthropic-reader.test.ts > no convierte refusal en campos ni guarda resultados parciales
+ FAIL  tests/anthropic-reader.test.ts > no convierte truncated en campos ni guarda resultados parciales
+AssertionError: expected 401 to be 422 // Object.is equality
+
+- Expected
++ Received
+
+- 422
++ 401
+
+ ❯ tests/anthropic-reader.test.ts:19:385
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/anthropic-reader.test.ts > saldo insuficiente (400) conserva un error claro sin reintentar
+ FAIL  tests/anthropic-reader.test.ts > saldo insuficiente (402) conserva un error claro sin reintentar
+AssertionError: expected 401 to be 402 // Object.is equality
+
+- Expected
++ Received
+
+- 402
++ 401
+
+ ❯ tests/anthropic-reader.test.ts:24:318
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/receipt-auth.test.ts > accepts a verified active account and binds its status query to the verified ID
+ FAIL  tests/receipt-auth.test.ts > accepts a verified active account and binds its status query to the verified ID
+AssertionError: expected 503 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 503
+
+ ❯ tests/receipt-auth.test.ts:13:313
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/receipt-auth.test.ts > authorizes before accessing the shared key and invoking the provider
+AssertionError: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ tests/receipt-auth.test.ts:16:1629
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  12 failed | 42 passed (54)
+   Start at  00:45:43
+   Duration  1.19s (tests 57%, transform 26%, import 13%, worker 3%)
+
+    Isolate  4 workers spawned · ~133ms startup each (spawn + environment, per file)
+             at least ~398ms faster with isolate: false — reuses workers across files instead of one per file
+

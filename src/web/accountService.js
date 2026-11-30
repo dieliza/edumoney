@@ -138,3 +138,10 @@ export function finishAccountRecovery(password,repeat){return exclusiveAccount(a
 });}
 
 export async function taxRuleRequest(body){const session=await checked((await client()).auth.getSession());const token=session?.session?.access_token;if(!token)throw Error('Inicia sesión para solicitar la investigación.');const r=await fetch('/api/tax-rules/research',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)});if(!r.ok)throw Error('La investigación está pendiente. Vuelve a intentarlo cuando haya conexión.');return r.json();}
+
+/** Cloud reads use the existing in-memory Supabase session, never an API key from the user. */
+export async function receiptReaderAuthorization(){
+ const session=await checked((await client()).auth.getSession());const value=session?.session;
+ if(!identity||localOnly||!value?.access_token||value.user?.id!==identity.id)throw Error('Inicia sesión con tu correo y contraseña de EduMoney para usar el lector de fotos. Tus datos se conservan.');
+ return {Authorization:'Bearer '+value.access_token};
+}

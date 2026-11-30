@@ -1,7 +1,9 @@
 import {expect,it,vi} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {handleAnthropicReader,normalizeAnthropicReading,ANTHROPIC_RECEIPT_MODEL} from '../web-server/anthropic-reader.mjs';
+import {handleAnthropicReader as authenticatedReaderFixture,normalizeAnthropicReading,ANTHROPIC_RECEIPT_MODEL} from '../web-server/anthropic-reader.mjs';
 import {anthropicProposal,anthropicIncome,anthropicStatement} from '../src/modules/documents/ai/types';
+// Provider/parser cases use a pre-authorized session; receipt-auth.test.ts tests the real authorization gate.
+const handleAnthropicReader=(request:Request,env:object={},fetcher:typeof fetch=fetch)=>authenticatedReaderFixture(request,env,fetcher,async()=>200);
 const key='sk-ant-CLAVE_FICTICIA_NO_REAL_1234567890';
 const image={mime:'image/jpeg',base64:readFileSync('assets/tests/receipt.jpg').toString('base64')};
 const raw=()=>({document_type:'paystub',readable:true,currency:'USD',merchant:'Patrono FICTICIO',date:'2026-11-12',period_start:'2026-10-30',period_end:'2026-11-12',total_paid_cents:null,gross_cents:55258,net_cents:49732,deductions:[{label:'I.T',category:'other',amount_cents:5526},{label:'FICA',category:'other',amount_cents:null},{label:'MED. INS',category:'medical',amount_cents:0}],earnings:[{code:'REGHR',rate_cents:1150,hours:'48.05',amount_cents:55258}],warnings:[]});
