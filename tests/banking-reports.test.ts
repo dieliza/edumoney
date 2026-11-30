@@ -1,0 +1,11 @@
+import {expect,it} from 'vitest';
+import {PDFDocument} from 'pdf-lib';
+import {workbook} from '../src/modules/banking/workbook';
+import {tablePDF} from '../src/modules/banking/pdf';
+import {financialReport,reportSheets} from '../src/modules/banking/report';
+import {mapRows,parseCsv} from '../src/modules/banking/csv';
+it('detects delimiter outside quoted headings and preserves dollar cents',()=>{const csv=parseCsv('Date;"Desc,one,two,three";Amount\n2026-11-30;Compra;10.01');expect(mapRows(csv,{date:0,description:1,amount:2,dateFormat:'iso'})[0].signedCents).toBe(1001);});
+it('produces real ZIP OOXML with numeric cells and literal formula-looking strings',()=>{const b=workbook([{name:'Informe',rows:[['=HYPERLINK("x")','<dato>',12.34,null]]}]);expect(new DataView(b.buffer).getUint32(0,true)).toBe(0x04034b50);const s=new TextDecoder().decode(b);expect(s).toContain('t="inlineStr"');expect(s).toContain('&lt;dato&gt;');expect(s).toContain('<v>12.34</v>');expect(s).not.toContain('<f>');expect(s).toContain('xl/worksheets/sheet1.xml');});
+it('rejects unsafe numeric results and duplicate sheets',()=>{expect(()=>workbook([{name:'A',rows:[[NaN]]}])).toThrow();expect(()=>workbook([{name:'A',rows:[]},{name:'A',rows:[]}])).toThrow();});
+it('creates a readable multi-page PDF without truncating rows',async()=>{const b=await tablePDF('Informe ficticio',Array.from({length:120},(_,i)=>[i,'Descripción extensa '.repeat(25),12.34]));const p=await PDFDocument.load(b);expect(p.getPageCount()).toBeGreaterThan(3);expect(p.getPages()[0].getWidth()).toBe(842);});
+it('keeps transfers and loans out of income and expense totals and excludes deleted/out-of-range records',()=>{const movement=(id:string,kind:string,amountCents:number,extra={})=>({id,kind,amountCents,date:'2026-11-01',description:'FICTICIO',currency:'USD',...extra});const r=financialReport([movement('1','income',10000),movement('2','expense',1001),movement('3','transfer',9000),movement('4','loan',5000),movement('5','income',10000,{deletedAt:'2026-11-02'}),movement('6','expense',6000,{date:'2025-01-01'})] as never,'2026-01-01','2026-12-31','personal');expect(r).toMatchObject({income:10000,expenses:1001,loans:5000});expect(r.rows).toHaveLength(4);expect(reportSheets(r)[0].rows).toContainEqual(['Gastos',10.01]);});

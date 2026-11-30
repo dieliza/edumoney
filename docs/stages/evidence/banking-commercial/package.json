@@ -1,0 +1,31 @@
+{
+  "baseVersion": 173,
+  "buildName": "banking-reports-0bf29fbc6922",
+  "workerBytes": 67001635,
+  "modified": [
+    887,
+    1061,
+    896,
+    897,
+    995,
+    976,
+    820,
+    990,
+    971,
+    982,
+    32010
+  ],
+  "added": [
+    62000,
+    62001,
+    62002,
+    62003,
+    62004,
+    62005,
+    62006,
+    62007
+  ],
+  "protectedModules": 1465,
+  "sourceCommit": "eb78cd6632c319006e70ccc1daeeabc9b4f4aa6c",
+  "composition": "commerce handler isolated in IIFE and minified; sales remain disabled"
+}

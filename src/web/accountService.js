@@ -145,3 +145,8 @@ export async function receiptReaderAuthorization(){
  if(!identity||localOnly||!value?.access_token||value.user?.id!==identity.id)throw Error('Inicia sesión con tu correo y contraseña de EduMoney para usar el lector de fotos. Tus datos se conservan.');
  return {Authorization:'Bearer '+value.access_token};
 }
+
+export async function commerceRequest(path,body){
+ if(!['access','checkout','restore'].includes(path))throw Error('Solicitud comercial no válida.');
+ const headers=await receiptReaderAuthorization(),r=await fetch('/api/commerce/'+path,{method:body?'POST':'GET',headers:{...headers,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error==='sales_pending'?'Las ventas todavía no están activadas.':data.error==='already_owned'?'Esta cuenta ya tiene ese acceso.':'No pudimos confirmar la compra. Revisa antes de intentar de nuevo.');return data;
+}

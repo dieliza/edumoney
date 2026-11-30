@@ -22,3 +22,5 @@ export function finishAccountRecovery(password:string,repeat:string):Promise<{re
 export function taxRuleRequest(body:{jurisdiction:string;year:number}):Promise<unknown>;
 
 export function receiptReaderAuthorization():Promise<{Authorization:string}>;
+
+export function commerceRequest(path:'access'|'checkout'|'restore',body?:object):Promise<{plan?:string;url?:string;purchases?:{plan:string;status:string;amount:number;sessionId:string}[]}>;

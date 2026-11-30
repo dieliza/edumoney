@@ -1,12 +1,12 @@
 /** Solo años revisados expresamente; no heredar reglas al año siguiente. */
 export const SOURCES={
  form:{url:'https://hacienda.pr.gov/sites/default/files/individuos_2025_rev._20_jun_25_informativo.pdf',year:2025,revision:'20 jun 2025'},
- instructions:{url:'https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_27_feb_262.pdf',year:2025,revision:'27 feb 2026'},
+ instructions:{url:'https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf',year:2025,revision:'1 abr 2026'},
  filing:{url:'https://hacienda.pr.gov/publicaciones/carta-circular-de-rentas-internas-num-26-02-cc-ri-26-02',year:2025,revision:'5 feb 2026'},
  repository:{url:'https://hacienda.pr.gov/node/5770',year:2025,revision:'Consultado 9 nov 2026'},
 } as const;
 /** Estado informativo de las comprobaciones; no es una condición para ejecutar cálculos. La revisión puede registrarla el usuario. */
-export const VALIDATION={catalogVersion:'PR-482-2025-research.1',reviewPolicy:'user-review-accepted',independentCalculations:{status:'pending',evidence:null},officialRounding:{status:'pending',evidence:null},pdfMapping:{status:'pending',evidence:null},autonomousEnabled:true} as const;
+export const VALIDATION={catalogVersion:'PR-482-2025-research.1',reviewPolicy:'user-review-accepted',independentCalculations:{status:'partial',evidence:'tests/tax-independent-validation.test.ts: tabla regular 2025 y umbral 92/95%; no valida anejos ni redondeo oficial'},officialRounding:{status:'pending',evidence:null},pdfMapping:{status:'pending',evidence:null},autonomousEnabled:true} as const;
 export type FieldState='confirmed'|'calculated'|'pending'|'not_applicable'|'not_covered';
 export const fieldStateLabels:Record<FieldState,string>={confirmed:'Confirmado',calculated:'Calculado',pending:'Pendiente',not_applicable:'No aplica',not_covered:'Caso no cubierto'};
 export const completionFields=[

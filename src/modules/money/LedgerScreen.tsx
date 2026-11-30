@@ -1,3 +1,4 @@
+import {BankPanel} from '../banking/BankPanel';
 import {onDataCommitted} from '../../storage/changeEvents';
 import {announceSaved} from '../../ui/saveFeedback';
 import {HomeVoiceEntry} from '../../ui/HomeVoiceEntry';
@@ -28,7 +29,7 @@ export default function LedgerScreen({initialSection,initialMonth,initialMovemen
     const [data, setData] = useState(empty);
     const [error, setError] = useState('');
     const [showMonth, setShowMonth] = useState(false);
-    const [segment, setSegment] = useState(initialSection==='categories'?'categories':'summary');
+    const [segment, setSegment] = useState(initialSection==='categories'?'categories':initialSection==='history'?'history':'summary');
     const [month, setMonth] = useState(validMonth(initialMonth??'')?initialMonth!:localToday().slice(0,7));
     const [form, setForm] = useState<{
         kind: EntryKind;
@@ -86,7 +87,7 @@ export default function LedgerScreen({initialSection,initialMonth,initialMovemen
    {segment !== 'summary' ? <ActionMenu label="Nueva transacción" actions={[{id:'income',label:'Añadir ingreso',run:()=>setForm({kind:'income'})},{id:'expense',label:'Registrar gasto',run:()=>setForm({kind:'expense'})},{id:'transfer',label:'Registrar transferencia propia',run:()=>setForm({kind:'transfer'})}]}/> : null}
    {segment !== 'summary' ? <SectionHeading title={month === localToday().slice(0, 7) ? 'Este mes' : month} action={showMonth ? 'Cerrar' : 'Cambiar mes'} onPress={() => setShowMonth(!showMonth)}/> : null}
    {segment !== 'summary' && showMonth ? <Field label="Mes (AAAA-MM)" value={month} onChangeText={setMonth}/> : null}
-   <ErrorNotice message={summaryError}/>
+   <ErrorNotice message={summaryError}/>{segment==='history'?<BankPanel/>:null}
    {segment === 'summary' && summary ? <>
     <MoneyOverview movements={data.movements} categories={data.categories} actions={focused?<HomeVoiceEntry onExpense={()=>setForm({kind:'expense'})} onScan={()=>router.push('/documents')} categories={data.categories} saved={async date=>{await refresh();if(date)setMonth(date.slice(0,7));}}/>:null} summary={summary} month={month} currentMonth={localToday().slice(0,7)} onPeriod={()=>setShowMonth(!showMonth)} periodEditor={showMonth?<Field label="Mes (AAAA-MM)" value={month} onChangeText={setMonth}/>:null} onBreakdown={()=>router.push({pathname:'/charts',params:{month,view:'breakdown'}})}/>
    </> : null}
