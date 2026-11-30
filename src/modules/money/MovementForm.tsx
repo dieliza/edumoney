@@ -1,3 +1,4 @@
+import {WithoutMeaningHelp} from '../../ui/MeaningHelp';
 import {createIncomeMethod,customIncomeMethods,isCustomIncomePayment,paymentMethodLabel,type IncomeMethod,type IncomePaymentMethod} from './incomePaymentMethods';
 import {useTheme} from '../../design/ThemeProvider';
 import {transactionFormColors} from '../../ui/transactionFormStyle';
@@ -21,7 +22,7 @@ import { localToday, formatMoney, inputAmount } from './domain';
 import { Choices, Field } from './fields';
 import { DuplicateMovementError, type MoneyStore } from './store';
 import { kindLabels, paymentLabels, type Category, type EntryKind, type IncomeSchedule, type LedgerMovement, type PaymentMethod } from './types';
-export function MovementForm({ initial, kind, categories, store, close, saved, documentReview,allowedKinds,onHistoryEdit,historySaved,initialHistory,afterSave,onDeleteDocument }: {
+function MovementFormContent({ initial, kind, categories, store, close, saved, documentReview,allowedKinds,onHistoryEdit,historySaved,initialHistory,afterSave,onDeleteDocument }: {
     initial?: LedgerMovement;
     onHistoryEdit?(movement:LedgerMovement):void;
     historySaved?():Promise<void>;
@@ -157,3 +158,5 @@ export function MovementForm({ initial, kind, categories, store, close, saved, d
   </>}
  </TransactionSheet>;
 }
+
+export function MovementForm(props:Parameters<typeof MovementFormContent>[0]){return <WithoutMeaningHelp><MovementFormContent {...props}/></WithoutMeaningHelp>;}

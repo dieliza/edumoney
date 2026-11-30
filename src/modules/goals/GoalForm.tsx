@@ -1,3 +1,4 @@
+import {WithoutMeaningHelp} from '../../ui/MeaningHelp';
 import {GoalSchedulePreview} from './GoalSchedulePreview';
 import {validateGoal} from './domain';
 import {announceSaved} from '../../ui/saveFeedback';
@@ -11,7 +12,7 @@ import { inputAmount,validDate,formatMoney } from '../money/domain';
 import {goalCadences,type GoalCadence,type Goal,type GoalInput} from './types';
 import {DateField} from '../../ui/DateField';
 import type { GoalStore } from './store';
-export function GoalForm({initial,store,saved,close}:{initial?:Goal;store:GoalStore;saved():Promise<unknown>;close():void}){
+function GoalFormContent({initial,store,saved,close}:{initial?:Goal;store:GoalStore;saved():Promise<unknown>;close():void}){
  const [id]=useState(()=>initial?.id??newId());const [name,setName]=useState(initial?.name??'');
  const [target,setTarget]=useState(initial?inputAmount(initial.targetCents):'');const [date,setDate]=useState(initial?.desiredDate??'');
  const [deposit,setDeposit]=useState(''),[available,setAvailable]=useState<number|null>(null);const saving=useRef(false);
@@ -30,3 +31,5 @@ export function GoalForm({initial,store,saved,close}:{initial?:Goal;store:GoalSt
  {!busy?<ActionButton title={!initial&&deposit&&deposit!=='0.00'?"Guardar meta y transferir depósito inicial":"Guardar meta"} testID="goal-save" onPress={()=>void save()}/>:null}
  </Sheet>;
 }
+
+export function GoalForm(props:Parameters<typeof GoalFormContent>[0]){return <WithoutMeaningHelp><GoalFormContent {...props}/></WithoutMeaningHelp>;}
