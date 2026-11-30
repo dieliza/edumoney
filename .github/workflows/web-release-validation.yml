@@ -1,0 +1,28 @@
+name: Web - acceso y navegación actuales
+on:
+  workflow_dispatch:
+    inputs:
+      use_empty_test_account:
+        description: 'Usar exclusivamente la cuenta vacía de pruebas configurada en los secretos de este workflow'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EDUMONEY_WEB_URL: https://edumoney-web.diegoluissantospabon.chatgpt.site
+      EDUMONEY_TEST_ACCOUNT_CONFIRMED_EMPTY: ${{ inputs.use_empty_test_account && 'yes' || 'no' }}
+      EDUMONEY_TEST_EMAIL: ${{ secrets.EDUMONEY_TEST_EMAIL }}
+      EDUMONEY_TEST_PASSWORD: ${{ secrets.EDUMONEY_TEST_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:web:release

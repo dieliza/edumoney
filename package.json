@@ -68,7 +68,9 @@
     "test:visual": "playwright test",
     "preview": "expo start --web --offline --port 8081",
     "postinstall": "node scripts/prepare-local-recognition.mjs",
-    "build:web": "node scripts/build-web.mjs"
+    "build:web": "node scripts/build-web.mjs",
+    "test:web:release": "playwright test --config playwright.release.config.ts",
+    "verify:web:artifact": "node scripts/verify-web-release.cjs"
   },
   "private": true
 }

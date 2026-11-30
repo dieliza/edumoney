@@ -1,0 +1,17 @@
+Listing tests:
+  [chromium-desktop] › release-validation.spec.ts:3:1 › current login loads without JavaScript errors or horizontal overflow
+  [chromium-desktop] › release-validation.spec.ts:11:1 › recovery and registration forms preserve the current login flow without sending email
+  [chromium-desktop] › release-validation.spec.ts:21:1 › verified empty test account can open the dashboard and all six primary sections
+  [webkit-desktop] › release-validation.spec.ts:3:1 › current login loads without JavaScript errors or horizontal overflow
+  [webkit-desktop] › release-validation.spec.ts:11:1 › recovery and registration forms preserve the current login flow without sending email
+  [webkit-desktop] › release-validation.spec.ts:21:1 › verified empty test account can open the dashboard and all six primary sections
+  [chromium-android-emulation] › release-validation.spec.ts:3:1 › current login loads without JavaScript errors or horizontal overflow
+  [chromium-android-emulation] › release-validation.spec.ts:11:1 › recovery and registration forms preserve the current login flow without sending email
+  [chromium-android-emulation] › release-validation.spec.ts:21:1 › verified empty test account can open the dashboard and all six primary sections
+  [webkit-iphone-emulation] › release-validation.spec.ts:3:1 › current login loads without JavaScript errors or horizontal overflow
+  [webkit-iphone-emulation] › release-validation.spec.ts:11:1 › recovery and registration forms preserve the current login flow without sending email
+  [webkit-iphone-emulation] › release-validation.spec.ts:21:1 › verified empty test account can open the dashboard and all six primary sections
+  [webkit-ipad-emulation] › release-validation.spec.ts:3:1 › current login loads without JavaScript errors or horizontal overflow
+  [webkit-ipad-emulation] › release-validation.spec.ts:11:1 › recovery and registration forms preserve the current login flow without sending email
+  [webkit-ipad-emulation] › release-validation.spec.ts:21:1 › verified empty test account can open the dashboard and all six primary sections
+Total: 15 tests in 1 file

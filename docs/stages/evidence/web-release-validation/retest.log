@@ -1,0 +1,9 @@
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  2 passed (2)
+      Tests  2 passed | 22 skipped (24)
+   Start at  00:57:43
+   Duration  828ms (transform 43%, tests 28%, import 27%, worker 2%)
+

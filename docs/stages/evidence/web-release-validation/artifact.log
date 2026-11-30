@@ -1,0 +1,3 @@
+PASS packaged dashboard mount, incoming commit and cleanup
+PASS packaged dashboard read failures handled
+PASS protected reader gate, current client and coherent offline assets

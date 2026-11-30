@@ -1,0 +1,39 @@
+
+ RUN  v5.1.0 /workspace/edumoney
+
+ ❯ tests/education.test.ts (9 tests | 1 failed) 329ms
+   × respaldo 23 restaura progreso y premios; formato 17 sigue siendo compatible 63ms
+ ❯ tests/ledger.test.ts (15 tests | 1 failed) 311ms
+   ❯ Etapa 3: libro local, SQLite real (9)
+     × protege movimientos enlazados y conserva las referencias 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/education.test.ts > respaldo 23 restaura progreso y premios; formato 17 sigue siendo compatible
+Error: Las columnas no corresponden al esquema instalado.
+ ❯ src/modules/backup/store.ts:49:980
+
+ ❯ src/modules/money/store.ts:39:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/ledger.test.ts > Etapa 3: libro local, SQLite real > protege movimientos enlazados y conserva las referencias
+AssertionError: expected [Function] to throw error including 'vinculado' but got 'Esta transacción está vinculada a otr…'
+
+Expected: "vinculado"
+Received: "Esta transacción está vinculada a otra sección. Debe corregirse junto con su registro de origen."
+
+ ❯ tests/ledger.test.ts:96:59
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 6 passed (8)
+      Tests  2 failed | 57 passed (59)
+   Start at  00:56:12
+   Duration  13.50s (tests 95%, import 3%, transform 2%)
+
+    Isolate  8 workers spawned · ~124ms startup each (spawn + environment, per file)
+             at least ~865ms faster with isolate: false — reuses workers across files instead of one per file
+

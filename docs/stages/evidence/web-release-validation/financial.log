@@ -1,0 +1,12 @@
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  3 passed (3)
+      Tests  15 passed | 67 skipped (82)
+   Start at  00:56:14
+   Duration  1.35s (tests 55%, import 23%, transform 21%, worker 2%)
+
+    Isolate  3 workers spawned · ~188ms startup each (spawn + environment, per file)
+             at least ~377ms faster with isolate: false — reuses workers across files instead of one per file
+

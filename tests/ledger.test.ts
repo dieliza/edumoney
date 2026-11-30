@@ -93,8 +93,8 @@ describe('Etapa 3: libro local, SQLite real', () => {
         try {
             await store.create(entry('a'));
             db.exec("INSERT INTO bills(id,provider,amount_cents,due_date,recurrence) VALUES('bill','Proveedor',1020,'2026-11-30',NULL);INSERT INTO bill_payments(id,bill_id,movement_id,amount_cents) VALUES('pay','bill','a',1020)");
-            await expect(store.edit(entry('a'), 'Editar')).rejects.toThrow('vinculado');
-            await expect(store.setDeleted('a', 1, true, 'Eliminar')).rejects.toThrow('vinculado');
+            await expect(store.edit(entry('a'), 'Editar')).rejects.toThrow(/vinculad[oa]/);
+            await expect(store.setDeleted('a', 1, true, 'Eliminar')).rejects.toThrow(/vinculad[oa]/);
             expect((await store.snapshot()).commitments).toHaveLength(0);
         }
         finally {
