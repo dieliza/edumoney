@@ -1,9 +1,11 @@
 {
   "baseVersion": 174,
   "buildName": "ira-dashboard-grid-2bed522d3a5f",
-  "workerBytes": 67003255,
+  "workerBytes": 66997794,
   "modified": [
     50004
   ],
-  "protectedModules": 1483
+  "protectedModules": 1483,
+  "sourceCommit": "8748cb07ea90ee9fa8d83e0ad9a75647fff786e2",
+  "packaging": "Lossless chained static delta; identical education seed JSON compacted"
 }
