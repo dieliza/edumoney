@@ -4,7 +4,7 @@ import {useFunds} from '../modules/funds/useFunds';
 import {fundSummary} from '../modules/funds/domain';
 import type {FundsSummary as FundsProjection} from '../modules/funds/types';
 import {useAccountScope,setAccountScope} from '../modules/money/accountScope';
-import {useEffect,useState} from 'react';
+import {useEffect,useState,type ReactNode} from 'react';
 import {View} from 'react-native';
 import {ExpenseTopThree} from './ExpenseTopThree';
 import {monthlySummary,localToday} from '../modules/money/domain';
@@ -28,11 +28,11 @@ export function commercialHomeOverview(data:BusinessLedgerSnapshot,categories:Ca
  return {summary,movements,categories};
 }
 type Commercial=ReturnType<typeof commercialHomeOverview>;
-type Props={summary:Summary;month:string;movements?:LedgerMovement[];categories?:Category[]};
+type Props={summary:Summary;month:string;movements?:LedgerMovement[];categories?:Category[];actions?:ReactNode};
 type Account='personal'|'commercial';
-export function HomeBalanceView({summary,month,movements=[],categories=[],commercial,error='',account='personal',onAccountChange,fundsSummary=null,fundsError='',asOf=localToday()}:Props&{commercial:Commercial|null;error?:string;account?:Account;fundsSummary?:FundsProjection|null;fundsError?:string;asOf?:string;onAccountChange?(account:Account):void}){
+export function HomeBalanceView({summary,month,movements=[],categories=[],commercial,error='',account='personal',onAccountChange,fundsSummary=null,fundsError='',asOf=localToday(),actions}:Props&{commercial:Commercial|null;error?:string;account?:Account;fundsSummary?:FundsProjection|null;fundsError?:string;asOf?:string;onAccountChange?(account:Account):void}){
  return <View style={{gap:16}}>
-  <FundsSummary summary={fundsSummary} scope={account==='commercial'?'business':'personal'} error={fundsError} asOf={asOf}/>
+  <FundsSummary summary={fundsSummary} scope={account==='commercial'?'business':'personal'} error={fundsError} asOf={asOf} actions={actions}/>
   <AccountDashboardControls account={account} month={month} onAccountChange={onAccountChange}/>
  </View>;
 }

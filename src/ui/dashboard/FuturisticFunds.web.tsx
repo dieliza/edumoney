@@ -15,6 +15,7 @@ export function FuturisticFunds(p:FuturisticFundsProps){
  <div className="em-date"><span aria-hidden="true">◷</span> Hoy, {date}</div>
  <div className="em-orbit-layout"><button type="button" className="em-total" onClick={()=>p.open('all')} aria-label={`Consultar total de fondos: ${money(p.total)}`}><span className="em-ring" aria-hidden="true"/><span className="em-coin"><Icon kind="all"/></span><span>Total de fondos</span><strong data-testid="future-total">{money(p.total)}</strong></button>
  <div className="em-finances"><button type="button" className="em-available" data-testid={`home-${p.scope==='business'?'commercial':'personal'}-balance`} onClick={()=>p.open('available')} aria-label="Administrar balance disponible"><Icon kind="available"/><span>Balance disponible<strong data-testid="future-available">{money(p.available)}</strong></span></button>
+ {p.actions?<div className="em-capture-actions" data-testid="dashboard-capture-actions">{p.actions}</div>:null}
  <div className="em-fund-row">{p.items.map(item=><button type="button" key={item.kind} data-testid={`home-fund-${item.kind}`} onClick={()=>p.open(item.kind)} aria-label={`Administrar ${item.title}`}><Icon kind={item.kind}/><span>{item.title}</span><strong>{money(item.value)}</strong></button>)}</div></div></div>
  {p.error?<p role="alert" className="em-error">{p.error}</p>:null}
  </section>;

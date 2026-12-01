@@ -1,3 +1,4 @@
+import type {ReactNode} from 'react';
 import {useDashboardDesign} from '../design/dashboard/preference';
 import {FuturisticFunds} from './dashboard/FuturisticFunds';
 import {addAmounts,cents} from '../core/money';
@@ -10,12 +11,12 @@ import type {AccountScope} from '../modules/money/accountScope';
 import type {FundsSummary as Summary} from '../modules/funds/types';
 import {formatMoney,validMonth} from '../modules/money/domain';
 export function fundsAsOf(month:string,today:string){if(!validMonth(month)||month>=today.slice(0,7))return today;const [year,m]=month.split('-').map(Number);return new Date(Date.UTC(year,m,0)).toISOString().slice(0,10);}
-export function FundsSummary({summary,scope,error='',asOf}:{summary:Summary|null;scope:AccountScope;error?:string;asOf:string}){
+export function FundsSummary({summary,scope,error='',asOf,actions}:{summary:Summary|null;scope:AccountScope;error?:string;asOf:string;actions?:ReactNode}){
  const {width}=useWindowDimensions(),small=width<400;const goalSavings=summary?addAmounts(...summary.funds.filter(f=>f.goalId&&f.kind==='savings').map(f=>cents(f.balanceCents))):0,goalEmergency=summary?addAmounts(...summary.funds.filter(f=>f.goalId&&f.kind==='emergency').map(f=>cents(f.balanceCents))):0;const goals=summary?addAmounts(...summary.funds.filter(f=>f.goalId).map(f=>cents(f.balanceCents))):null;
  const open=(kind:string)=>kind==='ira'?router.push({pathname:'/funds',params:{kind:'ira',scope:'personal'}}):kind==='goals'?router.push('/goals'):router.push({pathname:'/funds',params:{scope,kind,asOf}}),amount=(n:number|undefined)=>n===undefined?'…':formatMoney(n);
  const items=([{kind:'cash',title:'Efectivo',colors:['#197D69','#075345'],value:summary?.cash??(summary?0:undefined)},{kind:'savings',title:'Ahorros',colors:['#007D72','#005E65'],value:summary?summary.savings-goalSavings:undefined},{kind:'emergency',title:'Fondo de emergencia',colors:['#007A9E','#005A80'],value:summary?summary.emergency-goalEmergency:undefined},{kind:'budget',title:'Presupuesto mensual',colors:['#7544AA','#4C2E78'],value:summary?.budget},...(scope==='personal'?[{kind:'goals',title:'Mis metas',colors:['#246EBB','#164378'] as const,value:goals??undefined},{kind:'ira',title:'IRA',colors:['#007D72','#005E65'] as const,value:summary?.ira}]:[])] as const);
  const {design}=useDashboardDesign();
- if(design==='futuristic')return <FuturisticFunds available={summary?.available} total={summary?.total} items={[...items]} scope={scope} asOf={asOf} error={error} open={open}/>;
+ if(design==='futuristic')return <FuturisticFunds available={summary?.available} total={summary?.total} items={[...items]} scope={scope} asOf={asOf} error={error} open={open} actions={actions}/>;
  return <LinearGradient testID="funds-summary-card" colors={['#008449','#006E4B','#034343']} start={{x:0,y:0}} end={{x:1,y:1}} style={{borderRadius:24,padding:small?14:20,borderWidth:2,borderColor:'#17E98D',gap:18}}>
  <Body style={{fontSize:small?23:27,lineHeight:32,fontWeight:'800',color:'#FFFFFF',textAlign:'center'}}>Resumen de tu dinero</Body>
  <MeaningHelp canvas inverse label="Resumen de tu dinero"/><Body style={{fontWeight:'700',fontSize:14,color:'#DEFFEC'}}>{scope==='personal'?'Personal':'Comercial'}</Body>
