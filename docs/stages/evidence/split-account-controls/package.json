@@ -1,0 +1,21 @@
+{
+  "baseVersion": 177,
+  "buildName": "split-account-controls-8fc9b2ad4bea",
+  "workerBytes": 66994841,
+  "modified": [
+    21000,
+    1108,
+    796
+  ],
+  "added": [
+    63000
+  ],
+  "rebased": {
+    "hash": "0c609e8f536c73790b4e7774c727633926f4f2cc35e5dae3bd07cb986440b55f",
+    "base": "8227b32990b6a3383655fd2b3d1b8c590e321102a9c63d057df2f6290338f4f3",
+    "savedBytes": 7520
+  },
+  "protectedModules": 1481,
+  "sourceCommit": "f9c4f2659ce317302e4ee211f415df538b6c6dd5",
+  "version": 178
+}

@@ -1,4 +1,5 @@
 import {expect,it,vi} from 'vitest';
+import {UniversalSearchButton} from '../src/modules/search/UniversalSearch';
 import {HeaderActions} from '../src/ui/HeaderActions';
 import {ReceiptCaptureHero} from '../src/ui/ReceiptCaptureHero';
 import {NotificationBell} from '../src/ui/NotificationBell';
@@ -7,11 +8,12 @@ vi.mock('react-native',()=>({Pressable:()=>null,View:()=>null,Text:()=>null,useW
 vi.mock('expo-router',()=>({router:{push:vi.fn()},usePathname:()=>'/documents'}));
 vi.mock('@expo/vector-icons/Ionicons',()=>({default:()=>null}));
 vi.mock('expo-linear-gradient',()=>({LinearGradient:()=>null}));
+vi.mock('../src/modules/search/UniversalSearch',()=>({UniversalSearchButton:()=>null}));
 vi.mock('../src/ui/ThemePicker',()=>({ThemePicker:()=>null}));
 vi.mock('../src/ui/NotificationBell',()=>({NotificationBell:()=>null}));
 vi.mock('../src/ui/SideMenu',()=>({SideMenu:()=>null}));
 vi.mock('../src/ui/components',()=>({Body:()=>null}));
 vi.mock('../src/design/ThemeProvider',()=>({useTheme:()=>({colors:{primary:'#fff'}})}));
 vi.mock('../src/ui/NeonActionButton',()=>({NeonActionButton:()=>null}));
-it('four controls share one row with notifications first and menu last',()=>{const row=HeaderActions({color:'#fff',expanded:true});expect(row.props.style.flexDirection).toBe('row');expect(row.props.style.justifyContent).toBe('space-between');expect(row.props.children).toHaveLength(4);expect(row.props.children[0].type).toBe(NotificationBell);expect(row.props.children[3].type).toBe(SideMenu);});
+it('dashboard header retains search, notifications, theme and menu without the chart icon',()=>{const row=HeaderActions({color:'#fff',expanded:true,hideCharts:true}),children=row.props.children.filter(Boolean);expect(row.props.style.flexDirection).toBe('row');expect(row.props.style.justifyContent).toBe('space-between');expect(children).toHaveLength(4);expect(children[0].type).toBe(UniversalSearchButton);expect(children[1].type).toBe(NotificationBell);expect(children[3].type).toBe(SideMenu);});
 it('three equal neon tiles preserve camera, photos and history actions',()=>{const camera=vi.fn(),history=vi.fn(),gallery=vi.fn();const view=ReceiptCaptureHero({onCamera:camera,onHistory:history,onGallery:gallery});const tiles=view.props.children;expect(tiles).toHaveLength(3);expect(new Set(tiles.map((tile:{type:unknown})=>tile.type)).size).toBe(1);expect(tiles.map((tile:{props:{testID:string}})=>tile.props.testID)).toEqual(['document-camera','document-library','document-history']);for(const tile of tiles)tile.props.onPress();expect(camera).toHaveBeenCalledOnce();expect(history).toHaveBeenCalledOnce();expect(gallery).toHaveBeenCalledOnce();});

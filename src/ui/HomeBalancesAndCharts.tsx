@@ -1,14 +1,12 @@
+import {AccountDashboardControls} from './AccountDashboardControls';
 import {FundsSummary,fundsAsOf} from './FundsSummary';
 import {useFunds} from '../modules/funds/useFunds';
 import {fundSummary} from '../modules/funds/domain';
 import type {FundsSummary as FundsProjection} from '../modules/funds/types';
 import {useAccountScope,setAccountScope} from '../modules/money/accountScope';
 import {useEffect,useState} from 'react';
-import {Pressable,View,useWindowDimensions} from 'react-native';
-import {Body} from './components';
+import {View} from 'react-native';
 import {ExpenseTopThree} from './ExpenseTopThree';
-import {router} from 'expo-router';
-import {useTheme} from '../design/ThemeProvider';
 import {monthlySummary,localToday} from '../modules/money/domain';
 import {cents} from '../core/money';
 import {commercialAmount} from '../modules/business/ledgerDomain';
@@ -33,16 +31,9 @@ type Commercial=ReturnType<typeof commercialHomeOverview>;
 type Props={summary:Summary;month:string;movements?:LedgerMovement[];categories?:Category[]};
 type Account='personal'|'commercial';
 export function HomeBalanceView({summary,month,movements=[],categories=[],commercial,error='',account='personal',onAccountChange,fundsSummary=null,fundsError='',asOf=localToday()}:Props&{commercial:Commercial|null;error?:string;account?:Account;fundsSummary?:FundsProjection|null;fundsError?:string;asOf?:string;onAccountChange?(account:Account):void}){
- const {colors}=useTheme(),{width}=useWindowDimensions();
- const isPersonal=account==='personal',label=isPersonal?'Personal':'Comercial';
  return <View style={{gap:16}}>
   <FundsSummary summary={fundsSummary} scope={account==='commercial'?'business':'personal'} error={fundsError} asOf={asOf}/>
-  <View testID="home-account-controls" style={{flexDirection:'row',alignItems:'stretch',gap:8}}>
-   <View accessibilityRole="tablist" accessibilityLabel="Cuenta del resumen" style={{flex:2,flexDirection:'row',gap:8}}>
-    {([['personal','Personal','#00774F'],['commercial','Comercial','#7046AE']] as const).map(([value,title,color])=><Pressable key={value} testID={`home-account-${value}`} accessibilityRole="tab" accessibilityLabel={title} accessibilityState={{selected:account===value}} onPress={()=>onAccountChange?.(value)} style={{flex:1,minWidth:0,minHeight:44,paddingHorizontal:width<430?8:16,paddingVertical:8,borderRadius:12,borderWidth:account===value?2:1,borderColor:account===value?'#EDFFF2':colors.line,backgroundColor:color,justifyContent:'center',alignItems:'center'}}><Body numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.65} style={{fontSize:width<430?12:18,fontWeight:'800',color:'#FFFFFF',textAlign:'center'}}>{title}</Body></Pressable>)}
-   </View>
-   <Pressable testID="home-transactions" accessibilityRole="button" accessibilityLabel={`Transacciones ${label.toLocaleLowerCase('es')}`} onPress={()=>router.push({pathname:'/charts',params:{account,month}})} style={{flex:1,minWidth:0,minHeight:44,paddingHorizontal:8,paddingVertical:8,alignItems:'center',justifyContent:'center',borderRadius:12,borderWidth:1,borderColor:'#FFD36A',backgroundColor:'#FFB600'}}><Body numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.65} style={{fontSize:width<430?12:18,color:'#14313B',fontWeight:'800',textAlign:'center'}}>Transacciones</Body></Pressable>
-  </View>
+  <AccountDashboardControls account={account} month={month} onAccountChange={onAccountChange}/>
  </View>;
 }
 function useCommercialSummary(props:Props){
