@@ -19,4 +19,4 @@ Se conserva FundsSummary y la referencia a su proyección. No cambian fórmulas,
 
 No se ejecutó sesión autenticada de navegador ni iPhone/iPad/Android físico en este bloque. No se modificó la disponibilidad de ventas ni la configuración contributiva.
 
-Base Web v177. Nueva versión guardada v178. Fuente Site: f9c4f2659ce317302e4ee211f415df538b6c6dd5. Se conserva el mismo Site, URL, audiencia y bindings. La compresión de entrega reutiliza una revisión estática previa, sin alterar el contenido reconstruido ni borrar recursos históricos.
+Base Web v177. Versión v178 publicada correctamente; despliegue appgdep_6b0e16b0d6e0819188c2659e048c7aa2 confirmado, entorno revisión 4 conservado. Fuente Site: f9c4f2659ce317302e4ee211f415df538b6c6dd5. Se conserva el mismo Site, URL, audiencia y bindings. La compresión de entrega reutiliza una revisión estática previa, sin alterar el contenido reconstruido ni borrar recursos históricos.
