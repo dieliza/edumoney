@@ -40,11 +40,24 @@
   "physicalDevicesVerified": false,
   "typecheck": "passed",
   "targetedLint": "passed; unused verifier binding warning corrected",
-  "publication": "pending",
+  "publication": {
+    "version": 185,
+    "status": "succeeded",
+    "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site",
+    "siteCommit": "08290fcdb4ca47389096811cef2f786034f504b0",
+    "applicationCommit": "167c3f9d957d360fb150cdbf46c3284f782bf0d3",
+    "deploymentId": "appgdep_6b11f93b76dc8191b1a0b3755cd5a6d9"
+  },
   "artifact": {
     "mandatoryPassed": 3,
     "packagedMotorAndPdfPassed": 4,
     "protectedUnrelatedFactories": true
   },
-  "subtotalBeforeLiveDelivery": 99
+  "subtotalBeforeLiveDelivery": 99,
+  "conservativeTotal": 100,
+  "liveDelivery": {
+    "passed": true,
+    "resources": 36,
+    "htmlAndSwRevalidate": true
+  }
 }

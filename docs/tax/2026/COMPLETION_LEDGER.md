@@ -1,6 +1,6 @@
 # Registro único de cierre — Puerto Rico 2026
 
-Autorización vigente: el propietario pidió terminar sin solicitar otra orden por etapa. Las aprobaciones anteriores no se vuelven a pedir. No se investigan estados ni se prepara planilla federal. No se anuncia preparación/radicación completa por activar un estimador. La integración ordinaria se publicó y comprobó como v184; ver `docs/stages/evidence/pr-2026-reviewed/execution.json`.
+Autorización vigente: el propietario pidió terminar sin solicitar otra orden por etapa. Las aprobaciones anteriores no se vuelven a pedir. No se investigan estados ni se prepara planilla federal. No se anuncia preparación/radicación completa por activar un estimador. La integración ordinaria se publicó y amplió hasta v185; ver `docs/stages/evidence/pr-2026-reviewed/execution.json`.
 
 ## Orden de trabajo y dependencias
 
@@ -13,4 +13,4 @@ Autorización vigente: el propietario pidió terminar sin solicitar otra orden p
 
 Se continúa de una tarea a la siguiente sin pedir confirmación. Un bloqueo oficial no detiene tareas independientes. Un resultado calculado en laboratorio no se convierte en una declaración de cobertura comercial completa.
 
-Continuación de fuentes anuales: conciliación de nómina/encasillado 11, pagos agrupados, IRA conjunta respaldada por titular y convivencia ordinaria de negocios/pensiones implementadas y probadas; la publicación correspondiente se confirma en `docs/stages/evidence/pr-2026-annual/execution.json`.
+Continuación de fuentes anuales: conciliación de nómina/encasillado 11, pagos agrupados, IRA conjunta respaldada por titular y convivencia ordinaria de negocios/pensiones implementadas y probadas; la publicación correspondiente se comprobó como v185 en `docs/stages/evidence/pr-2026-annual/execution.json`.
