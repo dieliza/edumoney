@@ -36,3 +36,7 @@ Los gastos médicos y las deducciones compartidas reutilizan AGI conciliado. IRA
 TypeScript y ESLint dirigido: aprobados. ESLint general conserva la deuda preexistente de 116 errores y 41 advertencias; ver evidencia. No se probaron cuentas reales, navegador ni dispositivos físicos: esta ampliación no está conectada al producto publicado. Web v182 permanece intacta.
 
 Pendientes antes de completar/activar: remuneración elegible IRA de trabajo propio, alquileres y demás actividades especiales, pensiones/capital/créditos en modalidades, distribución de pagos/retenciones y validación oficial independiente, documentos/mapeos/redondeos 2026 y aprobación exclusiva del propietario. **También siguen siendo obligatorios los pendientes hipotecarios de meses parciales y puntos al cancelar/refinanciar**, documentados en MORTGAGE_RULE_VERIFICATION.md; este bloque no los declara resueltos.
+
+## Corrección posterior por comprobación oficial
+
+La revisión de `67bd97c` encontró que la atribución por persona no completa la coordinación de pérdidas: 1033.01(b)(1) agrupa negocios principales de ambos cónyuges en conjunta. Se retira la presunción anterior de resultado matrimonial completo al calcular pérdidas solo por titular. Los casos de dos titulares con pérdidas corrientes/anteriores quedan pendientes explícitamente, también cautelarmente en separada hasta su revisión específica. Ver `MARRIED_VALIDATION.md`: 86 casos aprobados en este nuevo bloque; no hay activación.

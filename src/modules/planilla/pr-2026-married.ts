@@ -7,7 +7,7 @@ import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 import {candidateStatus,rational,exact,plus,minus,maximum,money,safe,parseExact} from './pr-2026-exact';
 
 type JointInput=Parameters<typeof preparePr2026ControlledCase>[0];
-export const PR_2026_MARRIED_RULES={id:'PR-2026-married.5',code:PR_2026_CANDIDATE.code,
+export const PR_2026_MARRIED_RULES={id:'PR-2026-married.6',code:PR_2026_CANDIDATE.code,
  sections:['1021.03(a)(1)–(6)','1061.01(b)(2)(B)','1033.15(a)(1)(E)','1033.15(a)(10)','1033.18'],
  status:'pending-owner-approval'} as const;
 export type Married2026Facts={year:number;mode:'optional-joint'|'separate';filers:[string,string];

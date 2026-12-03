@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "67bd97c",
+  "scope": "Independent manual-reference and official-source verification of ordinary PR spouse business allocation",
+  "productionEnabled": false,
+  "published": false,
+  "realUserDataUsed": false,
+  "testBudget": 100,
+  "executions": 86,
+  "passed": 86,
+  "failed": 0,
+  "runs": [{"files": ["tests/pr-2026-married-reference.test.ts", "tests/pr-2026-married-business.test.ts", "tests/pr-2026-married.test.ts", "tests/pr-2026-business-integration.test.ts"], "cases": [12,30,34,10]}],
+  "references": "Literal manually calculated expected values; no import of production bracket constants to compute the oracle. Not an external CPA/SURI certification.",
+  "typecheck": "passed",
+  "targetedLint": "passed",
+  "fullLint": {"errors": 116, "warnings": 41, "modifiedFilesReported": false, "status": "preexisting debt"},
+  "finding": "1033.01(b)(1) requires principal-business coordination for spouses on joint returns. Prior implementation did not establish this by allocating losses per person.",
+  "correction": "Block aggregate AGI and spouse columns whenever two business owners have a current negative business result or reviewed prior loss; separate mode also pending until its specific treatment is verified.",
+  "officialSourceDownloads": [
+    {"url": "https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf", "bytes": 9237051, "sha256": "2551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f", "printedRevision": "2026-05-28"},
+    {"url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf", "bytes": 714314, "sha256": "9afb0f5165dba2dc993571dd06db140745058d3849eb7bd0b4c70636b996ef69", "taxYear": 2025, "printedRevision": "2026-04-01", "usage": "conceptual comparison, not 2026 mapping"}
+  ],
+  "notVerified": ["all post-May-2026 amendments", "full tax return", "cross-spouse loss coordination", "official final 2026 forms and rounding", "automatic alternative basis generation", "real authenticated browser or physical devices"],
+  "ci": "not dispatched; branch outside workflow push filters"
+}

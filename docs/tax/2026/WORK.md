@@ -102,3 +102,7 @@ Revisión sin cambios de cálculo: se confirmó 480.7A 2026 por descarga/examen 
 ## Negocios por cónyuge (posterior a cde7e72)
 
 Se conectó la atribución versionada de negocios individuales K/M a CO/separada, reutilizando inventario, depreciación y pérdidas por persona. Se conserva conciliación completa antes de dividir, bruto distinto de AGI y CBA individual. Ver `MARRIED_BUSINESS_PROGRESS.md`: 98 ejecuciones, 74 casos distintos finalmente aprobados. Sin publicación ni activación; remuneración IRA propia, actividades especiales y pendientes hipotecarios siguen delimitados.
+
+## Comprobación de negocios matrimoniales
+
+Se contrastaron nuevamente Código e instrucciones oficiales por HTTPS y 12 referencias manuales ajenas a las constantes del motor; 86 casos aprobados con regresiones. Se encontró la coordinación pendiente bajo 1033.01(b)(1) y se bloquearon los resultados matrimoniales con pérdidas no resueltas. Ver `MARRIED_VALIDATION.md`; no equivale a validación integral ni activación/publicación.

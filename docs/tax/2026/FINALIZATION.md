@@ -61,3 +61,7 @@ Se completó interés ordinario documentado y relación de préstamos/cierre en 
 ## Avance posterior: negocios ordinarios por cónyuge
 
 Se completó atribución candidata de negocios individuales K/M con movimientos y ajustes propios en CO/separada; no mezcla inventarios, activos ni pérdidas entre cónyuges. Ver `MARRIED_BUSINESS_PROGRESS.md`: alcance y 98 ejecuciones. Continúan pendientes otras actividades/modalidades, remuneración IRA del trabajo propio, pagos/créditos y validación oficial/activación. Los pendientes de puntos hipotecarios siguen siendo requisitos de cierre. Sin publicar ni cambiar v182.
+
+## Comprobación posterior: hallazgo de pérdidas entre cónyuges
+
+Atribución y aritmética ordinarias contrastadas con fuentes y referencias manuales (86 casos aprobados). La regla 1033.01(b)(1) impide dar por completa la coordinación matrimonial de pérdidas solo con cálculos por persona. Esos casos quedan pendientes sin resultado combinado utilizable. `MARRIED_VALIDATION.md` delimita cobertura validada y trabajo restante; no se ha activado ni publicado.

@@ -61,3 +61,7 @@ Publicación 26-03 versión 2 descargada: 480.7A 2026, p. 60, campos pagados/fin
 ## Negocios en CO/separada
 
 Código preservado, revisión impresa 28 de mayo de 2026: 1021.03(a)(3),(6), p. 43, y 1061.01(b)(2)(B), p. 349. Apertura oficial del Código comprobada en esta sesión; texto detallado contrastado con copia/hash preservados. Instrucciones 2025 pp. 47–49 y 77–80 consultadas desde copia preservada (el buscador no logró abrirlas de nuevo). Solo contraste conceptual, no mapeo 2026 ni regla nueva aprobada. Ver `MARRIED_BUSINESS_PROGRESS.md` para alcance K/M, exclusiones y pendientes.
+
+## Comprobación posterior de atribución matrimonial
+
+Nueva descarga del Código: mismo SHA `2551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f`, 9,237,051 bytes. Instrucciones 2025: SHA `9afb0f5165dba2dc993571dd06db140745058d3849eb7bd0b4c70636b996ef69`, 714,314 bytes, texto de la descarga actual contrastado. Hallazgo 1033.01(b)(1), p. 143: agrupación de negocios principales de cónyuges en conjunta; se añade pendiente de coordinación de pérdidas. No se infiere regla de separada ni documentación final 2026. Fuentes y referencias manuales en `MARRIED_VALIDATION.md`.

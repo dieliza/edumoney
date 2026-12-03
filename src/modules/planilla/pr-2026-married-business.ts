@@ -45,6 +45,9 @@ export function preparePr2026MarriedBusinesses(source:TaxSnapshot,assignments:Ac
   const result=preparePr2026BusinessAdjustments(preparePr2026AnnexWorkpaper(subset,assignments.filter(a=>ids.has(a.movementId)),answers),p.adjustments);
   pending.push(...result.pending);byFiler.push({filerId:p.filerId,result,movementIds:[...ids]});
  }
+ // Section 1033.01(b)(1) combines spouses' principal businesses on a joint
+ // return. Per-owner attribution alone does not resolve current/prior loss coordination.
+ if(f.people.length>1&&byFiler.some(p=>p.result.businesses.some(b=>BigInt(b.net.numerator)<0n)||f.people.find(o=>o.filerId===p.filerId)?.adjustments.businesses.some(b=>b.priorLoss)))pending.push('married-business-cross-spouse-loss-coordination-review');
  const sum=(key:'adjustedGrossCandidateCents'|'grossForReductionCents')=>safe(byFiler.reduce((n,p)=>n+money(p.result[key]!),BigInt(household.activities.find(a=>a.activity==='salary')?.grossCents??0)));
  return {...candidateStatus,pending:[...new Set(pending)],byFiler,
   businesses:byFiler.flatMap(p=>p.result.businesses),inventoryResults:byFiler.flatMap(p=>p.result.inventoryResults),depreciationResults:byFiler.flatMap(p=>p.result.depreciationResults),priorLossResults:byFiler.flatMap(p=>p.result.priorLossResults),losses:null,
