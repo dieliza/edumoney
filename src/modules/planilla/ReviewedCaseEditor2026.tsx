@@ -1,0 +1,198 @@
+import {useState} from 'react';
+import {ActionButton,Body,Card,SectionHeading} from '../../ui/components';
+import {Choices,ErrorNotice,Field} from '../money/fields';
+import {parseAmount} from '../../core/money';
+import {userMessage} from '../../core/errors';
+import {decimal} from '../tax/domain';
+import type {TaxSnapshot} from '../tax/types';
+import type {Closure} from './engine';
+import type {ReviewedCase2026} from './pr-2026-reviewed-case';
+import {arrayRowTemplate2026,businessTemplate2026,emptyReviewedCase2026,marriedTemplate2026,optionalWorkingTemplate2026,unconfirmedMoney,zeroForeignCredits2026} from './pr-2026-case-templates';
+import {importIraFacts2026} from './pr-2026-ira-import';
+import {reviewLabels2026 as labels} from './pr-2026-review-labels';
+
+type Value=null|undefined|string|number|boolean|Value[]|{[key:string]:Value};
+type Obj={[key:string]:Value};
+const obj=(v:Value):v is Obj=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const options=(...values:[string,string][])=>values;
+const yes=options(['unknown','Pendiente'],['yes','Sí, comprobado'],['no','No']);
+const actors=options(['a','Contribuyente'],['b','Cónyuge']);
+const moneyKeys=new Set(['alternativeNet','alternativeForeignCredit','regularForeignCredit','ledgerAcquisition','qualifyingPensionTaxable']);
+const boolKeys=new Set(['fullYearPrResident','onlySalaryOrQualifyingPension','eligible','eligibilityReviewed']);
+const hidden=new Set(['schemaVersion','enabled','id','year','movementVersion','documentVersion','certificateLineId','valuationLineId']);
+const title=(key:string)=>labels[key]??'Dato adicional pendiente de revisión';
+const labelForRow=(path:string,index:number)=>`${title(path.split('.').at(-1)!)} · ${index+1}`;
+
+function Fold({title:heading,children}:{title:string;children:React.ReactNode}){
+ const [open,setOpen]=useState(false);
+ return <><ActionButton secondary title={`${open?'Ocultar':'Revisar'} · ${heading}`} onPress={()=>setOpen(v=>!v)}/>{open?children:null}</>;
+}
+function MoneyFact({label,value,onChange}:{label:string;value:{cents:number;verified:boolean};onChange:(v:Value)=>void}){
+ const [text,setText]=useState(value.verified||value.cents!==0?decimal(value.cents):''),[error,setError]=useState('');
+ return <><Field label={`${label} (USD)`} decimal value={text} onChangeText={raw=>{
+  setText(raw);setError('');if(!raw.trim()){onChange({cents:0,verified:false});return;}
+  try{const cents=parseAmount(raw.replace(',','.'));if(cents<0)throw Error();onChange({cents,verified:false});}
+  catch{onChange({...value,verified:false});setError('Usa un importe positivo o cero con hasta dos decimales.');}
+ }}/><Choices label={`¿Comprobaste ${label.toLowerCase()}?`} value={value.verified?'yes':'unknown'} options={options(['unknown','Pendiente'],['yes','Sí, comprobado'])} onChange={v=>{if(error||!text.trim())return;onChange({...value,verified:v==='yes'});}}/><ErrorNotice message={error}/></>;
+}
+function enumOptions(key:string,path:string,parent:Obj):[string,string][]|undefined{
+ if(key==='activity')return options(['salary','Salarios'],['pension','Pensión'],['J','Manufactura · J'],['K','Venta de mercancía · K'],['L','Agricultura · L'],['M','Servicios · M'],['N','Alquiler · N']);
+ if(key==='expenseTreatment')return options(['operating','Gasto operacional'],['inventory','Compra de inventario'],['capital','Adquisición de activo']);
+ if(key==='status'||key==='filingStatus')return options(['individual','Individual'],['joint','Conjunta']);
+ if(key==='accountType')return options(['pr_deductible','IRA deducible de Puerto Rico'],['pr_nondeductible','IRA no deducible de Puerto Rico'],['traditional','Tradicional federal (requiere coordinación)'],['roth','Roth (requiere coordinación)']);
+ if(key==='role')return options(['principal','Residencia principal'],['second','Segunda residencia']);
+ if(key==='industry')return options(['reseller','Reventa de mercancía'],['services','Servicios'],['manufacturing','Manufactura'],['agriculture','Agricultura']);
+ if(key==='method')return 'opening' in parent?options(['FIFO','Primero en entrar, primero en salir'],['weighted-average','Promedio ponderado']):options(['straight-line','Línea recta'],['small-business-two-year','Elección de dos años'],['computer-immediate','Elección de computadora inmediata']);
+ if(key==='classification')return options(['unknown','Pendiente'],['computer','Computadora'],['tools','Herramientas'],['furniture','Mobiliario'],['manufacturing10','Maquinaria · clase de 10 años'],['manufacturing15','Maquinaria · clase de 15 años'],['manufacturing20','Maquinaria · clase de 20 años'],['automobile','Automóvil (requiere regla específica)'],['land','Terreno (no depreciable)']);
+ if(key==='source')return options(['unverified','Pendiente'],['pr-government','Gobierno de Puerto Rico'],['us-government','Gobierno de Estados Unidos'],['pr-qualified-employer-plan','Plan patronal cualificado en Puerto Rico']);
+ if(key==='form')return options(['unknown','Pendiente'],['lifetime','Vitalicia'],['five-year-substantially-equal','Pagos sustancialmente iguales por cinco años'],['required-minimum','Distribución mínima requerida'],['lump-sum','Suma global (fuera del alcance ordinario)']);
+ if(key==='student')return options(['self','Contribuyente'],['spouse','Cónyuge'],['dependent','Dependiente']);
+ if(key==='owner')return options(['filer','Contribuyente'],['external-certified','Otra persona, con certificación de la institución']);
+ if(key==='degree'&&path.includes('studentPrincipal'))return options(['bachelor','Bachillerato'],['postgraduate','Maestría o doctorado']);
+ if(key==='kind'){
+  if(path.includes('annualIra')||path.includes('.ira.contributions'))return options(['contribution','Aportación']);
+  if(path.includes('credits'))return options(['nonrefundable','No reembolsable'],['refundable','Reembolsable']);
+  if(path.includes('settlement')||path.includes('Settlement'))return options(['withholding','Retención'],['estimated','Pago estimado'],['extension','Pago con prórroga'],['prior-year-overpayment','Sobrepago anterior aplicado']);
+  if(path.includes('married.incomes'))return options(['salary','Salario'],['ordinary-interest','Interés a tasa ordinaria'],['business','Ingreso de negocio'],['pension','Pensión']);
+  if(path.includes('priorLoss'))return options(['principal','Principal'],['secondary','Secundario']);
+  if(path.includes('personalScheduleA'))return options(['mortgage-interest','Intereses hipotecarios'],['charitable-cash','Donativo en efectivo'],['student-interest','Intereses estudiantiles']);
+  if(path.includes('casualtyReview'))return options(['principal-residence','Residencia principal'],['household','Bienes personales']);
+  if(path.includes('plans'))return options(['pr-only','Cualificado solo en Puerto Rico'],['dual-qualified','Doble cualificación'],['federal-employer','Patrono federal (pendiente)'],['other','Otro (pendiente)']);
+  if(path.includes('.accounts'))return options(['other','Sin cualificación confirmada'],['pr-educational','Cuenta educativa de Puerto Rico'],['mi-futuro','Mi Futuro']);
+  if(path.includes('events'))return options(['cash-contribution','Aportación en efectivo'],['withdrawal','Retiro'],['rollover','Transferencia de otra cuenta']);
+  if(path.includes('relations'))return options(['unverified','Pendiente'],['child','Hijo(a)'],['consanguinity','Consanguinidad'],['affinity','Afinidad']);
+ }
+ return undefined;
+}
+function claimKind(row:Obj,kind:string):Obj{
+ const {id,movementId,movementVersion,documentId,documentVersion,amount,taxYear2026Reviewed,notClaimedElsewhereReviewed}=row;
+ const common={id,movementId,movementVersion,documentId,documentVersion,amount,taxYear2026Reviewed,notClaimedElsewhereReviewed,kind};
+ if(kind==='charitable-cash')return {...common,recipientId:'',haciendaQualifiedAndPrServiceReviewed:false,cashGiftNoSpecialCreditReviewed:false};
+ if(kind==='student-interest')return {...common,student:'self',universityExpensesAndRelationshipReviewed:false,interestOnlyReviewed:false};
+ return {...common,property:{id:String(id)+'-residence',role:'principal',locatedInPr:false,personalUseDays:0,marketRentalDays:0},ordinaryBorrowerSecurityAndUseReviewed:false,noPointsOrSpecialLoanReviewed:false};
+}
+
+export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnapshot;closure:Closure;onChange:(v:ReviewedCase2026)=>void}){
+ const value=closure.review2026,active=value&&value.enabled!==false;
+ const [error,setError]=useState('');
+ const update=(v:Value)=>onChange(v as unknown as ReviewedCase2026);
+ const root=value as unknown as Obj;
+ function collect(key:string):[string,string][]{
+  const found:[string,string][]=[];
+  function walk(v:Value,path:string){if(Array.isArray(v)){v.forEach((row,i)=>{if(obj(row)&&typeof row.id==='string'&&path.endsWith(key))found.push([row.id,labelForRow(path,i)]);walk(row,path+'.'+i);});}else if(obj(v))Object.entries(v).forEach(([k,x])=>walk(x,path+'.'+k));}
+  if(root)walk(root,'');return found.filter(([id],i,a)=>a.findIndex(([other])=>id===other)===i);
+ }
+ function refs(key:string,path:string):[string,string][]|undefined{
+  if(key==='documentId'||key==='evidenceId')return source.documents.filter(d=>!d.deletedAt&&!source.documents.some(n=>n.supersedesId===d.id&&!n.deletedAt)).map((d,i)=>[d.id,`${d.description||'Documento'} · ${i+1}`]);
+  if(key==='movementId'||key==='acquisitionMovementId')return source.movements.filter(m=>!m.deletedAt).map(m=>[m.id,`${m.description} · ${m.date} · USD ${decimal(m.amountCents)}`]);
+  if(['taxpayerId','filerId','ownerId','claimantId','beneficiaryFilerId'].includes(key))return actors;
+  if(key==='personId')return collect('persons');
+  if(['businessId','principalId','incomeBusinessId'].includes(key))return collect('businesses');
+  if(key==='claimId')return collect('claims');
+  if(key==='beneficiaryId')return collect('beneficiaries');
+  if(key==='accountId')return path.includes('annualIraCertificates')?(source.ira?.accounts.map(a=>[a.id,a.institution] as [string,string])??[]):collect('accounts');
+  return undefined;
+ }
+ function editObject(parent:Obj,key:string,next:Value,path:string):Obj{
+  if(key==='kind'&&path.includes('personalScheduleA.claims'))return claimKind(parent,String(next));
+  if(key==='activity'&&'inventory' in parent)return {...parent,activity:next,inventory:next==='K'?businessTemplate2026(String(parent.id),'K').inventory as unknown as Value:null};
+  const result={...parent,[key]:next};
+  if(key==='documentId'||key==='evidenceId')result.documentVersion=source.documents.find(d=>d.id===next)?.version??0;
+  if(key==='movementId'||key==='acquisitionMovementId')result.movementVersion=source.movements.find(m=>m.id===next)?.version??0;
+  return result;
+ }
+ function render(v:Value,key:string,path:string,change:(v:Value)=>void,parent:Obj={}):React.ReactNode{
+  if(hidden.has(key))return null;
+  const label=title(key),reference=refs(key,path);
+  if(key==='filers'&&Array.isArray(v)&&v.every(x=>typeof x==='string'))return null;
+  if(key==='mode')return null;
+  if(reference)return <Choices label={label} value={typeof v==='string'?v:''} options={options(['','Pendiente'],...reference)} onChange={n=>change(n||null)}/>;
+  if(obj(v)&&typeof v.cents==='number'&&typeof v.verified==='boolean')return <MoneyFact label={label} value={{cents:v.cents,verified:v.verified}} onChange={change}/>;
+  if(v===null||v===undefined){
+   if(moneyKeys.has(key))return <><Body>{label}: pendiente.</Body><ActionButton secondary title={`Indicar · ${label}`} onPress={()=>change(unconfirmedMoney())}/></>;
+   if(boolKeys.has(key))return <Choices label={label} value="unknown" options={yes} onChange={n=>change(n==='unknown'?null:n==='yes')}/>;
+   if(['fullDependents','sharedDependents','qualifyingVeterans'].includes(key))return <Field label={label} value="" onChangeText={n=>change(/^\d{1,3}$/.test(n)?Number(n):null)}/>;
+   return <Body muted>{label}: no aplica o pendiente de datos adicionales.</Body>;
+  }
+  if(typeof v==='boolean')return <Choices label={label} value={v?'yes':'no'} options={yes} onChange={n=>change(n==='yes')}/>;
+  if(typeof v==='number')return <Field label={label} value={v<0?'':String(v)} onChangeText={n=>{if(/^\d{1,9}$/.test(n))change(Number(n));else if(!n)change(-1);}}/>;
+  if(typeof v==='string'){
+   const choices=enumOptions(key,path,parent);
+   if(choices)return <Choices label={label} value={v} options={choices} onChange={change}/>;
+   return <Field label={label} value={v} maxLength={500} onChangeText={change}/>;
+  }
+  if(Array.isArray(v))return <Fold title={label}>
+   {!v.length?<Body muted>No hay elementos registrados en esta revisión.</Body>:null}
+   {v.map((row,i)=><Fold key={obj(row)&&typeof row.id==='string'?row.id:i} title={labelForRow(path,i)}>
+    {render(row,key==='filerBirthDates'?'birthDate':key==='priorYearsUsed'?'originYear':'row',path+'.'+i,n=>change(v.map((old,j)=>j===i?n:old)))}
+    <ActionButton secondary title="Quitar de esta revisión" onPress={()=>change(v.filter((_,j)=>i!==j))}/>
+   </Fold>)}
+   {key!=='contributions'&&key!=='assignments'&&key!=='incomeYears'&&arrayRowTemplate2026(path,'new')!==undefined||key==='annualIraCertificates'||key==='businesses'&&path.includes('CompensationReview')||key==='people'&&path.includes('employerPlanReview')?<ActionButton secondary title={`Añadir · ${label}`} onPress={()=>{
+    const prefix='revision-'+Date.now().toString(36)+'-'+v.length;
+    const next=key==='people'&&path.includes('employerPlanReview')?{taxpayerId:'',ordinaryNonFederalScopeReviewed:false,plans:[]}:key==='annualIraCertificates'?{id:prefix,accountId:'',taxpayerId:'',year:2026,documentId:'',documentVersion:0,certificateLineId:prefix,annualActualCashContributions:unconfirmedMoney(),institutionTaxYearCashAndReturnsReviewed:false,notOpeningBalanceOrEarningsReviewed:false,notAlreadyExcludedFromTaxableWagesReviewed:false}:key==='businesses'&&path.includes('CompensationReview')?{businessId:'',taxpayerId:'',documentId:'',documentVersion:0,certificateLineId:prefix,professionOrOccupationAndTaxYearReviewed:false,capitalRentAndExemptIncomeExcludedReviewed:false,eligibleAdjustedProfit:unconfirmedMoney()}:arrayRowTemplate2026(path,prefix);
+    if(next!==undefined)change([...v,next as Value]);
+   }}/> : null}
+  </Fold>;
+  return <>{typeof v.year==='number'?<Body>Año contributivo: {v.year}</Body>:null}{/\.taxpayers\.\d+$/.test(path)?<Choices label="Titular de IRA" value={String(v.id??'')} options={options(['','Pendiente'],...actors)} onChange={id=>change({...v,id})}/>:null}{typeof v.id==='string'&&['a','b'].includes(v.id)?<Body>{v.id==='a'?'Contribuyente':'Cónyuge'}</Body>:null}{Object.entries(v).map(([k,x])=>{
+   if(path.includes('deductions.ira.contributions')&&['cents','verified','kind','accountType'].includes(k))return k==='cents'?<Body key={k}>Aportación conciliada: USD {decimal(Number(x))}</Body>:null;
+   return <FragmentField key={k}>{render(x,k,path+'.'+k,n=>change(editObject(v,k,n,path)),v)}</FragmentField>;
+  })}
+   {path==='working.deductions.ira'&&!v.jointReview&&status==='joint'?<ActionButton secondary title="Revisar coordinación IRA conjunta" onPress={()=>change({...v,jointReview:{year:2026,spousesAndOrdinaryJointReturnReviewed:false,completeContributionsAndEligibleIncomeReviewed:false,noQualifiedOrFederalEmployerPlanCoordinationNeededReviewed:false,combinedEligibleEarnedIncome:unconfirmedMoney()}})}/>:null}
+   {path==='working.deductions.ira'&&!v.employerPlanReview?<ActionButton secondary title="Revisar planes patronales" onPress={()=>change({...v,employerPlanReview:{year:2026,completeAllPlansAndPayrollReviewed:false,people:[]}})}/>:null}
+   {path==='married'&&!v.iraCompensationReview?<ActionButton secondary title="Revisar remuneración de negocio por cónyuge" onPress={()=>change({...v,iraCompensationReview:{year:2026,completeSourcesAndAdjustmentsReviewed:false,businesses:[]}})}/>:null}
+   {path==='working.deductions.ira.jointReview'&&!v.allocation?<ActionButton secondary title="Revisar distribución del límite compartido" onPress={()=>change({...v,allocation:[]})}/>:null}
+   {'inventory' in v&&!v.priorLoss?<ActionButton secondary title="Revisar pérdida de años anteriores" onPress={()=>change({...v,priorLoss:{year:2026,businessId:v.id,scopeReviewed:false,kind:'principal',originYear:2025,original:unconfirmedMoney(),previouslyUsed:unconfirmedMoney(),adjustments:unconfirmedMoney(),reviewedNetBasis:unconfirmedMoney(),incomeBusinessId:v.id}})}/>:null}
+  </>;
+ }
+ function enable(){onChange({...value??emptyReviewedCase2026(source,closure),enabled:true});}
+ const status=value?.working.deductions.exemptions.status??'individual';
+ return <Card>
+  <SectionHeading title="Ingresos y anejos de Puerto Rico · 2026" onSurface/>
+  <Body>Revisa tus registros y comprobantes en la misma entrevista. Un campo pendiente no equivale a cero. Esta revisión no registra movimientos ni envía una planilla a Hacienda.</Body>
+  <Choices label="Cálculo que deseas revisar" value={active?'reviewed':'salary'} options={options(['salary','Estimación salarial sencilla'],['reviewed','Ingresos, deducciones y anejos'])} onChange={n=>n==='reviewed'?enable():value?onChange({...value,enabled:false}):undefined}/>
+  {active?<>
+   <Choices label="Modalidad de revisión" value={value.married?.mode??status} options={options(['individual','Individual'],['joint','Conjunta ordinaria'],['optional-joint','Conjunta con cómputo opcional'],['separate','Casados que rinden por separado'])} onChange={n=>{
+    const exemptions={...value.working.deductions.exemptions,status:n==='individual'?'individual' as const:'joint' as const,eligibilityReviewed:false};
+    onChange({...value,married:n==='optional-joint'||n==='separate'?{...value.married??marriedTemplate2026(n),mode:n}:undefined,settlement:undefined,marriedSettlement:undefined,working:{...value.working,deductions:{...value.working.deductions,exemptions}}});
+   }}/>
+   <Fold title="Bases, exenciones y movimientos">
+    <AssignmentReview source={source} value={value} onChange={onChange}/>
+    {render(value.working.facts as unknown as Value,'facts','working.facts',n=>onChange({...value,working:{...value.working,facts:n as unknown as typeof value.working.facts}}))}
+    {render(value.working.deductions as unknown as Value,'deductions','working.deductions',n=>onChange({...value,working:{...value.working,deductions:n as unknown as typeof value.working.deductions}}))}
+    <ActionButton secondary title="Confirmar que no reclamo créditos por contribuciones del exterior" onPress={()=>onChange(zeroForeignCredits2026(value))}/>
+   </Fold>
+   {(['businessAdjustments','marriedBusinesses','pensions','personalScheduleA','educationReview','studentPrincipalReview','casualtyReview'] as const).map(k=><Fold key={k} title={title(k)}>
+    {value.working[k]?render(value.working[k] as unknown as Value,k,'working.'+k,n=>onChange({...value,working:{...value.working,[k]:n}})):<ActionButton secondary title={`Completar · ${title(k)}`} onPress={()=>onChange({...value,working:{...value.working,[k]:optionalWorkingTemplate2026(k,status)}})}/>}
+   </Fold>)}
+   {value.married?<Fold title="Distribución entre cónyuges">{render(value.married as unknown as Value,'married','married',n=>update({...root,married:n}))}</Fold>:null}
+   <Fold title="Aportaciones y certificaciones IRA">
+    <Body>El balance inicial y los rendimientos no se deducen como aportaciones. La certificación anual reemplaza las aportaciones registradas de la misma cuenta; no las suma dos veces.</Body>
+    {render((value.annualIraCertificates??[]) as unknown as Value,'annualIraCertificates','annualIraCertificates',n=>update({...root,annualIraCertificates:n}))}
+    <ActionButton secondary title="Conciliar aportaciones con el expediente IRA" onPress={()=>{setError('');try{onChange(importIraFacts2026(value,source));}catch(e){setError(userMessage(e));}}}/>
+    {value.iraCompensationReview?render(value.iraCompensationReview as unknown as Value,'iraCompensationReview','iraCompensationReview',n=>update({...root,iraCompensationReview:n})):<ActionButton secondary title="Revisar remuneración de negocio para IRA" onPress={()=>onChange({...value,iraCompensationReview:{year:2026,completeSourcesAndAdjustmentsReviewed:false,businesses:[]}})}/>}
+   </Fold>
+   <Fold title="Créditos y pagos revisados">
+    <Body>Introduce únicamente importes cuya elegibilidad comprobaste en la regla oficial aplicable. Las retenciones deben coincidir con sus comprobantes; una deducción no es un crédito.</Body>
+    {value.married?(value.marriedSettlement?render(value.marriedSettlement as unknown as Value,'marriedSettlement','marriedSettlement',n=>update({...root,marriedSettlement:n})):<ActionButton secondary title="Revisar pagos de la modalidad seleccionada" onPress={()=>onChange({...value,marriedSettlement:value.married?.mode==='separate'?{completeCreditsAndPaymentsReviewed:false,people:['a','b'].map(filerId=>({filerId,credits:[],payments:[]}))}:{completeCreditsAndPaymentsReviewed:false,joint:{credits:[],payments:[]}}})}/>):(value.settlement?render(value.settlement as unknown as Value,'settlement','settlement',n=>update({...root,settlement:n})):<ActionButton secondary title="Revisar créditos y pagos del año" onPress={()=>onChange({...value,settlement:{completeCreditsAndPaymentsReviewed:false,alreadyAppliedCoreCreditsExcludedReviewed:false,credits:[],payments:[]}})}/>)}
+   </Fold>
+   <Body muted>Guarda y revisa con los controles existentes de la entrevista. Los límites provienen del motor de reglas; no se introducen en estos campos.</Body>
+   <ErrorNotice message={error}/>
+  </>:null}
+ </Card>;
+}
+function FragmentField({children}:{children:React.ReactNode}){return <>{children}</>;}
+function AssignmentReview({source,value,onChange}:{source:TaxSnapshot;value:ReviewedCase2026;onChange:(v:ReviewedCase2026)=>void}){
+ const movements=source.movements.filter(m=>!m.deletedAt&&['income','expense'].includes(m.kind)&&!(m.kind==='expense'&&m.useKind==='personal'&&!m.taxReview&&!source.entries.some(e=>e.movementId===m.id&&e.year===2026&&e.sourceVersion===m.version&&e.useKind!=='personal')));
+ return <Fold title="Clasificación de los movimientos">
+  <Body>Clasifica cada ingreso y desembolso aplicable. Los importes provienen de tus registros; revisarlos aquí no los suma otra vez.</Body>
+  {movements.map(m=>{
+   const a=value.working.assignments.find(a=>a.movementId===m.id);
+   const put=(patch:Partial<NonNullable<typeof a>>)=>onChange({...value,working:{...value.working,facts:{...value.working.facts,scopeReviewed:false},assignments:[...value.working.assignments.filter(a=>a.movementId!==m.id),{movementId:m.id,movementVersion:m.version,activity:a?.activity??'M',expenseTreatment:a?.expenseTreatment??'operating',...patch}]}});
+   return <Fold key={m.id} title={`${m.description} · ${m.date} · USD ${decimal(m.amountCents)}`}>
+    {a&&a.movementVersion!==m.version?<Body>El movimiento cambió. Revisa su clasificación para confirmar esta versión.</Body>:null}
+    <Choices label="Actividad a la que pertenece" value={a?.movementVersion===m.version?a.activity:''} options={options(['','Pendiente'],...enumOptions('activity','',{})!)} onChange={activity=>{if(activity)put({activity:activity as NonNullable<typeof a>['activity']});}}/>
+    {m.kind==='expense'&&a?<Choices label="Tratamiento del desembolso" value={a.expenseTreatment??'operating'} options={enumOptions('expenseTreatment','',{})!} onChange={expenseTreatment=>put({expenseTreatment:expenseTreatment as NonNullable<typeof a>['expenseTreatment']})}/>:null}
+   </Fold>;
+  })}
+ </Fold>;
+}

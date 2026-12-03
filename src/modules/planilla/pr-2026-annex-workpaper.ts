@@ -24,6 +24,9 @@ export function preparePr2026AnnexWorkpaper(source:TaxSnapshot, assignments:Acti
   const eligible=new Map<string,{version:number;gross:number;withheld:number}>();
   for(const m of source.movements){
     if(m.deletedAt||!['income','expense'].includes(m.kind)||!m.date.startsWith('2026-'))continue;
+    // Explicit personal spending stays outside the business interview. A current
+    // business/mixed/unknown review overrides that original capture context.
+    if(m.kind==='expense'&&m.useKind==='personal'&&!m.taxReview&&!source.entries.some(e=>e.movementId===m.id&&e.year===2026&&e.sourceVersion===m.version&&e.useKind!=='personal'))continue;
     if(seen.has(m.id)){pending.push(`duplicate-movement:${m.id}`);continue;}seen.add(m.id);
     if(!validDate(m.date)){pending.push(`invalid-date:${m.id}`);continue;}
     const choices=assignments.filter(a=>a.movementId===m.id);

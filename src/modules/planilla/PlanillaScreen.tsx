@@ -1,3 +1,5 @@
+import {ReviewedCaseEditor2026} from './ReviewedCaseEditor2026';
+import {onDataCommitted} from '../../storage/changeEvents';
 import {PR_2026_READINESS,pr2026PreparationMessage} from './pr-2026-readiness';
 import {IRATaxPanel} from '../ira/IRATaxPanel';
 import {announceSaved} from '../../ui/saveFeedback';
@@ -163,6 +165,14 @@ export default function PlanillaScreen() {
     }).catch(e => { if (active) setError(userMessage(e)); });
     return () => { active = false; };
   }, [reload, year]);
+
+  useEffect(() => {
+    if(!store)return;
+    let active=true,sequence=0;
+    const refresh=()=>{const ticket=++sequence;void store.source(year).then(data=>{if(active&&ticket===sequence)setSource(data);}).catch(e=>{if(active&&ticket===sequence)setError(userMessage(e));});};
+    const off=onDataCommitted(refresh);
+    return()=>{active=false;off();};
+  },[store,year]);
 
   const ready = !!source && !!store && loadedYear === year && c.year === year;
   const stale = ready && !!saved && saved.fingerprint !== JSON.stringify(source);
@@ -355,7 +365,7 @@ export default function PlanillaScreen() {
       .finally(() => setBusy(false));
   }
 
-  const result = review ? evaluateClosure(synthetic ? makeFixture() : (saved?.closure ?? emptyClosure(year)), synthetic ? 'laboratory' : 'review') : null;
+  const result = review ? evaluateClosure(synthetic ? makeFixture() : (saved?.closure ?? emptyClosure(year)), synthetic ? 'laboratory' : 'review', !synthetic&&source&&saved?{source,fingerprint:saved.fingerprint}:undefined) : null;
 
   const draftReview = review && !synthetic && saved && !stale ? resolveForm4822025(saved.closure) : null;
 
@@ -508,7 +518,8 @@ export default function PlanillaScreen() {
           <OfficialLink href={TAX_YEAR_RULES[2026].informationReturns.source}>Hacienda: comprobantes e informativas 2026</OfficialLink>
         </>}
       </Card> : null}
-      <Card>
+      {year===2026?<ReviewedCaseEditor2026 source={source} closure={c} onChange={review2026=>setC(prev=>({...prev,review2026}))}/>:null}
+      {!(year===2026&&c.review2026&&c.review2026.enabled!==false)?<Card>
         <SectionHeading title="Cálculo salarial y comprobantes" onSurface/>
         <Body>Esta sección separa los datos comprobados del resumen anual. No usa los depósitos bancarios como salarios ni supone que los campos vacíos valen cero.</Body>
         <ActionButton title={showCalculation ? 'Ocultar campos del cálculo salarial' : 'Ver campos del cálculo salarial'} secondary testID="closure-calculation-toggle" onPress={() => setShowCalculation(value => !value)}/>
@@ -540,7 +551,7 @@ export default function PlanillaScreen() {
           />
           <Body muted>Registrar la revisión no es un requisito para ejecutar el cálculo.</Body>
         </> : null}
-      </Card>
+      </Card>:null}
       {year === 2025 ? <Card>
         <SectionHeading title="Datos verificados del Formulario 482" onSurface/>
         <Body>Usa los importes de tus comprobantes y anejos. Deja vacío si aún no lo sabes; escribe 0 si verificaste que no aplica.</Body>
@@ -639,7 +650,7 @@ export default function PlanillaScreen() {
           item.line === 'scope' ? 'tipo de contribuyente' : item.line === 'grossFor17' ? 'ingreso bruto de la línea 17' : `línea ${item.line}`).join(', ')}.</Body> : null}
         {draftReview.truncatedLines.length ? <Body>El borrador omite fracciones de dólar en las líneas {draftReview.truncatedLines.join(', ')}. No se ha confirmado que SURI calcule igual.</Body> : null}
       </> : <>
-      {year===2026?<Body>Estimación salarial de 2026 antes de créditos. No es una planilla completa ni un saldo para pagar o reintegrar.</Body>:null}
+      {year===2026?<Body>{saved?.closure.review2026?.enabled!==false&&saved?.closure.review2026?'Revisión de ingresos y anejos de Puerto Rico 2026.':'Estimación salarial de 2026 antes de créditos.'} No es una planilla radicada ni una instrucción de pago.</Body>:null}
       <Body>Año {result.year}. {result.finalAmountCents === null
         ? 'Saldo no determinado. Revisa los datos pendientes y el alcance del cálculo.'
         : `Saldo calculado: ${result.balanceType === 'refund' ? 'sobrepago' : result.balanceType === 'payment' ? 'pendiente de pago' : 'cero'} · ${dollars(Math.abs(result.finalAmountCents))}. Basado en los componentes declarados.`}</Body>
@@ -652,7 +663,7 @@ export default function PlanillaScreen() {
       {!synthetic && saved && !stale && !busy ? <ActionButton title={year === 2025 ? 'Descargar borrador PDF del 482' : 'Compartir resumen de revisión'} testID="closure-pdf-share" onPress={() => {
         setBusy(true);
         setError('');
-        void shareClosurePDF(saved.closure, creditInput)
+        void shareClosurePDF(saved.closure, creditInput, source?{source,fingerprint:saved.fingerprint}:undefined)
           .then(() => {setNotice('Se preparó el PDF del expediente. EduMoney no lo envió a Hacienda.'); setReview(false);})
           .catch(e => setError(userMessage(e)))
           .finally(() => setBusy(false));

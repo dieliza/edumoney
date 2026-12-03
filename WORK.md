@@ -1,0 +1,4 @@
+
+## 2026-12-03 · Revisión contributiva conectada (continuación autorizada)
+
+Se completó y subió `6b67b6e` (coordinación de remuneración IRA de negocios, pérdida principal ordinaria entre cónyuges, pensiones y liquidación por titular). Se continúa de forma autónoma con fuente IRA anual, certificación de institución que reemplaza transferencias, guardado atómico con huella, entrevista existente y PDF con fuente vigente. No se mueve dinero ni se crean otra base/planilla federal. Ver `docs/tax/2026/REVIEWED_INTEGRATION.md` para cobertura, limitaciones y contador. Las pruebas seleccionadas de integración/regresión/componentes ejecutaron 86 casos aprobados; no equivalen a navegador autenticado ni equipo físico. TypeScript y lint dirigido requeridos; publicación y entrega se registran solo tras su resultado.

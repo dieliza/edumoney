@@ -1,0 +1,13 @@
+import {ReviewedCaseEditor2026} from '../src/modules/planilla/ReviewedCaseEditor2026';
+import {it,expect,vi} from 'vitest';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {emptyClosure} from '../src/modules/planilla/engine';
+import {emptyReviewedCase2026} from '../src/modules/planilla/pr-2026-case-templates';
+import type {ReviewedCase2026} from '../src/modules/planilla/pr-2026-reviewed-case';
+import {pensionFixture2026} from './fixtures/pr-2026-pension';
+const {callbacks}=vi.hoisted(()=>({callbacks:new Map<string,(v:string)=>void>()}));
+vi.mock('../src/ui/components',()=>({ActionButton:({title}:{title:string})=>createElement('button',null,title),Body:({children}:{children:unknown})=>createElement('p',null,children as never),Card:({children}:{children:unknown})=>createElement('section',null,children as never),SectionHeading:({title}:{title:string})=>createElement('h2',null,title)}));
+vi.mock('../src/modules/money/fields',()=>({Choices:({label,value,onChange}:{label:string;value:string;onChange:(v:string)=>void})=>{callbacks.set(label,onChange);return createElement('label',null,label+' · '+value);},ErrorNotice:()=>null,Field:()=>null}));
+it('opens a reviewed case from the existing interview with unknown facts and without source writes',()=>{const {source}=pensionFixture2026(),before=JSON.stringify(source),closure=emptyClosure(2026);let next:ReviewedCase2026|undefined;renderToStaticMarkup(createElement(ReviewedCaseEditor2026,{source,closure,onChange:v=>{next=v;}}));callbacks.get('Cálculo que deseas revisar')!('reviewed');expect(next?.enabled).toBe(true);expect(next?.working.facts.adjustedGrossIncome.verified).toBe(false);expect(JSON.stringify(source)).toBe(before);});
+it('switches back to salary estimation while preserving the reviewed tax facts',()=>{const {source}=pensionFixture2026(),closure=emptyClosure(2026);closure.review2026=emptyReviewedCase2026(source,closure);let next:ReviewedCase2026|undefined;const html=renderToStaticMarkup(createElement(ReviewedCaseEditor2026,{source,closure,onChange:v=>{next=v;}}));expect(html).toContain('Modalidad de revisión');expect(html).not.toContain('scopeReviewed');callbacks.get('Cálculo que deseas revisar')!('salary');expect(next?.enabled).toBe(false);expect(next?.working).toEqual(closure.review2026.working);});

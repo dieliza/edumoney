@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-03",
+  "baseApplicationCommit": "6b67b6e",
+  "baseSiteCommit": "5d4c93c0b06bcc9ce3d71d514e7802347281322d",
+  "basePublicVersion": 183,
+  "ownerAuthorized": true,
+  "scope": "Source-backed PR 2026 reviewed ordinary tax cases in existing interview, storage and PDF; no federal return",
+  "fullTaxPreparationComplete": false,
+  "realUserRecordsChanged": false,
+  "browserAuthenticatedVerified": false,
+  "physicalDevicesVerified": false,
+  "vitest": {
+    "passed": 86,
+    "failed": 0,
+    "runs": [
+      {
+        "cases": 25,
+        "file": "pr-2026-reviewed-integration.test.ts"
+      },
+      {
+        "cases": 56,
+        "files": [
+          "backup.test.ts",
+          "pr-2026-annex-workpaper.test.ts",
+          "ira.test.ts"
+        ]
+      },
+      {
+        "cases": 3,
+        "file": "pr-2026-reviewed-integration.test.ts",
+        "filter": "withholding evidence and pending core",
+        "skipped": 25
+      },
+      {
+        "cases": 2,
+        "file": "pr-2026-review-editor.test.ts",
+        "type": "server-rendered components, not browser"
+      }
+    ]
+  },
+  "conservativeAdditionalCases": {
+    "initialTestDiscoveryNoCases": 1,
+    "officialDocumentChecks": 2,
+    "dependencyManifestCompilation": 1,
+    "packagingFactoryPreservation": 1,
+    "requiredArtifact": 3,
+    "packagedEngineAndPdf": 4
+  },
+  "conservativeTotalBeforeHttp": 98,
+  "maximumCases": 100,
+  "typecheck": "passed",
+  "targetedLint": "passed with no errors; initial import-order warning corrected",
+  "fullLint": "prior existing debt of 116 errors and 41 warnings; not claimed fixed",
+  "http": "pending publication",
+  "publication": "pending"
+}
