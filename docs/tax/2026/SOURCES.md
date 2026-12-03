@@ -13,3 +13,7 @@ Consulta del 3 de diciembre de 2026, solo organismos gubernamentales. SOURCE_MAN
 ## Ampliación de negocios
 
 Se consultó además la compilación reglamentaria de Hacienda de julio de 2026 y se revisaron secciones adicionales del Código para inventario, depreciación, pérdidas y crédito extranjero. `BUSINESS_RULES_PROGRESS.md` y `SOURCE_MANIFEST.json` distinguen fecha de compilación, fecha de los reglamentos, alcance revisado y validación formal pendiente. Los documentos de 2025 solo sirvieron de contraste histórico; no se reutilizan como formularios oficiales de 2026.
+
+## Ampliación de pensiones y créditos CBA
+
+El Código se recuperó nuevamente por HTTP y mantuvo su SHA-256. Se revisaron 1031.02(a)(13)(A)–(D), 1021.02(a)(5),(6) y su remisión a 1051.01(b). `PENSIONS_CBA_PROGRESS.md` distingue la CBA individual de la contribución mínima corporativa, y documenta qué casos de pensiones e historial requieren revisión adicional. No se convirtió una fecha de URL en vigencia ni se activaron reglas sin aprobación.

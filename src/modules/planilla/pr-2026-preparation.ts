@@ -3,6 +3,9 @@ import {preparePr2026AnnexWorkpaper,simulatePr2026FromWorkpaper} from './pr-2026
 import {preparePr2026Deductions} from './pr-2026-deduction-workpaper';
 import type {ConfirmedMoney,CoreCandidateInput} from './pr-core-candidate';
 import {preparePr2026BusinessAdjustments,type BusinessAdjustmentFacts} from './pr-2026-business-workpaper';
+import {preparePr2026Pensions,type PensionReviewFacts} from './pr-2026-pensions';
+import {money,safe} from './pr-2026-exact';
+import {applyPr2026ForeignCredits,applyPr2026PreviousAlternativeCredit,type PreviousAlternativeCreditFacts} from './pr-2026-alternative-credits';
 
 type WorkingFacts=Omit<CoreCandidateInput,'year'|'method'|'grossForReduction'|'taxableNet'|'personalAndDependentExemptions'> & {
  grossBasisMatchesLedger:boolean;
@@ -20,11 +23,27 @@ export function preparePr2026ControlledCase(input:{
  deductions:Parameters<typeof preparePr2026Deductions>[0];
  facts:WorkingFacts;
  businessAdjustments?:BusinessAdjustmentFacts;
+ pensions?:PensionReviewFacts;
+ foreignCreditReview?:{regular:Parameters<typeof applyPr2026ForeignCredits>[1];alternative:Parameters<typeof applyPr2026ForeignCredits>[2]};
+ previousAlternativeCreditReview?:PreviousAlternativeCreditFacts;
 }) {
  const annexes=preparePr2026AnnexWorkpaper(input.source,input.assignments,input.answers);
  const deductions=preparePr2026Deductions(input.deductions);
  const pending=[...annexes.pending,...deductions.pending];
- const business=input.businessAdjustments?preparePr2026BusinessAdjustments(annexes,input.businessAdjustments):null;
+ const pensions=input.pensions?preparePr2026Pensions(input.source,annexes,input.pensions):null;
+ if(pensions){
+  pending.push(...pensions.pending);
+  if(pensions.byPerson.length>2||(pensions.byPerson.length>1&&input.deductions.exemptions.status!=='joint'))pending.push('pension-filing-persons-review');
+ }
+ else if(annexes.activities.some(a=>a.activity==='pension'))pending.push('pension-eligibility-review-required');
+ const business=input.businessAdjustments?preparePr2026BusinessAdjustments(annexes,{...input.businessAdjustments,qualifyingPensionTaxable:pensions?.taxableCents!==null&&pensions?.taxableCents!==undefined&&pensions.pending.length===0?{cents:pensions.taxableCents,verified:true}:undefined}):null;
+ let pensionOnlyGross:number|null=null;
+ if(pensions&&!business&&pensions.pending.length===0&&pensions.taxableCents!==null){
+  if(annexes.activities.some(a=>!['salary','pension'].includes(a.activity)))pending.push('pension-business-adjustments-required');
+  pensionOnlyGross=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(pensions.taxableCents));
+  if(pensionOnlyGross!==input.facts.adjustedGrossIncome.cents)pending.push('pension-AGI-reconciliation');
+  if(input.facts.onlySalaryOrQualifyingPension!==true)pending.push('pension-only-scope-review');
+ }
  if(business){
   pending.push(...business.pending);
   if(input.facts.onlySalaryOrQualifyingPension!==false)pending.push('business-alternative-tax-scope');
@@ -42,8 +61,19 @@ export function preparePr2026ControlledCase(input:{
   const e=deductions.exemptions;
   const total=BigInt(e.personalCents)+BigInt(e.dependentCents)+BigInt(e.veteranCents)+BigInt(deductions.medical.numerator)+BigInt(deductions.iraDeductionCents)+BigInt(facts.otherAllowedPersonalDeductions.cents);
   const net=BigInt(facts.adjustedGrossIncome.cents)-total;
-  core=simulatePr2026FromWorkpaper(annexes,{...facts,deferredAdjustmentsReviewed:business!==null&&business.pending.length===0,reviewedGrossForReduction:business?.grossForReductionCents!==null&&business?.grossForReductionCents!==undefined?{cents:business.grossForReductionCents,verified:true}:undefined,method:'regular',taxableNet:{cents:Number(net>0n?net:0n),verified:true},personalAndDependentExemptions:{cents:e.gradualCapExemptionsCents,verified:true}});
+  const reviewedGross=business?.grossForReductionCents??pensionOnlyGross;
+  core=simulatePr2026FromWorkpaper(annexes,{...facts,deferredAdjustmentsReviewed:business!==null&&business.pending.length===0,reviewedGrossForReduction:reviewedGross!==null&&reviewedGross!==undefined?{cents:reviewedGross,verified:true}:undefined,method:'regular',taxableNet:{cents:Number(net>0n?net:0n),verified:true},personalAndDependentExemptions:{cents:e.gradualCapExemptionsCents,verified:true}});
  }
- return {year:2026,annexes,deductions,business,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
+ let foreignCredits:ReturnType<typeof applyPr2026ForeignCredits>|null=null;
+ let previousAlternativeCredit:ReturnType<typeof applyPr2026PreviousAlternativeCredit>|null=null;
+ if(input.foreignCreditReview){
+  if(core&&'exact' in core){foreignCredits=applyPr2026ForeignCredits(core,input.foreignCreditReview.regular,input.foreignCreditReview.alternative);pending.push(...foreignCredits.pending);core=foreignCredits.core;}
+  else pending.push('foreign-credit-core-unavailable');
+ }
+ if(input.previousAlternativeCreditReview){
+  if(core&&'exact' in core){previousAlternativeCredit=applyPr2026PreviousAlternativeCredit(core,input.previousAlternativeCreditReview);pending.push(...previousAlternativeCredit.pending);core=previousAlternativeCredit.core;}
+  else pending.push('prior-CBA-core-unavailable');
+ }
+ return {year:2026,annexes,deductions,business,pensions,foreignCredits,previousAlternativeCredit,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
  finalAmountCents:null,officialTransfers:null,productionEnabled:false as const,filingReady:false as const};
 }

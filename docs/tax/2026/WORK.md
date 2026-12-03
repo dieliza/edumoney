@@ -54,3 +54,7 @@ Se añadieron hojas de trabajo 2026 de solo lectura para actividades, conciliaci
 ## Avance posterior: reglas de negocios y aplicación de créditos/pagos
 
 Se implementaron candidatos e integración de inventario de reventa, depreciación ordinaria de clases admitidas y elecciones delimitadas, pérdidas corrientes/anteriores en casos acotados, crédito extranjero regular y aplicación de créditos/pagos revisados con conciliación de retenciones. Ver `BUSINESS_RULES_PROGRESS.md` para fuentes, alcance y 99 ejecuciones aprobadas de este nuevo bloque (incluidas repeticiones). No se declara cobertura total ni se activan reglas nuevas en la Web.
+
+## Avance posterior: H/IE y créditos CBA individuales
+
+Se conectaron pensiones periódicas cualificadas por persona con salarios/negocios, crédito extranjero alterno independiente del regular y uso revisado de crédito CBA de años anteriores. Ver `PENSIONS_CBA_PROGRESS.md` para fuentes, ejemplos, alcance y pendientes. En este nuevo bloque, 85 casos distintos obtuvieron aprobación en 99 ejecuciones contando repeticiones; un esperado inicial se corrigió y no quedan fallos pendientes. Sin cambios de producción ni activación de reglas.

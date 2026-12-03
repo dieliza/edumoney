@@ -6,6 +6,7 @@ import {candidateStatus,exact,money,safe,rational,parseExact,minus} from './pr-2
 export type BusinessAdjustmentFacts={
  /** This route covers one ordinary K or M activity per schedule, plus taxable salary only. */
  completeOrdinarySourcesReviewed:boolean;principalId:string;
+ qualifyingPensionTaxable?:ConfirmedMoney;
  businesses:{
   id:string;activity:'K'|'M';inventory:InventoryFacts|null;
   assets:{facts:DepreciationAsset;acquisitionMovementId:string|null;ledgerAcquisition:ConfirmedMoney|null}[];
@@ -22,7 +23,11 @@ export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof pre
  const inventoryResults:ReturnType<typeof candidateInventory2026>[]=[];
  const depreciationResults:ReturnType<typeof candidateDepreciation2026>[]=[];
  const priorLossResults:ReturnType<typeof candidatePriorLoss2026>[]=[];
- let grossForReduction=BigInt(workpaper.activities.find(b=>b.activity==='salary')?.grossCents??0);
+ const pensionGross=workpaper.activities.find(b=>b.activity==='pension')?.grossCents??0;
+ const pension=f.qualifyingPensionTaxable;
+ if((pensionGross&&!pension?.verified)||(pension?.verified&&pension.cents>pensionGross))pending.push('business-pension-taxable-review');
+ const pensionTaxable=pension?.verified?safe(money(pension.cents)):0;
+ let grossForReduction=BigInt(workpaper.activities.find(b=>b.activity==='salary')?.grossCents??0)+BigInt(pensionTaxable);
  if(!f.completeOrdinarySourcesReviewed)pending.push('business-complete-ordinary-sources-review');
  for(const b of f.businesses){
   if(!b.id.trim()||seen.has(b.id)||seenActivities.has(b.activity)||!['K','M'].includes(b.activity)){pending.push(`business-identity:${b.id}`);continue;}
@@ -64,14 +69,14 @@ export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof pre
   businesses.push({id:b.id,net:exact(net)});
   grossForReduction+=businessGross;
  }
- for(const bucket of workpaper.activities)if(bucket.activity!=='salary'&&!seenActivities.has(bucket.activity))pending.push(`business-unreviewed-activity:${bucket.activity}`);
+ for(const bucket of workpaper.activities)if(!['salary','pension'].includes(bucket.activity)&&!seenActivities.has(bucket.activity))pending.push(`business-unreviewed-activity:${bucket.activity}`);
  for(const debit of workpaper.deferredCosts)if(debit.treatment==='capital'&&!capitalUsed.has(debit.movementId))pending.push(`business-unassigned-capital:${debit.movementId}`);
  if(businesses.some(b=>b.net.denominator!=='1'))pending.push('business-official-rounding-needed');
  if(grossForReduction<0n)pending.push('business-negative-gross-basis-review');
  let losses:ReturnType<typeof candidateCurrentLosses2026>|null=null;
  let adjustedGrossCandidateCents:number|null=null;
  if(!pending.length&&businesses.length){
-  losses=candidateCurrentLosses2026({year:2026,scopeReviewed:true,principalId:f.principalId,businesses:businesses.map(b=>({id:b.id,netCents:safe(BigInt(b.net.numerator)),verified:true})),salaryAndPension:{cents:workpaper.activities.find(b=>b.activity==='salary')?.grossCents??0,verified:true}});
+  losses=candidateCurrentLosses2026({year:2026,scopeReviewed:true,principalId:f.principalId,businesses:businesses.map(b=>({id:b.id,netCents:safe(BigInt(b.net.numerator)),verified:true})),salaryAndPension:{cents:safe(BigInt(workpaper.activities.find(b=>b.activity==='salary')?.grossCents??0)+BigInt(pensionTaxable)),verified:true}});
   pending.push(...losses.pending);
   if(losses.businessIncomeCents!==null&&losses.salaryAndPensionCents!==null)adjustedGrossCandidateCents=safe(money(losses.businessIncomeCents)+money(losses.salaryAndPensionCents));
  }

@@ -25,7 +25,7 @@ export interface CoreCandidateInput {
   alternativeNet:ConfirmedMoney|null;regularForeignCredit:ConfirmedMoney|null;alternativeForeignCredit:ConfirmedMoney|null;
   optional?:{gross:ConfirmedMoney|null;qualifyingServices:ConfirmedMoney|null;withheldOrEstimatedRequirementMet:boolean|null;timelyFullPaymentRequirementMet:boolean|null};
 }
-export type CoreCandidateResult={status:'pending'|'candidate-computed';ruleVersion:string;pending:string[];exact:Partial<Record<'regularTable'|'gradual'|'regularAfterReduction'|'regularNet'|'alternativeGross'|'alternativeNet'|'liabilityBeforeOtherCredits'|'optionalServices',ExactCents>>;finalAmountCents:null;filingReady:false;productionEnabled:false};
+export type CoreCandidateResult={foreignCreditsApplied?:boolean;previousAlternativeCreditApplied?:boolean;status:'pending'|'candidate-computed';ruleVersion:string;pending:string[];exact:Partial<Record<'regularTable'|'gradual'|'regularAfterReduction'|'regularNet'|'alternativeGross'|'alternativeNet'|'liabilityBeforeOtherCredits'|'optionalServices',ExactCents>>;finalAmountCents:null;filingReady:false;productionEnabled:false};
 /** Isolated research/test calculation. No ledger write, no live tax result, no official line numbers. */
 export function simulatePrCoreCandidate(input:CoreCandidateInput):CoreCandidateResult {
   const out:CoreCandidateResult={status:'pending',ruleVersion:rules.id,pending:[],exact:{},finalAmountCents:null,filingReady:false,productionEnabled:false};

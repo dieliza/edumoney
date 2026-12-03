@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-03",
+  "branch": "feat/pr-2026-tax-completion",
+  "baseCommit": "3805e69",
+  "productionModified": false,
+  "testBudget": 100,
+  "executions": [
+    {
+      "files": [
+        "pr-2026-pensions.test.ts",
+        "pr-2026-alternative-credits.test.ts"
+      ],
+      "count": 21,
+      "passed": 20,
+      "failed": 1,
+      "note": "Expected integration result initially exceeded actual foreign tax paid; implementation correctly capped the credit."
+    },
+    {
+      "files": [
+        "pr-2026-alternative-credits.test.ts"
+      ],
+      "count": 11,
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "files": [
+        "pr-2026-pensions.test.ts"
+      ],
+      "filter": "requires joint filing review",
+      "count": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "files": [
+        "pr-2026-annex-workpaper.test.ts",
+        "pr-2026-deduction-workpaper.test.ts",
+        "pr-2026-preparation.test.ts",
+        "annual-guided-ledger-fixtures.test.ts",
+        "planilla-form482-calculation-2025.test.ts",
+        "pr-2026-business-integration.test.ts",
+        "pr-2026-credits-payments.test.ts",
+        "pr-2026-settlement-integration.test.ts"
+      ],
+      "count": 62,
+      "passed": 62,
+      "failed": 0
+    },
+    {
+      "files": [
+        "pr-2026-pensions.test.ts"
+      ],
+      "filter": "ordinary nonmilitary scope|connects taxable pension",
+      "count": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "files": [
+        "pr-2026-alternative-credits.test.ts"
+      ],
+      "filter": "reconciles historical excess|connects both foreign calculations",
+      "count": 2,
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "totalExecutions": 99,
+  "uniqueCasesWithPassingResult": 85,
+  "passedExecutions": 98,
+  "initialFailedExecutions": 1,
+  "unresolvedFailures": 0,
+  "typecheck": "passed",
+  "changedFilesLint": "passed",
+  "fullLint": {
+    "errors": 116,
+    "warnings": 41,
+    "modifiedFilesMentioned": false
+  },
+  "browserTested": false,
+  "physicalDevicesTested": false,
+  "ciTriggered": false,
+  "sourceRecheck": {
+    "url": "https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf",
+    "sha256": "2551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f",
+    "byteLength": 9237051,
+    "retrievedAt": "2026-12-03T16:33:35.014549+00:00",
+    "matchesPriorArtifact": true
+  },
+  "notes": [
+    "Skipped tests are not recorded as executed or passed.",
+    "Maximum one more case in this block; no broad suite or CI.",
+    "No official form mapping, rounding approval or production activation."
+  ]
+}
