@@ -17,7 +17,7 @@ La Web recibe únicamente el expediente documental 2026 en los detalles existent
 - Lote PDF/regresión: 23 ejecuciones, 19 aprobadas y cuatro fallos del ayudante de prueba bloqueado al leer PDF por stdin. Se corrigió el ayudante para usar un archivo ficticio temporal, timeout y borrado posterior.
 - Repetición dirigida de seis casos PDF: todos aprobados. Total Vitest: 89 ejecuciones, 85 aprobadas y cuatro fallos iniciales corregidos.
 - Tres casos del artefacto aprobados: dashboard/montaje/limpieza, lectura fallida, lector protegido y recursos PWA.
-- Preservación de módulos y coherencia de actualización aprobadas. Incluyendo inspecciones y comprobación HTTP se reservan conservadoramente 96 escenarios, inferior a 100. Sin suite general ni CI.
+- Preservación de módulos y coherencia de actualización aprobadas. Incluyendo inspecciones y comprobación HTTP se reservan conservadoramente 99 escenarios, inferior a 100. Sin suite general ni CI.
 - TypeScript/lint dirigido y lint general se registran en la evidencia. La deuda previa del lint general no equivale a aprobación global.
 - Sin prueba autenticada de navegador ni dispositivos físicos: faltan cuenta ficticia designada y herramienta de navegador. Artefacto y HTTP no sustituyen esa validación.
 
@@ -29,3 +29,7 @@ La Web recibe únicamente el expediente documental 2026 en los detalles existent
 4. Aprobación exclusiva del propietario antes de activar reglas nuevas y recorridos autenticados con cuenta ficticia, Safari e iPhone/iPad/Android reales.
 
 La revisión mensual y la activación por jurisdicción permanecen intactas. No se anuncia preparación completa ni radicación oficial. No se modifican balances, login, lector, transferencias ni datos de usuarios.
+
+## Publicación
+
+Versión Web 182 publicada con éxito. Los 36 recursos del manifiesto público coinciden por SHA-256 con el paquete verificado, incluidos HTML, service worker y módulos activos. Una consulta urllib recibió 403; curl completó la verificación. Se corrigió una suposición del verificador HTTP sobre registro inline: el HTML usa registro externo, verificado por el control del artefacto. Este cierre usa 99 escenarios conservadores contando repeticiones; no se ejecutan más pruebas en el bloque.

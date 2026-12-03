@@ -6,7 +6,7 @@
   "resolvedBy": "temporary synthetic file with pdftotext timeout; six targeted PDF cases subsequently passed",
   "artifactScenarios": 3,
   "artifactResult": "passed",
-  "conservativeBlockScenariosIncludingDelivery": 96,
+  "conservativeBlockScenariosIncludingDelivery": 99,
   "limit": 100,
   "typecheck": "passed",
   "targetedEslint": "passed",
@@ -17,5 +17,14 @@
   },
   "authenticatedBrowser": "not-run: no designated empty test account or browser tool",
   "physicalDevices": "not-run",
-  "numericalCandidateRulesActivated": false
+  "numericalCandidateRulesActivated": false,
+  "publicDelivery": {
+    "status": "passed",
+    "resources": 36,
+    "earlierAttempts": [
+      "urllib received HTTP403; curl succeeded",
+      "removed incorrect assumption that literal /sw.js must occur inside HTML; registration is external and covered by artifact verification"
+    ],
+    "countsIncludeRepeats": true
+  }
 }
