@@ -17,3 +17,7 @@ Se consultó además la compilación reglamentaria de Hacienda de julio de 2026 
 ## Ampliación de pensiones y créditos CBA
 
 El Código se recuperó nuevamente por HTTP y mantuvo su SHA-256. Se revisaron 1031.02(a)(13)(A)–(D), 1021.02(a)(5),(6) y su remisión a 1051.01(b). `PENSIONS_CBA_PROGRESS.md` distingue la CBA individual de la contribución mínima corporativa, y documenta qué casos de pensiones e historial requieren revisión adicional. No se convirtió una fecha de URL en vigencia ni se activaron reglas sin aprobación.
+
+## Ampliación del Anejo A personal
+
+Se revisaron 1033.15(a)(1), (3) y (5) del Código preservado y la DA 25-04 para distinguir donativos deducibles de créditos especiales. `PERSONAL_A_PROGRESS.md` registra supuestos, excepciones y qué beneficios del principal estudiantil no se implementaron. Las instrucciones de 2025 se usaron como contraste, sin mapeo a formularios de 2026.

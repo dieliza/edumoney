@@ -6,6 +6,7 @@ import {preparePr2026BusinessAdjustments,type BusinessAdjustmentFacts} from './p
 import {preparePr2026Pensions,type PensionReviewFacts} from './pr-2026-pensions';
 import {money,safe} from './pr-2026-exact';
 import {applyPr2026ForeignCredits,applyPr2026PreviousAlternativeCredit,type PreviousAlternativeCreditFacts} from './pr-2026-alternative-credits';
+import {preparePr2026PersonalA,type PersonalScheduleAFacts} from './pr-2026-personal-schedule-a';
 
 type WorkingFacts=Omit<CoreCandidateInput,'year'|'method'|'grossForReduction'|'taxableNet'|'personalAndDependentExemptions'> & {
  grossBasisMatchesLedger:boolean;
@@ -26,10 +27,19 @@ export function preparePr2026ControlledCase(input:{
  pensions?:PensionReviewFacts;
  foreignCreditReview?:{regular:Parameters<typeof applyPr2026ForeignCredits>[1];alternative:Parameters<typeof applyPr2026ForeignCredits>[2]};
  previousAlternativeCreditReview?:PreviousAlternativeCreditFacts;
+ personalScheduleA?:PersonalScheduleAFacts;
 }) {
  const annexes=preparePr2026AnnexWorkpaper(input.source,input.assignments,input.answers);
  const deductions=preparePr2026Deductions(input.deductions);
  const pending=[...annexes.pending,...deductions.pending];
+ const personalScheduleA=input.personalScheduleA?preparePr2026PersonalA(input.source,annexes,input.personalScheduleA):null;
+ if(personalScheduleA){
+  pending.push(...personalScheduleA.pending);
+  if(personalScheduleA.currentAgiCents!==input.facts.adjustedGrossIncome.cents)pending.push('personal-A-AGI-reconciliation');
+  if(input.personalScheduleA!.filingStatus!==input.deductions.exemptions.status)pending.push('personal-A-filing-reconciliation');
+  if(input.facts.otherAllowedPersonalDeductions.verified!==true||input.facts.otherAllowedPersonalDeductions.cents!==0)pending.push('personal-A-other-deductions-double-use-review');
+  if(personalScheduleA.additionalDeduction&&personalScheduleA.additionalDeduction.denominator!=='1')pending.push('personal-A-official-rounding-required');
+ }
  const pensions=input.pensions?preparePr2026Pensions(input.source,annexes,input.pensions):null;
  if(pensions){
   pending.push(...pensions.pending);
@@ -59,7 +69,7 @@ export function preparePr2026ControlledCase(input:{
  let core:ReturnType<typeof simulatePr2026FromWorkpaper>|null=null;
  if(!pending.length&&deductions.exemptions&&deductions.medical&&deductions.iraDeductionCents!==null){
   const e=deductions.exemptions;
-  const total=BigInt(e.personalCents)+BigInt(e.dependentCents)+BigInt(e.veteranCents)+BigInt(deductions.medical.numerator)+BigInt(deductions.iraDeductionCents)+BigInt(facts.otherAllowedPersonalDeductions.cents);
+  const total=BigInt(e.personalCents)+BigInt(e.dependentCents)+BigInt(e.veteranCents)+BigInt(deductions.medical.numerator)+BigInt(deductions.iraDeductionCents)+BigInt(facts.otherAllowedPersonalDeductions.cents)+BigInt(personalScheduleA?.additionalDeduction?.numerator??'0');
   const net=BigInt(facts.adjustedGrossIncome.cents)-total;
   const reviewedGross=business?.grossForReductionCents??pensionOnlyGross;
   core=simulatePr2026FromWorkpaper(annexes,{...facts,deferredAdjustmentsReviewed:business!==null&&business.pending.length===0,reviewedGrossForReduction:reviewedGross!==null&&reviewedGross!==undefined?{cents:reviewedGross,verified:true}:undefined,method:'regular',taxableNet:{cents:Number(net>0n?net:0n),verified:true},personalAndDependentExemptions:{cents:e.gradualCapExemptionsCents,verified:true}});
@@ -74,6 +84,6 @@ export function preparePr2026ControlledCase(input:{
   if(core&&'exact' in core){previousAlternativeCredit=applyPr2026PreviousAlternativeCredit(core,input.previousAlternativeCreditReview);pending.push(...previousAlternativeCredit.pending);core=previousAlternativeCredit.core;}
   else pending.push('prior-CBA-core-unavailable');
  }
- return {year:2026,annexes,deductions,business,pensions,foreignCredits,previousAlternativeCredit,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
+ return {year:2026,annexes,deductions,business,pensions,personalScheduleA,foreignCredits,previousAlternativeCredit,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
  finalAmountCents:null,officialTransfers:null,productionEnabled:false as const,filingReady:false as const};
 }

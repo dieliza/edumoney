@@ -80,7 +80,8 @@ export function settlePr2026ControlledCase(prepared:ReturnType<typeof preparePr2
  const withholding=review.payments.filter(p=>p.kind==='withholding'&&p.year===2026&&p.amount.verified).reduce((n,p)=>n+money(p.amount.cents),0n);
  const reconciled=withholding===money(prepared.withholdingForReviewCents);
  const coreCreditReview=!(prepared.core&&'exact' in prepared.core&&(prepared.core.foreignCreditsApplied||prepared.core.previousAlternativeCreditApplied))||review.alreadyAppliedCoreCreditsExcludedReviewed===true;
- const ready=prepared.pending.length===0&&prepared.core?.status==='candidate-computed'&&liability!==null&&liability!==undefined&&reconciled&&coreCreditReview;
+ const personalDeductionOverlap=review.credits.some(c=>prepared.personalScheduleA?.usedDocumentIds.includes(c.evidenceId));
+ const ready=prepared.pending.length===0&&prepared.core?.status==='candidate-computed'&&liability!==null&&liability!==undefined&&reconciled&&coreCreditReview&&!personalDeductionOverlap;
  const result=candidateCreditsAndPayments2026({year:2026,completeCreditsAndPaymentsReviewed:review.completeCreditsAndPaymentsReviewed&&ready,liabilityBeforeTheseCredits:{value:liability??exact(rational(0n)),verified:ready},credits:review.credits,payments:review.payments});
- return {...result,pending:[...new Set([...prepared.pending,...result.pending,...(!reconciled?['settlement-ledger-withholding-reconciliation']:[]),...(!coreCreditReview?['settlement-core-credits-exclusion-review']:[])])],remaining:['Official 2026 rounding and mapping','Complete eligibility/credits scope validation','Owner approval']};
+ return {...result,pending:[...new Set([...prepared.pending,...result.pending,...(!reconciled?['settlement-ledger-withholding-reconciliation']:[]),...(!coreCreditReview?['settlement-core-credits-exclusion-review']:[]),...(personalDeductionOverlap?['settlement-personal-A-credit-double-use']:[])])],remaining:['Official 2026 rounding and mapping','Complete eligibility/credits scope validation','Owner approval']};
 }

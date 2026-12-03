@@ -58,3 +58,7 @@ Se implementaron candidatos e integración de inventario de reventa, depreciaci�
 ## Avance posterior: H/IE y créditos CBA individuales
 
 Se conectaron pensiones periódicas cualificadas por persona con salarios/negocios, crédito extranjero alterno independiente del regular y uso revisado de crédito CBA de años anteriores. Ver `PENSIONS_CBA_PROGRESS.md` para fuentes, ejemplos, alcance y pendientes. En este nuevo bloque, 85 casos distintos obtuvieron aprobación en 99 ejecuciones contando repeticiones; un esperado inicial se corrigió y no quedan fallos pendientes. Sin cambios de producción ni activación de reglas.
+
+## Avance posterior: deducciones personales ordinarias del Anejo A
+
+Se añadieron intereses de vivienda, donativos en efectivo e intereses estudiantiles con pagos/comprobantes versionados y conciliación de AGI. Se bloquearon el uso doble como gasto de negocio, deducción genérica o crédito contributivo. Ver `PERSONAL_A_PROGRESS.md` para fuentes, alcance y pendientes. Este nuevo bloque ejecutó 100 casos contando repeticiones, todos aprobados (94 distintos). Sin publicación ni activación de reglas.

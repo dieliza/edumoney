@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "dfd8171",
+  "branch": "feat/pr-2026-tax-completion",
+  "productionModified": false,
+  "testBudget": 100,
+  "executions": [
+    {
+      "files": [
+        "pr-2026-personal-schedule-a.test.ts"
+      ],
+      "count": 18,
+      "passed": 18
+    },
+    {
+      "files": [
+        "pr-2026-annex-workpaper.test.ts",
+        "pr-2026-deduction-workpaper.test.ts",
+        "pr-2026-preparation.test.ts",
+        "annual-guided-ledger-fixtures.test.ts",
+        "planilla-form482-calculation-2025.test.ts",
+        "pr-2026-pensions.test.ts",
+        "pr-2026-alternative-credits.test.ts",
+        "pr-2026-business-integration.test.ts",
+        "pr-2026-settlement-integration.test.ts"
+      ],
+      "count": 75,
+      "passed": 75
+    },
+    {
+      "files": [
+        "pr-2026-personal-schedule-a.test.ts"
+      ],
+      "filter": "connects housing|rejects an additional generic|blocks using a donation|preserves fractional|blocks stale movement|does not deduct an interest",
+      "count": 6,
+      "passed": 6
+    },
+    {
+      "files": [
+        "pr-2026-personal-schedule-a.test.ts"
+      ],
+      "filter": "requires the evidence tax year",
+      "count": 1,
+      "passed": 1
+    }
+  ],
+  "totalExecutions": 100,
+  "distinctPassedCases": 94,
+  "failed": 0,
+  "typecheck": "passed-after-correcting-exhaustive-union-diagnostic",
+  "changedFilesLint": "passed",
+  "browserTested": false,
+  "physicalDevicesTested": false,
+  "ciTriggered": false,
+  "notes": [
+    "Skipped cases do not count as executed or passed.",
+    "No user data, Supabase, approved rules or live Web changes.",
+    "Budget exhausted: do not execute more tests or CI in this block."
+  ]
+}
