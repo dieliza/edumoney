@@ -1,0 +1,581 @@
+{
+  "baseVersion": 179,
+  "buildName": "pending-requests-75e389210e09",
+  "workerBytes": 23937250,
+  "compiled": [
+    {
+      "file": "src/ui/SheetOverlay.ts",
+      "id": 64017,
+      "imports": {
+        "react": 13
+      }
+    },
+    {
+      "file": "src/modules/money/fields.tsx",
+      "id": 797,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../../ui/SheetOverlay": 64017,
+        "../../ui/MeaningHelp": 20014,
+        "../../ui/transactionFormStyle": 20001,
+        "../../ui/useSheetViewport": 20003,
+        "../../ui/SaveToast": 870,
+        "../../ui/SelectControl": 1125,
+        "../../ui/DateField": 853,
+        "../../ui/dateInput": 1127,
+        "../../ui/moneyInput": 1128,
+        "../../ui/requiredFields": 1126,
+        "@expo/vector-icons/Ionicons": 791,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "react": 13,
+        "../../design/ThemeProvider": 792,
+        "../../design/tokens": 789,
+        "../../ui/components": 796
+      }
+    },
+    {
+      "file": "src/modules/business/ledgerDomain.ts",
+      "id": 900,
+      "imports": {
+        "../../core/money": 814,
+        "../../core/errors": 799,
+        "../money/domain": 813,
+        "../tax/domain": 901
+      }
+    },
+    {
+      "file": "src/modules/business/BusinessFieldHelp.web.tsx",
+      "id": 64018,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "../../design/ThemeProvider": 792,
+        "../../design/tokens": 789,
+        "../../ui/components": 796,
+        "../../ui/SheetOverlay": 64017
+      }
+    },
+    {
+      "file": "src/modules/business/BusinessEntryForm.tsx",
+      "id": 893,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../../ui/saveFeedback": 802,
+        "react": 13,
+        "../../core/id": 803,
+        "../../core/money": 814,
+        "../../core/errors": 799,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../money/domain": 813,
+        "../tax/domain": 901,
+        "./ledgerDomain": 900,
+        "./BusinessFieldHelp": 64018
+      }
+    },
+    {
+      "file": "src/modules/business/BusinessExportForm.web.tsx",
+      "id": 896,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "../../core/errors": 799,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../documents/localStore": 835,
+        "../money/domain": 813,
+        "./ledgerDomain": 900,
+        "./export": 897,
+        "./BusinessFieldHelp": 64018
+      }
+    },
+    {
+      "file": "src/modules/business/ledgerHelpCopy.ts",
+      "id": 64000,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/business/BusinessReceiptForm.tsx",
+      "id": 894,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../../ui/saveFeedback": 802,
+        "../../ui/DateField": 853,
+        "../documents/ai/types": 902,
+        "../documents/ai/details": 903,
+        "../documents/ReadingDetailsForm": 904,
+        "../../ui/ActionMenu": 827,
+        "../documents/domain": 813,
+        "react": 13,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "../../core/id": 803,
+        "../../core/money": 814,
+        "../money/domain": 813,
+        "../../core/errors": 799,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../documents/localStore": 835,
+        "../documents/capture": 906,
+        "./BusinessFieldHelp": 64018,
+        "./ledgerHelpCopy": 64000
+      }
+    },
+    {
+      "file": "src/modules/business/BusinessReserveForm.tsx",
+      "id": 895,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../../ui/saveFeedback": 802,
+        "react": 13,
+        "../../core/money": 814,
+        "../../core/errors": 799,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../tax/domain": 901,
+        "./ledgerDomain": 900,
+        "./BusinessFieldHelp": 64018,
+        "./ledgerHelpCopy": 64000
+      }
+    },
+    {
+      "file": "src/modules/business/BusinessLedgerScreen.tsx",
+      "id": 892,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "expo-router": 790,
+        "../../core/errors": 799,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../money/localStore": 798,
+        "../money/domain": 813,
+        "../documents/localStore": 835,
+        "../tax/types": 898,
+        "./ledgerStore": 899,
+        "./ledgerDomain": 900,
+        "./BusinessEntryForm": 893,
+        "./BusinessReceiptForm": 894,
+        "./BusinessReserveForm": 895,
+        "./BusinessExportForm": 896,
+        "./BusinessFieldHelp": 64018,
+        "./ledgerHelpCopy": 64000
+      }
+    },
+    {
+      "file": "src/modules/business/HolderForm.tsx",
+      "id": 795,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../../ui/saveFeedback": 802,
+        "react": 13,
+        "../../core/id": 803,
+        "../../core/errors": 799,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "./domain": 801,
+        "./BusinessFieldHelp": 64018
+      }
+    },
+    {
+      "file": "src/modules/business/obligations/RecordForm.tsx",
+      "id": 922,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../../../ui/saveFeedback": 802,
+        "react": 13,
+        "../../../core/id": 803,
+        "../../../core/errors": 799,
+        "../../money/domain": 813,
+        "../../../core/money": 814,
+        "../../../ui/components": 796,
+        "../../money/fields": 797,
+        "../BusinessFieldHelp": 64018
+      }
+    },
+    {
+      "file": "src/modules/business/obligations/help.ts",
+      "id": 64001,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/business/obligations/Forms.tsx",
+      "id": 911,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../../../ui/components": 796,
+        "../../money/domain": 813,
+        "./domain": 910,
+        "./catalog": 909,
+        "./RecordForm": 922,
+        "./help": 64001
+      }
+    },
+    {
+      "file": "src/modules/business/obligations/Screen.tsx",
+      "id": 908,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "expo-router": 790,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "../../../core/errors": 799,
+        "../../../ui/components": 796,
+        "../../money/fields": 797,
+        "../../money/domain": 813,
+        "../BusinessFieldHelp": 64018,
+        "../../money/localStore": 798,
+        "./catalog": 909,
+        "./domain": 910,
+        "./Forms": 911,
+        "./store": 912,
+        "./help": 64001
+      }
+    },
+    {
+      "file": "src/modules/business/payroll/forms.ts",
+      "id": 919,
+      "imports": {
+        "./domain": 916
+      }
+    },
+    {
+      "file": "src/modules/business/payroll/Screen.tsx",
+      "id": 914,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "expo-router": 790,
+        "../../../ui/components": 796,
+        "../../money/fields": 797,
+        "../../../core/errors": 799,
+        "../../../core/id": 803,
+        "../../money/localStore": 798,
+        "../../money/domain": 813,
+        "../obligations/RecordForm": 922,
+        "../BusinessFieldHelp": 64018,
+        "./store": 915,
+        "./domain": 916,
+        "./catalog": 917,
+        "./types": 918,
+        "./forms": 919,
+        "./export": 921,
+        "./report": 920
+      }
+    },
+    {
+      "file": "src/modules/business/planning/help.ts",
+      "id": 64002,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/business/planning/Forms.tsx",
+      "id": 926,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../../../ui/components": 796,
+        "../obligations/RecordForm": 922,
+        "../obligations/Forms": 911,
+        "./domain": 927,
+        "./help": 64002
+      }
+    },
+    {
+      "file": "src/modules/business/planning/Screen.tsx",
+      "id": 925,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "expo-router": 790,
+        "../../../ui/components": 796,
+        "../../money/fields": 797,
+        "../../money/localStore": 798,
+        "../../money/domain": 813,
+        "../../../core/errors": 799,
+        "../domain": 801,
+        "../obligations/Forms": 911,
+        "../BusinessFieldHelp": 64018,
+        "./help": 64002,
+        "./Forms": 926,
+        "./domain": 927,
+        "./types": 928,
+        "./store": 929
+      }
+    },
+    {
+      "file": "src/modules/planilla/form482-intake-2025.ts",
+      "id": 64008,
+      "imports": {
+        "../../core/errors": 799
+      }
+    },
+    {
+      "file": "src/modules/planilla/engine.ts",
+      "id": 972,
+      "imports": {
+        "./form482-intake-2025": 64008,
+        "../../core/money": 814,
+        "../../core/errors": 799,
+        "./catalog": 976
+      }
+    },
+    {
+      "file": "src/modules/planilla/form482-calculation-2025.ts",
+      "id": 64006,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/planilla/reviewed-business-losses-2025.ts",
+      "id": 64014,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/planilla/form482-resolve-2025.ts",
+      "id": 64009,
+      "imports": {
+        "./form482-intake-2025": 64008,
+        "./form482-calculation-2025": 64006,
+        "./reviewed-business-losses-2025": 64014
+      }
+    },
+    {
+      "file": "src/modules/planilla/form482-coordinates-2025.ts",
+      "id": 64007,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/planilla/official-business-2025.ts",
+      "id": 64011,
+      "imports": {
+        "@noble/hashes/sha2.js": 1154,
+        "@noble/hashes/utils.js": 1157,
+        "pdf-lib": 923,
+        "../../core/errors": 799
+      }
+    },
+    {
+      "file": "src/modules/planilla/official-drafts.ts",
+      "id": 64013,
+      "imports": {
+        "@noble/hashes/sha2.js": 1154,
+        "@noble/hashes/utils.js": 1157,
+        "pdf-lib": 923,
+        "./form482-coordinates-2025": 64007,
+        "./form482-resolve-2025": 64009,
+        "./official-business-2025": 64011,
+        "../../core/errors": 799
+      }
+    },
+    {
+      "file": "src/modules/planilla/year-rules.ts",
+      "id": 64016,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/planilla/official-ct-2025.ts",
+      "id": 64012,
+      "imports": {
+        "@noble/hashes/sha2.js": 1154,
+        "@noble/hashes/utils.js": 1157,
+        "pdf-lib": 923,
+        "../../core/errors": 799,
+        "./official-drafts": 64013,
+        "./year-rules": 64016
+      }
+    },
+    {
+      "file": "src/modules/planilla/pdf.ts",
+      "id": 979,
+      "imports": {
+        "pdf-lib": 923,
+        "./catalog": 976,
+        "./form482-resolve-2025": 64009,
+        "./official-ct-2025": 64012,
+        "../tax/domain": 901,
+        "./official-drafts": 64013
+      }
+    },
+    {
+      "file": "src/modules/planilla/annual-summary-pdf.ts",
+      "id": 64005,
+      "imports": {
+        "pdf-lib": 923,
+        "../tax/domain": 901
+      }
+    },
+    {
+      "file": "src/modules/planilla/services.ts",
+      "id": 974,
+      "imports": {
+        "expo-asset": 978,
+        "../../web/files": 889,
+        "./engine": 972,
+        "../../../assets/tax/2025/form-482-informativo.pdf": {
+          "asset": "/tax-assets/form-482-informativo.pdf"
+        },
+        "../../../assets/tax/2025/schedule-ct-informativo.pdf": {
+          "asset": "/tax-assets/schedule-ct-informativo.pdf"
+        },
+        "../../../assets/tax/2025/schedules-informativo.pdf": {
+          "asset": "/tax-assets/schedules-informativo.pdf"
+        },
+        "./pdf": 979,
+        "./annual-summary-pdf": 64005
+      }
+    },
+    {
+      "file": "src/modules/planilla/guided-questions.ts",
+      "id": 64010,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/planilla/annual-guided.ts",
+      "id": 64003,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/planilla/annual-snapshot.ts",
+      "id": 64004,
+      "imports": {
+        "../tax/domain": 901,
+        "./annual-guided": 64003
+      }
+    },
+    {
+      "file": "src/modules/planilla/PlanillaScreen.tsx",
+      "id": 971,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../ira/IRATaxPanel": 60011,
+        "../../ui/saveFeedback": 802,
+        "react": 13,
+        "expo-router": 790,
+        "../../design/ThemeProvider": 792,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../money/localStore": 798,
+        "../../core/money": 814,
+        "../../core/errors": 799,
+        "./engine": 972,
+        "./store": 973,
+        "./catalog": 976,
+        "../tax/domain": 901,
+        "./services": 974,
+        "./guided-questions": 64010,
+        "./annual-snapshot": 64004,
+        "./year-rules": 64016,
+        "./form482-intake-2025": 64008,
+        "./form482-resolve-2025": 64009
+      }
+    },
+    {
+      "file": "src/modules/planilla/service-withholding.ts",
+      "id": 64015,
+      "imports": {}
+    }
+  ],
+  "relocated": [
+    921,
+    920
+  ],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1466
+}
