@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-03",
+  "basePublicVersion": 184,
+  "baseSiteCommit": "a5d107e45d312243babafc809ca20cde22f0a06c",
+  "ownerAuthorized": true,
+  "scope": "Tax-only salary reconciliation, annual grouped deduction evidence, ordinary joint IRA remuneration and business/pension coexistence",
+  "financialLedgerWritesAdded": false,
+  "federalReturnAdded": false,
+  "fullTaxPreparationComplete": false,
+  "vitest": {
+    "executions": 89,
+    "passed": 89,
+    "failed": 0,
+    "runs": [
+      18,
+      51,
+      3,
+      4,
+      2,
+      6,
+      3,
+      2
+    ]
+  },
+  "documentaryCheck": 1,
+  "packagingAttempts": {
+    "initial": "Stopped before Site mutation: stale manifest missing new pr-2026-exact import",
+    "initialConservativeCases": 1,
+    "correctedManifestRegenerated": true,
+    "successfulPreservationCases": 1
+  },
+  "subtotalBeforeArtifact": 92,
+  "remainingReservedCases": {
+    "mandatoryArtifact": 3,
+    "packagedMotorAndPdf": 4,
+    "liveDelivery": 1
+  },
+  "maximum": 100,
+  "authenticatedBrowserVerified": false,
+  "physicalDevicesVerified": false,
+  "typecheck": "passed",
+  "targetedLint": "passed; unused verifier binding warning corrected",
+  "publication": "pending",
+  "artifact": {
+    "mandatoryPassed": 3,
+    "packagedMotorAndPdfPassed": 4,
+    "protectedUnrelatedFactories": true
+  },
+  "subtotalBeforeLiveDelivery": 99
+}

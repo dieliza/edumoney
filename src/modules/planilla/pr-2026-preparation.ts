@@ -1,3 +1,4 @@
+import {paymentReferences2026} from './pr-2026-payment-evidence';
 import {preparePr2026MarriedBusinesses,type MarriedBusinessFacts} from './pr-2026-married-business';
 import {UserInputError} from '../../core/errors';
 import {preparePr2026AnnexWorkpaper,simulatePr2026FromWorkpaper} from './pr-2026-annex-workpaper';
@@ -58,7 +59,11 @@ export function preparePr2026ControlledCase(input:{
   if(input.facts.otherAllowedPersonalDeductions.verified!==true||input.facts.otherAllowedPersonalDeductions.cents!==0)pending.push('personal-A-other-deductions-double-use-review');
   if(personalScheduleA.additionalDeduction&&personalScheduleA.additionalDeduction.denominator!=='1')pending.push('personal-A-official-rounding-required');
   if(education&&personalScheduleA.usedMovementIds.some(id=>education.usedMovementIds.includes(id)))pending.push('education-personal-A-payment-double-use');
-  if(studentPrincipal&&studentPrincipal.pending.length===0&&personalScheduleA.pending.length===0&&input.studentPrincipalReview)for(const p of input.studentPrincipalReview.payments){const other=input.personalScheduleA!.claims.filter(c=>c.movementId===p.movementId);if(other.some(c=>c.kind!=='student-interest')||other.reduce((n,c)=>n+BigInt(c.amount.cents),BigInt(p.principal.cents))>BigInt(input.source.movements.find(m=>m.id===p.movementId)?.amountCents??0))pending.push('student-principal-interest-payment-reconciliation');}
+  if(studentPrincipal&&studentPrincipal.pending.length===0&&personalScheduleA.pending.length===0&&input.studentPrincipalReview)for(const c of input.personalScheduleA!.claims){
+   const ids=new Set(paymentReferences2026(c).map(r=>r.movementId)),principal=input.studentPrincipalReview.payments.filter(p=>ids.has(p.movementId));
+   const paid=input.source.movements.filter(m=>ids.has(m.id)&&!m.deletedAt).reduce((n,m)=>n+BigInt(m.amountCents),0n);
+   if(principal.length&&(c.kind!=='student-interest'||principal.reduce((n,p)=>n+BigInt(p.principal.cents),BigInt(c.amount.cents))>paid))pending.push('student-principal-interest-payment-reconciliation');
+  }
  }
  // A certificate cannot silently support deductions in unrelated schedules. Combined
  // student principal/interest is the one supported split, reconciled to the same payment.
@@ -69,7 +74,7 @@ export function preparePr2026ControlledCase(input:{
   for(const id of studentPrincipal.usedDocumentIds.filter(id=>personalScheduleA.usedDocumentIds.includes(id))){
    const payments=input.studentPrincipalReview!.payments.filter(p=>p.documentId===id);
    const claims=input.personalScheduleA!.claims.filter(c=>c.documentId===id);
-   if(claims.some(c=>c.kind!=='student-interest'||!payments.some(p=>p.movementId===c.movementId))||payments.some(p=>!claims.some(c=>c.movementId===p.movementId)))pending.push('student-principal-interest-certificate-reconciliation');
+   if(claims.some(c=>c.kind!=='student-interest'||!payments.some(p=>paymentReferences2026(c).some(r=>r.movementId===p.movementId)))||payments.some(p=>!claims.some(c=>paymentReferences2026(c).some(r=>r.movementId===p.movementId))))pending.push('student-principal-interest-certificate-reconciliation');
   }
  }
  const pensions=input.pensions?preparePr2026Pensions(input.source,annexes,input.pensions):null;
@@ -78,9 +83,16 @@ export function preparePr2026ControlledCase(input:{
   if(pensions.byPerson.length>2||(pensions.byPerson.length>1&&input.deductions.exemptions.status!=='joint'))pending.push('pension-filing-persons-review');
  }
  else if(annexes.activities.some(a=>a.activity==='pension'))pending.push('pension-eligibility-review-required');
- if(input.marriedBusinesses&&(input.businessAdjustments||input.pensions||input.deductions.exemptions.status!=='joint'))pending.push('married-business-conflicting-preparation');
+ if(input.marriedBusinesses&&(input.businessAdjustments||input.deductions.exemptions.status!=='joint'))pending.push('married-business-conflicting-preparation');
  const marriedBusinesses=input.marriedBusinesses?preparePr2026MarriedBusinesses(input.source,input.assignments,input.answers,input.marriedBusinesses):null;
- const business=marriedBusinesses??(input.businessAdjustments?preparePr2026BusinessAdjustments(annexes,{...input.businessAdjustments,qualifyingPensionTaxable:pensions?.taxableCents!==null&&pensions?.taxableCents!==undefined&&pensions.pending.length===0?{cents:pensions.taxableCents,verified:true}:undefined}):null);
+ const businessBase=marriedBusinesses??(input.businessAdjustments?preparePr2026BusinessAdjustments(annexes,{...input.businessAdjustments,qualifyingPensionTaxable:pensions?.taxableCents!==null&&pensions?.taxableCents!==undefined&&pensions.pending.length===0?{cents:pensions.taxableCents,verified:true}:undefined}):null);
+ // Business allocations retain only each owner's business result. H/IE separately
+ // assigns each pension exemption once. Add its taxable total only to the
+ // household reconciliation; never treat pensions as business profit or IRA pay.
+ const business=marriedBusinesses&&pensions&&pensions.pending.length===0&&pensions.taxableCents!==null?{...marriedBusinesses,
+  adjustedGrossCandidateCents:marriedBusinesses.adjustedGrossCandidateCents===null?null:safe(money(marriedBusinesses.adjustedGrossCandidateCents)+money(pensions.taxableCents)),
+  grossForReductionCents:marriedBusinesses.grossForReductionCents===null?null:safe(money(marriedBusinesses.grossForReductionCents)+money(pensions.taxableCents)),
+ }:businessBase;
  let pensionOnlyGross:number|null=null;
  if(pensions&&!business&&pensions.pending.length===0&&pensions.taxableCents!==null){
   if(annexes.activities.some(a=>!['salary','pension'].includes(a.activity)))pending.push('pension-business-adjustments-required');

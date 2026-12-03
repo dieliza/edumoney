@@ -1,3 +1,4 @@
+import {paymentReferences2026} from './pr-2026-payment-evidence';
 import type {TaxSnapshot} from '../tax/types';
 import {preparePr2026PersonalA,type PersonalScheduleAFacts} from './pr-2026-personal-schedule-a';
 import type {preparePr2026AnnexWorkpaper} from './pr-2026-annex-workpaper';
@@ -25,7 +26,7 @@ export function preparePr2026SeparateMortgage(source:TaxSnapshot,annexes:ReturnT
  if(source.year!==2026||f.year!==2026||ids.size!==2||f.people.length!==2||!f.completeHouseholdResidencesAndClaimantsReviewed)pending.push('separate-mortgage-scope');
  for(const c of claims){
   if(certificateIds.has(c.documentId))pending.push('separate-mortgage-combined-certificate-review');certificateIds.add(c.documentId);
-  if(claimIds.has(c.id)||movements.has(c.movementId))pending.push('separate-mortgage-duplicate-payment');claimIds.add(c.id);movements.add(c.movementId);
+  if(claimIds.has(c.id)||paymentReferences2026(c).some(r=>movements.has(r.movementId)))pending.push('separate-mortgage-duplicate-payment');claimIds.add(c.id);for(const ref of paymentReferences2026(c))movements.add(ref.movementId);
   if(source.movements.filter(m=>m.id===c.movementId&&!m.deletedAt).length!==1||source.documents.filter(d=>d.id===c.documentId&&!d.deletedAt).length!==1)pending.push('separate-mortgage-ambiguous-current-evidence');
   const p=c.property,old=properties.get(p.id);
   if(old&&(old.role!==p.role||old.locatedInPr!==p.locatedInPr||old.personalUseDays!==p.personalUseDays||old.marketRentalDays!==p.marketRentalDays))pending.push('separate-mortgage-property-reconciliation');properties.set(p.id,p);

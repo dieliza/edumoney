@@ -19,7 +19,7 @@ const yes=options(['unknown','Pendiente'],['yes','Sí, comprobado'],['no','No'])
 const actors=options(['a','Contribuyente'],['b','Cónyuge']);
 const moneyKeys=new Set(['alternativeNet','alternativeForeignCredit','regularForeignCredit','ledgerAcquisition','qualifyingPensionTaxable']);
 const boolKeys=new Set(['fullYearPrResident','onlySalaryOrQualifyingPension','eligible','eligibilityReviewed']);
-const hidden=new Set(['schemaVersion','enabled','id','year','movementVersion','documentVersion','certificateLineId','valuationLineId']);
+const hidden=new Set(['schemaVersion','enabled','id','year','movementVersion','statementVersion','documentVersion','certificateLineId','valuationLineId']);
 const title=(key:string)=>labels[key]??'Dato adicional pendiente de revisión';
 const labelForRow=(path:string,index:number)=>`${title(path.split('.').at(-1)!)} · ${index+1}`;
 
@@ -36,6 +36,8 @@ function MoneyFact({label,value,onChange}:{label:string;value:{cents:number;veri
  }}/><Choices label={`¿Comprobaste ${label.toLowerCase()}?`} value={value.verified?'yes':'unknown'} options={options(['unknown','Pendiente'],['yes','Sí, comprobado'])} onChange={v=>{if(error||!text.trim())return;onChange({...value,verified:v==='yes'});}}/><ErrorNotice message={error}/></>;
 }
 function enumOptions(key:string,path:string,parent:Obj):[string,string][]|undefined{
+ if(key==='ledgerBasis')return options(['already-taxable','El registro ya contiene salarios tributables'],['payroll-gross','El registro contiene bruto de nómina antes de exclusiones']);
+ if(key==='statementGrossBasis')return options(['taxable-box11','La informativa registra el encasillado 11'],['payroll-gross','La informativa registra bruto de nómina']);
  if(key==='activity')return options(['salary','Salarios'],['pension','Pensión'],['J','Manufactura · J'],['K','Venta de mercancía · K'],['L','Agricultura · L'],['M','Servicios · M'],['N','Alquiler · N']);
  if(key==='expenseTreatment')return options(['operating','Gasto operacional'],['inventory','Compra de inventario'],['capital','Adquisición de activo']);
  if(key==='status'||key==='filingStatus')return options(['individual','Individual'],['joint','Conjunta']);
@@ -65,8 +67,8 @@ function enumOptions(key:string,path:string,parent:Obj):[string,string][]|undefi
  return undefined;
 }
 function claimKind(row:Obj,kind:string):Obj{
- const {id,movementId,movementVersion,documentId,documentVersion,amount,taxYear2026Reviewed,notClaimedElsewhereReviewed}=row;
- const common={id,movementId,movementVersion,documentId,documentVersion,amount,taxYear2026Reviewed,notClaimedElsewhereReviewed,kind};
+ const {id,movementId,movementVersion,documentId,documentVersion,amount,taxYear2026Reviewed,notClaimedElsewhereReviewed,paymentReferences}=row;
+ const common={id,movementId,movementVersion,documentId,documentVersion,amount,taxYear2026Reviewed,notClaimedElsewhereReviewed,kind,...paymentReferences?{paymentReferences}:{}};
  if(kind==='charitable-cash')return {...common,recipientId:'',haciendaQualifiedAndPrServiceReviewed:false,cashGiftNoSpecialCreditReviewed:false};
  if(kind==='student-interest')return {...common,student:'self',universityExpensesAndRelationshipReviewed:false,interestOnlyReviewed:false};
  return {...common,property:{id:String(id)+'-residence',role:'principal',locatedInPr:false,personalUseDays:0,marketRentalDays:0},ordinaryBorrowerSecurityAndUseReviewed:false,noPointsOrSpecialLoanReviewed:false};
@@ -83,6 +85,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   if(root)walk(root,'');return found.filter(([id],i,a)=>a.findIndex(([other])=>id===other)===i);
  }
  function refs(key:string,path:string):[string,string][]|undefined{
+  if(key==='statementId')return source.statements.filter(s=>['received','corrected'].includes(s.status)&&!source.statements.some(n=>n.supersedesId===s.id&&['received','corrected'].includes(n.status))).map(s=>[s.id,`${s.formType} · ${s.payer}`]);
   if(key==='documentId'||key==='evidenceId')return source.documents.filter(d=>!d.deletedAt&&!source.documents.some(n=>n.supersedesId===d.id&&!n.deletedAt)).map((d,i)=>[d.id,`${d.description||'Documento'} · ${i+1}`]);
   if(key==='movementId'||key==='acquisitionMovementId')return source.movements.filter(m=>!m.deletedAt).map(m=>[m.id,`${m.description} · ${m.date} · USD ${decimal(m.amountCents)}`]);
   if(['taxpayerId','filerId','ownerId','claimantId','beneficiaryFilerId'].includes(key))return actors;
@@ -97,6 +100,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   if(key==='kind'&&path.includes('personalScheduleA.claims'))return claimKind(parent,String(next));
   if(key==='activity'&&'inventory' in parent)return {...parent,activity:next,inventory:next==='K'?businessTemplate2026(String(parent.id),'K').inventory as unknown as Value:null};
   const result={...parent,[key]:next};
+  if(key==='statementId')result.statementVersion=source.statements.find(s=>s.id===next)?.version??0;
   if(key==='documentId'||key==='evidenceId')result.documentVersion=source.documents.find(d=>d.id===next)?.version??0;
   if(key==='movementId'||key==='acquisitionMovementId')result.movementVersion=source.movements.find(m=>m.id===next)?.version??0;
   return result;
@@ -141,6 +145,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
    {path==='working.deductions.ira'&&!v.employerPlanReview?<ActionButton secondary title="Revisar planes patronales" onPress={()=>change({...v,employerPlanReview:{year:2026,completeAllPlansAndPayrollReviewed:false,people:[]}})}/>:null}
    {path==='married'&&!v.iraCompensationReview?<ActionButton secondary title="Revisar remuneración de negocio por cónyuge" onPress={()=>change({...v,iraCompensationReview:{year:2026,completeSourcesAndAdjustmentsReviewed:false,businesses:[]}})}/>:null}
    {path==='working.deductions.ira.jointReview'&&!v.allocation?<ActionButton secondary title="Revisar distribución del límite compartido" onPress={()=>change({...v,allocation:[]})}/>:null}
+   {path.includes('personalScheduleA.claims')&&'amount' in v&&'movementId' in v&&!v.paymentReferences?<ActionButton secondary title="Vincular otros pagos de la certificación anual" onPress={()=>change({...v,paymentReferences:[]})}/>:null}
    {'inventory' in v&&!v.priorLoss?<ActionButton secondary title="Revisar pérdida de años anteriores" onPress={()=>change({...v,priorLoss:{year:2026,businessId:v.id,scopeReviewed:false,kind:'principal',originYear:2025,original:unconfirmedMoney(),previouslyUsed:unconfirmedMoney(),adjustments:unconfirmedMoney(),reviewedNetBasis:unconfirmedMoney(),incomeBusinessId:v.id}})}/>:null}
   </>;
  }
@@ -164,6 +169,10 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
    {(['businessAdjustments','marriedBusinesses','pensions','personalScheduleA','educationReview','studentPrincipalReview','casualtyReview'] as const).map(k=><Fold key={k} title={title(k)}>
     {value.working[k]?render(value.working[k] as unknown as Value,k,'working.'+k,n=>onChange({...value,working:{...value.working,[k]:n}})):<ActionButton secondary title={`Completar · ${title(k)}`} onPress={()=>onChange({...value,working:{...value.working,[k]:optionalWorkingTemplate2026(k,status)}})}/>}
    </Fold>)}
+   <Fold title="Conciliar salarios tributables y nómina">
+    <Body>El salario tributable del encasillado 11 puede diferir del bruto del talonario. No se vuelve a deducir del salario una aportación al retiro que ya fue excluida. Estos datos solo concilian el cálculo contributivo; no cambian tus ingresos registrados.</Body>
+    {value.salaryBasisReview?render(value.salaryBasisReview as unknown as Value,'salaryBasisReview','salaryBasisReview',n=>update({...root,salaryBasisReview:n})):<ActionButton secondary title="Revisar comprobantes salariales" onPress={()=>onChange({...value,salaryBasisReview:{year:2026,completeSalarySourcesReviewed:false,groups:[]}})}/>}
+   </Fold>
    {value.married?<Fold title="Distribución entre cónyuges">{render(value.married as unknown as Value,'married','married',n=>update({...root,married:n}))}</Fold>:null}
    <Fold title="Aportaciones y certificaciones IRA">
     <Body>El balance inicial y los rendimientos no se deducen como aportaciones. La certificación anual reemplaza las aportaciones registradas de la misma cuenta; no las suma dos veces.</Body>

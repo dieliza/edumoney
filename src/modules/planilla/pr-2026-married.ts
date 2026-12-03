@@ -8,9 +8,9 @@ import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 import {candidateStatus,rational,exact,plus,minus,maximum,money,safe,parseExact} from './pr-2026-exact';
 
 type JointInput=Parameters<typeof preparePr2026ControlledCase>[0];
-export const PR_2026_MARRIED_RULES={id:'PR-2026-married.11',code:PR_2026_CANDIDATE.code,
+export const PR_2026_MARRIED_RULES={id:'PR-2026-married.12',code:PR_2026_CANDIDATE.code,
  sections:['1021.03(a)(1)–(6)','1061.01(b)(2)(B)','1033.15(a)(1)(E)','1033.15(a)(10)','1033.18'],
- status:'owner-authorized-awaiting-integration'} as const;
+ status:'owner-authorized-reviewed-ordinary-cases'} as const;
 export type Married2026Facts={year:number;mode:'optional-joint'|'separate';filers:[string,string];
  livingTogetherAtYearEndAndElectionReviewed:boolean;ordinaryFullYearPrScopeAndCompleteIncomeReviewed:boolean;
  incomes:{movementId:string;movementVersion:number;documentId:string;documentVersion:number;certificateLineId:string;
@@ -34,6 +34,7 @@ export function preparePr2026MarriedCase(joint:JointInput,f:Married2026Facts){
  const pending=[...workpaper.pending];
  if(!separate&&f.separateMortgageReview)pending.push('married-separate-mortgage-review-in-CO');
  const base={...candidateStatus,year:2026,mode:f.mode,ruleVersion:PR_2026_MARRIED_RULES.id,pending,sourceFingerprint:JSON.stringify(joint.source),withholdingEvidence:[] as {documentId:string;filerId:string;amount:ExactCents}[],workpaper:{...workpaper,core:null},
+  iraByTaxpayer:[] as {taxpayerId:string;contributionsCents:number;deductionCents:number|null}[],
   columns:[] as {filerId:string;withholdingForReview:ExactCents;grossForReduction:ExactCents;adjustedGrossIncome:ExactCents;sharedDeduction:ExactCents;mortgageDeduction:ExactCents;individualDeductionCents:number;dependentExemption:ExactCents;personalExemptionCents:number;veteranExemptionCents:number;taxableNet:ExactCents;core:CoreCandidateResult|null}[],combinedLiabilityBeforeOtherCredits:null as ExactCents|null};
  const filers=new Set(f.filers);
  if(joint.personalScheduleA?.claims.some(c=>c.kind==='mortgage-interest'&&c.nonBorrowerReview&&!filers.has(c.nonBorrowerReview.claimantId)))pending.push('married-nonborrower-owner');
@@ -105,9 +106,9 @@ export function preparePr2026MarriedCase(joint:JointInput,f:Married2026Facts){
   for(const id of f.filers){
    const planReview=joint.deductions.ira.employerPlanReview;
    const d=preparePr2026Deductions({source:joint.source,exemptions:{status:'individual',fullDependents:0,sharedDependents:0,qualifyingVeterans:0,eligibilityReviewed:true},medical:{adjustedGrossIncome:{cents:0,verified:true},unreimbursedEligibleExpenses:{cents:0,verified:true}},ira:{taxpayers:joint.deductions.ira.taxpayers.filter(p=>p.id===id),contributions:joint.deductions.ira.contributions.filter(c=>c.taxpayerId===id),employerPlanReview:planReview?{...planReview,people:planReview.people.filter(p=>p.taxpayerId===id)}:undefined}});
-   pending.push(...d.pending);const deductionEvidence=[...(workpaper.personalScheduleA?.usedDocumentIds??[]),...(workpaper.education?.usedDocumentIds??[]),...(workpaper.studentPrincipal?.usedDocumentIds??[]),...(workpaper.casualties?.usedDocumentIds??[]),...(separateMortgage?.usedDocumentIds??[])];if(d.employerCoordination?.usedDocumentIds.some(id=>deductionEvidence.includes(id)))pending.push('IRA-employer-certificate-deduction-double-use-review');if(d.iraDeductionCents!==null)addIndividual(id,d.iraDeductionCents);
+   pending.push(...d.pending);base.iraByTaxpayer.push(...d.iraByTaxpayer);const deductionEvidence=[...(workpaper.personalScheduleA?.usedDocumentIds??[]),...(workpaper.education?.usedDocumentIds??[]),...(workpaper.studentPrincipal?.usedDocumentIds??[]),...(workpaper.casualties?.usedDocumentIds??[]),...(separateMortgage?.usedDocumentIds??[])];if(d.employerCoordination?.usedDocumentIds.some(id=>deductionEvidence.includes(id)))pending.push('IRA-employer-certificate-deduction-double-use-review');if(d.iraDeductionCents!==null)addIndividual(id,d.iraDeductionCents);
   }
- }else for(const row of workpaper.deductions.iraByTaxpayer)if(row.deductionCents!==null)addIndividual(row.taxpayerId,row.deductionCents);
+ }else{base.iraByTaxpayer.push(...workpaper.deductions.iraByTaxpayer);for(const row of workpaper.deductions.iraByTaxpayer)if(row.deductionCents!==null)addIndividual(row.taxpayerId,row.deductionCents);}
  if(joint.deductions.ira.contributions.some(c=>c.year===2026&&!filers.has(c.taxpayerId)&&c.kind!=='opening-balance'))pending.push('married-IRA-owner');
  for(const row of workpaper.education?.byFiler??[])addIndividual(row.filerId,row.cents);
  for(const row of workpaper.studentPrincipal?.byFiler??[]){if(row.deduction.denominator!=='1')pending.push('married-official-rounding-required');else addIndividual(row.filerId,safe(BigInt(row.deduction.numerator)));}

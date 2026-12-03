@@ -1,3 +1,5 @@
+import {exact,rational,safe} from './pr-2026-exact';
+import {reconcileSalaryBasis2026,type SalaryBasisReview2026} from './pr-2026-salary-basis';
 import {reconcileAnnualIraCertificates2026,type AnnualIraCertificate2026} from './pr-2026-ira-certificates';
 import {UserInputError} from '../../core/errors';
 import type {TaxSnapshot} from '../tax/types';
@@ -15,6 +17,7 @@ type VersionedSettlementReview=Omit<SettlementReview,'credits'|'payments'>&{cred
  * user's existing stores. No duplicate ledger, raw source snapshot, SSN or bank data.
  */
 export type ReviewedCase2026={schemaVersion:1;enabled?:boolean;
+ salaryBasisReview?:SalaryBasisReview2026;
  iraCompensationReview?:IraCompensationReview;
  annualIraCertificates?:AnnualIraCertificate2026[];
  working:Omit<Parameters<typeof preparePr2026ControlledCase>[0],'source'|'answers'>;
@@ -55,16 +58,23 @@ export function evaluateReviewedCase2026(c:Closure,mode:'review'|'laboratory',co
   if(certificates?.pending.length)return {...base,missing:['Revisa la certificación anual IRA y su conciliación con las aportaciones registradas.']};
   const seenCertificateClaims=new Set<string>();
   for(const c of claimed){const certified=certificates?.contributions.find(r=>r.id===c.id);if(certified){if(seenCertificateClaims.has(c.id)||c.cents!==certified.cents||c.taxpayerId!==certified.taxpayerId||c.accountType!==certified.accountType)return {...base,missing:['La aportación IRA no coincide con su certificación anual.']};seenCertificateClaims.add(c.id);continue;}const matches=ira?.contributions.filter(r=>r.id===c.id&&!r.reversed)??[];const account=ira?.accounts.find(a=>a.id===matches[0]?.accountId);if(c.kind!=='contribution'||certificates?.replacedAccountIds.includes(matches[0]?.accountId??'')||matches.length!==1||c.cents!==matches[0].amountCents||c.accountType!==account?.type)return {...base,missing:['Una aportación IRA cambió, fue revertida o no coincide con el importe registrado. Revisa y vuelve a guardar.']};}
-  const working={...facts.working,source:context.source,answers:c.guided?.respuestas};
+  const salaryBasis=facts.salaryBasisReview?reconcileSalaryBasis2026(context.source,facts.salaryBasisReview):null;
+  if(salaryBasis?.pending.length)return {...base,missing:['Concilia salarios tributables, exclusiones de nómina y los comprobantes vigentes. No se descuentan aportaciones patronales otra vez.']};
+  if(facts.salaryBasisReview&&facts.married&&facts.salaryBasisReview.groups.some(g=>!facts.married!.filers.includes(g.taxpayerId)||g.movements.some(m=>!facts.married!.incomes.some(r=>r.movementId===m.movementId&&r.kind==='salary'&&r.ownerId===g.taxpayerId))))return {...base,missing:['Revisa el titular de cada comprobante salarial y su distribución entre cónyuges.']};
+  if(facts.salaryBasisReview&&!facts.married&&facts.working.deductions.exemptions.status==='individual'&&new Set(facts.salaryBasisReview.groups.map(g=>g.taxpayerId)).size>1)return {...base,missing:['Una planilla individual no puede combinar comprobantes de distintos contribuyentes.']};
+  if(facts.salaryBasisReview&&!facts.married&&facts.working.deductions.exemptions.status==='individual'&&facts.working.deductions.ira.taxpayers.some(p=>facts.salaryBasisReview!.groups.some(g=>g.taxpayerId!==p.id)))return {...base,missing:['Concilia el titular de IRA con el contribuyente de los comprobantes salariales.']};
+  const reviewedSource=salaryBasis?.source??context.source;
+  const working={...facts.working,source:reviewedSource,answers:c.guided?.respuestas};
   const add=(id:string,label:string,value:ExactCents|null|undefined)=>{
    const integer=value?.denominator==='1',reason=value&&!integer?`Resultado exacto: ${value.numerator}/${value.denominator} centavos; pendiente de redondeo oficial.`:'Resultado con los datos revisados del expediente actual.';
-   fields.push({id,label,state:integer?'calculated':'pending',valueCents:integer?Number(value.numerator):null,reason,sourceIds:[...c.sourceIds]});
+   fields.push({id,label,state:integer?'calculated':'pending',valueCents:integer?safe(BigInt(value.numerator)):null,reason,sourceIds:[...c.sourceIds]});
    if(value&&!integer)technicalPending.push('official-rounding-required');
   };
   if(facts.married){
    const prepared=preparePr2026MarriedCase(working,facts.married);technicalPending.push(...prepared.pending);
+   if(claimed.length){add('ira-cash','Aportaciones IRA conciliadas',exact(rational(claimed.reduce((n,c)=>n+BigInt(c.cents),0n))));const deduction=prepared.iraByTaxpayer.some(p=>p.deductionCents===null)?null:prepared.iraByTaxpayer.reduce((n,p)=>n+BigInt(p.deductionCents??0),0n);add('ira-deduction','Deducción IRA estimada (no es ahorro contributivo)',deduction===null?null:exact(rational(deduction)));}
    for(const column of prepared.columns){const name=column.filerId===facts.married.filers[0]?'Contribuyente':'Cónyuge';add(column.filerId+'-net',name+' · ingreso neto',column.taxableNet);add(column.filerId+'-tax',name+' · contribución antes de otros créditos',column.core?.exact.liabilityBeforeOtherCredits);add(column.filerId+'-withheld',name+' · retención registrada',column.withholdingForReview);}
-   if(facts.marriedSettlement){const settled=settlePr2026MarriedCase(context.source,prepared,facts.marriedSettlement);technicalPending.push(...settled.pending);if(!settled.pending.length){if(settled.jointSettlement){add('joint-due','Conjunta · pago estimado del cálculo',settled.jointSettlement.balanceDueCandidate);add('joint-overpayment','Conjunta · sobrepago estimado del cálculo',settled.jointSettlement.overpaymentCandidate);}for(const p of settled.byFiler){const name=p.filerId===facts.married.filers[0]?'Contribuyente':'Cónyuge';add(p.filerId+'-due',name+' · pago estimado del cálculo',p.settlement.balanceDueCandidate);add(p.filerId+'-overpayment',name+' · sobrepago estimado del cálculo',p.settlement.overpaymentCandidate);}}}
+   if(facts.marriedSettlement){const settled=settlePr2026MarriedCase(reviewedSource,prepared,facts.marriedSettlement);technicalPending.push(...settled.pending);if(!settled.pending.length){if(settled.jointSettlement){add('joint-due','Conjunta · pago estimado del cálculo',settled.jointSettlement.balanceDueCandidate);add('joint-overpayment','Conjunta · sobrepago estimado del cálculo',settled.jointSettlement.overpaymentCandidate);}for(const p of settled.byFiler){const name=p.filerId===facts.married.filers[0]?'Contribuyente':'Cónyuge';add(p.filerId+'-due',name+' · pago estimado del cálculo',p.settlement.balanceDueCandidate);add(p.filerId+'-overpayment',name+' · sobrepago estimado del cálculo',p.settlement.overpaymentCandidate);}}}
   }else{
    const prepared=preparePr2026ControlledCase(working);technicalPending.push(...prepared.pending);
    if(!prepared.core||prepared.core.status!=='candidate-computed')technicalPending.push(...(prepared.core?.pending??['review-scope-and-bases']));
@@ -79,23 +89,26 @@ export function evaluateReviewedCase2026(c:Closure,mode:'review'|'laboratory',co
     }
    }
    if(working.deductions.ira.taxpayers.length){
-    // Individual remuneration comes from the same read-only workpaper, never
-    // deposits, pensions or an unrestricted amount typed as earned income.
-    if(working.deductions.exemptions.status!=='individual'||working.deductions.ira.taxpayers.length!==1)technicalPending.push('IRA-household-remuneration-allocation-review');
+    const people=working.deductions.ira.taxpayers,joint=working.deductions.exemptions.status==='joint';
+    const salary=prepared.annexes.activities.find(a=>a.activity==='salary')?.grossCents??0;
+    if(joint&&(people.length!==2||(salary>0&&!salaryBasis)||facts.salaryBasisReview?.groups.some(g=>!people.some(p=>p.id===g.taxpayerId))||prepared.business&&!prepared.marriedBusinesses))technicalPending.push('IRA-household-remuneration-allocation-review');
+    else if(!joint&&people.length!==1)technicalPending.push('IRA-individual-remuneration-allocation-review');
     else{
-     const p=working.deductions.ira.taxpayers[0],salary=prepared.annexes.activities.find(a=>a.activity==='salary')?.grossCents??0;
-     const business=prepared.business;
-     const adjusted='losses' in (business??{})?(business as NonNullable<typeof prepared.business>&{losses:{businessIncomeCents:number|null}|null}).losses?.businessIncomeCents??0:0;
-     const review=facts.iraCompensationReview;
-     const remuneration=review?preparePr2026IraCompensation(context.source,[{taxpayerId:p.id,salaryCents:salary,adjustedBusinessIncomeCents:adjusted,businesses:business&&'businesses' in business?business.businesses:[]}],review):null;
+     const compensationPeople=people.map(p=>{
+      const business=joint?prepared.marriedBusinesses?.byFiler.find(row=>row.filerId===p.id)?.result:prepared.business;
+      const adjusted=business&&'losses' in business?business.losses?.businessIncomeCents??0:0;
+      const ownedSalary=joint?(facts.salaryBasisReview?.groups.filter(g=>g.taxpayerId===p.id).reduce((n,g)=>n+g.box11TaxableSalary.cents,0)??0):salary;
+      return {taxpayerId:p.id,salaryCents:ownedSalary,adjustedBusinessIncomeCents:adjusted,businesses:business&&'businesses' in business?business.businesses:[]};
+     });
+     const remuneration=facts.iraCompensationReview?preparePr2026IraCompensation(reviewedSource,compensationPeople,facts.iraCompensationReview):null;
      if(remuneration)technicalPending.push(...remuneration.pending);
-     const maximum=remuneration?.byTaxpayer[0]?.eligibleEarnedIncomeCents??salary;
-     if(p.eligibleEarnedIncome.verified&&p.eligibleEarnedIncome.cents>maximum)technicalPending.push('IRA-earned-income-reconciliation');
+     for(const p of people){const maximum=remuneration?.byTaxpayer.find(r=>r.taxpayerId===p.id)?.eligibleEarnedIncomeCents??compensationPeople.find(r=>r.taxpayerId===p.id)?.salaryCents??0;if(p.eligibleEarnedIncome.verified&&p.eligibleEarnedIncome.cents>maximum)technicalPending.push('IRA-earned-income-reconciliation');}
     }
    }
+   if(claimed.length){add('ira-cash','Aportaciones IRA conciliadas',exact(rational(claimed.reduce((n,c)=>n+BigInt(c.cents),0n))));add('ira-deduction','Deducción IRA estimada (no es ahorro contributivo)',prepared.deductions.iraDeductionCents===null?null:exact(rational(BigInt(prepared.deductions.iraDeductionCents))));}
    if(prepared.core&&'exact' in prepared.core)add('tax-before-credits','Contribución estimada antes de otros créditos',prepared.core.exact.liabilityBeforeOtherCredits);
    if(facts.settlement){const settled=settlePr2026ControlledCase(prepared,facts.settlement);technicalPending.push(...settled.pending);if(!settled.pending.length){add('due','Pago estimado del cálculo',settled.balanceDueCandidate);add('overpayment','Sobrepago estimado del cálculo',settled.overpaymentCandidate);}}
   }
   return {...base,fields:technicalPending.length?fields.map(f=>({...f,state:'pending' as const,valueCents:null})):fields,calculationAvailable:!technicalPending.length&&fields.some(f=>f.valueCents!==null),missing:[...new Set(technicalPending.map(explanation))]};
- }catch(error){if(!(error instanceof UserInputError))return {...base,missing:['Faltan datos del cálculo. Completa la entrevista y vuelve a guardarla.']};return {...base,missing:[error.message]};}
+ }catch(error){if(!(error instanceof UserInputError))return {...base,fields:[],missing:['Faltan datos del cálculo. Completa la entrevista y vuelve a guardarla.']};return {...base,fields:[],missing:[error.message]};}
 }

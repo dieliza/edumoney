@@ -2,3 +2,7 @@
 ## 2026-12-03 · Revisión contributiva conectada (continuación autorizada)
 
 Se completó y subió `6b67b6e` (coordinación de remuneración IRA de negocios, pérdida principal ordinaria entre cónyuges, pensiones y liquidación por titular). Se continúa de forma autónoma con fuente IRA anual, certificación de institución que reemplaza transferencias, guardado atómico con huella, entrevista existente y PDF con fuente vigente. No se mueve dinero ni se crean otra base/planilla federal. Ver `docs/tax/2026/REVIEWED_INTEGRATION.md` para cobertura, limitaciones y contador. Las pruebas seleccionadas de integración/regresión/componentes ejecutaron 86 casos aprobados; no equivalen a navegador autenticado ni equipo físico. TypeScript y lint dirigido requeridos; publicación y entrega se registran solo tras su resultado.
+
+## 2026-12-03 · Fuentes anuales y casos combinados
+
+Se continúa tras publicar v184. Se completan vista contributiva de nómina/encasillado 11 sin modificar el libro, certificados anuales con pagos existentes agrupados, remuneración IRA conjunta respaldada por titular y negocios con pensiones en CO/separada. 89 ejecuciones Vitest aprobadas, TypeScript y lint dirigido. El bloque usa un máximo conservador de 100, incluido un manifiesto de empaquetado desactualizado corregido antes de mutar el Site. Ver `ANNUAL_SOURCE_RECONCILIATION.md`.
