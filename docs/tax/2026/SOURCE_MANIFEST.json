@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-03T15:35:50.279Z",
+  "sources": [
+    {
+      "url": "https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf",
+      "sha256": "2551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f",
+      "retrievedAt": "2026-12-03T15:35:49.298Z",
+      "mediaType": "application/pdf",
+      "byteLength": 9237051,
+      "requiresTextReview": true,
+      "normalizedTextLength": 0
+    },
+    {
+      "url": "https://hacienda.pr.gov/planillas-formularios-y-anejos/repositorio?field_documentos_contribuyente_value=individuos&field_documentos_tipo_value=planilla",
+      "sha256": "68a592353a2e082c0041c4140672d90614df49c1b1157cf9fa9d3607998deae2",
+      "retrievedAt": "2026-12-03T15:35:49.822Z",
+      "normalizedTextLength": 8968
+    },
+    {
+      "url": "https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-06-bi-ri-26-06",
+      "sha256": "b9597746a840133c6c5c47437979b055036b4201b4233832279605a277fb4cc2",
+      "retrievedAt": "2026-12-03T15:35:49.949Z",
+      "normalizedTextLength": 14838
+    },
+    {
+      "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+      "sha256": "29bd385fc9c1541ab3f56bc46de8b33ad947d345ee5db6909dc22fbab7bc0204",
+      "retrievedAt": "2026-12-03T15:35:50.278Z",
+      "normalizedTextLength": 10793
+    }
+  ]
+}

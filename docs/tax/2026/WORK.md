@@ -1,0 +1,48 @@
+# Preparación contributiva PR 2026: ejecución ordenada
+
+Estado al 3 de diciembre de 2026. Rama feat/pr-2026-tax-completion, base 927f7ce / Web v180. Alcance: preparación de individuos, incluidos asalariados y actividades de servicios/comercio; no se afirma cubrir declaraciones corporativas, otros estados, radicación electrónica ni certificación de Hacienda.
+
+## Orden y dependencias
+
+1. Fuentes y vigencia: inventario realizado; hay evidencia de informativas 2026 y del Código. El documento del Código tiene revisión impresa del 28 de mayo de 2026 aunque su URL contiene 28.08.2026. Barrido de enmiendas posteriores y documentos finales de 2026 sigue pendiente. No se equipara una convocatoria para desarrolladores con una certificación de EduMoney.
+2. Reglas y aritmética: núcleo candidato separado, con tabla regular, ajuste gradual y su límite, factor 92/95, CBA sobre base separada, elección opcional de servicios, exenciones, gastos médicos e IRA PR. Las operaciones porcentuales mantienen fracciones exactas de centavos. No se elige una política de redondeo de SURI sin evidencia. No se modifica el evaluador de 2025.
+3. Anejos y elegibilidad: completar reglas específicas y conciliación de A/A1, B/B2, C, CT, H/IE, J–N y O/P/X y otros aplicables. Los B/K/M/CT parciales existentes siguen disponibles para 2025; no se presentan como anejos completos de 2026. Ni los totales del libro ni una transferencia se convierten por sí solos en ingreso bruto o deducción.
+4. Redondeo e integración: requiere casos/especificaciones oficiales del ciclo 2026. Los resultados candidatos no representan la liquidación final ni una suma de líneas oficiales.
+5. Formularios: verificar edición, hash y mapeo de 482 y anejos de 2026. La búsqueda del repositorio oficial enlazado desde Individuos muestra 482 2025; no se verificó un paquete 482/CT de 2026. No se afirma que no pueda existir documentación fuera de ese repositorio.
+6. Validación integral: expedientes ficticios, descargas, persistencia, casos por perfil y comparación independiente. Ninguna aprobación del usuario reemplaza la comprobación técnica. Recorridos autenticados requieren una cuenta vacía designada; no usar cuentas reales.
+7. Aprobación y activación: la aprobación del propietario sigue siendo necesaria antes de usar reglas nuevas en cálculos reales. Los candidatos no están conectados a balances, cierre anual real, PDF oficiales ni transferencias. No se solicita aprobar un motor incompleto.
+
+## Cambios concretos
+
+- src/modules/planilla/pr-2026-candidate.ts conserva fuentes, versión y valores candidatos; pr-core-candidate.ts implementa el núcleo de laboratorio. Los resultados tienen productionEnabled:false, filingReady:false y finalAmountCents:null. El simulador no se importa en la aplicación Web.
+- pr-2026-readiness.ts conserva los requisitos pendientes y la secuencia de dependencias. La pantalla actual explica el año contributivo 2026 / ciclo habitual 2027 y muestra fuentes del año seleccionado, sin páginas ni botones nuevos.
+- web-server/tax-rules.mjs descubre enlaces en español y prioriza el año solicitado. PR 2026 consulta también el Código, el repositorio, las informativas y la referencia del IRS enlazada por la legislación de IRA. No se investigan otras jurisdicciones por anticipado.
+- Los PDF oficiales se registran como evidencia binaria con SHA-256, tamaño y requiresTextReview:true; text permanece vacío. El servidor no interpreta el PDF ni convierte su mero registro en una regla aprobada. Límites de lectura acotados: 12 MiB PDF y 1.5 MB HTML; no son cuotas de uso del lector ni cambian sus permisos.
+- Se conservan el ritmo mensual, historial, aprobación del propietario existente, revalidación de fuentes y rechazo de datos financieros en solicitudes de investigación. No se agregaron administradores ni se cambiaron datos de usuarios.
+
+## Cobertura del núcleo candidato
+
+| Componente | Fuente | Implementación / límite |
+|---|---|---|
+| Tabla regular | Código 1021.01(a)(3), pp. 34–35 | 0/7/14/25/33, umbrales y bases expresos; candidato |
+| Ajuste gradual | 1021.01(b)(4),(5)(E) | 5% del exceso de 500,000; límite 8,895 + 33% de exención personal/dependientes; veterano separado |
+| Factor de contribución | 1021.01(c) | 92% hasta 100,000 de ingreso bruto pertinente, 95% sobre ese umbral; bruto distinto del neto tributable |
+| CBA | 1021.02 | Tasa de banda sobre base CBA verificada por separado; comparación neta, excepción salarial/pensión solo afirmativa; no suma ambas contribuciones |
+| Opcional servicios | 1021.06 | Tasa sobre bruto completo; exige 80% y condiciones de retención/estimadas y pago oportuno; no resta gastos |
+| Exenciones | 1033.18 | Individual/conjunta, dependiente total/compartido y veterano; elegibilidad no se infiere de conteos |
+| Médicos | 1033.15(a)(4) | Exceso elegible no reembolsado sobre 6% de AGI; sin redondeo supuesto |
+| IRA PR | 1033.15(a)(7)(H) + IRS Notice 2025-67 | Base candidata 7,500, ingreso elegible y aportación agregada; no importa catch-up federal ni deducción Roth automáticamente; edad 75 y cuentas no deducibles se distinguen |
+| CT 2026 | Parámetros inflacionarios no verificados | Sin cálculo 2026, sin copiar tabla CT 2025 |
+| Saldo y radicación | Anejos, créditos, pagos y especificación final | Pendientes; el núcleo no genera saldo final ni radica |
+
+## Verificación ejecutada
+
+- 61 casos iniciales: aritmética candidata, aislamiento, evidencia PDF, permisos, caché mensual, comportamiento de fuentes no disponibles y reglas CT existentes.
+- 11 regresiones: cálculo 482 2025 y cinco expedientes anuales ficticios.
+- 1 caso de caché repetido después de incluir la referencia IRS para PR; 1 caso IRA repetido para distinguir explícitamente el tipo de cuenta.
+- 1 comprobación de recuperación real de cuatro fuentes oficiales mediante el mismo recolector del servidor, desde el entorno de desarrollo: Código PDF, repositorio, informativas e IRS. Todas recuperadas; SHA del Código coincide con el archivo descargado. Esta comprobación no activa registros de investigación en producción ni envía información financiera.
+- Total hasta aquí: 75 escenarios, sin suites generales ni CI disparado. TypeScript y ESLint deben quedar aprobados antes de la publicación; comprobación final del artefacto se agrega al registro de entrega. No se hizo prueba en navegador ni dispositivo físico.
+
+## Bloqueos reales
+
+No hay base para anunciar preparación completa 2026: faltan verificación de material final, anejos y casos especiales, equivalencia oficial de precisión/redondeo, mapeo y validación integral. Se consultó al propietario si dispone del paquete técnico 2026 de Hacienda, sin pedir credenciales. Mientras falte, se conservan las capacidades de recopilación/expediente y se distingue el trabajo candidato de un cálculo aprobado.

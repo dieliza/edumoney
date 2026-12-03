@@ -1,0 +1,11 @@
+# Fuentes consultadas para 2026
+
+Consulta del 3 de diciembre de 2026, solo organismos gubernamentales. SOURCE_MANIFEST.json conserva hashes de la recuperación directa cuando corresponde. Ninguna fuente recibió datos personales o financieros.
+
+- Código revisado: https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf . SHA-256 2551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f; 9,237,051 bytes, 1,104 páginas. Revisión impresa 28 mayo 2026. Secciones 1021.01, 1021.02, 1021.06, 1033.15 y 1033.18 revisadas para el candidato, no todo el Código.
+- Índice de Individuos: https://hacienda.pr.gov/individuos/contribucion-sobre-ingresos . Distingue radicación 2025 de convocatoria para desarrolladores 2026.
+- Repositorio enlazado oficialmente: https://hacienda.pr.gov/planillas-formularios-y-anejos/repositorio?field_documentos_contribuyente_value=individuos&field_documentos_n_mero_value=&field_documentos_tema_value=All&field_documentos_tipo_contrib_value=contribucion-sobre-ingresos&field_documentos_tipo_value=planilla . La vista consultada encabeza el 482 informativo de 2025; no se verificó un 482 de 2026 en ella. No es prueba universal de inexistencia.
+- BI RI 26-06: https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-06-bi-ri-26-06 . Informativas y comprobantes 2026; no sustituye el 482 ni el CT de 2026.
+- IRA federal 2026: https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500 . Referencia a Notice 2025-67. Distingue base IRA de catch-up federal y reglas de deducción. La remisión PR en 1033.15(a)(7)(H) a 219(b)(5)(A),(C) no se convierte en una autorización automática de catch-up federal para PR.
+- Convocatoria 2026: https://hacienda.pr.gov/sites/default/files/convocatoria_desarrolladores_efile_planilla_2026_13.07.2026_rev_ddd_rev_jrq_limpio.pdf . No certifica a EduMoney. La radicación electrónica supone un proceso separado ante Hacienda; no se implementó ni se contactó a Hacienda en nombre del usuario.
+- Alivio 2025: https://hacienda.pr.gov/publicaciones/carta-circular-de-rentas-internas-num-26-10-cc-ri-26-10 . No se importó al año contributivo 2026 ni se sumó como reintegro de una planilla 2026.

@@ -1,3 +1,4 @@
+import {PR_2026_READINESS,pr2026PreparationMessage} from './pr-2026-readiness';
 import {IRATaxPanel} from '../ira/IRATaxPanel';
 import {announceSaved} from '../../ui/saveFeedback';
 import { useEffect, useMemo, useState } from 'react';
@@ -366,7 +367,7 @@ export default function PlanillaScreen() {
       {!busy ? <ActionButton title="Abrir cierre del año" secondary onPress={openYear}/> : null}
       <Body>{year === 2025
         ? 'Año 2025: prepara el 482 con los datos que confirmes. Si falta algún importe, queda en blanco.'
-        : `Año ${year}: prepara tu expediente. No se aplican las reglas ni las planillas de 2025.`}</Body>
+        : year===2026?pr2026PreparationMessage():`Año ${year}: prepara tu expediente. No se aplican las reglas ni las planillas de 2025.`}</Body>
       <Body muted>Esto es un borrador. EduMoney no radica tu planilla ni confirma tu elegibilidad para deducciones o créditos.</Body>
     </Card>
     <ErrorNotice message={error}/>
@@ -618,7 +619,7 @@ export default function PlanillaScreen() {
       : null}
     <Card>
       <ActionButton title={showSources ? 'Ocultar fuentes de consulta' : 'Ver fuentes de consulta'} secondary onPress={() => setShowSources(value => !value)}/>
-      {showSources ? <>
+      {showSources ? year===2026?<><Body>Fuentes consultadas para 2026 el {PR_2026_READINESS.asOf}. Su consulta no significa que las reglas estén aprobadas o que EduMoney esté certificada para radicar.</Body><OfficialLink href={PR_2026_READINESS.form482.url}>Hacienda: repositorio de planillas</OfficialLink><OfficialLink href={PR_2026_READINESS.code.url}>Hacienda: Código de Rentas Internas revisado</OfficialLink><OfficialLink href={PR_2026_READINESS.informationReturns.source}>Hacienda: informativas de 2026</OfficialLink><OfficialLink href={PR_2026_READINESS.certification.source}>Hacienda: convocatoria de certificación 2026</OfficialLink></>:<>
         <Body>Fuentes de referencia del catálogo de 2025 (consultadas el 9 de noviembre de 2026):</Body>
         <OfficialLink href={SOURCES.form.url}>Hacienda: Formulario 482 informativo de 2025</OfficialLink>
         <OfficialLink href={TAX_YEAR_RULES[2025].form482.instructions}>Hacienda: instrucciones del Formulario 482 de 2025</OfficialLink>

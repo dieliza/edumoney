@@ -1,0 +1,50 @@
+{
+  "baseVersion": 180,
+  "buildName": "pr-2026-foundation-ab32d0da50e4",
+  "workerBytes": 23942604,
+  "compiled": [
+    {
+      "file": "src/modules/planilla/PlanillaScreen.tsx",
+      "id": 971,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../ira/IRATaxPanel": 60011,
+        "../../ui/saveFeedback": 802,
+        "react": 13,
+        "expo-router": 790,
+        "../../design/ThemeProvider": 792,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../money/localStore": 798,
+        "../../core/money": 814,
+        "../../core/errors": 799,
+        "./engine": 972,
+        "./store": 973,
+        "./catalog": 976,
+        "../tax/domain": 901,
+        "./services": 974,
+        "./guided-questions": 64010,
+        "./annual-snapshot": 64004,
+        "./year-rules": 64016,
+        "./form482-intake-2025": 64008,
+        "./form482-resolve-2025": 64009,
+        "./pr-2026-readiness": 65000
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-readiness.ts",
+      "id": 65000,
+      "imports": {
+        "./pr-2026-candidate": 65001
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-candidate.ts",
+      "id": 65001,
+      "imports": {}
+    }
+  ],
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1503
+}
