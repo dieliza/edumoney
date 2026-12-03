@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "36a0ff4",
+  "scope": "PR CO/separate ordinary salaries and ordinary-rate interest only",
+  "vitest": {
+    "executions": 97,
+    "passedExecutions": 96,
+    "initialInvalidFixture": 1,
+    "correctedFixtureRerunPassed": true,
+    "distinctCasesApproved": 95,
+    "newCases": 34,
+    "regressionCases": 61,
+    "batches": [
+      22,
+      11,
+      61,
+      3
+    ]
+  },
+  "conservativeScenarios": 100,
+  "maximum": 100,
+  "typecheck": "passed",
+  "targetedEslint": "passed",
+  "fullEslint": {
+    "status": "failed-preexisting-debt",
+    "errors": 116,
+    "warnings": 41
+  },
+  "productionModified": false,
+  "rulesActivated": false,
+  "browser": "not-run",
+  "physicalDevices": "not-run",
+  "ciTriggered": false,
+  "liveImports": "none"
+}

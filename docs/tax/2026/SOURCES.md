@@ -37,3 +37,7 @@ Código descargado nuevamente, mismo SHA; revisados 1033.15(a)(7)(B),(C),(D),(H)
 ## CC RI 26-03 y coordinación patronal/IRA
 
 Consultada página oficial y descargado PDF firmado de 19-feb-2026 (publicación Web 20-feb); SHA y fechas conservados en docs/stages/evidence/pr-2026-employer-ira/official-source.json. Se contrastó con 1081.01(d)(7)(A),(C) y 1033.15(a)(7)(H) del Código preservado. Ver `EMPLOYER_IRA_PROGRESS.md` para alcance PR, límites e incertidumbres; no se implementa planilla federal.
+
+## Separada y CO
+
+Se revisaron 1021.03(a), 1061.01(b)(2)(B), 1021.01(b)(6),(c), 1021.02(b)(4), 1033.15(a)(1)(E),(10) y 1033.18 del Código oficial preservado. Instrucciones 2025 pp. 47–49 como contraste, no como formulario 2026. `MARRIED_PROGRESS.md` detalla alcance y excepciones pendientes.

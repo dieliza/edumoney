@@ -41,3 +41,7 @@ La ruta candidata conjunta ordinaria y conciliación de comprobantes entre deduc
 ## Avance posterior: coordinación patronal/IRA (solo Puerto Rico)
 
 Se completó la ruta candidata PR-only/dual cualificada, agregación de planes por persona, catch-up separado y límite IRA propio sin descontar nuevamente nómina. Véase `EMPLOYER_IRA_PROGRESS.md` para pruebas y pendientes delimitados. No incluye preparación federal ni se activó el cálculo en producción; Web v182 permanece intacta.
+
+## Avance posterior: modalidades CO/separada ordinarias
+
+Se añadió la distribución documentada y cálculo candidato para salarios/intereses ordinarios, reparto de deducciones y exenciones, y recálculo IRA propia en separada. Ver `MARRIED_PROGRESS.md`: no están completos todos los casos de ambas modalidades; vivienda en separada y otros casos especiales siguen pendientes. Sin activar reglas ni cambiar v182.

@@ -78,3 +78,7 @@ Ruta candidata de dos cónyuges, límite individual/ingreso agregado y reparto r
 ## Coordinación patronal/IRA para Puerto Rico
 
 Se implementó la revisión documentada de planes PR-only/duales, límite propio del participante, catch-up separado y conexión con IRA conjunta sin descontar nómina dos veces. Se preservó el alcance exclusivamente PR y se añadieron controles de comprobantes. Ver `EMPLOYER_IRA_PROGRESS.md`: 93 casos distintos aprobados en 94 ejecuciones, 97 escenarios conservadores. Código candidato, sin publicación ni activación.
+
+## CO y planillas separadas — alcance ordinario
+
+Se implementaron asignación documentada y cálculo candidato para salarios/intereses ordinarios, deducciones compartidas e individuales, IRA propia en separada y límites por cónyuge. Ver `MARRIED_PROGRESS.md` para 95 casos distintos aprobados, 97 ejecuciones y 100 escenarios conservadores. Hipoteca separada y otros casos especiales siguen pendientes. Sin publicación ni activación de reglas.
