@@ -1,0 +1,32 @@
+{
+  "version": 181,
+  "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site",
+  "deploymentId": "appgdep_6b118e1ade68819195a25f19e64b9ef8",
+  "deploymentStatus": "succeeded",
+  "siteSourceCommit": "550372509453ecd9da1b2c4bfc3a86b40df58edc",
+  "applicationSourceCommit": "c56c180",
+  "sourceBranch": "feat/pr-2026-tax-completion",
+  "build": "pr-2026-foundation-ab32d0da50e4",
+  "executedScenarios": 79,
+  "productionReadBack": {
+    "passed": true,
+    "staticResources": 36,
+    "pr2026RulesStillPending": true,
+    "systemCaUsed": true
+  },
+  "publishedScope": [
+    "2026 preparation description and official references",
+    "bounded official PDF evidence with manual text-review flag",
+    "Spanish source discovery and year prioritization"
+  ],
+  "candidateNumericalEngineInLiveClient": false,
+  "taxPreparation2026Complete": false,
+  "pending": [
+    "final 2026 official materials",
+    "remaining annex calculations and scope",
+    "official rounding and comparison",
+    "authenticated end-to-end verification",
+    "owner approval before activation"
+  ],
+  "financialOrUserDataModified": false
+}
