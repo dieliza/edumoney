@@ -74,3 +74,7 @@ Se completaron candidatos de principal estudiantil y siniestros ordinarios, conc
 ## IRA conjunta y conciliación entre anejos
 
 Ruta candidata de dos cónyuges, límite individual/ingreso agregado y reparto revisado cuando limita el ingreso. Se bloqueó reutilización de comprobantes entre deducciones, manteniendo principal/intereses conciliados. Ver `IRA_JOINT_PROGRESS.md`: 99 ejecuciones Vitest y una comprobación de fuente oficial, sin publicación ni activación.
+
+## Coordinación patronal/IRA para Puerto Rico
+
+Se implementó la revisión documentada de planes PR-only/duales, límite propio del participante, catch-up separado y conexión con IRA conjunta sin descontar nómina dos veces. Se preservó el alcance exclusivamente PR y se añadieron controles de comprobantes. Ver `EMPLOYER_IRA_PROGRESS.md`: 93 casos distintos aprobados en 94 ejecuciones, 97 escenarios conservadores. Código candidato, sin publicación ni activación.

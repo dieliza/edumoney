@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "0c61623",
+  "scope": "Puerto Rico return only; no federal return preparation",
+  "vitest": {
+    "executions": 94,
+    "passedExecutions": 93,
+    "initialIncorrectExpectedValue": 1,
+    "targetedRerunPassed": true,
+    "distinctCasesApproved": 93,
+    "newCases": 27,
+    "regressions": 66,
+    "batches": [
+      55,
+      1,
+      38
+    ]
+  },
+  "conservativeScenarios": 97,
+  "maximum": 100,
+  "typecheck": "passed",
+  "targetedEslint": "passed",
+  "fullEslint": {
+    "status": "failed-preexisting-debt",
+    "errors": 116,
+    "warnings": 41
+  },
+  "browser": "not-run",
+  "physicalDevices": "not-run",
+  "productionModified": false,
+  "rulesActivated": false,
+  "ciTriggered": false
+}

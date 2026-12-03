@@ -37,3 +37,7 @@ Versión Web 182 publicada con éxito. Los 36 recursos del manifiesto público c
 ## Avance posterior: IRA conjunta y comprobantes compartidos
 
 La ruta candidata conjunta ordinaria y conciliación de comprobantes entre deducciones se completaron después de v182. Ver `IRA_JOINT_PROGRESS.md` para la cobertura y 100 escenarios conservadores del nuevo bloque. Se mantiene pendiente coordinación con planes patronales/federales y modalidades separada/CO. No se activaron reglas numéricas en producción ni se cambió v182.
+
+## Avance posterior: coordinación patronal/IRA (solo Puerto Rico)
+
+Se completó la ruta candidata PR-only/dual cualificada, agregación de planes por persona, catch-up separado y límite IRA propio sin descontar nuevamente nómina. Véase `EMPLOYER_IRA_PROGRESS.md` para pruebas y pendientes delimitados. No incluye preparación federal ni se activó el cálculo en producción; Web v182 permanece intacta.

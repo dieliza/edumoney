@@ -35,7 +35,7 @@ export function preparePr2026ControlledCase(input:{
  casualtyReview?:CasualtyFacts;
 }) {
  const annexes=preparePr2026AnnexWorkpaper(input.source,input.assignments,input.answers);
- const deductions=preparePr2026Deductions(input.deductions);
+ const deductions=preparePr2026Deductions({...input.deductions,source:input.source});
  const pending=[...annexes.pending,...deductions.pending];
  const studentPrincipal=input.studentPrincipalReview?preparePr2026StudentPrincipal(input.source,annexes,input.studentPrincipalReview):null;
  const casualties=input.casualtyReview?preparePr2026Casualties(input.source,input.casualtyReview):null;
@@ -61,6 +61,7 @@ export function preparePr2026ControlledCase(input:{
  // A certificate cannot silently support deductions in unrelated schedules. Combined
  // student principal/interest is the one supported split, reconciled to the same payment.
  const shares=(a:{usedDocumentIds:string[]}|null,b:{usedDocumentIds:string[]}|null)=>a?.usedDocumentIds.some(id=>b?.usedDocumentIds.includes(id))??false;
+ if([casualties,education,personalScheduleA,studentPrincipal].some(r=>shares(deductions.employerCoordination,r)))pending.push('IRA-employer-certificate-deduction-double-use-review');
  if(shares(casualties,education)||shares(casualties,personalScheduleA)||shares(casualties,studentPrincipal)||shares(education,personalScheduleA)||shares(education,studentPrincipal))pending.push('deduction-cross-schedule-evidence-reuse');
  if(studentPrincipal&&personalScheduleA&&shares(studentPrincipal,personalScheduleA)){
   for(const id of studentPrincipal.usedDocumentIds.filter(id=>personalScheduleA.usedDocumentIds.includes(id))){

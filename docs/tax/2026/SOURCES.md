@@ -33,3 +33,7 @@ Código preservado: 1033.15(a)(5), Ley 24-2015 art. 5, y 1033.15(a)(10), contras
 ## IRA conjunta ordinaria
 
 Código descargado nuevamente, mismo SHA; revisados 1033.15(a)(7)(B),(C),(D),(H), pp. 27–28 de instrucciones 2025 y base 2026 de Notice 2025-67. `IRA_JOINT_PROGRESS.md` delimita ingreso combinado y exclusión patronal/federal; no copia el límite histórico de planes de retiro a 2026.
+
+## CC RI 26-03 y coordinación patronal/IRA
+
+Consultada página oficial y descargado PDF firmado de 19-feb-2026 (publicación Web 20-feb); SHA y fechas conservados en docs/stages/evidence/pr-2026-employer-ira/official-source.json. Se contrastó con 1081.01(d)(7)(A),(C) y 1033.15(a)(7)(H) del Código preservado. Ver `EMPLOYER_IRA_PROGRESS.md` para alcance PR, límites e incertidumbres; no se implementa planilla federal.

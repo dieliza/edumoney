@@ -77,3 +77,7 @@ La investigación y revisión de fuentes gubernamentales oficiales será **mensu
 
 ## Validación de la Web publicada
 Antes de publicar cambios de JavaScript de EduMoney Web, ejecutar `npm run verify:web:artifact -- <checkout-del-Site>` después de empaquetar. La comprobación ejecuta el efecto completo del dashboard del artefacto, su recepción de cambios y limpieza; verifica el lector protegido y los recursos de la PWA. No sustituye pruebas de navegador. Para el acceso Web actual usar `npm run test:web:release`; las pruebas antiguas que dependen de `enter-demo` no certifican el acceso por cuenta. Los recorridos autenticados requieren una cuenta de prueba vacía expresamente designada. No presentar WebKit o tamaños emulados como pruebas de iPhone/iPad físicos, ni declarar escenarios omitidos como aprobados. Mantener el máximo de 100 casos por bloque.
+
+## Alcance contributivo actual: Puerto Rico
+
+Por instrucción del propietario, completar actualmente solo la planilla de Puerto Rico y sus anejos. No desarrollar preparación ni radicación de planillas federales. Consultar referencias federales únicamente cuando una disposición de Puerto Rico las incorpore expresamente, por ejemplo límites IRA o coordinación de planes de retiro en el cálculo de Puerto Rico. No eliminar capacidades ni datos existentes de otras jurisdicciones por este alcance de trabajo.
