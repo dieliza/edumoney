@@ -66,3 +66,7 @@ Se añadieron intereses de vivienda, donativos en efectivo e intereses estudiant
 ## Avance posterior: ahorro educativo y varios aportantes
 
 Se implementaron candidatos de aportación educativa/Mi Futuro con límite compartido por beneficiario, orden institucional certificado, relaciones/edad, transferencias existentes, separación de aportantes externos y protección contra deducción salarial previa. Ver `EDUCATION_PROGRESS.md`. En este bloque se ejecutaron 100 casos, todos aprobados (25 nuevos y 75 regresiones). Sin cambios de producción, acceso a cuentas ajenas ni activación de reglas.
+
+## Cierre integrado y entrega documental
+
+Se completaron candidatos de principal estudiantil y siniestros ordinarios, conciliación principal/intereses y protección contra reutilización. Se entrega el expediente 2026 en la Web y los dos PDF existentes sin activar reglas numéricas candidatas. Ver `FINALIZATION.md` y `docs/stages/evidence/pr-2026-dossier/`.

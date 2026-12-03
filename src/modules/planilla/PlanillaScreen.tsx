@@ -487,6 +487,8 @@ export default function PlanillaScreen() {
             {guideQuestions.filter(p => prep.preguntasPendientes.includes(p.clave)).map(p => <Body key={p.clave}>Por responder: {p.titulo}</Body>)}
             {prep.anejos.map(anejo => <Body key={anejo.id}>{anejo.id}: {anejo.estado === 'considerar' ? 'Para revisar' : 'Pendiente'} · {anejo.motivo}</Body>)}
             {prep.advertencias.map((warning, index) => <Body key={index}>{warning}</Body>)}
+            {prep.dossier2026?.items.map(item=><Body key={item.id}>{item.title}: {item.needed}</Body>)}
+            {prep.dossier2026?<Body>{prep.dossier2026.nextStep}</Body>:null}
           </> : null}
           {!busy && !Object.keys(validGuided.errors).length ? <>
             <ActionButton title="PDF: resumen anual" testID="closure-annual-pdf" secondary onPress={() => void exportSummary('annual')}/>

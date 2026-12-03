@@ -55,6 +55,12 @@ export async function buildAnnualSummaryPDF(result: AnnualSummary, kind: AnnualS
   // Do not put bookkeeping identifiers or user notes in these detachable summaries.
   write(`Avisos del expediente: ${result.advertencias.length}. Revísalos dentro de EduMoney.`);
   write('Las informativas son evidencia para conciliar; no se suman otra vez a los ingresos del libro.');
+  if(result.anio===2026&&result.dossier2026){
+    y-=10;write('Expediente 2026: documentos y revisión',true);
+    for(const item of result.dossier2026.items){write(item.title,true);write(item.state==='documentado-por-revisar'?'Hay informativas marcadas recibidas/corregidas; falta conciliarlas.':item.state==='por-completar'?'Pendiente de completar y revisar.':'Revisar si corresponde a tu situación.');write(item.needed);}
+    write(result.dossier2026.officialStatus,true);
+    write('Este informe no contiene una liquidación ni un 482 oficial de 2026.');
+  }
   const pages = pdf.getPages();
   for (const [i,p] of pages.entries()) {
     p.drawLine({start:{x:48,y:48},end:{x:564,y:48},color:gray,opacity:.3,thickness:1});

@@ -1,6 +1,7 @@
 import type { TaxSnapshot } from '../tax/types';
 import { pendingItems } from '../tax/domain';
 import { prepararAnio, type PerfilContributivo, type RegistroAnual, type RespuestaContributiva } from './annual-guided';
+import {buildPr2026Dossier} from './pr-2026-dossier';
 
 export const deductionApprovalStamp = (movementVersion: number, reviewId: string, reviewVersion: number) =>
   JSON.stringify([movementVersion, reviewId, reviewVersion]);
@@ -88,6 +89,7 @@ export function prepararExpedienteGuiado(
     [gastosSinRevisar, 'gasto(s) sin deducibilidad confirmada'],
   ] as const;
   return { ...prepared, deduciblesConfirmadosCentavos, ingresosSinBruto, retencionesSinConfirmar, gastosSinRevisar,
+    dossier2026:anio===2026?buildPr2026Dossier(source,perfiles,respuestas):null,
     movimientosConsiderados, ingresosSinClasificar, anejos,
     netoPreliminarCentavos: movimientosConsiderados && !ingresosSinBruto && !ingresosSinClasificar && !gastosSinRevisar && !issues.length
       ? prepared.totales.ingresosCentavos - deduciblesConfirmadosCentavos : null,

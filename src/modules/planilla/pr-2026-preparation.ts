@@ -8,6 +8,7 @@ import {money,safe} from './pr-2026-exact';
 import {applyPr2026ForeignCredits,applyPr2026PreviousAlternativeCredit,type PreviousAlternativeCreditFacts} from './pr-2026-alternative-credits';
 import {preparePr2026PersonalA,type PersonalScheduleAFacts} from './pr-2026-personal-schedule-a';
 import {preparePr2026Education,type EducationFacts} from './pr-2026-education';
+import {preparePr2026StudentPrincipal,preparePr2026Casualties,type StudentPrincipalFacts,type CasualtyFacts} from './pr-2026-special-deductions';
 
 type WorkingFacts=Omit<CoreCandidateInput,'year'|'method'|'grossForReduction'|'taxableNet'|'personalAndDependentExemptions'> & {
  grossBasisMatchesLedger:boolean;
@@ -30,10 +31,17 @@ export function preparePr2026ControlledCase(input:{
  previousAlternativeCreditReview?:PreviousAlternativeCreditFacts;
  personalScheduleA?:PersonalScheduleAFacts;
  educationReview?:EducationFacts;
+ studentPrincipalReview?:StudentPrincipalFacts;
+ casualtyReview?:CasualtyFacts;
 }) {
  const annexes=preparePr2026AnnexWorkpaper(input.source,input.assignments,input.answers);
  const deductions=preparePr2026Deductions(input.deductions);
  const pending=[...annexes.pending,...deductions.pending];
+ const studentPrincipal=input.studentPrincipalReview?preparePr2026StudentPrincipal(input.source,annexes,input.studentPrincipalReview):null;
+ const casualties=input.casualtyReview?preparePr2026Casualties(input.source,input.casualtyReview):null;
+ for(const [facts,result] of [[input.studentPrincipalReview,studentPrincipal],[input.casualtyReview,casualties]] as const){
+  if(facts&&result){pending.push(...result.pending);if(facts.filingStatus!==input.deductions.exemptions.status)pending.push('special-A-filing-reconciliation');if(input.facts.otherAllowedPersonalDeductions.verified!==true||input.facts.otherAllowedPersonalDeductions.cents!==0)pending.push('special-A-generic-double-use-review');if(result.additionalDeduction&&result.additionalDeduction.denominator!=='1')pending.push('special-A-official-rounding-required');}
+ }
  const education=input.educationReview?preparePr2026Education(input.source,input.educationReview):null;
  if(education){
   pending.push(...education.pending);
@@ -48,6 +56,7 @@ export function preparePr2026ControlledCase(input:{
   if(input.facts.otherAllowedPersonalDeductions.verified!==true||input.facts.otherAllowedPersonalDeductions.cents!==0)pending.push('personal-A-other-deductions-double-use-review');
   if(personalScheduleA.additionalDeduction&&personalScheduleA.additionalDeduction.denominator!=='1')pending.push('personal-A-official-rounding-required');
   if(education&&personalScheduleA.usedMovementIds.some(id=>education.usedMovementIds.includes(id)))pending.push('education-personal-A-payment-double-use');
+  if(studentPrincipal&&studentPrincipal.pending.length===0&&personalScheduleA.pending.length===0&&input.studentPrincipalReview)for(const p of input.studentPrincipalReview.payments){const other=input.personalScheduleA!.claims.filter(c=>c.movementId===p.movementId);if(other.some(c=>c.kind!=='student-interest')||other.reduce((n,c)=>n+BigInt(c.amount.cents),BigInt(p.principal.cents))>BigInt(input.source.movements.find(m=>m.id===p.movementId)?.amountCents??0))pending.push('student-principal-interest-payment-reconciliation');}
  }
  const pensions=input.pensions?preparePr2026Pensions(input.source,annexes,input.pensions):null;
  if(pensions){
@@ -78,7 +87,7 @@ export function preparePr2026ControlledCase(input:{
  let core:ReturnType<typeof simulatePr2026FromWorkpaper>|null=null;
  if(!pending.length&&deductions.exemptions&&deductions.medical&&deductions.iraDeductionCents!==null){
   const e=deductions.exemptions;
-  const total=BigInt(e.personalCents)+BigInt(e.dependentCents)+BigInt(e.veteranCents)+BigInt(deductions.medical.numerator)+BigInt(deductions.iraDeductionCents)+BigInt(facts.otherAllowedPersonalDeductions.cents)+BigInt(personalScheduleA?.additionalDeduction?.numerator??'0')+BigInt(education?.deductionCents??0);
+  const total=BigInt(e.personalCents)+BigInt(e.dependentCents)+BigInt(e.veteranCents)+BigInt(deductions.medical.numerator)+BigInt(deductions.iraDeductionCents)+BigInt(facts.otherAllowedPersonalDeductions.cents)+BigInt(personalScheduleA?.additionalDeduction?.numerator??'0')+BigInt(education?.deductionCents??0)+BigInt(studentPrincipal?.additionalDeduction?.numerator??'0')+BigInt(casualties?.additionalDeduction?.numerator??'0');
   const net=BigInt(facts.adjustedGrossIncome.cents)-total;
   const reviewedGross=business?.grossForReductionCents??pensionOnlyGross;
   core=simulatePr2026FromWorkpaper(annexes,{...facts,deferredAdjustmentsReviewed:business!==null&&business.pending.length===0,reviewedGrossForReduction:reviewedGross!==null&&reviewedGross!==undefined?{cents:reviewedGross,verified:true}:undefined,method:'regular',taxableNet:{cents:Number(net>0n?net:0n),verified:true},personalAndDependentExemptions:{cents:e.gradualCapExemptionsCents,verified:true}});
@@ -93,6 +102,6 @@ export function preparePr2026ControlledCase(input:{
   if(core&&'exact' in core){previousAlternativeCredit=applyPr2026PreviousAlternativeCredit(core,input.previousAlternativeCreditReview);pending.push(...previousAlternativeCredit.pending);core=previousAlternativeCredit.core;}
   else pending.push('prior-CBA-core-unavailable');
  }
- return {year:2026,annexes,deductions,business,pensions,personalScheduleA,education,foreignCredits,previousAlternativeCredit,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
+ return {year:2026,annexes,deductions,business,pensions,personalScheduleA,education,studentPrincipal,casualties,foreignCredits,previousAlternativeCredit,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
  finalAmountCents:null,officialTransfers:null,productionEnabled:false as const,filingReady:false as const};
 }
