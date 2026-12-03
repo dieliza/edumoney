@@ -1,0 +1,14 @@
+# Registro único de cierre — Puerto Rico 2026
+
+Autorización vigente: el propietario pidió terminar sin solicitar otra orden por etapa. Las aprobaciones anteriores no se vuelven a pedir. No se investigan estados ni se prepara planilla federal. No se anuncia preparación/radicación completa por activar un estimador. La Web publicada sigue v183 hasta una publicación comprobada posterior.
+
+## Orden de trabajo y dependencias
+
+1. **Motor y atribución por persona:** cerrar remuneración IRA de profesiones/ocupaciones, pérdidas corrientes del grupo principal de cónyuges y pérdidas propias en separada; conservar pendientes explícitos para orígenes/actividades especiales no comprobados. En desarrollo y verificación de este bloque.
+2. **Liquidación y trazabilidad:** retenciones por comprobante y titular, CO agregado una vez/separadas independientes, créditos elegibles revisados, huella del expediente para rechazar datos editados, comprobantes únicos/vigentes. En desarrollo y verificación de este bloque.
+3. **Integración de producto:** conectar los casos comprobados a la entrevista, persistencia cifrada y PDF existentes. Actualmente solo salario individual ordinario tiene una conexión pública activa; los módulos restantes NO son funcionalidades activas por aparecer en el repositorio.
+4. **Casos contributivos restantes:** pensiones con cónyuges, actividades/ingresos/tasas especiales y créditos no automatizados, múltiples pérdidas anteriores y secundarios, puntos hipotecarios especiales. Hay trabajo de programación y fuentes pendiente; no se atribuye todo a Hacienda.
+5. **Dependencias oficiales:** paquete final de formularios/instrucciones/CT 2026, barrido de enmiendas posteriores a la revisión del Código y precisión/orden de redondeo de SURI. No se suplen con formularios 2025 o fórmulas federales no incorporadas.
+6. **Verificación y entrega:** pruebas seleccionadas con hasta 100 casos por bloque, incluyendo repeticiones/CI, TypeScript y lint. Cada publicación requiere verificación del artefacto, fuentes exactas y entrega HTTP. No afirmar navegador autenticado/dispositivos físicos sin haberlos probado.
+
+Se continúa de una tarea a la siguiente sin pedir confirmación. Un bloqueo oficial no detiene tareas independientes. Un resultado calculado en laboratorio no se convierte en una declaración de cobertura comercial completa.

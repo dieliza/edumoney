@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "scope": "Ordinary PR spouse loss/IRA/pension coordination and settlement backend",
+  "ownerAuthorization": "Continuous implementation without per-stage confirmation",
+  "published": false,
+  "realUserDataUsed": false,
+  "vitestExecutions": 98,
+  "vitestPassed": 98,
+  "vitestFailed": 0,
+  "runs": [
+    {
+      "cases": 10,
+      "scope": "IRA initial"
+    },
+    {
+      "cases": 24,
+      "scope": "IRA and references"
+    },
+    {
+      "cases": 48,
+      "scope": "principal coordination, IRA and business regressions"
+    },
+    {
+      "cases": 6,
+      "scope": "settlement"
+    },
+    {
+      "cases": 6,
+      "scope": "pensions"
+    },
+    {
+      "cases": 4,
+      "scope": "selected existing spouse regressions"
+    }
+  ],
+  "conservativeDocumentationChecks": 2,
+  "conservativeBlockTotal": 100,
+  "maximumPerBlock": 100,
+  "typecheck": "passed",
+  "targetedLint": "passed",
+  "fullLint": {
+    "errors": 116,
+    "warnings": 41,
+    "status": "preexisting debt; modified files absent from diagnostics"
+  },
+  "notVerified": [
+    "public UI connection for new workpapers",
+    "authenticated browser",
+    "physical devices",
+    "full official 2026 forms and rounding"
+  ],
+  "remainingScope": [
+    "CO secondary-business loss ordering",
+    "combined prior loss vintages",
+    "business plus pension mixed route",
+    "special credit eligibility",
+    "official 2026 package"
+  ],
+  "next": "Continue product integration without asking for further approval"
+}

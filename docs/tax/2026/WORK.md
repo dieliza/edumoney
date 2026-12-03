@@ -110,3 +110,7 @@ Se contrastaron nuevamente Código e instrucciones oficiales por HTTPS y 12 refe
 ## Activación autorizada y acotada de estimación salarial
 
 El propietario autorizó corregir y activar. Se conectó el núcleo comprobado al cierre y PDF existentes para salarios ordinarios individuales de 2026, antes de créditos. No se activan los negocios matrimoniales con pérdidas ni todos los anejos. Ver `SALARY_ACTIVATION.md` y evidencia de publicación. No hay cambios de saldos, transferencias ni registros de usuarios.
+
+## Continuación autorizada sin confirmaciones por etapa
+
+Se implementó coordinación de pérdidas corrientes para CO con dos principales únicos, tratamiento propio de pérdidas en separada, remuneración IRA revisada de profesiones/ocupaciones, pensiones ordinarias por titular y liquidación CO/separada con evidencia versionada. Ver `COORDINATION_COMPLETION.md` y `COMPLETION_LEDGER.md`. No se declara que esos módulos estén publicados por estar terminados en fuente. Continúa la integración de producto sin pedir una nueva orden.

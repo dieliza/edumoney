@@ -1,3 +1,4 @@
+import {coordinatePr2026PrincipalSpouseLoss} from './pr-2026-principal-spouse-loss';
 import type {TaxSnapshot} from '../tax/types';
 import {preparePr2026AnnexWorkpaper,type ActivityAssignment} from './pr-2026-annex-workpaper';
 import {preparePr2026BusinessAdjustments,type BusinessAdjustmentFacts} from './pr-2026-business-workpaper';
@@ -7,7 +8,7 @@ import {candidateStatus,money,safe} from './pr-2026-exact';
  * account names, movement order or the spouse with the highest income.
  */
 export type MarriedBusinessFacts={
- year:number;filers:[string,string];completeSoleOwnerSourcesAndNoSpecialAllocationReviewed:boolean;
+ year:number;filers:[string,string];filingMode?:'optional-joint'|'separate';completeSoleOwnerSourcesAndNoSpecialAllocationReviewed:boolean;
  people:{filerId:string;adjustments:BusinessAdjustmentFacts}[];
  movements:{movementId:string;movementVersion:number;businessId:string;filerId:string;ownershipReviewed:boolean}[];
 };
@@ -15,7 +16,7 @@ export function preparePr2026MarriedBusinesses(source:TaxSnapshot,assignments:Ac
  const household=preparePr2026AnnexWorkpaper(source,assignments,answers),pending=[...household.pending];
  const filers=new Set(f.filers),people=new Set<string>(),businessIds=new Set<string>(),assetIds=new Set<string>(),movementIds=new Set<string>();
  const byFiler:{filerId:string;result:ReturnType<typeof preparePr2026BusinessAdjustments>;movementIds:string[]}[]=[];
- if(f.year!==2026||filers.size!==2||f.filers.some(id=>!id.trim())||!f.people.length||!f.completeSoleOwnerSourcesAndNoSpecialAllocationReviewed)pending.push('married-business-scope');
+ if((f.filingMode!==undefined&&!['optional-joint','separate'].includes(f.filingMode))||f.year!==2026||filers.size!==2||f.filers.some(id=>!id.trim())||!f.people.length||!f.completeSoleOwnerSourcesAndNoSpecialAllocationReviewed)pending.push('married-business-scope');
  if(household.activities.some(b=>!['salary','K','M'].includes(b.activity)))pending.push('married-business-activity-scope');
  for(const p of f.people){
   if(!filers.has(p.filerId)||people.has(p.filerId)||!p.adjustments.businesses.length||p.adjustments.qualifyingPensionTaxable)pending.push('married-business-person');
@@ -45,11 +46,23 @@ export function preparePr2026MarriedBusinesses(source:TaxSnapshot,assignments:Ac
   const result=preparePr2026BusinessAdjustments(preparePr2026AnnexWorkpaper(subset,assignments.filter(a=>ids.has(a.movementId)),answers),p.adjustments);
   pending.push(...result.pending);byFiler.push({filerId:p.filerId,result,movementIds:[...ids]});
  }
- // Section 1033.01(b)(1) combines spouses' principal businesses on a joint
- // return. Per-owner attribution alone does not resolve current/prior loss coordination.
- if(f.people.length>1&&byFiler.some(p=>p.result.businesses.some(b=>BigInt(b.net.numerator)<0n)||f.people.find(o=>o.filerId===p.filerId)?.adjustments.businesses.some(b=>b.priorLoss)))pending.push('married-business-cross-spouse-loss-coordination-review');
+ let currentLossCoordination:ReturnType<typeof coordinatePr2026PrincipalSpouseLoss>|null=null;
+ const hasLoss=byFiler.some(p=>p.result.businesses.some(b=>BigInt(b.net.numerator)<0n));
+ const hasPriorLoss=f.people.some(p=>p.adjustments.businesses.some(b=>b.priorLoss));
+ if(f.filingMode!=='separate'&&f.people.length>1&&(hasLoss||hasPriorLoss)){
+  const solePrincipals=f.people.length===2&&f.people.every(p=>p.adjustments.businesses.length===1&&p.adjustments.principalId===p.adjustments.businesses[0].id);
+  if(f.filingMode!=='optional-joint'||hasPriorLoss||!solePrincipals||pending.length)pending.push('married-business-cross-spouse-loss-coordination-review');
+  else{
+   currentLossCoordination=coordinatePr2026PrincipalSpouseLoss({year:2026,solePrincipalBusinessesAndNoPriorLossesReviewed:true,people:byFiler.map(p=>({taxpayerId:p.filerId,businessId:p.result.businesses[0].id,netCents:safe(BigInt(p.result.businesses[0].net.numerator))}))});
+   pending.push(...currentLossCoordination.pending);
+   for(const p of byFiler){const row=currentLossCoordination.byTaxpayer.find(r=>r.taxpayerId===p.filerId);if(!row)continue;
+    p.result.adjustedGrossCandidateCents=row.businessIncomeCents;
+    if(p.result.losses){p.result.losses={...p.result.losses,businessIncomeCents:row.businessIncomeCents,principalLossUsedCents:row.lossAbsorbedCents,carryforward:row.unabsorbedOriginLossCents?[{businessId:row.businessId,cents:row.unabsorbedOriginLossCents,kind:'principal',expiresYear:row.expiresYear}]:[]};}
+   }
+  }
+ }
  const sum=(key:'adjustedGrossCandidateCents'|'grossForReductionCents')=>safe(byFiler.reduce((n,p)=>n+money(p.result[key]!),BigInt(household.activities.find(a=>a.activity==='salary')?.grossCents??0)));
- return {...candidateStatus,pending:[...new Set(pending)],byFiler,
+ return {...candidateStatus,pending:[...new Set(pending)],byFiler,currentLossCoordination,
   businesses:byFiler.flatMap(p=>p.result.businesses),inventoryResults:byFiler.flatMap(p=>p.result.inventoryResults),depreciationResults:byFiler.flatMap(p=>p.result.depreciationResults),priorLossResults:byFiler.flatMap(p=>p.result.priorLossResults),losses:null,
   adjustedGrossCandidateCents:pending.length?null:sum('adjustedGrossCandidateCents'),grossForReductionCents:pending.length?null:sum('grossForReductionCents')};
 }
