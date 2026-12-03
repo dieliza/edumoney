@@ -62,3 +62,7 @@ Se conectaron pensiones periódicas cualificadas por persona con salarios/negoci
 ## Avance posterior: deducciones personales ordinarias del Anejo A
 
 Se añadieron intereses de vivienda, donativos en efectivo e intereses estudiantiles con pagos/comprobantes versionados y conciliación de AGI. Se bloquearon el uso doble como gasto de negocio, deducción genérica o crédito contributivo. Ver `PERSONAL_A_PROGRESS.md` para fuentes, alcance y pendientes. Este nuevo bloque ejecutó 100 casos contando repeticiones, todos aprobados (94 distintos). Sin publicación ni activación de reglas.
+
+## Avance posterior: ahorro educativo y varios aportantes
+
+Se implementaron candidatos de aportación educativa/Mi Futuro con límite compartido por beneficiario, orden institucional certificado, relaciones/edad, transferencias existentes, separación de aportantes externos y protección contra deducción salarial previa. Ver `EDUCATION_PROGRESS.md`. En este bloque se ejecutaron 100 casos, todos aprobados (25 nuevos y 75 regresiones). Sin cambios de producción, acceso a cuentas ajenas ni activación de reglas.

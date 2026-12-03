@@ -21,3 +21,7 @@ El Código se recuperó nuevamente por HTTP y mantuvo su SHA-256. Se revisaron 1
 ## Ampliación del Anejo A personal
 
 Se revisaron 1033.15(a)(1), (3) y (5) del Código preservado y la DA 25-04 para distinguir donativos deducibles de créditos especiales. `PERSONAL_A_PROGRESS.md` registra supuestos, excepciones y qué beneficios del principal estudiantil no se implementaron. Las instrucciones de 2025 se usaron como contraste, sin mapeo a formularios de 2026.
+
+## Ahorro educativo 2026
+
+BI RI 26-06, sección C del 480.7B, consultado directamente, confirma el límite de 1,000 para 2026 y la remisión a Ley 178-2025. Se revisaron 1033.15(a)(8)(A)–(F) y 1081.05 del Código conservado. `EDUCATION_PROGRESS.md` distingue el importe antiguo de 500, orden certificado, aportantes externos, edad, coordinación con nómina y casos no implementados. Ningún dato financiero personal se envió a fuentes externas.

@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "fc26963",
+  "branch": "feat/pr-2026-tax-completion",
+  "productionModified": false,
+  "testBudget": 100,
+  "executions": [
+    {
+      "files": [
+        "pr-2026-education.test.ts"
+      ],
+      "count": 18,
+      "passed": 18
+    },
+    {
+      "files": [
+        "pr-2026-personal-schedule-a.test.ts",
+        "pr-2026-preparation.test.ts",
+        "pr-2026-deduction-workpaper.test.ts",
+        "pr-2026-pensions.test.ts",
+        "pr-2026-alternative-credits.test.ts",
+        "pr-2026-business-integration.test.ts",
+        "pr-2026-settlement-integration.test.ts",
+        "planilla-form482-calculation-2025.test.ts",
+        "annual-guided-ledger-fixtures.test.ts"
+      ],
+      "count": 75,
+      "passed": 75
+    },
+    {
+      "files": [
+        "pr-2026-education.test.ts"
+      ],
+      "filter": "additional: (before adding the payroll test)",
+      "count": 6,
+      "passed": 6
+    },
+    {
+      "files": [
+        "pr-2026-education.test.ts"
+      ],
+      "filter": "rejects amounts already deducted through payroll",
+      "count": 1,
+      "passed": 1
+    }
+  ],
+  "totalExecutions": 100,
+  "newCases": 25,
+  "regressionCases": 75,
+  "failed": 0,
+  "typecheck": "passed",
+  "changedFilesLint": "passed",
+  "fullLint": {
+    "errors": 116,
+    "warnings": 41,
+    "unrelatedToThisChange": true
+  },
+  "browserTested": false,
+  "physicalDevicesTested": false,
+  "ciTriggered": false,
+  "notes": [
+    "Budget exhausted; no further tests or CI in this block.",
+    "Skipped cases are not counted as executed or passed.",
+    "No third-party user account/ledger access or external financial data transmission.",
+    "Rules remain pending owner approval; no live tax calculation activation."
+  ]
+}
