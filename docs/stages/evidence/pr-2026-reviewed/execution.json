@@ -51,6 +51,14 @@
   "typecheck": "passed",
   "targetedLint": "passed with no errors; initial import-order warning corrected",
   "fullLint": "prior existing debt of 116 errors and 41 warnings; not claimed fixed",
-  "http": "pending publication",
-  "publication": "pending"
+  "http": "passed: live resource hashes and HTML/SW revalidation",
+  "publication": {
+    "version": 184,
+    "siteCommit": "a5d107e45d312243babafc809ca20cde22f0a06c",
+    "applicationCommit": "2dc11084abdd87cc79ed44f54194b86a69faad11",
+    "deploymentId": "appgdep_6b11f5197c8081918caa43542baad171",
+    "status": "succeeded",
+    "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site"
+  },
+  "conservativeTotal": 99
 }

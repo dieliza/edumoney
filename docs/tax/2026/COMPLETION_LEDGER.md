@@ -1,12 +1,12 @@
 # Registro único de cierre — Puerto Rico 2026
 
-Autorización vigente: el propietario pidió terminar sin solicitar otra orden por etapa. Las aprobaciones anteriores no se vuelven a pedir. No se investigan estados ni se prepara planilla federal. No se anuncia preparación/radicación completa por activar un estimador. La Web publicada sigue v183 hasta una publicación comprobada posterior.
+Autorización vigente: el propietario pidió terminar sin solicitar otra orden por etapa. Las aprobaciones anteriores no se vuelven a pedir. No se investigan estados ni se prepara planilla federal. No se anuncia preparación/radicación completa por activar un estimador. La integración ordinaria se publicó y comprobó como v184; ver `docs/stages/evidence/pr-2026-reviewed/execution.json`.
 
 ## Orden de trabajo y dependencias
 
 1. **Motor y atribución por persona:** cerrar remuneración IRA de profesiones/ocupaciones, pérdidas corrientes del grupo principal de cónyuges y pérdidas propias en separada; conservar pendientes explícitos para orígenes/actividades especiales no comprobados. Completado para el alcance ordinario documentado en `COORDINATION_COMPLETION.md`, commit `6b67b6e`.
 2. **Liquidación y trazabilidad:** retenciones por comprobante y titular, CO agregado una vez/separadas independientes, créditos elegibles revisados, huella del expediente para rechazar datos editados, comprobantes únicos/vigentes. Completado para el alcance ordinario documentado en `COORDINATION_COMPLETION.md`, commit `6b67b6e`.
-3. **Integración de producto:** conectar los casos comprobados a la entrevista, persistencia cifrada y PDF existentes. La integración nueva de fuente, guardado, entrevista y PDF está implementada y comprobada en código; su versión publicada se confirma en evidencia al finalizar el despliegue. No confundir código con publicación.
+3. **Integración de producto:** conectar los casos comprobados a la entrevista, persistencia cifrada y PDF existentes. Fuente, guardado atómico, entrevista y PDF integrados y publicados como v184; los límites de cobertura siguen explícitos en `REVIEWED_INTEGRATION.md`.
 4. **Casos contributivos restantes:** pensiones con cónyuges, actividades/ingresos/tasas especiales y créditos no automatizados, múltiples pérdidas anteriores y secundarios, puntos hipotecarios especiales. Hay trabajo de programación y fuentes pendiente; no se atribuye todo a Hacienda.
 5. **Dependencias oficiales:** paquete final de formularios/instrucciones/CT 2026, barrido de enmiendas posteriores a la revisión del Código y precisión/orden de redondeo de SURI. No se suplen con formularios 2025 o fórmulas federales no incorporadas.
 6. **Verificación y entrega:** pruebas seleccionadas con hasta 100 casos por bloque, incluyendo repeticiones/CI, TypeScript y lint. Cada publicación requiere verificación del artefacto, fuentes exactas y entrega HTTP. No afirmar navegador autenticado/dispositivos físicos sin haberlos probado.
