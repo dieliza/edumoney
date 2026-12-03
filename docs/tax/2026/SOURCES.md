@@ -57,3 +57,7 @@ Código 1033.15(a)(1)(A),(C),(D), instrucciones 2025 pp. 24–25 descargadas nue
 ## Verificación adicional para activación
 
 Publicación 26-03 versión 2 descargada: 480.7A 2026, p. 60, campos pagados/financiados y plazo en meses verificados en texto técnico y visual. Reglamento 6091 Art. 1155-1(f)(6) distingue información de deducción. La compilación reglamentaria de julio 2026 no aportó una fórmula verificada para los casos especiales buscados. Ver `MORTGAGE_RULE_VERIFICATION.md`; sin inferir prohibición ni activar una regla por aparecer en una informativa.
+
+## Negocios en CO/separada
+
+Código preservado, revisión impresa 28 de mayo de 2026: 1021.03(a)(3),(6), p. 43, y 1061.01(b)(2)(B), p. 349. Apertura oficial del Código comprobada en esta sesión; texto detallado contrastado con copia/hash preservados. Instrucciones 2025 pp. 47–49 y 77–80 consultadas desde copia preservada (el buscador no logró abrirlas de nuevo). Solo contraste conceptual, no mapeo 2026 ni regla nueva aprobada. Ver `MARRIED_BUSINESS_PROGRESS.md` para alcance K/M, exclusiones y pendientes.

@@ -1,3 +1,4 @@
+import {preparePr2026MarriedBusinesses,type MarriedBusinessFacts} from './pr-2026-married-business';
 import {UserInputError} from '../../core/errors';
 import {preparePr2026AnnexWorkpaper,simulatePr2026FromWorkpaper} from './pr-2026-annex-workpaper';
 import {preparePr2026Deductions} from './pr-2026-deduction-workpaper';
@@ -26,6 +27,7 @@ export function preparePr2026ControlledCase(input:{
  deductions:Parameters<typeof preparePr2026Deductions>[0];
  facts:WorkingFacts;
  businessAdjustments?:BusinessAdjustmentFacts;
+ marriedBusinesses?:MarriedBusinessFacts;
  pensions?:PensionReviewFacts;
  foreignCreditReview?:{regular:Parameters<typeof applyPr2026ForeignCredits>[1];alternative:Parameters<typeof applyPr2026ForeignCredits>[2]};
  previousAlternativeCreditReview?:PreviousAlternativeCreditFacts;
@@ -76,7 +78,9 @@ export function preparePr2026ControlledCase(input:{
   if(pensions.byPerson.length>2||(pensions.byPerson.length>1&&input.deductions.exemptions.status!=='joint'))pending.push('pension-filing-persons-review');
  }
  else if(annexes.activities.some(a=>a.activity==='pension'))pending.push('pension-eligibility-review-required');
- const business=input.businessAdjustments?preparePr2026BusinessAdjustments(annexes,{...input.businessAdjustments,qualifyingPensionTaxable:pensions?.taxableCents!==null&&pensions?.taxableCents!==undefined&&pensions.pending.length===0?{cents:pensions.taxableCents,verified:true}:undefined}):null;
+ if(input.marriedBusinesses&&(input.businessAdjustments||input.pensions||input.deductions.exemptions.status!=='joint'))pending.push('married-business-conflicting-preparation');
+ const marriedBusinesses=input.marriedBusinesses?preparePr2026MarriedBusinesses(input.source,input.assignments,input.answers,input.marriedBusinesses):null;
+ const business=marriedBusinesses??(input.businessAdjustments?preparePr2026BusinessAdjustments(annexes,{...input.businessAdjustments,qualifyingPensionTaxable:pensions?.taxableCents!==null&&pensions?.taxableCents!==undefined&&pensions.pending.length===0?{cents:pensions.taxableCents,verified:true}:undefined}):null);
  let pensionOnlyGross:number|null=null;
  if(pensions&&!business&&pensions.pending.length===0&&pensions.taxableCents!==null){
   if(annexes.activities.some(a=>!['salary','pension'].includes(a.activity)))pending.push('pension-business-adjustments-required');
@@ -114,6 +118,6 @@ export function preparePr2026ControlledCase(input:{
   if(core&&'exact' in core){previousAlternativeCredit=applyPr2026PreviousAlternativeCredit(core,input.previousAlternativeCreditReview);pending.push(...previousAlternativeCredit.pending);core=previousAlternativeCredit.core;}
   else pending.push('prior-CBA-core-unavailable');
  }
- return {year:2026,annexes,deductions,business,pensions,personalScheduleA,education,studentPrincipal,casualties,foreignCredits,previousAlternativeCredit,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
+ return {year:2026,annexes,deductions,business,marriedBusinesses,pensions,personalScheduleA,education,studentPrincipal,casualties,foreignCredits,previousAlternativeCredit,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
  finalAmountCents:null,officialTransfers:null,productionEnabled:false as const,filingReady:false as const};
 }

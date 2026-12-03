@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-03",
+  "branch": "feat/pr-2026-tax-completion",
+  "baseCommit": "cde7e72",
+  "scope": "PR 2026 sole-owner ordinary K/M business attribution in CO and separate candidate workpapers",
+  "productionEnabled": false,
+  "published": false,
+  "realUserDataUsed": false,
+  "testBudget": 100,
+  "executions": 98,
+  "passedExecutions": 97,
+  "initialFailedExecutionsCorrected": 1,
+  "distinctCasesUltimatelyPassed": 74,
+  "runs": [
+    {"files": ["tests/pr-2026-married-business.test.ts"], "cases": 24, "passed": 23, "failed": 1},
+    {"files": ["tests/pr-2026-married-business.test.ts", "tests/pr-2026-married.test.ts", "tests/pr-2026-business-integration.test.ts"], "cases": 74, "passed": 74, "failed": 0}
+  ],
+  "initialFailure": "Synthetic expected combined tax corrected with independent bracket arithmetic: 2450*0.92 + 805*0.92 = 2994.60. No engine change to match expected value.",
+  "typecheck": "passed after resolving structural union inference with a dedicated typed marriedBusinesses result",
+  "targetedLint": "passed",
+  "fullLint": {"status": "preexisting debt", "errors": 116, "warnings": 41, "modifiedFilesReported": false},
+  "browserOrPhysicalDevices": "not run; numerical candidates have no production bindings",
+  "ci": "not dispatched; feature branch outside workflow push filters",
+  "remaining": ["self-employed IRA compensation reconciliation", "rental and other special activities", "pensions/preferential income/credits per spouse", "payments and withholding allocation", "official 2026 mappings and rounding", "independent official validation and owner approval", "mandatory mortgage partial-period and payoff/refinance points validation"]
+}

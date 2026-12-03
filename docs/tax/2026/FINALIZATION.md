@@ -57,3 +57,7 @@ Se añadieron puntos pagados y prorrateo financiado en casos mensuales documenta
 ## Avance posterior: refinanciación/cancelación ordinarias
 
 Se completó interés ordinario documentado y relación de préstamos/cierre en CO/separada, sin principal ni cargos como deducción. La asignación de puntos por período parcial es solo evidencia; puntos afectados por refinanciación/cancelación siguen pendientes de método PR verificado. Ver `MORTGAGE_EVENTS_PROGRESS.md`. Sin activación ni cambios a v182.
+
+## Avance posterior: negocios ordinarios por cónyuge
+
+Se completó atribución candidata de negocios individuales K/M con movimientos y ajustes propios en CO/separada; no mezcla inventarios, activos ni pérdidas entre cónyuges. Ver `MARRIED_BUSINESS_PROGRESS.md`: alcance y 98 ejecuciones. Continúan pendientes otras actividades/modalidades, remuneración IRA del trabajo propio, pagos/créditos y validación oficial/activación. Los pendientes de puntos hipotecarios siguen siendo requisitos de cierre. Sin publicar ni cambiar v182.

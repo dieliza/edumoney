@@ -98,3 +98,7 @@ Se implementó la revisión de interés ordinario en refinanciación/cancelació
 ## Verificación normativa de puntos para activación
 
 Revisión sin cambios de cálculo: se confirmó 480.7A 2026 por descarga/examen visual y se distinguió el Reglamento 6091 informativo de una regla de deducción. No se verificó fórmula de meses parciales ni aceleración de puntos; ambas permanecen pendientes. Ver `MORTGAGE_RULE_VERIFICATION.md`, matriz de evidencia y consulta técnica redactada pero no enviada. No se activó producción.
+
+## Negocios por cónyuge (posterior a cde7e72)
+
+Se conectó la atribución versionada de negocios individuales K/M a CO/separada, reutilizando inventario, depreciación y pérdidas por persona. Se conserva conciliación completa antes de dividir, bruto distinto de AGI y CBA individual. Ver `MARRIED_BUSINESS_PROGRESS.md`: 98 ejecuciones, 74 casos distintos finalmente aprobados. Sin publicación ni activación; remuneración IRA propia, actividades especiales y pendientes hipotecarios siguen delimitados.
