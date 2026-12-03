@@ -21,3 +21,7 @@ La comprobación anterior encontró que atribuir ganancias/pérdidas por cónyug
 67 ejecuciones Vitest aprobadas: 66 de activación salarial/2025/negocios/referencias y una dirigida de salvaguardas del núcleo (39 omitidas, no contadas como aprobadas). TypeScript y lint dirigido aprobados. Lint general conserva 116 errores y 41 advertencias anteriores.
 
 El empaquetado debe preservar todos los módulos funcionales ajenos y el servidor; verificar ejecución del motor y PDF reales del paquete, efecto de dashboard, lector protegido, rutas PWA y service workers. La publicación y sus resultados se registran en docs/stages/evidence/pr-2026-salary. No se utilizaron cuentas reales ni se certifican recorridos autenticados o dispositivos físicos.
+
+## Publicación confirmada
+
+Web v183 desplegada con éxito. Entrega HTTP comprobada: los 36 recursos coinciden por SHA-256, HTML y service worker canónico revalidan sin caché. Aplicación `05efd5b`; Site `5d4c93c0b06bcc9ce3d71d514e7802347281322d`. Total conservador del bloque: 90 escenarios, incluidos repeticiones, comprobaciones de empaquetado y entrega; 67 casos Vitest aprobados. El fallo inicial del verificador PDF fue del cargador mínimo de prueba, corregido sin cambiar la aplicación para acomodarlo; la comprobación final pasó. Navegador autenticado y dispositivos físicos no verificados. La activación sigue siendo parcial, con los pendientes anteriores intactos.

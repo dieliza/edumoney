@@ -1,0 +1,14 @@
+{
+  "version": 183,
+  "versionId": "appgprj_6af65a2177c48191b95b917e1ca2a2f0~appgver_436b1aee6fdc81918f6adf4f2f8aa9c7",
+  "deploymentId": "appgdep_6b11e2a727b8819188a13e828cd35797",
+  "status": "succeeded",
+  "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site",
+  "siteCommit": "5d4c93c0b06bcc9ce3d71d514e7802347281322d",
+  "applicationCommit": "05efd5b",
+  "audiencePreserved": "public",
+  "scope": "ordinary individual salary estimate before credits",
+  "fullTaxModuleActivated": false,
+  "marriedBusinessLossesActivated": false,
+  "authenticatedBrowserTest": "not-run"
+}

@@ -61,5 +61,12 @@
     "full authenticated end-to-end validation"
   ],
   "conservativeScenariosBeforePostPublishHttp": 89,
-  "counterExplanation": "67 Vitest + 4 initial module executions (one harness failure) + 4 corrected module executions + 3 initial artifact scenarios + 7 final artifact scenarios + 1 compile + 2 packages + 1 prepublication HTTP scenario. Postpublication HTTP reserves one additional scenario; total 90."
+  "counterExplanation": "67 Vitest + 4 initial module executions (one harness failure) + 4 corrected module executions + 3 initial artifact scenarios + 7 final artifact scenarios + 1 compile + 2 packages + 1 prepublication HTTP scenario. Postpublication HTTP reserves one additional scenario; total 90.",
+  "conservativeScenariosTotal": 90,
+  "postPublicationHttp": {
+    "scenarios": 1,
+    "resources": 36,
+    "status": "passed",
+    "allHashesMatch": true
+  }
 }
