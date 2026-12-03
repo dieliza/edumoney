@@ -524,12 +524,12 @@ export default function PlanillaScreen() {
           {questions.map(([id, label]) => <Choices key={id} label={label} value={c.answers[id]} options={CLOSURE_OPTIONS}
             onChange={(value: Answer) => setC(prev => ({ ...prev, answers: { ...prev.answers, [id]: value } }))}
           />)}
-          <Body style={HEAD}>Componentes para calcular el saldo</Body>
-          <Body>Introduce los importes de los anejos aplicables o cero confirmado. No es un requisito contratar a un CPA; registrar un importe tampoco confirma que cualifica.</Body>
-          {completionFields.map(f => <Field key={f.id} calculationRequired label={`Línea ${f.id}: ${f.label} (USD)`}
+          <Body style={HEAD}>{year===2026?'Alcance de la estimación':'Componentes para calcular el saldo'}</Body>
+          {year!==2026?<Body>Introduce los importes de los anejos aplicables o cero confirmado. No es un requisito contratar a un CPA; registrar un importe tampoco confirma que cualifica.</Body>:null}
+          {year!==2026?completionFields.map(f => <Field key={f.id} calculationRequired label={`Línea ${f.id}: ${f.label} (USD)`}
             testID={`closure-component-${f.id}`} value={components[f.id] ?? ''}
             onChangeText={value => {setComponents(prev => ({ ...prev, [f.id]: value })); if(c.draft482)updateDraft({standardMethodConfirmed:false});}} decimal
-          />)}
+          />):<Body>2026: estimación salarial antes de créditos. No utiliza los componentes ni los renglones de 2025 para determinar un saldo final.</Body>}
           <Field label="Nombre de quien revisa (opcional)" testID="closure-reviewer" value={c.review?.name ?? ''}
             onChangeText={name => setC(prev => ({ ...prev, review: { name, confirmed: prev.review?.confirmed ?? false, notes: prev.review?.notes ?? '' } }))}
             maxLength={150}
@@ -639,11 +639,12 @@ export default function PlanillaScreen() {
           item.line === 'scope' ? 'tipo de contribuyente' : item.line === 'grossFor17' ? 'ingreso bruto de la línea 17' : `línea ${item.line}`).join(', ')}.</Body> : null}
         {draftReview.truncatedLines.length ? <Body>El borrador omite fracciones de dólar en las líneas {draftReview.truncatedLines.join(', ')}. No se ha confirmado que SURI calcule igual.</Body> : null}
       </> : <>
+      {year===2026?<Body>Estimación salarial de 2026 antes de créditos. No es una planilla completa ni un saldo para pagar o reintegrar.</Body>:null}
       <Body>Año {result.year}. {result.finalAmountCents === null
         ? 'Saldo no determinado. Revisa los datos pendientes y el alcance del cálculo.'
         : `Saldo calculado: ${result.balanceType === 'refund' ? 'sobrepago' : result.balanceType === 'payment' ? 'pendiente de pago' : 'cero'} · ${dollars(Math.abs(result.finalAmountCents))}. Basado en los componentes declarados.`}</Body>
       {pdfStatus && synthetic ? <Body>{pdfStatus}</Body> : null}
-      {result.fields.map(f => <Body key={f.id}>Línea {f.id} · {f.label}: {fieldStateLabels[f.state]} · {f.state === 'not_applicable' ? 'No aplica' : f.valueCents === null ? missing : decimal(f.valueCents)}</Body>)}
+      {result.fields.map(f => <Body key={f.id}>{year===2026?'':`Línea ${f.id} · `}{f.label}: {fieldStateLabels[f.state]} · {f.state === 'not_applicable' ? 'No aplica' : f.valueCents === null ? missing : decimal(f.valueCents)}{year===2026&&f.valueCents===null?` · ${f.reason}`:''}</Body>)}
       {[...result.missing, ...result.excluded, ...result.validationPending].map((text, i) => <Body key={i}>{text}</Body>)}
       </>}
       {!synthetic ? <ErrorNotice message={error}/> : null}

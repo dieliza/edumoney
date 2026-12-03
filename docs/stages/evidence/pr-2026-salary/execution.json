@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-03",
+  "baseApplicationCommit": "91e8b81",
+  "baseSiteCommit": "440c85d4d5847a0e72a7a911d4f4b127aa12385a",
+  "ownerAuthorization": "Explicit instruction to correct errors and activate; scope recorded as ordinary individual salary estimate before credits, not full tax preparation.",
+  "scope": "PR 2026 ordinary individual salary estimate in existing closure screen and review PDF",
+  "fullTaxModuleActivated": false,
+  "marriedBusinessLossesActivated": false,
+  "realUserDataUsed": false,
+  "testBudget": 100,
+  "vitest": {
+    "executions": 67,
+    "passed": 67,
+    "failed": 0,
+    "skipped": 39,
+    "runs": [
+      {
+        "files": [
+          "tests/pr-2026-salary-release.test.ts",
+          "tests/planilla.test.ts",
+          "tests/pr-2026-married-business.test.ts",
+          "tests/pr-2026-married-reference.test.ts"
+        ],
+        "cases": 66
+      },
+      {
+        "file": "tests/pr-2026-core-candidate.test.ts",
+        "filter": "cannot be mistaken",
+        "cases": 1
+      }
+    ]
+  },
+  "artifactVerification": {
+    "initialDashboardReaderPwaCases": 3,
+    "initialChangedModuleCases": 4,
+    "initialChangedModulePassed": 3,
+    "initialHarnessFailure": "Minimal Metro test loader did not implement the unchanged PDF library's interop. Fixed the test loader to use installed pdf-lib of the same version; did not change application PDF code to accommodate it.",
+    "correctedChangedModuleCases": 4,
+    "correctedChangedModulePassed": 4,
+    "finalPackageChecks": {
+      "changedModules": 4,
+      "dashboardReaderPwa": 3,
+      "passed": 7
+    }
+  },
+  "typecheck": "passed",
+  "targetedLint": "passed",
+  "fullLint": {
+    "errors": 116,
+    "warnings": 41,
+    "status": "preexisting debt"
+  },
+  "ci": "not dispatched; branch outside workflow push filters",
+  "browserAndPhysicalDevices": "not verified; no expressly designated empty authenticated account used",
+  "preservation": "Packager asserts every unrelated module factory and all unchanged server module bytes; canonical SW and aliases preserved, new static cache name, no IndexedDB deletion or forced form reload",
+  "remaining": [
+    "cross-spouse loss coordination",
+    "self-employed IRA remuneration",
+    "remaining annexes, credits and payments",
+    "official 2026 forms and rounding",
+    "full authenticated end-to-end validation"
+  ],
+  "conservativeScenariosBeforePostPublishHttp": 89,
+  "counterExplanation": "67 Vitest + 4 initial module executions (one harness failure) + 4 corrected module executions + 3 initial artifact scenarios + 7 final artifact scenarios + 1 compile + 2 packages + 1 prepublication HTTP scenario. Postpublication HTTP reserves one additional scenario; total 90."
+}

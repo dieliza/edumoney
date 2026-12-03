@@ -1,3 +1,4 @@
+import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 import { PDFDocument,StandardFonts } from 'pdf-lib';
 import type { Closure } from './engine';
 import { evaluateClosure } from './engine';
@@ -31,8 +32,15 @@ export async function buildClosurePDF(c:Closure,result:ReturnType<typeof evaluat
  line(template?'Formulario 482 informativo: traslados parciales; los campos no validados permanecen en blanco.':'Resumen de revisión: no incluye una plantilla oficial.');
  for(const note of transferNotes)line(note);
  line('La revisión puede registrarla el usuario; no se exige un CPA para calcular. Los créditos, anejos y redondeos pendientes se identifican expresamente. No existe certificación de Hacienda ni envío a SURI.');
+ if(c.year===2026){
+ line('Estimación salarial 2026 antes de créditos; no es un Formulario 482 ni un saldo final.',true);
+ for(const field of result.fields){line(field.label,true);line(`Estado: ${fieldStateLabels[field.state]}. USD: ${decimal(field.valueCents)}. ${field.reason}`);}
+ for(const item of [...result.missing,...result.excluded,...result.validationPending])line(item);
+ line(`Fuente: ${PR_2026_CANDIDATE.code.url}`);
+ }else{
  for(const field of result.fields){const metadata=fields.find(f=>f.id===field.id)!;line(`${metadata.section}, línea ${field.id}: ${field.label}`,true);line(`Estado: ${fieldStateLabels[field.state]}. Valor en USD: ${field.state==='not_applicable'?'No aplica':decimal(field.valueCents)}. ${field.reason}`);line(`Referencia: ${metadata.reference}. Fórmula: ${metadata.formula}.`);line(`Evidencias: ${field.sourceIds.join(', ')||'Pendientes'}.`);}
  line(`Revisión registrada: ${result.userReview.confirmed?'Sí':'Pendiente'}. Revisor: ${result.userReview.name||'Sin indicar'}. ${result.userReview.notes}`);line(result.finalAmountCents===null?'Saldo pendiente: faltan componentes por introducir.':`Saldo calculado con los componentes declarados: ${result.balanceType==='refund'?'sobrepago':result.balanceType==='payment'?'pago':'cero'} USD ${decimal(Math.abs(result.finalAmountCents))}.`,true);line('Datos pendientes y situaciones fuera de alcance',true);for(const pending of [...result.missing,...result.excluded,...result.validationPending])line(pending);line('Anejos y límites',true);for(const schedule of schedules)line(`${schedule.id}: ${schedule.status}. ${schedule.reason}`);line(`Notas de cierre: ${c.notes||'Sin notas'}`);line(`Fuentes del catálogo ${VALIDATION.catalogVersion}`,true);for(const source of Object.values(SOURCES))line(`${source.year}, ${source.revision}: ${source.url}`);
+ }
  }
  if(ct){
    line('Anejo CT informativo: no modifica la línea 27C del Formulario 482.',true);

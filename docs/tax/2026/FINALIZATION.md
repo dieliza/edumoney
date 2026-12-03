@@ -65,3 +65,7 @@ Se completó atribución candidata de negocios individuales K/M con movimientos 
 ## Comprobación posterior: hallazgo de pérdidas entre cónyuges
 
 Atribución y aritmética ordinarias contrastadas con fuentes y referencias manuales (86 casos aprobados). La regla 1033.01(b)(1) impide dar por completa la coordinación matrimonial de pérdidas solo con cálculos por persona. Esos casos quedan pendientes sin resultado combinado utilizable. `MARRIED_VALIDATION.md` delimita cobertura validada y trabajo restante; no se ha activado ni publicado.
+
+## Activación limitada autorizada
+
+Se habilita únicamente la estimación salarial individual ordinaria de 2026 en el cierre existente, con comprobantes confirmados y PDF conceptual sin renglones 2025. Los demás candidatos siguen pendientes. **La coordinación de pérdidas entre cónyuges aún no está implementada ni activada**; esta entrega no cierra ese pendiente ni equivale a planilla completa. Ver `SALARY_ACTIVATION.md`.

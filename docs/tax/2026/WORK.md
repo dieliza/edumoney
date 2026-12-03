@@ -106,3 +106,7 @@ Se conectó la atribución versionada de negocios individuales K/M a CO/separada
 ## Comprobación de negocios matrimoniales
 
 Se contrastaron nuevamente Código e instrucciones oficiales por HTTPS y 12 referencias manuales ajenas a las constantes del motor; 86 casos aprobados con regresiones. Se encontró la coordinación pendiente bajo 1033.01(b)(1) y se bloquearon los resultados matrimoniales con pérdidas no resueltas. Ver `MARRIED_VALIDATION.md`; no equivale a validación integral ni activación/publicación.
+
+## Activación autorizada y acotada de estimación salarial
+
+El propietario autorizó corregir y activar. Se conectó el núcleo comprobado al cierre y PDF existentes para salarios ordinarios individuales de 2026, antes de créditos. No se activan los negocios matrimoniales con pérdidas ni todos los anejos. Ver `SALARY_ACTIVATION.md` y evidencia de publicación. No hay cambios de saldos, transferencias ni registros de usuarios.

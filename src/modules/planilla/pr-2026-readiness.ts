@@ -6,7 +6,7 @@ export const PR_2026_READINESS = {
   code:{status:'researched-candidate',...PR_2026_CANDIDATE.code},
   informationReturns:{status:'references-already-present',source:'https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-06-bi-ri-26-06'},
   certification:{status:'invitation-verified-not-EduMoney-certification',source:'https://hacienda.pr.gov/sites/default/files/convocatoria_desarrolladores_efile_planilla_2026_13.07.2026_rev_ddd_rev_jrq_limpio.pdf'},
-  ownerApproval:'pending',productionCalculation:false,filingReady:false,
+  ownerApproval:'approved-for-ordinary-salary-estimate',productionCalculation:true,productionScope:'ordinary-individual-salary-before-credits',filingReady:false,
 } as const;
 /** Ordered dependencies are explicit: later work cannot silently mark an earlier requirement complete. */
 export const PR_2026_WORK = [
@@ -18,4 +18,4 @@ export const PR_2026_WORK = [
   {id:'end-to-end',dependsOn:['forms'],status:'pending',remaining:'Validar expedientes ficticios completos, persistencia, descargas y recorridos en navegador.'},
   {id:'owner-release',dependsOn:['end-to-end'],status:'pending',remaining:'Presentar fuentes, resultados y límites al propietario antes de usar reglas nuevas en cálculos reales.'},
 ] as const;
-export function pr2026PreparationMessage(){return 'Año contributivo 2026, para el ciclo habitual de radicación de 2027. Ya existen referencias de informativas y un Código revisado; el 482, el Anejo CT, el redondeo y el alcance completo de 2026 siguen pendientes de verificación. No se usan las reglas ni los formularios de 2025 para calcular 2026.';}
+export function pr2026PreparationMessage(){return 'Año contributivo 2026, ciclo habitual de 2027: estimación activa para salarios ordinarios individuales antes de créditos, con comprobantes confirmados. Los negocios, CO y demás anejos siguen en revisión. No determina el saldo final ni radica; los formularios y redondeos oficiales de 2026 siguen pendientes.';}
