@@ -27,6 +27,22 @@
       "sha256": "29bd385fc9c1541ab3f56bc46de8b33ad947d345ee5db6909dc22fbab7bc0204",
       "retrievedAt": "2026-12-03T15:35:50.278Z",
       "normalizedTextLength": 10793
+    },
+    {
+      "url": "https://hacienda.pr.gov/sites/default/files/publicaciones/2026/07/compilacion_del_reglamento_del_codigo_de_rentas_internas_de_puerto_rico_de_2011_segun_enmendado_-_rev._13_jul_26.pdf",
+      "sha256": "85799d09116f35f98862bc93cba71d5ea96e94fc6b32a3f352bef2ed07e5749e",
+      "retrievedAt": "2026-12-03T16:10:36.334399+00:00",
+      "mediaType": "application/pdf",
+      "byteLength": 7389413,
+      "printedRevision": "2026-07-13",
+      "printedRegulationsThrough": "2024-02-01",
+      "referenceCompilationOnly": true,
+      "textReviewScope": [
+        "1031.01(a)(2)-2",
+        "1031.01(a)(2)-3",
+        "1031.01(a)(2)-11"
+      ],
+      "requiresOfficialRegisteredRegulationReviewBeforeActivation": true
     }
   ]
 }

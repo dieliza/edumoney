@@ -1,0 +1,43 @@
+# PR 2026: inventario, depreciación, pérdidas, créditos y pagos
+
+Entrega del 3 de diciembre de 2026, posterior a `f1c0c7f`. Código candidato en `feat/pr-2026-tax-completion`. No cambia la Web publicada, datos reales, saldos, sincronización, reglas aprobadas ni el evaluador de 2025. No hubo radicación, contacto con Hacienda en nombre del propietario ni investigación anticipada de otras jurisdicciones.
+
+## Fuentes y trazabilidad
+
+1. [Código publicado por Hacienda](https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf): revisión impresa **28 de mayo de 2026**. Secciones revisadas en este bloque: 1031.01(a)(2), 1033.01(b)(1), 1033.02(a),(c), 1033.07–08, 1033.14(b)(1)(C),(D), 1040.12 y 1051.01(b). Hash ya conservado en SOURCE_MANIFEST.json. No se declara completado el barrido de todas las enmiendas posteriores.
+2. [Compilación reglamentaria](https://hacienda.pr.gov/sites/default/files/publicaciones/2026/07/compilacion_del_reglamento_del_codigo_de_rentas_internas_de_puerto_rico_de_2011_segun_enmendado_-_rev._13_jul_26.pdf): revisión 13 de julio de 2026, 788 páginas físicas (incluye boletín), 7,389,413 bytes, SHA-256 `85799d09116f35f98862bc93cba71d5ea96e94fc6b32a3f352bef2ed07e5749e`. Artículos 1031.01(a)(2)-2, -3 y -11, páginas impresas 132–134 y 145. La portada describe el Reglamento 8049 enmendado al 1 de febrero de 2024; julio de 2026 no es una nueva fecha de vigencia de cada artículo. El BI 26-05 advierte que es referencial y prevalecen las versiones radicadas ante Estado. Esa comprobación formal queda pendiente antes de activar reglas.
+3. Las [instrucciones de individuos de 2025](https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf), páginas 59–60 y 87–91, se consultaron únicamente como contraste del funcionamiento histórico y de los conceptos. No se reutilizaron sus coordenadas, formularios, CT ni numeración de líneas como si fueran de 2026.
+
+Los módulos nuevos remiten a `pr-2026-business-rules.ts`; conservan versión, secciones y bloqueos. No enviaron datos personales a ninguna fuente.
+
+## Funciones implementadas
+
+| Área | Implementación | Alcance pendiente |
+| --- | --- | --- |
+| Inventario/costo de ventas | Para reventa ordinaria: inicial + compras netas + flete de entrada/seguro/aranceles − final. El IVU de inventario se separa del costo. Se exigen conteo/propiedad y consistencia revisados. Bloquea devoluciones excesivas e inventario final imposible. | LIFO, método al detal, consignaciones, deterioros, manufactura/agricultura/software y otros costos especiales; verificación de versión reglamentaria registrada. |
+| Depreciación | Línea recta y convención de medio año para las clases tangibles admitidas; vidas de 3/5/7/10/15/20 años provienen del motor candidato. Elección de dos años para equipo elegible con volumen ≤ $3 millones y elección inmediata de computadoras con bruto < $3 millones, cada una con requisitos afirmativos. Uso comercial constante y base/historial revisados. Conserva fracciones exactas y limita por base restante. | Automóviles, inmuebles/terrenos, disposiciones, cambio de uso, adquisiciones antiguas/relacionadas, decretos y depreciación acelerada/flexible. No se inventa una vida útil de automóvil a partir del tope anual. La aplicación de convenciones a elecciones requiere validación formal antes de activación. |
+| Pérdidas corrientes | Principal identificada, ganancias de negocios por separado y protección de salario/pensión. Las secundarias permanecen en su propia actividad. Arrastre candidato principal 10 años; secundario sin expiración según el alcance ordinario. | Cónyuges, entidades conducto, disposiciones y casos especiales. No se toma una pérdida operacional como automáticamente deducible sin revisar el alcance. |
+| Pérdidas anteriores | Ruta acotada de un origen 2021–2025 y misma actividad. Concilia original − utilizado − ajustes, límite principal candidato 90% sobre base separada y secundaria hasta ingreso de esa actividad. Integrada después de depreciación, sin reducir nuevamente el bruto usado para el factor contributivo. | Múltiples orígenes, aplicación cruzada de pérdidas principales, orígenes anteriores/COVID-2020 y ajustes complejos. La no expiración de las secundarias no se extiende a las principales. |
+| Crédito extranjero regular | Sección 1051.01(b): límite por país y límite global con fracciones exactas. Concilia ingreso extranjero total contra países, exige residencia/elección/ingreso/impuesto elegible revisados. | Crédito CBA se conserva separado, sin inferirlo del regular. Tratados, reintegros extranjeros, arrastres, doble residencia y trabajador remoto requieren revisión específica. No investiga estados anticipadamente. |
+| Otros créditos y pagos B/B2 | Motor de aplicación de importes elegibles revisados: no reembolsables hasta impuesto, reembolsables separados y pagos reales. Exige año, evidencia única, elegibilidad y límites revisados; evita usar un comprobante dos veces. Conecta la obligación candidata con las retenciones del libro y bloquea discrepancias. | No crea automáticamente elegibilidad o límites de todos los créditos. CT 2026, requisitos particulares y alcance completo siguen pendientes. Un crédito no utilizado no se declara automáticamente arrastrable. |
+
+## Integración con registros existentes
+
+`ActivityAssignment.expenseTreatment` permite distinguir `operating`, `inventory` y `capital`, con versión de movimiento y revisión existentes. Inventario y activos no se deducen también como gastos corrientes. La función conserva los débitos diferidos, y `pr-2026-business-workpaper.ts` los concilia contra adquisiciones, calcula los ajustes y limita las pérdidas. No agrega pantallas, botones ni nuevas tablas.
+
+Se admite una actividad K y/o M ordinaria por tipo más salario gravable revisado. El expediente debe confirmar que no faltan fuentes ni negocios. No se deriva una base CBA por copiar la regular: el núcleo sigue requiriendo la base alternativa revisada. Si hay negocio, se rechaza la excepción de CBA para quien solo recibe salario/pensión.
+
+`preparePr2026ControlledCase` verifica AGI contra el resultado de negocios y médicos. Distingue ventas cobradas de ingreso bruto para el factor regular: la reventa resta costo de ventas, sin volver a restar gastos operacionales o pérdidas para esa base. `settlePr2026ControlledCase` enlaza el resultado candidato con créditos y pagos, sin fabricar liquidación final. Ningún módulo se importa desde servicios de escritura, rutas Web ni generadores de PDF oficiales.
+
+## Casos independientes
+
+- Salario 30,000; ventas 5,000; compras 2,000; inventario final 1,000; renta 500; computadora 1,200 adquirida/puesta en servicio en 2026. Costo vendido 1,000; depreciación candidata 200; ganancia negocio 3,300; AGI 33,300. Ingreso bruto para el factor: 34,000. Exención personal 3,500, base regular 29,800: tabla 1,792 × 92% = 1,648.64. CBA exige revisión separada; en este expediente ficticio la base proporcionada es 29,800. No se publica un saldo final.
+- Pérdida principal 2,000 con ganancia de otro negocio 500 y salario 30,000: uso corriente 500; salario permanece 30,000; exceso principal 1,500 se identifica para revisión de arrastre. Una pérdida secundaria no compensa la otra actividad.
+- Contribución antes de crédito extranjero 1,000; neto total 10,000; neto extranjero 4,000 (US 3,000, ES 1,000); impuesto elegible 500 y 50 respectivamente: límites individuales 300 y 100; crédito candidato 350, dentro del límite global 400.
+- Crédito no reembolsable 2,000 contra impuesto 1,000: utiliza 1,000, no crea un reintegro por el otro 1,000. Un reintegro candidato requiere pagos/reembolsables elegibles, evidencia y conciliación.
+
+## Verificación
+
+**99 ejecuciones aprobadas, contando repeticiones**, máximo 100. Desglose en `docs/stages/evidence/pr-2026-business/execution.json`: 38 nuevas iniciales, 40 regresiones (incluyen 2025), 2 de conciliación de retenciones y dos repeticiones de integración de 9 y 10 casos. No ejecutar suites generales/CI adicional en este bloque. TypeScript y ESLint de archivos modificados se comprueban aparte. ESLint general conserva 116 errores y 41 advertencias en archivos no modificados; no aparecen los archivos de este bloque en ese diagnóstico.
+
+No se realizaron pruebas de navegador o dispositivos físicos: esta entrega no conecta candidatos a la Web publicada. No se usaron cuentas reales. Quedan validación oficial de resultados/redondeo, cobertura especial indicada arriba, documentos finales 2026, aprobación exclusiva del propietario y activación/recorridos del producto. Estas limitaciones incluyen programación y comprobaciones propias; no se atribuyen todas a Hacienda.

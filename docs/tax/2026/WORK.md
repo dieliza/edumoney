@@ -50,3 +50,7 @@ No hay base para anunciar preparación completa 2026: faltan verificación de ma
 ## Avance posterior: hojas de anejos y conexión controlada
 
 Se añadieron hojas de trabajo 2026 de solo lectura para actividades, conciliación de informativas, deducciones/exenciones e integración con el núcleo candidato. Ver `ANNEX_WORKPAPERS.md` para cobertura, pruebas y pendientes separados por anejo. Esto no completa los anejos oficiales ni activa nuevas reglas en producción. La Web publicada permanece sin cambios; no confundir esta entrega de código con una actualización ya visible al usuario.
+
+## Avance posterior: reglas de negocios y aplicación de créditos/pagos
+
+Se implementaron candidatos e integración de inventario de reventa, depreciación ordinaria de clases admitidas y elecciones delimitadas, pérdidas corrientes/anteriores en casos acotados, crédito extranjero regular y aplicación de créditos/pagos revisados con conciliación de retenciones. Ver `BUSINESS_RULES_PROGRESS.md` para fuentes, alcance y 99 ejecuciones aprobadas de este nuevo bloque (incluidas repeticiones). No se declara cobertura total ni se activan reglas nuevas en la Web.

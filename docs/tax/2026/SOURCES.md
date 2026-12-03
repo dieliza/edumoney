@@ -9,3 +9,7 @@ Consulta del 3 de diciembre de 2026, solo organismos gubernamentales. SOURCE_MAN
 - IRA federal 2026: https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500 . Referencia a Notice 2025-67. Distingue base IRA de catch-up federal y reglas de deducción. La remisión PR en 1033.15(a)(7)(H) a 219(b)(5)(A),(C) no se convierte en una autorización automática de catch-up federal para PR.
 - Convocatoria 2026: https://hacienda.pr.gov/sites/default/files/convocatoria_desarrolladores_efile_planilla_2026_13.07.2026_rev_ddd_rev_jrq_limpio.pdf . No certifica a EduMoney. La radicación electrónica supone un proceso separado ante Hacienda; no se implementó ni se contactó a Hacienda en nombre del usuario.
 - Alivio 2025: https://hacienda.pr.gov/publicaciones/carta-circular-de-rentas-internas-num-26-10-cc-ri-26-10 . No se importó al año contributivo 2026 ni se sumó como reintegro de una planilla 2026.
+
+## Ampliación de negocios
+
+Se consultó además la compilación reglamentaria de Hacienda de julio de 2026 y se revisaron secciones adicionales del Código para inventario, depreciación, pérdidas y crédito extranjero. `BUSINESS_RULES_PROGRESS.md` y `SOURCE_MANIFEST.json` distinguen fecha de compilación, fecha de los reglamentos, alcance revisado y validación formal pendiente. Los documentos de 2025 solo sirvieron de contraste histórico; no se reutilizan como formularios oficiales de 2026.

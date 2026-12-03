@@ -43,3 +43,5 @@ Máximo autorizado: 100 escenarios en este bloque, incluidas repeticiones. Ejecu
 No ejecutar más suites generales ni disparar CI fuera del presupuesto. No se hicieron recorridos de navegador, iPhone/iPad ni pruebas con usuarios reales. No hay cambio de interfaz que se pueda certificar visualmente.
 
 TypeScript y ESLint de los seis archivos nuevos verificados por separado; ambos aprobados. `npm run lint` general detectó 116 errores y 41 advertencias en archivos ajenos a este cambio (evidencias y empaquetadores, variables globales Deno/Buffer/__dirname e imports de archivos no copiados). No se corrigieron archivos de otros bloques para ocultar esta limitación.
+
+Avance posterior de inventario/depreciación/pérdidas y créditos/pagos: ver `BUSINESS_RULES_PROGRESS.md`. La tabla anterior registra el alcance de este primer bloque; el nuevo informe detalla qué pendientes ya se adelantaron y cuáles continúan.

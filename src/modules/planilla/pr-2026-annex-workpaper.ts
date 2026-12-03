@@ -2,11 +2,11 @@ import {UserInputError} from '../../core/errors';
 import type {TaxSnapshot} from '../tax/types';
 import {deductionApprovalStamp} from './annual-snapshot';
 import type {RespuestaContributiva} from './annual-guided';
-import {simulatePrCoreCandidate, type CoreCandidateInput} from './pr-core-candidate';
+import {simulatePrCoreCandidate, type CoreCandidateInput,type ConfirmedMoney} from './pr-core-candidate';
 
 /** Working classifications, not official 2026 line numbers or approved tax treatments. */
 export type AnnexActivity = 'salary'|'J'|'K'|'L'|'M'|'N';
-export type ActivityAssignment = {movementId:string;movementVersion:number;activity:AnnexActivity};
+export type ActivityAssignment = {movementId:string;movementVersion:number;activity:AnnexActivity;expenseTreatment?:'operating'|'inventory'|'capital'};
 export type AnnexBucket = {activity:AnnexActivity;grossCents:number;reviewedExpenseCents:number;withheldCents:number;operatingNetCents:number;movementIds:string[]};
 const validMoney=(n:unknown):n is number=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0;
 const add=(a:number,b:number)=>{const n=a+b;if(!Number.isSafeInteger(n))throw new UserInputError('Importe anual fuera del rango seguro.');return n;};
@@ -19,6 +19,7 @@ const validDate=(s:string)=>/^2026-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.p
 export function preparePr2026AnnexWorkpaper(source:TaxSnapshot, assignments:ActivityAssignment[], answers:RespuestaContributiva[]=[]) {
   if(source.year!==2026)throw new UserInputError('El expediente debe corresponder a 2026.');
   const pending:string[]=[],buckets=new Map<AnnexActivity,AnnexBucket>(),seen=new Set<string>();
+  const deferredCosts:{movementId:string;movementVersion:number;activity:AnnexActivity;treatment:'inventory'|'capital';cents:number}[]=[];
   const decisions=new Map(answers.map(a=>[a.clave,a.valor]));
   const eligible=new Map<string,{version:number;gross:number;withheld:number}>();
   for(const m of source.movements){
@@ -48,7 +49,11 @@ export function preparePr2026AnnexWorkpaper(source:TaxSnapshot, assignments:Acti
       // Preserve exact fractions instead of selecting an unverified official rounding policy.
       const product=BigInt(m.amountCents)*BigInt(bps);
       if(product%10000n!==0n){pending.push(`expense-fractional-cent:${m.id}`);continue;}
-      bucket.reviewedExpenseCents=add(bucket.reviewedExpenseCents,Number(product/10000n));
+      const treatment=choices[0].expenseTreatment??'operating';
+      if(!['operating','inventory','capital'].includes(treatment)){pending.push(`expense-treatment:${m.id}`);continue;}
+      const share=Number(product/10000n);
+      if(treatment==='operating')bucket.reviewedExpenseCents=add(bucket.reviewedExpenseCents,share);
+      else deferredCosts.push({movementId:m.id,movementVersion:m.version,activity,treatment,cents:share});
     }
     bucket.movementIds.push(m.id);bucket.operatingNetCents=bucket.grossCents-bucket.reviewedExpenseCents;buckets.set(activity,bucket);
   }
@@ -70,7 +75,7 @@ export function preparePr2026AnnexWorkpaper(source:TaxSnapshot, assignments:Acti
   }
   const activities=[...buckets.values()];
   const totals=activities.reduce((t,b)=>({grossCents:add(t.grossCents,b.grossCents),reviewedExpenseCents:add(t.reviewedExpenseCents,b.reviewedExpenseCents),withheldCents:add(t.withheldCents,b.withheldCents)}),{grossCents:0,reviewedExpenseCents:0,withheldCents:0});
-  return {year:2026,activities,totals,reconciliations,pending:[...new Set(pending)],productionEnabled:false as const,filingReady:false as const,
+  return {year:2026,activities,totals,reconciliations,deferredCosts,pending:[...new Set(pending)],productionEnabled:false as const,filingReady:false as const,
     officialTransfers:null,finalAmountCents:null,
     remaining:['A/A1 eligibility and personal deductions','B/B2 credits and payment treatment','C foreign credit limitations','CT 2026 verified parameters','H/IE pension and exempt income','J–N inventory, depreciation and loss treatment','O/P/X applicability','2026 official mappings and rounding','owner approval']};
 }
@@ -78,7 +83,7 @@ export function preparePr2026AnnexWorkpaper(source:TaxSnapshot, assignments:Acti
 /** Connect reviewed workpapers to the existing laboratory core without inferring tax bases.
  * A reviewer must supply taxable/alternative bases, exemptions and eligibility separately.
  */
-export function simulatePr2026FromWorkpaper(workpaper:ReturnType<typeof preparePr2026AnnexWorkpaper>, facts:Omit<CoreCandidateInput,'year'|'grossForReduction'> & {grossBasisMatchesLedger:boolean}) {
-  if(workpaper.pending.length||facts.grossBasisMatchesLedger!==true||workpaper.activities.length===0)return {status:'pending' as const,pending:[...workpaper.pending,'review-ledger-and-gross-basis'],productionEnabled:false as const,filingReady:false as const,finalAmountCents:null};
-  return simulatePrCoreCandidate({...facts,year:2026,grossForReduction:{cents:workpaper.totals.grossCents,verified:true}});
+export function simulatePr2026FromWorkpaper(workpaper:ReturnType<typeof preparePr2026AnnexWorkpaper>, facts:Omit<CoreCandidateInput,'year'|'grossForReduction'> & {grossBasisMatchesLedger:boolean;deferredAdjustmentsReviewed?:boolean;reviewedGrossForReduction?:ConfirmedMoney}) {
+  if(workpaper.pending.length||facts.grossBasisMatchesLedger!==true||workpaper.activities.length===0||(workpaper.deferredCosts.length&&facts.deferredAdjustmentsReviewed!==true))return {status:'pending' as const,pending:[...workpaper.pending,'review-ledger-and-gross-basis'],productionEnabled:false as const,filingReady:false as const,finalAmountCents:null};
+  return simulatePrCoreCandidate({...facts,year:2026,grossForReduction:facts.reviewedGrossForReduction??{cents:workpaper.totals.grossCents,verified:true}});
 }

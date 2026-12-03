@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-03",
+  "branch": "feat/pr-2026-tax-completion",
+  "productionModified": false,
+  "testBudget": 100,
+  "executions": [
+    {
+      "files": [
+        "pr-2026-business-adjustments.test.ts",
+        "pr-2026-credits-payments.test.ts",
+        "pr-2026-business-integration.test.ts"
+      ],
+      "passed": 38
+    },
+    {
+      "files": [
+        "pr-2026-annex-workpaper.test.ts",
+        "pr-2026-deduction-workpaper.test.ts",
+        "pr-2026-preparation.test.ts",
+        "annual-guided-ledger-fixtures.test.ts",
+        "planilla-form482-calculation-2025.test.ts"
+      ],
+      "passed": 40
+    },
+    {
+      "files": [
+        "pr-2026-settlement-integration.test.ts"
+      ],
+      "passed": 2
+    },
+    {
+      "files": [
+        "pr-2026-business-integration.test.ts"
+      ],
+      "passed": 9
+    },
+    {
+      "files": [
+        "pr-2026-business-integration.test.ts"
+      ],
+      "passed": 10
+    }
+  ],
+  "totalExecutions": 99,
+  "failed": 0,
+  "browserTested": false,
+  "physicalDevicesTested": false,
+  "ciTriggered": false,
+  "fullLint": {
+    "errors": 116,
+    "warnings": 41,
+    "changedFilesMentioned": false
+  },
+  "notes": [
+    "Test counts include repeats; do not run more than one additional case in this block.",
+    "No live user data or Supabase changes.",
+    "No publication or owner rule approval performed."
+  ],
+  "typecheck": "passed",
+  "changedFilesLint": "passed",
+  "diffCheck": "passed"
+}
