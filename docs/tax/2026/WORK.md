@@ -70,3 +70,7 @@ Se implementaron candidatos de aportación educativa/Mi Futuro con límite compa
 ## Cierre integrado y entrega documental
 
 Se completaron candidatos de principal estudiantil y siniestros ordinarios, conciliación principal/intereses y protección contra reutilización. Se entrega el expediente 2026 en la Web y los dos PDF existentes sin activar reglas numéricas candidatas. Ver `FINALIZATION.md` y `docs/stages/evidence/pr-2026-dossier/`.
+
+## IRA conjunta y conciliación entre anejos
+
+Ruta candidata de dos cónyuges, límite individual/ingreso agregado y reparto revisado cuando limita el ingreso. Se bloqueó reutilización de comprobantes entre deducciones, manteniendo principal/intereses conciliados. Ver `IRA_JOINT_PROGRESS.md`: 99 ejecuciones Vitest y una comprobación de fuente oficial, sin publicación ni activación.

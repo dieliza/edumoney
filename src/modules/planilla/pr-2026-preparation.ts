@@ -58,6 +58,17 @@ export function preparePr2026ControlledCase(input:{
   if(education&&personalScheduleA.usedMovementIds.some(id=>education.usedMovementIds.includes(id)))pending.push('education-personal-A-payment-double-use');
   if(studentPrincipal&&studentPrincipal.pending.length===0&&personalScheduleA.pending.length===0&&input.studentPrincipalReview)for(const p of input.studentPrincipalReview.payments){const other=input.personalScheduleA!.claims.filter(c=>c.movementId===p.movementId);if(other.some(c=>c.kind!=='student-interest')||other.reduce((n,c)=>n+BigInt(c.amount.cents),BigInt(p.principal.cents))>BigInt(input.source.movements.find(m=>m.id===p.movementId)?.amountCents??0))pending.push('student-principal-interest-payment-reconciliation');}
  }
+ // A certificate cannot silently support deductions in unrelated schedules. Combined
+ // student principal/interest is the one supported split, reconciled to the same payment.
+ const shares=(a:{usedDocumentIds:string[]}|null,b:{usedDocumentIds:string[]}|null)=>a?.usedDocumentIds.some(id=>b?.usedDocumentIds.includes(id))??false;
+ if(shares(casualties,education)||shares(casualties,personalScheduleA)||shares(casualties,studentPrincipal)||shares(education,personalScheduleA)||shares(education,studentPrincipal))pending.push('deduction-cross-schedule-evidence-reuse');
+ if(studentPrincipal&&personalScheduleA&&shares(studentPrincipal,personalScheduleA)){
+  for(const id of studentPrincipal.usedDocumentIds.filter(id=>personalScheduleA.usedDocumentIds.includes(id))){
+   const payments=input.studentPrincipalReview!.payments.filter(p=>p.documentId===id);
+   const claims=input.personalScheduleA!.claims.filter(c=>c.documentId===id);
+   if(claims.some(c=>c.kind!=='student-interest'||!payments.some(p=>p.movementId===c.movementId))||payments.some(p=>!claims.some(c=>c.movementId===p.movementId)))pending.push('student-principal-interest-certificate-reconciliation');
+  }
+ }
  const pensions=input.pensions?preparePr2026Pensions(input.source,annexes,input.pensions):null;
  if(pensions){
   pending.push(...pensions.pending);

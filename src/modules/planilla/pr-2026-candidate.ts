@@ -32,6 +32,8 @@ export const PR_2026_CANDIDATE = {
   medical: {section:'1033.15(a)(4)',thresholdBps:600},
   ira: {
     section:'1033.15(a)(7)(H)',pages:[179,180],baseLimitCents:750_000,
+    joint:'two-reviewed-spouses-individual-caps-and-combined-eligible-earned-income',
+    jointEmployerPlanCoordination:'not-in-ordinary-joint-route',
     federalReference:'219(b)(5)(A),(C)',federalCatchUpApplied:false,
     federalSource:'https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500',
     eligibility:'eligible-earned-income-and-PR-qualified-account-must-be-verified',

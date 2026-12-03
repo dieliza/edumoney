@@ -29,3 +29,7 @@ BI RI 26-06, sección C del 480.7B, consultado directamente, confirma el límite
 ## Principal estudiantil y siniestros
 
 Código preservado: 1033.15(a)(5), Ley 24-2015 art. 5, y 1033.15(a)(10), contrastados con instrucciones oficiales 2025 pp. 28–29. No se presume elegibilidad de un pago. DA 18-05: https://hacienda.pr.gov/publicaciones/determinacion-administrativa-num-18-05 . Es histórica de 2017: sus dispensas no se aplican a 2026. No se incorporan parámetros CT de otro año.
+
+## IRA conjunta ordinaria
+
+Código descargado nuevamente, mismo SHA; revisados 1033.15(a)(7)(B),(C),(D),(H), pp. 27–28 de instrucciones 2025 y base 2026 de Notice 2025-67. `IRA_JOINT_PROGRESS.md` delimita ingreso combinado y exclusión patronal/federal; no copia el límite histórico de planes de retiro a 2026.

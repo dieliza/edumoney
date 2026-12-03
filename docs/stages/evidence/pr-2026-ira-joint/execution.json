@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "05c947d",
+  "vitest": {
+    "executions": 99,
+    "passedExecutions": 98,
+    "initialFixtureFailures": 1,
+    "correctedFailureRerunPassed": true,
+    "distinctCasesApproved": 98,
+    "batches": [
+      31,
+      42,
+      1,
+      25
+    ]
+  },
+  "officialCodeRetrieval": {
+    "passed": true,
+    "sha256": "2551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f"
+  },
+  "conservativeScenarios": 100,
+  "limit": 100,
+  "typecheck": "passed",
+  "targetedEslint": "passed",
+  "fullEslint": {
+    "errors": 116,
+    "warnings": 41,
+    "preexisting": true
+  },
+  "productionModified": false,
+  "candidateRulesActivated": false,
+  "browser": "not-run",
+  "physicalDevices": "not-run",
+  "ci": "not-triggered"
+}

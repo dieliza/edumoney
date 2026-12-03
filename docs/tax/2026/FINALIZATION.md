@@ -33,3 +33,7 @@ La revisión mensual y la activación por jurisdicción permanecen intactas. No 
 ## Publicación
 
 Versión Web 182 publicada con éxito. Los 36 recursos del manifiesto público coinciden por SHA-256 con el paquete verificado, incluidos HTML, service worker y módulos activos. Una consulta urllib recibió 403; curl completó la verificación. Se corrigió una suposición del verificador HTTP sobre registro inline: el HTML usa registro externo, verificado por el control del artefacto. Este cierre usa 99 escenarios conservadores contando repeticiones; no se ejecutan más pruebas en el bloque.
+
+## Avance posterior: IRA conjunta y comprobantes compartidos
+
+La ruta candidata conjunta ordinaria y conciliación de comprobantes entre deducciones se completaron después de v182. Ver `IRA_JOINT_PROGRESS.md` para la cobertura y 100 escenarios conservadores del nuevo bloque. Se mantiene pendiente coordinación con planes patronales/federales y modalidades separada/CO. No se activaron reglas numéricas en producción ni se cambió v182.
