@@ -1,0 +1,23 @@
+{
+  "version": 180,
+  "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site",
+  "siteSourceCommit": "1b0dc2a5fc2d268de9a6a8e91c5238604fd608ae",
+  "applicationSourceCommit": "8df4d29",
+  "githubBaseBranch": "web-edumoney",
+  "mergedRequests": [
+    1,
+    2,
+    3
+  ],
+  "deploymentId": "appgdep_6b118711412c819191c6d20b32be9e86",
+  "deploymentStatus": "succeeded",
+  "build": "pending-requests-75e389210e09",
+  "productionReadBack": {
+    "passed": true,
+    "resources": 39,
+    "checks": "HTTP 200 and SHA-256 for HTML, service worker, active JavaScript and PDF templates"
+  },
+  "executedScenariosIncludingFailuresAndRepeats": 93,
+  "authenticatedBrowserVerified": false,
+  "physicalDevicesVerified": false
+}
