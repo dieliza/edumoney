@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "ce23abf",
+  "vitest": {
+    "executions": 85,
+    "passedExecutions": 85,
+    "distinctCasesApproved": 82,
+    "newCases": 26,
+    "regressions": 56,
+    "batches": [
+      80,
+      5
+    ]
+  },
+  "conservativeScenarios": 91,
+  "maximum": 100,
+  "typecheck": "passed-after-explicit-optional-event-narrowing",
+  "targetedEslint": "passed",
+  "fullEslint": {
+    "status": "failed-preexisting-debt",
+    "errors": 116,
+    "warnings": 41
+  },
+  "scope": "PR ordinary mortgage interest; partial/accelerated point deduction remains blocked",
+  "productionModified": false,
+  "rulesActivated": false,
+  "browser": "not-run",
+  "physicalDevices": "not-run",
+  "ciTriggered": false
+}

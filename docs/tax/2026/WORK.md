@@ -90,3 +90,7 @@ Se completó la ruta ordinaria de una/dos residencias en planillas separadas, co
 ## Puntos y no deudores hipotecarios
 
 Se implementaron revisión de puntos pagados y prorrateo mensual documentado de financiados; revisión de no deudores con evidencia, identidad del reclamante y declaración jurada. Se conectan con Anejo A y modalidades existentes, bloqueando comprobantes duplicados. Ver `MORTGAGE_EXTRAS_PROGRESS.md`: 90 ejecuciones aprobadas y 88 casos distintos. Sin activación ni publicación.
+
+## Eventos hipotecarios y períodos parciales
+
+Se implementó la revisión de interés ordinario en refinanciación/cancelación, con conciliación recíproca de préstamos, integración CO/separada y bloqueo de aceleración de puntos no verificada. Períodos parciales conservan evidencia, sin deducción automática. Ver `MORTGAGE_EVENTS_PROGRESS.md`: 85 ejecuciones aprobadas y 82 casos distintos, sin publicación.

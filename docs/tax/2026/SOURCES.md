@@ -49,3 +49,7 @@ Código preservado 1033.15(a)(1)(A),(C),(D),(E) y 1061.01(b)(2)(B), contrastados
 ## Puntos y no deudores
 
 CC RI 18-01 recuperada y contrastada con 1033.15(a)(1)(F),(G) del Código preservado e instrucciones 2025 p. 25. El procedimiento histórico por correo no se implementa. Para puntos financiados se admite solo calendario mensual del prestamista ya revisado, sin inferir una regla universal para días parciales o eventos especiales. Fuentes y limitaciones en `MORTGAGE_EXTRAS_PROGRESS.md` y evidencia asociada.
+
+## Eventos hipotecarios
+
+Código 1033.15(a)(1)(A),(C),(D), instrucciones 2025 pp. 24–25 descargadas nuevamente y DA 16-14 contrastadas. No se verificó una regla general de aceleración de puntos ni convención universal para meses parciales en las fuentes consultadas; no se importan reglas federales por analogía. SHA/uso en docs/stages/evidence/pr-2026-mortgage-events/sources.json.

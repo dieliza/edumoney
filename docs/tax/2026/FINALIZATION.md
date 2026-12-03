@@ -53,3 +53,7 @@ Se implementaron asignación de residencias, cesión escrita versionada y recál
 ## Avance posterior: puntos/no deudores
 
 Se añadieron puntos pagados y prorrateo financiado en casos mensuales documentados; revisión de evidencia de no deudor y declaración jurada, con identidad en separada/CO y controles de reutilización. `MORTGAGE_EXTRAS_PROGRESS.md` delimita pendientes de calendarios/eventos especiales y demás preparación contributiva. No se activaron reglas ni cambió v182.
+
+## Avance posterior: refinanciación/cancelación ordinarias
+
+Se completó interés ordinario documentado y relación de préstamos/cierre en CO/separada, sin principal ni cargos como deducción. La asignación de puntos por período parcial es solo evidencia; puntos afectados por refinanciación/cancelación siguen pendientes de método PR verificado. Ver `MORTGAGE_EVENTS_PROGRESS.md`. Sin activación ni cambios a v182.

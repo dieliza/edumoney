@@ -5,7 +5,7 @@ import {candidateStatus} from './pr-2026-exact';
 import type {ExactCents} from './pr-core-candidate';
 import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 
-export const PR_2026_SEPARATE_MORTGAGE_RULES={id:'PR-2026-separate-mortgage.2',code:PR_2026_CANDIDATE.code,
+export const PR_2026_SEPARATE_MORTGAGE_RULES={id:'PR-2026-separate-mortgage.3',code:PR_2026_CANDIDATE.code,
  sections:['1033.15(a)(1)(A),(C),(D),(E)','1061.01(b)(2)(B)'],
  instructionContrast:'https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf',pages2025:[24,25],status:'pending-owner-approval'} as const;
 export type SeparateMortgageFacts={year:number;completeHouseholdResidencesAndClaimantsReviewed:boolean;
