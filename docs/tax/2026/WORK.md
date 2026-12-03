@@ -82,3 +82,7 @@ Se implementó la revisión documentada de planes PR-only/duales, límite propio
 ## CO y planillas separadas — alcance ordinario
 
 Se implementaron asignación documentada y cálculo candidato para salarios/intereses ordinarios, deducciones compartidas e individuales, IRA propia en separada y límites por cónyuge. Ver `MARRIED_PROGRESS.md` para 95 casos distintos aprobados, 97 ejecuciones y 100 escenarios conservadores. Hipoteca separada y otros casos especiales siguen pendientes. Sin publicación ni activación de reglas.
+
+## Hipotecas separadas — selección, cesión y límites propios
+
+Se completó la ruta ordinaria de una/dos residencias en planillas separadas, consentimiento escrito versionado, elegibilidad del reclamante e historia/edad propias. Se eliminaron el reparto hipotecario automático y el uso del límite conjunto para esta ruta. `SEPARATE_MORTGAGE_PROGRESS.md` delimita puntos, no deudores y otros casos pendientes. 92 ejecuciones aprobadas, 91 casos distintos y 95 escenarios conservadores. Código candidato, sin publicación.

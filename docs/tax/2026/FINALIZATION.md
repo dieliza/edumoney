@@ -45,3 +45,7 @@ Se completó la ruta candidata PR-only/dual cualificada, agregación de planes p
 ## Avance posterior: modalidades CO/separada ordinarias
 
 Se añadió la distribución documentada y cálculo candidato para salarios/intereses ordinarios, reparto de deducciones y exenciones, y recálculo IRA propia en separada. Ver `MARRIED_PROGRESS.md`: no están completos todos los casos de ambas modalidades; vivienda en separada y otros casos especiales siguen pendientes. Sin activar reglas ni cambiar v182.
+
+## Avance posterior: hipotecas ordinarias en separada
+
+Se implementaron asignación de residencias, cesión escrita versionada y recálculo de límites/edad/AGI propios para el reclamante separado. Se conserva CO y se bloquean duplicados/certificados combinados sin revisión. Ver `SEPARATE_MORTGAGE_PROGRESS.md`: siguen pendientes puntos, no deudores y demás casos allí delimitados. Sin activación de reglas ni cambios a v182.

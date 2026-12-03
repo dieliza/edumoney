@@ -41,3 +41,7 @@ Consultada página oficial y descargado PDF firmado de 19-feb-2026 (publicación
 ## Separada y CO
 
 Se revisaron 1021.03(a), 1061.01(b)(2)(B), 1021.01(b)(6),(c), 1021.02(b)(4), 1033.15(a)(1)(E),(10) y 1033.18 del Código oficial preservado. Instrucciones 2025 pp. 47–49 como contraste, no como formulario 2026. `MARRIED_PROGRESS.md` detalla alcance y excepciones pendientes.
+
+## Hipotecas separadas
+
+Código preservado 1033.15(a)(1)(A),(C),(D),(E) y 1061.01(b)(2)(B), contrastados con instrucciones 2025 pp. 24–25 descargadas nuevamente. La portada impresa confirma 2025 aunque la metadata del PDF sea antigua. SHA/URL y uso conservados en docs/stages/evidence/pr-2026-separate-mortgage/source.json. Ver `SEPARATE_MORTGAGE_PROGRESS.md`; no se asume formulario ni aprobación 2026.

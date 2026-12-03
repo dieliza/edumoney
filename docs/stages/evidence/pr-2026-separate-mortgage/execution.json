@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "40a313c",
+  "scope": "PR separate-return ordinary mortgage, no federal filing",
+  "vitest": {
+    "executions": 92,
+    "passedExecutions": 92,
+    "distinctCasesApproved": 91,
+    "newCases": 32,
+    "regressions": 59,
+    "batches": [
+      60,
+      4,
+      25,
+      2,
+      1
+    ]
+  },
+  "conservativeScenarios": 95,
+  "maximum": 100,
+  "typecheck": "passed",
+  "targetedEslint": "passed",
+  "fullEslint": {
+    "status": "failed-preexisting-debt",
+    "errors": 116,
+    "warnings": 41
+  },
+  "productionModified": false,
+  "rulesActivated": false,
+  "browser": "not-run",
+  "physicalDevices": "not-run",
+  "ciTriggered": false,
+  "candidateRuleVersions": [
+    "PR-2026-married.2",
+    "PR-2026-separate-mortgage.1"
+  ]
+}
