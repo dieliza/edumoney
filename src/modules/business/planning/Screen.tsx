@@ -8,6 +8,8 @@ import { localToday,validDate } from '../../money/domain';
 import { userMessage } from '../../../core/errors';
 import { classificationLabels } from '../domain';
 import { show } from '../obligations/Forms';
+import { BusinessFieldHelp } from '../BusinessFieldHelp';
+import { planningScreenHelp as help } from './help';
 import { Forms,type Editor } from './Forms';
 import { panel,calendar,compareScenario,planningSources } from './domain';
 import { blankPlan,type PlanningSnapshot } from './types';
@@ -29,10 +31,10 @@ export default function PlanningScreen(){
  function recordList(kind:'cash'|'payment'|'calendar'){if(!data)return null;return data.records[kind].filter(r=>r.value.holderId===holderId&&('year' in r.value?r.value.year===year:r.value.date.startsWith(String(year)))).map(r=>{const v=r.value;return <Card row key={v.id}><Body>{'name' in v?v.name:v.reference} · {v.date}</Body>{'direction' in v?<Body>{v.direction==='in'?'Entrada de efectivo':'Salida de efectivo'} · {v.kind==='capital'?'Capital':v.kind==='loan'?'Préstamo recibido':v.kind==='repayment'?'Principal':v.kind==='card_payment'?'Liquidación de compras':v.kind==='equipment'?'Pago de activo':'Ajuste sin resultado'}</Body>:null}{'jurisdiction' in v?<Body>{v.jurisdiction==='pr'?'Puerto Rico':'Federal'} · {v.cash==='linked'?'Gasto vinculado':v.cash==='separate'?'Efectivo separado':'Efectivo por conciliar'}</Body>:null}<Body>{'amountCents' in v?show(v.amountCents):''} · {'status' in v?v.status==='paid'?'Pago confirmado':v.status==='done'?'Atendida':'Pendiente':''}</Body><Body>{r.voidedAt?'Anulado: '+r.voidReason:'note' in v?v.note:''}</Body>{!r.voidedAt?<><ActionButton title="Revisar este registro" secondary onPress={()=>open(kind,v.id)}/><ActionButton title="Anular este registro" secondary onPress={()=>remove(v.id)}/></>:null}</Card>;});}
  return <Screen back title="Panel de Negocio" subtitle="Resultado, efectivo, reservas y escenarios." demo={false} keyboardForm>
  <ErrorNotice message={error}/>
- {data?<Choices label="Titular legal" value={holderId} options={data.ledger.holders.map(h=>[h.id,h.legalName] as const)} onChange={h=>{setHolderId(h);setEditor(undefined);}}/>:<Body>Abriendo registros cifrados…</Body>}
+ {data?<BusinessFieldHelp label="Titular legal" help={{text:help.holder}} testID="help-planning-holder"><Choices label="Titular legal" value={holderId} options={data.ledger.holders.map(h=>[h.id,h.legalName] as const)} onChange={h=>{setHolderId(h);setEditor(undefined);}}/></BusinessFieldHelp>:<Body>Abriendo registros cifrados…</Body>}
  <Field label="Año del panel AAAA" value={yearText} onChangeText={setYearText}/><ActionButton title="Abrir año del panel" secondary onPress={()=>{const y=Number(yearText);if(!/^\d{4}$/.test(yearText)||y<1900||y>9998||y>Number(today.slice(0,4))){setError('Elige un año de cuatro dígitos hasta el actual.');return;}setYear(y);setCut(y===Number(today.slice(0,4))?today:`${y}-12-31`);setEditor(undefined);}}/>
- <Field label="Fecha de corte AAAA-MM-DD" value={cut} onChangeText={setCut}/>{!validCut?<Body>El corte debe pertenecer al año elegido y no ser futuro.</Body>:null}
- <Choices<'panel'|'scenarios'|'calendar'> label="Sección del panel" value={tab} options={[["panel","Resultado y efectivo"],["scenarios","Comparar escenarios"],["calendar","Calendario"]]} onChange={setTab}/>
+ <BusinessFieldHelp label="Fecha de corte" help={{text:help.cutoff}} testID="help-planning-cutoff"><Field label="Fecha de corte AAAA-MM-DD" value={cut} onChangeText={setCut}/></BusinessFieldHelp>{!validCut?<Body>El corte debe pertenecer al año elegido y no ser futuro.</Body>:null}
+ <BusinessFieldHelp label="Sección del panel" help={{text:help.sections}} testID="help-planning-sections"><Choices<'panel'|'scenarios'|'calendar'> label="Sección del panel" value={tab} options={[["panel","Resultado y efectivo"],["scenarios","Comparar escenarios"],["calendar","Calendario"]]} onChange={setTab}/></BusinessFieldHelp>
  {data&&holder&&store&&base?<>
  <Card row><Body>{holder.legalName} · PR: {classificationLabels[holder.prClassification]} · Federal: {classificationLabels[holder.federalClassification]}</Body><Body>Resultado de operaciones registradas, antes de depreciación y ajustes contributivos. Disponible tras reservas registradas; no es saldo bancario confirmado ni contempla compromisos que no hayas registrado.</Body></Card>
  {tab==='panel'?<>
@@ -53,7 +55,7 @@ export default function PlanningScreen(){
  </>}
  <ActionButton title={sources?'Ocultar fuentes de referencia':'Ver fuentes y vigencia'} secondary onPress={()=>setSources(!sources)}/>{sources?planningSources.map(s=><Card row key={s.id}><Body>{s.name} · {s.effective}</Body><Body>{s.summary}</Body><ActionButton title={`Abrir fuente: ${s.name}`} secondary onPress={()=>void Linking.openURL(s.url).catch(e=>setError(userMessage(e)))}/></Card>):null}
  {editor?<Sheet title="Registro del panel comercial" close={()=>setEditor(undefined)}><Forms key={`${editor}-${editingId??entryId??'new'}`} editor={editor} plan={plan} data={data} store={store} entryId={entryId} editingId={editingId} base={base} done={()=>void done()}/></Sheet>:null}
- {voidId?<Sheet title="Anular registro del panel" busy={busy} close={()=>setVoidId(undefined)}><ErrorNotice message={voidError}/><Field label="Motivo de anulación" value={reason} onChangeText={setReason}/>{!busy?<ActionButton title="Confirmar anulación" onPress={()=>void confirmVoid()}/>:null}</Sheet>:null}
+ {voidId?<Sheet title="Anular registro del panel" busy={busy} close={()=>setVoidId(undefined)}><ErrorNotice message={voidError}/><BusinessFieldHelp label="Motivo de anulación" help={{text:help.void}} testID="help-planning-void"><Field label="Motivo de anulación" value={reason} onChangeText={setReason}/></BusinessFieldHelp>{!busy?<ActionButton title="Confirmar anulación" onPress={()=>void confirmVoid()}/>:null}</Sheet>:null}
  </>:holder?null:<Card row><Body>Selecciona primero un titular legal de Negocio.</Body></Card>}
  </Screen>;
 }

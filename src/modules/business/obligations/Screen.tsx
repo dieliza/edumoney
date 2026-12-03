@@ -5,11 +5,13 @@ import { userMessage } from '../../../core/errors';
 import { ActionButton,Body,Card,Screen } from '../../../ui/components';
 import { Choices,ErrorNotice,Field,Sheet } from '../../money/fields';
 import { validMonth } from '../../money/domain';
+import { BusinessFieldHelp } from '../BusinessFieldHelp';
 import { getMoneyStore } from '../../money/localStore';
 import { RULE_VERSION,VERIFIED_ON,providerLabels,ruleSources } from './catalog';
 import { collectionTotal,contractorSummary,evaluateWithholding,obligationBaseDue,sutSummary } from './domain';
 import { Forms,show,type Editor } from './Forms';
 import { BusinessObligationStore } from './store';
+import { obligationHelpSources,obligationsHelp } from './help';
 import type { ObligationsSnapshot,SUTOffer } from './types';
 export default function ObligationsScreen(){
  const params=useLocalSearchParams<{holderId:string}>();
@@ -34,7 +36,7 @@ export default function ObligationsScreen(){
  <ErrorNotice message={error}/>
  <Card row><Body>{RULE_VERSION} · Fuentes verificadas: {VERIFIED_ON}. Cada simulación muestra supuestos y datos pendientes. Las cifras calculadas no confirman cobro, retención, depósito ni radicación. No se exige revisión de CPA para simular.</Body><ActionButton title={sources?'Ocultar fuentes oficiales':'Ver fuentes y vigencia'} secondary onPress={()=>setSources(!sources)}/></Card>
  {sources?ruleSources.filter(s=>flow==='ivu'?['ivu2026','monthly','municipal','digital','marketplace','b2b'].includes(s.id):['sp2026','sp2','deposits','exceptions'].includes(s.id)).map(s=><Card row key={s.id}><Body>{s.name} · {s.effective}</Body><Body>{s.summary}</Body><ActionButton title={`Abrir fuente: ${s.name}`} secondary onPress={()=>void Linking.openURL(s.url).catch(e=>setError(userMessage(e)))}/></Card>):null}
- {data?<Choices label="Titular legal pagador / vendedor" value={holderId} options={data.holders.map(h=>[h.id,h.legalName] as const)} onChange={h=>{setHolderId(h);setEditor(undefined);}}/>:<Body>Abriendo registros locales…</Body>}
+ {data?<BusinessFieldHelp label="Titular legal" testID="obligations-help-holder" help={{text:obligationsHelp.holder}}><Choices label="Titular legal pagador / vendedor" value={holderId} options={data.holders.map(h=>[h.id,h.legalName] as const)} onChange={h=>{setHolderId(h);setEditor(undefined);}}/></BusinessFieldHelp>:<Body>Abriendo registros locales…</Body>}
  <Choices<'ivu'|'contractors'> label="Flujo de obligaciones" value={flow} options={[["ivu","IVU"],["contractors","Contratistas"]]} onChange={f=>{setFlow(f);setEditor(undefined);}}/>
  {!activeHolder?<Card row><Body>Selecciona o crea primero el titular legal en Negocio.</Body></Card>:data&&store?<>
  <Body>{activeHolder.legalName}</Body>
@@ -46,7 +48,9 @@ export default function ObligationsScreen(){
  {data.collections.filter(c=>c.holderId===holderId&&(!month||c.date.startsWith(month))).map(c=><Card row key={c.id}><Body>{c.offerSnapshot.name} · {c.date} · Cobrado: {show(collectionTotal(c))}</Body><Body>{c.actor==='merchant'?'Titular':c.actor==='marketplace'?'Facilitador':'Responsable pendiente'} · {c.voidedAt?'Anulado: '+c.voidReason:c.note}</Body>{!c.voidedAt?voidButton('collection',c.id):null}</Card>)}
  </>:<>
  <Field label="Año natural de consulta AAAA" value={year} onChangeText={setYear}/>
- <ActionButton title="Añadir proveedor legal" onPress={()=>open('provider')}/>
+ <BusinessFieldHelp label="Pagos a contratistas" testID="obligations-help-contractors" help={{text:obligationsHelp.contractors,source:obligationHelpSources.contractor}}>
+  <ActionButton title="Añadir proveedor legal" onPress={()=>open('provider')}/>
+ </BusinessFieldHelp>
  <Choices label="Proveedor legal, compartido entre sus DBA" value={providerId} options={data.providers.map(p=>[p.id,p.name] as const)} onChange={p=>{setProviderId(p);setEditor(undefined);}}/>
  {data.providers.filter(p=>p.id===providerId).map(p=><Card row key={p.id}><Body>{p.name} · {providerLabels[p.classification]} · {p.reference}</Body><Body>Un mismo proveedor conserva su acumulado aunque trabaje en varios proyectos o DBA.</Body></Card>)}
  {providerId?<><ActionButton title="Revisar proveedor" secondary onPress={()=>open('providerEdit')}/><ActionButton title="Registrar relevo o declaración" secondary onPress={()=>open('relief')}/><ActionButton title="Simular o registrar pago al contratista" onPress={()=>open('payment')}/></>:null}

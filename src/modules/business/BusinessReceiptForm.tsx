@@ -17,6 +17,8 @@ import { getDocumentStore } from '../documents/localStore';
 import { captureImage } from '../documents/capture';
 import type { ImageData } from '../documents/types';
 import type { LedgerMovement } from '../money/types';
+import { BusinessFieldHelp } from './BusinessFieldHelp';
+import { ledgerHelp } from './ledgerHelpCopy';
 export function BusinessReceiptForm({movement,done,close}:{movement:LedgerMovement;done():Promise<void>;close():void}) {
  const [id]=useState(newId),[image,setImage]=useState<ImageData|null>(null),[source,setSource]=useState<'manual'|'camera'|'library'>('manual');
  const [description,setDescription]=useState(''),[date,setDate]=useState(''),[amount,setAmount]=useState(''),[notes,setNotes]=useState(''),[confirmed,setConfirmed]=useState('no');
@@ -39,9 +41,9 @@ export function BusinessReceiptForm({movement,done,close}:{movement:LedgerMoveme
   {image?<><Image source={{uri:`data:${image.mime};base64,${image.base64}`}} accessibilityLabel="Recibo que estás revisando" style={{width:'100%',height:260}} resizeMode="contain"/><Body>El comprobante comercial se conservará cifrado con sus datos.</Body></>:<Body>Puedes registrar los datos manualmente sin conservar una imagen.</Body>}
   {reading?.details?<ReadingDetailsForm context={movement.kind==='income'?'income':movement.kind==='expense'?'expense':undefined} documentType={reading.document_type} value={reading.details} onChange={details=>setReading({...reading,details})}/>:null}
   <Field label="Descripción del recibo" value={description} onChangeText={setDescription} maxLength={240}/>
-  <DateField label="Fecha confirmada del recibo (opcional)" value={date} onChangeText={setDate}/><Field label="Total confirmado del recibo USD (opcional)" value={amount} onChangeText={setAmount} decimal/>
+  <DateField label="Fecha confirmada del recibo (opcional)" value={date} onChangeText={setDate}/><BusinessFieldHelp label="Total confirmado del recibo" help={ledgerHelp.receiptTotal} testID="business-help-receipt-total"><Field label="Total confirmado del recibo USD (opcional)" value={amount} onChangeText={setAmount} decimal/></BusinessFieldHelp>
   <Body>El total del recibo puede diferir del depósito neto o de la transacción. Confirma su importe real y explica diferencias en las notas; adjuntar no modifica la transacción.</Body>
   <Field label="Notas del comprobante" value={notes} onChangeText={setNotes} multiline maxLength={20000}/>
-  <Choices label="Confirmación" value={confirmed} options={[["no","Todavía revisando"],["yes","Confirmo recibo y transacción vinculada"]]} onChange={setConfirmed}/>
+  <BusinessFieldHelp label="Confirmación del recibo" help={ledgerHelp.receiptReview} testID="business-help-receipt-review"><Choices label="Confirmación" value={confirmed} options={[["no","Todavía revisando"],["yes","Confirmo recibo y transacción vinculada"]]} onChange={setConfirmed}/></BusinessFieldHelp>
  </Sheet>;
 }

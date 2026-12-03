@@ -7,6 +7,7 @@ import { Choices,ErrorNotice,Field } from '../money/fields';
 import { legalForms } from './domain';
 import type { BusinessProfile,LegalForm } from './types';
 import type { BusinessStore } from './store';
+import { BusinessFieldHelp } from './BusinessFieldHelp';
 export function HolderForm({initial,version,store,done,cancel}:{initial?:BusinessProfile;version:number;store:BusinessStore;done():Promise<void>;cancel():void}) {
  const [id]=useState(()=>initial?.holder.id??newId());
  const [name,setName]=useState(initial?.holder.legalName??'');
@@ -32,13 +33,13 @@ export function HolderForm({initial,version,store,done,cancel}:{initial?:Busines
  return <Card>
   <SectionHeading title={initial?'Editar negocio':'Nuevo negocio'} onSurface/>
   <Body>Los campos empiezan en blanco. Solo se guardan los datos que introduces en este dispositivo.</Body>
-  <Field label="Nombre legal" testID="business-legal-name" value={name} onChangeText={setName} maxLength={200}/>
+  <BusinessFieldHelp label="Nombre legal" help={{text:"Es el nombre de la persona o empresa que figura en los documentos del negocio. No es necesariamente el nombre que ven los clientes."}}><Field label="Nombre legal" testID="business-legal-name" value={name} onChangeText={setName} maxLength={200}/></BusinessFieldHelp>
   <Choices required label="Tipo de negocio" value={form} options={legalForms.filter(([key])=>key==='individual'||key==='llc').map(([key])=>[key,key==='individual'?'DBA':'LLC'] as const)} onChange={v=>{if(v!==form){setForm(v);setPR('pending');setFederal('pending');}}}/>
   <Field label="Municipio" testID="business-municipality" value={municipality} onChangeText={setMunicipality}/>
 
   {form==='llc'?<>
-   <Field label="Jurisdicción de constitución de la LLC" testID="business-jurisdiction" value={jurisdiction} onChangeText={setJurisdiction} maxLength={150}/>
-   <Choices<'one'|'multiple'|'pending'> label="Miembros de la LLC" value={members} options={[["pending","Pendiente de confirmar"],["one","Un miembro"],["multiple","Varios miembros"]]} onChange={setMembers}/>
+   <BusinessFieldHelp label="Dónde se registró la LLC" help={{text:"Es el lugar donde se creó legalmente la empresa. Por ejemplo, Puerto Rico o Florida. Puede ser distinto del municipio donde vendes."}}><Field label="Jurisdicción de constitución de la LLC" testID="business-jurisdiction" value={jurisdiction} onChangeText={setJurisdiction} maxLength={150}/></BusinessFieldHelp>
+   <BusinessFieldHelp label="Miembros de la LLC" help={{text:"Los miembros son los dueños de la LLC. Si eres el único dueño, elige uno; si hay otros dueños, elige varios. No cuentes a los empleados por el hecho de trabajar allí."}}><Choices<'one'|'multiple'|'pending'> label="Miembros de la LLC" value={members} options={[["pending","Pendiente de confirmar"],["one","Un miembro"],["multiple","Varios miembros"]]} onChange={setMembers}/></BusinessFieldHelp>
    <Body>Completa estos datos tal como aparecen en los documentos de tu LLC.</Body>
   </>:null}
   <SectionHeading title="Nombres comerciales / DBA" onSurface/>

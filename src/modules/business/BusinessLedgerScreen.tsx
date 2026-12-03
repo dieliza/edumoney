@@ -17,6 +17,8 @@ import { BusinessEntryForm } from './BusinessEntryForm';
 import { BusinessReceiptForm } from './BusinessReceiptForm';
 import { BusinessReserveForm } from './BusinessReserveForm';
 import { BusinessExportForm } from './BusinessExportForm';
+import { BusinessFieldHelp } from './BusinessFieldHelp';
+import { ledgerHelp } from './ledgerHelpCopy';
 const knownMoney=(value:number|null)=>value===null?'Pendiente de completar desglose':formatMoney(value);
 const empty:BusinessLedgerSnapshot={holders:[],dbas:[],projects:[],entries:[],reserves:[],documents:[],movements:[]};
 const receiptStatus=(document:StoredDocument)=>document.deletedAt?'Retirado':statusOptions.find(([code])=>code===document.status)?.[1]??'Estado por confirmar';
@@ -43,17 +45,25 @@ export default function BusinessLedgerScreen() {
  return <Screen back title="Transacciones de Negocio" demo={false} subtitle="Ingresos, gastos, recibos y reservas locales." keyboardForm>
   <ErrorNotice message={error}/>{notice?<Card row><Body>{notice}</Body></Card>:null}
   {!store?<Card row><Body>Abriendo registros comerciales…</Body></Card>:null}
-  <Choices label="Vista por titular legal" value={holderId} options={[["","Seleccionar titular"],...data.holders.map(h=>[h.id,h.legalName] as const)]} onChange={id=>{setHolder(id);setProject('');setNotice('');setLimit(30);}}/>
+  <BusinessFieldHelp label="Vista por titular legal" help={ledgerHelp.holder} testID="business-help-ledger-holder"><Choices label="Vista por titular legal" value={holderId} options={[["","Seleccionar titular"],...data.holders.map(h=>[h.id,h.legalName] as const)]} onChange={id=>{setHolder(id);setProject('');setNotice('');setLimit(30);}}/></BusinessFieldHelp>
   {holder?<>
-   <Choices label="Vista por proyecto" value={projectId} options={[["","Todos los proyectos del titular"],...projects.map(p=>[p.id,p.name] as const)]} onChange={id=>{setProject(id);setLimit(30);}}/>
+   <BusinessFieldHelp label="Vista por proyecto" help={ledgerHelp.project} testID="business-help-ledger-project">
+   <Choices label="Vista por proyecto" value={projectId} options={[["","Todos los proyectos del titular"],...projects.map(p=>[p.id,p.name] as const)]} onChange={id=>{setProject(id);setLimit(30);}}/></BusinessFieldHelp>
    {totals?<Card row><SectionHeading title={projectId?projects.find(p=>p.id===projectId)?.name??'Proyecto':'Resumen del titular'} onSurface/>
-    <Body>Ingresos comerciales recibidos: {formatMoney(totals.receivedCents)}</Body>
+    <BusinessFieldHelp label="Ingresos comerciales recibidos" help={ledgerHelp.deposits}><Body>Ingresos comerciales recibidos: {formatMoney(totals.receivedCents)}</Body>
     <Body>Ventas brutas: {knownMoney(totals.grossCents)} · Comisiones: {knownMoney(totals.commissionCents)} · Devoluciones: {knownMoney(totals.refundCents)}</Body>
+    </BusinessFieldHelp>
+    <BusinessFieldHelp label="IVU registrado en cobros" help={ledgerHelp.taxCollected} testID="business-help-ledger-ivu">
     <Body>IVU registrado en cobros: {knownMoney(totals.ivuCents)}. No confirma tasas, exenciones ni remesas.</Body>
+    </BusinessFieldHelp>
+    <BusinessFieldHelp label="Cobros con desglose pendiente" help={ledgerHelp.missingBreakdown} testID="business-help-ledger-breakdown">
     <Body>Cobros con desglose pendiente: {totals.pendingIncomeCount}. Los depósitos netos conocidos se conservan; sus componentes desconocidos no se convierten en cero.</Body>
     <Body>Gastos comerciales registrados: {formatMoney(totals.expenseCents)}</Body>
     <Body>Parte comercial identificada: {formatMoney(totals.commercialExpenseCents)} · Gastos de uso pendiente: {formatMoney(totals.pendingExpenseCents)}</Body>
+    </BusinessFieldHelp>
+    <BusinessFieldHelp label="Conciliación de registros" help={ledgerHelp.reconcile} testID="business-help-ledger-reconcile">
     <Body>No es un saldo bancario confirmado. Los registros modificados fuera de Negocio o eliminados se muestran para revisar y se excluyen de estos totales. Clasificar como comercial no determina deducibilidad.</Body>
+    </BusinessFieldHelp>
    </Card>:<ErrorNotice message={totalsError}/>}
    <Card row><SectionHeading title="Reservas manuales del titular" onSurface/>
     {(Object.keys(reserveLabels) as ReserveKind[]).map(kind=>{const r=data.reserves.find(r=>r.holderId===holderId&&r.kind===kind);return <Body key={kind}>{reserveLabels[kind]}: {r?formatMoney(r.amountCents):'Sin registrar'}</Body>;})}
