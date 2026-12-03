@@ -46,3 +46,7 @@ Estado al 3 de diciembre de 2026. Rama feat/pr-2026-tax-completion, base 927f7ce
 ## Bloqueos reales
 
 No hay base para anunciar preparación completa 2026: faltan verificación de material final, anejos y casos especiales, equivalencia oficial de precisión/redondeo, mapeo y validación integral. Se consultó al propietario si dispone del paquete técnico 2026 de Hacienda, sin pedir credenciales. Mientras falte, se conservan las capacidades de recopilación/expediente y se distingue el trabajo candidato de un cálculo aprobado.
+
+## Avance posterior: hojas de anejos y conexión controlada
+
+Se añadieron hojas de trabajo 2026 de solo lectura para actividades, conciliación de informativas, deducciones/exenciones e integración con el núcleo candidato. Ver `ANNEX_WORKPAPERS.md` para cobertura, pruebas y pendientes separados por anejo. Esto no completa los anejos oficiales ni activa nuevas reglas en producción. La Web publicada permanece sin cambios; no confundir esta entrega de código con una actualización ya visible al usuario.
