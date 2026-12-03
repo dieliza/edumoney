@@ -53,3 +53,7 @@ CC RI 18-01 recuperada y contrastada con 1033.15(a)(1)(F),(G) del Código preser
 ## Eventos hipotecarios
 
 Código 1033.15(a)(1)(A),(C),(D), instrucciones 2025 pp. 24–25 descargadas nuevamente y DA 16-14 contrastadas. No se verificó una regla general de aceleración de puntos ni convención universal para meses parciales en las fuentes consultadas; no se importan reglas federales por analogía. SHA/uso en docs/stages/evidence/pr-2026-mortgage-events/sources.json.
+
+## Verificación adicional para activación
+
+Publicación 26-03 versión 2 descargada: 480.7A 2026, p. 60, campos pagados/financiados y plazo en meses verificados en texto técnico y visual. Reglamento 6091 Art. 1155-1(f)(6) distingue información de deducción. La compilación reglamentaria de julio 2026 no aportó una fórmula verificada para los casos especiales buscados. Ver `MORTGAGE_RULE_VERIFICATION.md`; sin inferir prohibición ni activar una regla por aparecer en una informativa.

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "9619354",
+  "scope": "PR mortgage partial-period and accelerated points rules verification",
+  "implementationChanged": false,
+  "productionModified": false,
+  "rulesActivated": false,
+  "official2026_4807A": {
+    "url": "https://hacienda.pr.gov/sites/default/files/publicaciones/2026/11/publication_26-03_vers._2.pdf",
+    "sha256": "04d9cfc274aa3ed2abfaf4511357da1bca7e3610822eaff837e8e0dd630907f8",
+    "byteLength": 4098274,
+    "page": 60,
+    "formRevision": "06.26",
+    "textSpecificationAndVisualVerified": true,
+    "isDeductionRule": false
+  },
+  "reg6091": {
+    "url": "https://hacienda.pr.gov/sites/default/files/6091.pdf",
+    "article": "1155-1(f)(6)",
+    "scope": "information reporting, not determination of deductibility"
+  },
+  "partialPeriodRule": "not-verified",
+  "acceleratedPointsRule": "not-verified",
+  "legalProhibitionInferred": false,
+  "externalConsultationSent": false,
+  "personalDataSentToResearch": false,
+  "functionalTests": 0,
+  "ciTriggered": false,
+  "typecheck": "passed",
+  "lint": {
+    "status": "failed-existing-debt",
+    "errors": 116,
+    "warnings": 41
+  }
+}

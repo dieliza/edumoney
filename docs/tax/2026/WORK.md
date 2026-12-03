@@ -94,3 +94,7 @@ Se implementaron revisión de puntos pagados y prorrateo mensual documentado de 
 ## Eventos hipotecarios y períodos parciales
 
 Se implementó la revisión de interés ordinario en refinanciación/cancelación, con conciliación recíproca de préstamos, integración CO/separada y bloqueo de aceleración de puntos no verificada. Períodos parciales conservan evidencia, sin deducción automática. Ver `MORTGAGE_EVENTS_PROGRESS.md`: 85 ejecuciones aprobadas y 82 casos distintos, sin publicación.
+
+## Verificación normativa de puntos para activación
+
+Revisión sin cambios de cálculo: se confirmó 480.7A 2026 por descarga/examen visual y se distinguió el Reglamento 6091 informativo de una regla de deducción. No se verificó fórmula de meses parciales ni aceleración de puntos; ambas permanecen pendientes. Ver `MORTGAGE_RULE_VERIFICATION.md`, matriz de evidencia y consulta técnica redactada pero no enviada. No se activó producción.
