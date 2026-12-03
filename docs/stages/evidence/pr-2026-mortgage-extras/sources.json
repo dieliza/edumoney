@@ -1,0 +1,23 @@
+{
+  "reviewedAt": "2026-12-03",
+  "sources": [
+    {
+      "url": "https://hacienda.pr.gov/publicaciones/carta-circular-de-rentas-internas-num-18-01-cc-ri-18-01",
+      "sha256": "fa490425072c5810854b2339df7e919d7ced95161d8f594901a52879f62766e2",
+      "originalPublication": "2018-01-30",
+      "use": "evidence requirements contrasted with preserved 2026 Code and current 2025 instructions; historical email submission not implemented"
+    },
+    {
+      "url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf",
+      "printedTaxYear": 2025,
+      "printedRevision": "2026-04-01",
+      "pages": [
+        24,
+        25
+      ],
+      "use": "points and nonborrower requirements; no 2026 field mapping"
+    }
+  ],
+  "ownerApproved": false,
+  "publication26_03_2026": "Search surfaced 480.7A paid/financed fields; direct PDF extraction unavailable. No numerical or mapping rules imported from it."
+}

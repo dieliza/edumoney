@@ -45,3 +45,7 @@ Se revisaron 1021.03(a), 1061.01(b)(2)(B), 1021.01(b)(6),(c), 1021.02(b)(4), 103
 ## Hipotecas separadas
 
 Código preservado 1033.15(a)(1)(A),(C),(D),(E) y 1061.01(b)(2)(B), contrastados con instrucciones 2025 pp. 24–25 descargadas nuevamente. La portada impresa confirma 2025 aunque la metadata del PDF sea antigua. SHA/URL y uso conservados en docs/stages/evidence/pr-2026-separate-mortgage/source.json. Ver `SEPARATE_MORTGAGE_PROGRESS.md`; no se asume formulario ni aprobación 2026.
+
+## Puntos y no deudores
+
+CC RI 18-01 recuperada y contrastada con 1033.15(a)(1)(F),(G) del Código preservado e instrucciones 2025 p. 25. El procedimiento histórico por correo no se implementa. Para puntos financiados se admite solo calendario mensual del prestamista ya revisado, sin inferir una regla universal para días parciales o eventos especiales. Fuentes y limitaciones en `MORTGAGE_EXTRAS_PROGRESS.md` y evidencia asociada.

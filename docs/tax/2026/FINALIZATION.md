@@ -49,3 +49,7 @@ Se añadió la distribución documentada y cálculo candidato para salarios/inte
 ## Avance posterior: hipotecas ordinarias en separada
 
 Se implementaron asignación de residencias, cesión escrita versionada y recálculo de límites/edad/AGI propios para el reclamante separado. Se conserva CO y se bloquean duplicados/certificados combinados sin revisión. Ver `SEPARATE_MORTGAGE_PROGRESS.md`: siguen pendientes puntos, no deudores y demás casos allí delimitados. Sin activación de reglas ni cambios a v182.
+
+## Avance posterior: puntos/no deudores
+
+Se añadieron puntos pagados y prorrateo financiado en casos mensuales documentados; revisión de evidencia de no deudor y declaración jurada, con identidad en separada/CO y controles de reutilización. `MORTGAGE_EXTRAS_PROGRESS.md` delimita pendientes de calendarios/eventos especiales y demás preparación contributiva. No se activaron reglas ni cambió v182.

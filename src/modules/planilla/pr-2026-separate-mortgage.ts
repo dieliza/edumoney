@@ -5,7 +5,7 @@ import {candidateStatus} from './pr-2026-exact';
 import type {ExactCents} from './pr-core-candidate';
 import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 
-export const PR_2026_SEPARATE_MORTGAGE_RULES={id:'PR-2026-separate-mortgage.1',code:PR_2026_CANDIDATE.code,
+export const PR_2026_SEPARATE_MORTGAGE_RULES={id:'PR-2026-separate-mortgage.2',code:PR_2026_CANDIDATE.code,
  sections:['1033.15(a)(1)(A),(C),(D),(E)','1061.01(b)(2)(B)'],
  instructionContrast:'https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf',pages2025:[24,25],status:'pending-owner-approval'} as const;
 export type SeparateMortgageFacts={year:number;completeHouseholdResidencesAndClaimantsReviewed:boolean;
@@ -35,7 +35,7 @@ export function preparePr2026SeparateMortgage(source:TaxSnapshot,annexes:ReturnT
   if(!ids.has(p.filerId)||people.has(p.filerId)||!p.eligibilityAndIncomeHistoryReviewed)pending.push('separate-mortgage-person-review');people.add(p.filerId);
   const current=p.incomeYears.filter(y=>y.year===2026),allocated=agiByFiler.get(p.filerId);
   if(current.length!==1||!current[0].agi.verified||!allocated||allocated.denominator!=='1'||String(current[0].agi.cents)!==allocated.numerator)pending.push('separate-mortgage-AGI-reconciliation');
-  if(p.propertyIds.length&&p.ordinaryBorrowerForSelectedLoansReviewed!==true)pending.push('separate-mortgage-claimant-borrower-review');
+  if(p.propertyIds.length&&p.ordinaryBorrowerForSelectedLoansReviewed!==true&&!claims.filter(c=>p.propertyIds.includes(c.property.id)).every(c=>c.nonBorrowerReview?.claimantId===p.filerId))pending.push('separate-mortgage-claimant-borrower-review');
   if(new Set(p.propertyIds).size!==p.propertyIds.length)pending.push('separate-mortgage-duplicate-selection');
   for(const id of p.propertyIds){if(!properties.has(id)||owners.has(id))pending.push('separate-mortgage-property-owner');owners.set(id,p.filerId);}
   if(p.propertyIds.length>1&&(!f.consent||f.consent.beneficiaryFilerId!==p.filerId))pending.push('separate-mortgage-written-consent-required');
@@ -49,6 +49,7 @@ export function preparePr2026SeparateMortgage(source:TaxSnapshot,annexes:ReturnT
  const byFiler:typeof base.byFiler=[],documents=new Set<string>();
  for(const p of f.people){
   const selected=claims.filter(c=>owners.get(c.property.id)===p.filerId);
+  if(selected.some(c=>c.nonBorrowerReview&&c.nonBorrowerReview.claimantId!==p.filerId))pending.push('separate-mortgage-nonborrower-owner');
   const result=preparePr2026PersonalA(source,annexes,{year:2026,filingStatus:'individual',completeSupportedClaimsReviewed:true,filerBirthDates:[p.birthDate],incomeYears:p.incomeYears,claims:selected});
   pending.push(...result.pending);
   if(result.mortgage){byFiler.push({filerId:p.filerId,deduction:result.mortgage,limit:result.mortgageLimit,propertyIds:[...p.propertyIds]});for(const id of result.usedDocumentIds)documents.add(id);}

@@ -1,11 +1,12 @@
 import type {TaxSnapshot} from '../tax/types';
 import type {ConfirmedMoney} from './pr-core-candidate';
 import type {preparePr2026AnnexWorkpaper} from './pr-2026-annex-workpaper';
+import {reviewPr2026MortgageExtras,type NonBorrowerMortgageReview,type MortgagePointsReview} from './pr-2026-mortgage-extras';
 import {PR_2026_CANDIDATE} from './pr-2026-candidate';
-import {candidateStatus,money,safe,rational,minimum,plus,exact} from './pr-2026-exact';
+import {candidateStatus,money,safe,rational,minimum,plus,exact,parseExact} from './pr-2026-exact';
 
 export const PR_2026_PERSONAL_A_RULES={
- id:'PR-INDIVIDUAL-2026-personal-A.1',code:PR_2026_CANDIDATE.code,
+ id:'PR-INDIVIDUAL-2026-personal-A.2',code:PR_2026_CANDIDATE.code,
  mortgage:{section:'1033.15(a)(1)(A),(C),(D)',capCents:3_500_000,incomeLimitBps:3000,exceptionAge:65,priorYears:3},
  charity:{section:'1033.15(a)(3)(B)(i)',cashLimitBps:5000},
  student:{section:'1033.15(a)(5)',principalDeductionImplemented:false},
@@ -13,7 +14,7 @@ export const PR_2026_PERSONAL_A_RULES={
 } as const;
 type Payment={id:string;movementId:string;movementVersion:number;documentId:string;documentVersion:number;amount:ConfirmedMoney;taxYear2026Reviewed:boolean;notClaimedElsewhereReviewed:boolean};
 export type PersonalAClaim=Payment & (
- {kind:'mortgage-interest';property:{id:string;role:'principal'|'second';locatedInPr:boolean;personalUseDays:number;marketRentalDays:number};ordinaryBorrowerSecurityAndUseReviewed:boolean;noPointsOrSpecialLoanReviewed:boolean}|
+ {kind:'mortgage-interest';property:{id:string;role:'principal'|'second';locatedInPr:boolean;personalUseDays:number;marketRentalDays:number};ordinaryBorrowerSecurityAndUseReviewed:boolean;noPointsOrSpecialLoanReviewed:boolean;nonBorrowerReview?:NonBorrowerMortgageReview;pointsReview?:MortgagePointsReview}|
  {kind:'charitable-cash';recipientId:string;haciendaQualifiedAndPrServiceReviewed:boolean;cashGiftNoSpecialCreditReviewed:boolean}|
  {kind:'student-interest';student:'self'|'spouse'|'dependent';universityExpensesAndRelationshipReviewed:boolean;interestOnlyReviewed:boolean}
 );
@@ -42,7 +43,7 @@ export function preparePr2026PersonalA(source:TaxSnapshot,workpaper:ReturnType<t
   income.set(y.year,{agi,modified});
  }
  if(!income.has(2026))pending.push('personal-A-current-AGI');
- let housing=0n,gifts=0n,student=0n;
+ let housing=0n,gifts=0n,student=0n;let points=rational(0n);const extraDocuments=new Set<string>(),extraLoans=new Set<string>(),extraProofLoans=new Map<string,string>();
  for(const c of f.claims){
   if(!c.id.trim()||seen.has(c.id)||movements.has(c.movementId)||!c.amount.verified||!c.taxYear2026Reviewed||!c.notClaimedElsewhereReviewed){pending.push(`personal-A-claim:${c.id}`);continue;}
   seen.add(c.id);movements.add(c.movementId);
@@ -54,8 +55,14 @@ export function preparePr2026PersonalA(source:TaxSnapshot,workpaper:ReturnType<t
   if(amount>money(m.amountCents)){pending.push(`personal-A-amount-exceeds-payment:${c.id}`);continue;}
   if(workpaper.activities.some(b=>!['salary','pension'].includes(b.activity)&&b.movementIds.includes(m.id))){pending.push(`personal-A-business-double-use:${c.id}`);continue;}
   if(c.kind==='mortgage-interest'){
-   const p=c.property;
-   if(!p.id.trim()||!['principal','second'].includes(p.role)||!c.ordinaryBorrowerSecurityAndUseReviewed||!c.noPointsOrSpecialLoanReviewed){pending.push(`personal-A-mortgage-eligibility:${c.id}`);continue;}
+   const p=c.property,extra=reviewPr2026MortgageExtras(source,c);pending.push(...extra.pending);
+   for(const id of extra.usedDocumentIds)extraDocuments.add(id);
+   const loan=c.pointsReview?.loanId??c.nonBorrowerReview?.loanId;
+   if(loan)for(const id of extra.usedDocumentIds){if(extraProofLoans.has(id)&&extraProofLoans.get(id)!==loan)pending.push('personal-A-mortgage-extras-evidence-reuse');extraProofLoans.set(id,loan);}
+   if(loan){if(extraLoans.has(loan))pending.push('personal-A-mortgage-loan-extras-reuse');extraLoans.add(loan);}
+   const pointAmount=parseExact(extra.points);if((amount*pointAmount.d+pointAmount.n)>money(m.amountCents)*pointAmount.d)pending.push('personal-A-mortgage-interest-points-exceed-payment');
+   points=plus(points,pointAmount);
+   if(!p.id.trim()||!['principal','second'].includes(p.role)||(!c.ordinaryBorrowerSecurityAndUseReviewed&&!extra.nonBorrowerEligible)||(!c.noPointsOrSpecialLoanReviewed&&!c.pointsReview)){pending.push(`personal-A-mortgage-eligibility:${c.id}`);continue;}
    if(properties.has(p.id)&&properties.get(p.id)!==p.role){pending.push(`personal-A-property-role:${p.id}`);continue;}
    if(p.role==='second'&&(!p.locatedInPr||!Number.isInteger(p.personalUseDays)||!Number.isInteger(p.marketRentalDays)||p.personalUseDays<0||p.marketRentalDays<0||p.personalUseDays+p.marketRentalDays>365||p.personalUseDays<=14||BigInt(p.personalUseDays)*10n<=BigInt(p.marketRentalDays))){pending.push(`personal-A-second-residence:${p.id}`);continue;}
    properties.set(p.id,p.role);housing+=amount;
@@ -65,12 +72,14 @@ export function preparePr2026PersonalA(source:TaxSnapshot,workpaper:ReturnType<t
    if(!['self','spouse','dependent'].includes(c.student)||!c.universityExpensesAndRelationshipReviewed||!c.interestOnlyReviewed){pending.push(`personal-A-student-eligibility:${c.id}`);continue;}student+=amount;
   }else pending.push('personal-A-unsupported-claim');
  }
+ if(f.claims.some(c=>c.kind!=='mortgage-interest'&&extraDocuments.has(c.documentId)))pending.push('personal-A-mortgage-extra-cross-claim-reuse');
+ if(f.claims.some(c=>c.kind==='mortgage-interest'&&c.nonBorrowerReview&&f.claims.filter(other=>other.kind==='mortgage-interest'&&other.property.id===c.property.id).length>1))pending.push('personal-A-mortgage-nonborrower-mixed-claims-review');
  if([...properties.values()].filter(r=>r==='principal').length>1||[...properties.values()].filter(r=>r==='second').length>1)pending.push('personal-A-qualified-residence-count');
- if(housing>0n&&!ageException&&![2023,2024,2025,2026].every(y=>income.has(y)))pending.push('personal-A-mortgage-income-history');
+ if((housing>0n||points.n>0n)&&!ageException&&![2023,2024,2025,2026].every(y=>income.has(y)))pending.push('personal-A-mortgage-income-history');
  if(pending.length)return base;
  const current=income.get(2026)!;
- let mortgage=rational(housing),limit:ReturnType<typeof rational>|null=null;
- if(housing>0n&&!ageException){
+ let mortgage=plus(rational(housing),points),limit:ReturnType<typeof rational>|null=null;
+ if((housing>0n||points.n>0n)&&!ageException){
   const highest=[...income.values()].reduce((a,b)=>b.modified>a?b.modified:a,0n);
   limit=minimum(rational(BigInt(PR_2026_PERSONAL_A_RULES.mortgage.capCents)),rational(highest*BigInt(PR_2026_PERSONAL_A_RULES.mortgage.incomeLimitBps),10000n));
   mortgage=minimum(mortgage,limit);
@@ -79,5 +88,5 @@ export function preparePr2026PersonalA(source:TaxSnapshot,workpaper:ReturnType<t
  const charity=minimum(rational(gifts),giftLimit);
  const giftExcess=rational(gifts*charity.d-charity.n,charity.d);
  const total=plus(plus(mortgage,charity),rational(student));
- return {...base,currentAgiCents:safe(current.agi),mortgage:exact(mortgage),mortgageLimit:limit?exact(limit):null,charity:exact(charity),charityExcessCents:giftExcess.d===1n?safe(giftExcess.n):null,studentInterestCents:safe(student),additionalDeduction:exact(total),usedMovementIds:[...movements],usedDocumentIds:[...new Set(f.claims.map(c=>c.documentId))]};
+ return {...base,currentAgiCents:safe(current.agi),mortgage:exact(mortgage),mortgageLimit:limit?exact(limit):null,charity:exact(charity),charityExcessCents:giftExcess.d===1n?safe(giftExcess.n):null,studentInterestCents:safe(student),additionalDeduction:exact(total),usedMovementIds:[...movements],usedDocumentIds:[...new Set([...f.claims.map(c=>c.documentId),...extraDocuments])]};
 }

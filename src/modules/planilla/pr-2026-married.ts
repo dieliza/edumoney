@@ -7,7 +7,7 @@ import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 import {candidateStatus,rational,exact,plus,minus,maximum,money,safe,parseExact} from './pr-2026-exact';
 
 type JointInput=Parameters<typeof preparePr2026ControlledCase>[0];
-export const PR_2026_MARRIED_RULES={id:'PR-2026-married.2',code:PR_2026_CANDIDATE.code,
+export const PR_2026_MARRIED_RULES={id:'PR-2026-married.3',code:PR_2026_CANDIDATE.code,
  sections:['1021.03(a)(1)–(6)','1061.01(b)(2)(B)','1033.15(a)(1)(E)','1033.15(a)(10)','1033.18'],
  status:'pending-owner-approval'} as const;
 export type Married2026Facts={year:number;mode:'optional-joint'|'separate';filers:[string,string];
@@ -33,6 +33,7 @@ export function preparePr2026MarriedCase(joint:JointInput,f:Married2026Facts){
  const base={...candidateStatus,year:2026,mode:f.mode,ruleVersion:PR_2026_MARRIED_RULES.id,pending,workpaper:{...workpaper,core:null},
   columns:[] as {filerId:string;grossForReduction:ExactCents;adjustedGrossIncome:ExactCents;sharedDeduction:ExactCents;mortgageDeduction:ExactCents;individualDeductionCents:number;dependentExemption:ExactCents;personalExemptionCents:number;veteranExemptionCents:number;taxableNet:ExactCents;core:CoreCandidateResult|null}[],combinedLiabilityBeforeOtherCredits:null as ExactCents|null};
  const filers=new Set(f.filers);
+ if(joint.personalScheduleA?.claims.some(c=>c.kind==='mortgage-interest'&&c.nonBorrowerReview&&!filers.has(c.nonBorrowerReview.claimantId)))pending.push('married-nonborrower-owner');
  if(f.year!==2026||!['optional-joint','separate'].includes(f.mode)||filers.size!==2||f.filers.some(id=>!id.trim())||!f.livingTogetherAtYearEndAndElectionReviewed||!f.ordinaryFullYearPrScopeAndCompleteIncomeReviewed||joint.deductions.exemptions.status!=='joint')pending.push('married-scope-election-and-filers');
  if(!joint.facts.regularForeignCredit?.verified||joint.facts.regularForeignCredit.cents!==0)pending.push('married-foreign-credit-allocation-review');
  if(joint.businessAdjustments||joint.pensions||joint.previousAlternativeCreditReview||joint.foreignCreditReview)pending.push('married-special-income-credit-scope-review');

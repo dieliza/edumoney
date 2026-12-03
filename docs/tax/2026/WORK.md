@@ -86,3 +86,7 @@ Se implementaron asignación documentada y cálculo candidato para salarios/inte
 ## Hipotecas separadas — selección, cesión y límites propios
 
 Se completó la ruta ordinaria de una/dos residencias en planillas separadas, consentimiento escrito versionado, elegibilidad del reclamante e historia/edad propias. Se eliminaron el reparto hipotecario automático y el uso del límite conjunto para esta ruta. `SEPARATE_MORTGAGE_PROGRESS.md` delimita puntos, no deudores y otros casos pendientes. 92 ejecuciones aprobadas, 91 casos distintos y 95 escenarios conservadores. Código candidato, sin publicación.
+
+## Puntos y no deudores hipotecarios
+
+Se implementaron revisión de puntos pagados y prorrateo mensual documentado de financiados; revisión de no deudores con evidencia, identidad del reclamante y declaración jurada. Se conectan con Anejo A y modalidades existentes, bloqueando comprobantes duplicados. Ver `MORTGAGE_EXTRAS_PROGRESS.md`: 90 ejecuciones aprobadas y 88 casos distintos. Sin activación ni publicación.

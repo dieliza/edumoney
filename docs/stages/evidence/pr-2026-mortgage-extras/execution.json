@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "824b970",
+  "vitest": {
+    "executions": 90,
+    "passedExecutions": 90,
+    "distinctCasesApproved": 88,
+    "newCases": 31,
+    "regressions": 57,
+    "batches": [
+      83,
+      5,
+      2
+    ]
+  },
+  "conservativeScenarios": 96,
+  "maximum": 100,
+  "typecheck": "passed",
+  "targetedEslint": "passed",
+  "fullEslint": {
+    "status": "failed-preexisting-debt",
+    "errors": 116,
+    "warnings": 41
+  },
+  "scope": "PR only; no federal filing or SURI submission",
+  "productionModified": false,
+  "rulesActivated": false,
+  "browser": "not-run",
+  "physicalDevices": "not-run",
+  "ciTriggered": false
+}
