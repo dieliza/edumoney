@@ -1,0 +1,27 @@
+{
+  "baseVersion": 190,
+  "buildName": "commerce-continuity-d522c6928882",
+  "workerBytes": 24046765,
+  "compiled": [
+    {
+      "file": "src/modules/commerce/PlansScreen.web.tsx",
+      "id": 62007,
+      "imports": {
+        "react": 13,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../../web/accountService": 32010,
+        "./purchaseReturn": 65600,
+        "react/jsx-runtime": 7
+      }
+    },
+    {
+      "file": "src/modules/commerce/purchaseReturn.ts",
+      "id": 65600,
+      "imports": {}
+    }
+  ],
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1540
+}

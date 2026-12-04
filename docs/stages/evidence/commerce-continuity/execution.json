@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04",
+  "baseVersion": 190,
+  "ownerAuthorized": true,
+  "scope": "Restore existing purchases and verify payment return while new sales are paused; preserve signed fulfillment",
+  "maximum": 100,
+  "vitestExecutions": 35,
+  "vitestPassed": 33,
+  "fixtureFailuresCorrected": 2,
+  "reserved": {
+    "packaging": 1,
+    "artifact": 3,
+    "packagedCommerce": 3,
+    "http": 3
+  },
+  "typecheck": "passed",
+  "targetedLint": "passed",
+  "realCharges": false,
+  "realStripeCalls": false,
+  "financialRecordsChanged": false,
+  "publication": null,
+  "packagedCommercePassed": 3,
+  "mandatoryArtifactPassed": 3,
+  "packagedCommerceIncludedInVitest": true,
+  "conservativeTotal": 44,
+  "countNote": "32 initial/repeated source/component cases + 3 packaged-commerce Vitest + 1 package preservation + 3 mandatory artifact + 2 official-reference reviews + 3 reserved public delivery checks. Two initial test fixture failures corrected; no real provider calls."
+}
