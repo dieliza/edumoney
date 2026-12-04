@@ -1,3 +1,4 @@
+import {reviewSettlementEvidence2026} from './pr-2026-settlement-evidence';
 import type {TaxSnapshot} from '../tax/types';
 import type {preparePr2026MarriedCase} from './pr-2026-married';
 import {candidateCreditsAndPayments2026,type ReviewedTaxCredit,type ReviewedTaxPayment} from './pr-2026-credits-payments';
@@ -27,6 +28,8 @@ export function settlePr2026MarriedCase(source:TaxSnapshot,prepared:ReturnType<t
   const deductionDocs=[...(prepared.workpaper.personalScheduleA?.usedDocumentIds??[]),...(prepared.workpaper.education?.usedDocumentIds??[]),...(prepared.workpaper.studentPrincipal?.usedDocumentIds??[]),...(prepared.workpaper.casualties?.usedDocumentIds??[])];
   if(review.credits.some(c=>deductionDocs.includes(c.evidenceId)))pending.push('married-settlement-credit-deduction-evidence-reuse');
  }
+ const allRows=reviews.flatMap(r=>[...r.credits,...r.payments]);pending.push(...reviewSettlementEvidence2026(source,allRows));
+ const reserved=[...(prepared.workpaper.personalScheduleA?.usedDocumentIds??[]),...(prepared.workpaper.education?.usedDocumentIds??[]),...(prepared.workpaper.studentPrincipal?.usedDocumentIds??[]),...(prepared.workpaper.casualties?.usedDocumentIds??[])];pending.push(...reviewSettlementEvidence2026(source,reviews.flatMap(r=>r.credits),reserved));
  const apply=(review:Review,liability:NonNullable<typeof prepared.combinedLiabilityBeforeOtherCredits>,withheld:NonNullable<typeof prepared.combinedLiabilityBeforeOtherCredits>,filerId?:string)=>{
   for(const payment of review.payments.filter(p=>p.kind==='withholding')){
    const matched=prepared.withholdingEvidence.filter(e=>e.documentId===payment.evidenceId&&(!filerId||e.filerId===filerId));

@@ -37,7 +37,8 @@ export function candidateForeignCredit2026(f:{
  return {...base,credit:exact(minimum(sum,overall)),byCountry,overallLimit:exact(overall)};
 }
 
-export type ReviewedTaxCredit={id:string;year:number;evidenceId:string;amount:ConfirmedMoney;kind:'nonrefundable'|'refundable';eligibilityAndLimitReviewed:boolean};
+export type ReviewedCreditProgram2026='other-reviewed'|'earned-income'|'senior-481.1'|'pension-481.1';
+export type ReviewedTaxCredit={program?:ReviewedCreditProgram2026;id:string;year:number;evidenceId:string;amount:ConfirmedMoney;kind:'nonrefundable'|'refundable';eligibilityAndLimitReviewed:boolean};
 export type ReviewedTaxPayment={id:string;year:number;evidenceId:string;amount:ConfirmedMoney;kind:'withholding'|'estimated'|'extension'|'prior-year-overpayment';appliedToThisYearReviewed:boolean};
 /** B/B2 arithmetic only: reviewed eligible credits/payments, not automatic credit eligibility.
  * A voucher cannot count once as withholding and again as a credit or estimated payment.
@@ -57,6 +58,9 @@ export function candidateCreditsAndPayments2026(f:{
   ids.add(item.id);evidence.add(item.evidenceId);
   const amount=money(item.amount.cents);
   if('eligibilityAndLimitReviewed' in item){
+   if(item.program==='earned-income'){pending.push('credit-earned-income-2026-verified-rule-required');continue;}
+   if(item.program==='senior-481.1'||item.program==='pension-481.1'){pending.push('credit-separate-form-481.1-required');continue;}
+   if(item.program!==undefined&&item.program!=='other-reviewed'){pending.push('credit-program-not-supported');continue;}
    if(!item.eligibilityAndLimitReviewed||!['nonrefundable','refundable'].includes(item.kind)){pending.push(`credit-eligibility:${item.id}`);continue;}
    if(item.kind==='nonrefundable')nonrefundable+=amount;else refundable+=amount;
   }else{
