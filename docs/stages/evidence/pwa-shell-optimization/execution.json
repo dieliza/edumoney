@@ -21,7 +21,14 @@
   "forcedReloads": false,
   "authenticatedBrowserVerified": false,
   "physicalDevicesVerified": false,
-  "publication": null,
+  "publication": {
+    "version": 192,
+    "status": "succeeded",
+    "applicationCommit": "b8a35f3faf2eb6f61f3adae1d59470373a901ef4",
+    "siteCommit": "057423e4007c933dc16913d9e9769716fb51b628",
+    "deploymentId": "appgdep_6b12b521443c81918e0ac3ab17e3c634",
+    "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site"
+  },
   "packagedPwaPassed": 3,
   "mandatoryArtifactPassed": 3,
   "typecheck": "passed",
@@ -34,5 +41,11 @@
     "afterUncompressedBytes": 18154820,
     "retiredScripts": 32
   },
-  "conservativeTotal": 18
+  "conservativeTotal": 18,
+  "httpDelivery": {
+    "passed": true,
+    "resources": 36
+  },
+  "actualBrowserSpeedMeasured": false,
+  "temporaryPackageNote": "Packaged in /dev/shm after local disk capacity was insufficient; archive saved in Sites and only the temporary package was deleted."
 }

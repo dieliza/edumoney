@@ -5,6 +5,7 @@ Autorización vigente: avanzar entre tareas sin pedir otra orden. Web App actual
 | Tarea | Trabajo ejecutado / evidencia | Estado o bloqueo concreto |
 |---|---|---|
 | Esperas de red de cuentas | Plazo que incluye cuerpo, cancelación y error recuperable. v190; launch-network-stability. | Entregado; no se afirma que cubra toda causa posible de pantalla blanca ni la red interna del SDK. |
+| Peso PWA y recuperación de navegación | v192: precarga 119 → 87 recursos, 42.0 → 18.2 MB sin comprimir; pestañas anteriores, caché privada, activación manual y módulos financieros preservados. | Entregado y comprobado en artefacto/HTTP; no se atribuyen tiempos reales de Safari sin medirlos. |
 | CSV y conciliación | Importación local, revisión explícita, idempotencia, separación de transferencias, vínculos atómicos y corrección de vínculos desactualizados. Casos seleccionados aprobados en v190. | Implementado y probado de forma aislada; falta recorrido autenticado real. |
 | PDF y Excel | PDF multipágina, OOXML numérico y texto literal sin ejecutar fórmulas; totales separan transferencias/préstamos. Casos seleccionados aprobados en v190. | Implementado; apertura en dispositivos/Excel reales pendiente de acceso. |
 | Balance, efectivo, respaldo y sincronización | Casos ficticios de idempotencia, conservación del total, recuperación y protección de borradores aprobados en v190. | No sustituye pruebas físicas de dos dispositivos reales. |
@@ -19,3 +20,5 @@ Autorización vigente: avanzar entre tareas sin pedir otra orden. Web App actual
 Los bloqueos no requieren repetir la autorización de trabajo. Falta un dato, acceso, definición comercial o evidencia concreta: no equivale a una aprobación nueva pendiente. No se anuncia que el producto entero esté certificado porque un paquete o una suite aislada apruebe.
 
 Orden para retomar sin otra instrucción cuando cambien los accesos: resolver protección Auth; ejecutar cuenta de prueba/dispositivos y pasarela de prueba; conectar datos legales/configuración comercial disponible; cerrar cotejo oficial contributivo. Un bloqueo de esa lista no impide otra tarea independiente identificada.
+
+Cierre de esta continuación: se publicaron v191 y v192 consecutivamente, sin otra orden entre etapas. Los bloqueos de datos legales/configuración de Stripe, definición comercial contractual, ajuste Auth, paquete oficial contributivo y cuenta/dispositivos de prueba quedan explícitos. No se confunden con haber solicitado otra aprobación. El producto completo no se declara certificado por estas entregas.
