@@ -7,7 +7,7 @@ import {decimal} from '../tax/domain';
 import type {TaxSnapshot} from '../tax/types';
 import type {Closure} from './engine';
 import type {ReviewedCase2026} from './pr-2026-reviewed-case';
-import {arrayRowTemplate2026,businessTemplate2026,rentalReviewTemplate2026,propertyReviewTemplate2026,automobileReviewTemplate2026,emptyReviewedCase2026,marriedTemplate2026,optionalWorkingTemplate2026,unconfirmedMoney,zeroForeignCredits2026} from './pr-2026-case-templates';
+import {arrayRowTemplate2026,businessTemplate2026,rentalReviewTemplate2026,propertyReviewTemplate2026,automobileReviewTemplate2026,pensionCostTemplate2026,emptyReviewedCase2026,marriedTemplate2026,optionalWorkingTemplate2026,unconfirmedMoney,zeroForeignCredits2026} from './pr-2026-case-templates';
 import {importIraFacts2026} from './pr-2026-ira-import';
 import {reviewLabels2026 as labels,covidHistoricalAdvice2026} from './pr-2026-review-labels';
 
@@ -99,6 +99,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
  function editObject(parent:Obj,key:string,next:Value,path:string):Obj{
   if(key==='kind'&&path.includes('personalScheduleA.claims'))return claimKind(parent,String(next));
   if(key==='activity'&&'inventory' in parent){const {rentalReview,...rest}=parent;return {...rest,activity:next,inventory:next==='K'?businessTemplate2026(String(parent.id),'K').inventory as unknown as Value:null,...next==='N'?{rentalReview:rentalReviewTemplate2026()}:{}};}
+  if(key==='costRecoveryMode'){const result={...parent};if(next==='ordinary')result.costRecoveryReview=pensionCostTemplate2026();else delete result.costRecoveryReview;return result;}
   const result={...parent,[key]:next};
   if(key==='classification'){delete result.propertyReview;delete result.automobileReview;if(next==='automobile')result.automobileReview=automobileReviewTemplate2026();if(next==='residentialRental'||next==='otherRealProperty')result.propertyReview=propertyReviewTemplate2026();}
   if(key==='originYear'&&path.includes('.priorLosses.')){if(next===2020)result.covid2020={pandemicOriginReviewed:false,noPre2020RemainingReviewed:false,carrybackAndLaterUseIncludedReviewed:false};else delete result.covid2020;}
@@ -109,7 +110,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
  }
  function render(input:Value,key:string,path:string,change:(v:Value)=>void,parent:Obj={}):React.ReactNode{
   const v:Value=obj(input)?{...input,...'inventory' in input&&input.activity==='N'&&!obj(input.rentalReview)?{rentalReview:rentalReviewTemplate2026()}:{},...input.classification==='automobile'&&!obj(input.automobileReview)?{automobileReview:automobileReviewTemplate2026()}:{},...['residentialRental','otherRealProperty'].includes(String(input.classification))&&!obj(input.propertyReview)?{propertyReview:propertyReviewTemplate2026()}:{}}:input;
-  if(hidden.has(key)&&!(key==='certificateLineId'&&(path.includes('.priorLosses.')||path.includes('.automobileReview.'))))return null;
+  if(hidden.has(key)&&!(key==='certificateLineId'&&(path.includes('.priorLosses.')||path.includes('.automobileReview.')||path.includes('.costRecoveryReview.'))))return null;
   if(key==='covid2020'&&path.includes('.priorLosses.'))return null;
   if(key==='ordinaryNoSpecialReliefReviewed'&&path.includes('.priorLosses.')&&parent.originYear===2020)return null;
   const label=title(key),reference=refs(key,path);
@@ -142,7 +143,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
     if(next!==undefined)change([...v,next as Value]);
    }}/> : null}
   </Fold>;
-  return <>{typeof v.year==='number'?<Body>Año contributivo: {v.year}</Body>:null}{/\.taxpayers\.\d+$/.test(path)?<Choices label="Titular de IRA" value={String(v.id??'')} options={options(['','Pendiente'],...actors)} onChange={id=>change({...v,id})}/>:null}{typeof v.id==='string'&&['a','b'].includes(v.id)?<Body>{v.id==='a'?'Contribuyente':'Cónyuge'}</Body>:null}{Object.entries(v).map(([k,x])=>{
+  return <>{key==='row'&&path.includes('.pensions.persons.')?<Choices label="Recuperación del costo de la pensión" value={obj(v.costRecoveryReview)?'ordinary':'none'} options={options(['none','Sin recuperación del costo en esta revisión'],['ordinary','Pensión vitalicia ordinaria · revisar costo'])} onChange={n=>change(editObject(v,'costRecoveryMode',n,path))}/>:null}{typeof v.year==='number'?<Body>Año contributivo: {v.year}</Body>:null}{/\.taxpayers\.\d+$/.test(path)?<Choices label="Titular de IRA" value={String(v.id??'')} options={options(['','Pendiente'],...actors)} onChange={id=>change({...v,id})}/>:null}{typeof v.id==='string'&&['a','b'].includes(v.id)?<Body>{v.id==='a'?'Contribuyente':'Cónyuge'}</Body>:null}{Object.entries(v).map(([k,x])=>{
    if(path.includes('deductions.ira.contributions')&&['cents','verified','kind','accountType'].includes(k))return k==='cents'?<Body key={k}>Aportación conciliada: USD {decimal(Number(x))}</Body>:null;
    return <FragmentField key={k}>{render(x,k,path+'.'+k,n=>change(editObject(v,k,n,path)),v)}</FragmentField>;
   })}

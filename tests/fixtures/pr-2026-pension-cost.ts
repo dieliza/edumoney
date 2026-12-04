@@ -1,0 +1,4 @@
+import {pensionFixture2026,known2026 as k} from './pr-2026-pension';
+import {doc} from './pr-2026-married';
+import type {PensionCostReview2026} from '../../src/modules/planilla/pr-2026-pension-cost';
+export function pensionCostFixture2026(){const i=pensionFixture2026();i.source.documents.push(doc('cost-proof'));i.pensions.receipts.forEach(r=>r.payerId='same-plan');const cost:PensionCostReview2026={documentId:'cost-proof',documentVersion:1,certificateLineId:'plan-one',originalAfterTaxCost:k(1000000),unrecoveredCostAtStart:k(1000000),monthsReceived:12,oneOrdinaryPensionAndCompletePaymentsReviewed:true,statutoryRecoveryNoSpecialPlanOrderReviewed:true,priorRecoveryExemptionsAndTaxYearReviewed:true};i.pensions.persons[0].costRecoveryReview=cost;i.facts.adjustedGrossIncome=k(500000);i.deductions.medical.adjustedGrossIncome=k(500000);return i;}

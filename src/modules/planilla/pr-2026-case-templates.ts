@@ -59,3 +59,5 @@ export function zeroForeignCredits2026(value:ReviewedCase2026):ReviewedCase2026{
 export const rentalReviewTemplate2026=()=>({ordinaryTaxableRentalReviewed:false,noPersonalTransientUseOrSpecialExemptionReviewed:false,leasesAndExpenseAllocationReviewed:false});
 export const propertyReviewTemplate2026=()=>({classificationTaxableUseAndLandExclusionReviewed:false,noPersonalUseConversionOrSpecialRegimeReviewed:false});
 export const automobileReviewTemplate2026=()=>({documentId:'',documentVersion:0,certificateLineId:'',ordinaryOwnedPassengerCarNoLeaseSellerOrSpecialRegimeReviewed:false,limitedBasisAndAnnualScheduleReviewed:false,priorAllowedDepreciationAndStableUseReviewed:false,annualBeforeUseAndAnnualCap:unconfirmedMoney()});
+
+export const pensionCostTemplate2026=()=>({documentId:'',documentVersion:0,certificateLineId:'',originalAfterTaxCost:unconfirmedMoney(),unrecoveredCostAtStart:unconfirmedMoney(),monthsReceived:0,oneOrdinaryPensionAndCompletePaymentsReviewed:false,statutoryRecoveryNoSpecialPlanOrderReviewed:false,priorRecoveryExemptionsAndTaxYearReviewed:false});
