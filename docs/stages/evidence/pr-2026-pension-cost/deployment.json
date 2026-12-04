@@ -1,0 +1,12 @@
+{
+  "version": 194,
+  "status": "succeeded",
+  "projectId": "appgprj_6af65a2177c48191b95b917e1ca2a2f0",
+  "versionId": "appgprj_6af65a2177c48191b95b917e1ca2a2f0~appgver_0917c5e6019c819194b6b1b7c22f2412",
+  "deploymentId": "appgdep_6b133bd00edc8191851339effe2aa066",
+  "siteCommit": "46f871fb6e4e49df032dc40496b667f6a4b8ece9",
+  "appCommit": "c4cc432841150dba7dcf77cf0719685b6a1b0639",
+  "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site",
+  "physicalDeviceQa": false,
+  "fullTaxPreparationComplete": false
+}
