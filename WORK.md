@@ -18,3 +18,7 @@ Se integra el historial 2021–2025 en el control existente de pérdidas, con un
 ## 2026-12-04 · Remanente principal COVID de 2020
 
 Se continúa sin otra aprobación de etapa. Se verifica DA 21-09 y se integra el caso documentado sin pérdidas anteriores pendientes en la entrevista/PDF existentes. 64 ejecuciones Vitest, TypeScript y lint dirigido aprobados. Una omisión del manifiesto de publicación fue detectada, corregida y comprobada antes de publicar v188. Paquete final: 3 comprobaciones obligatorias, 7 casos motor/PDF; entrega HTTP comprobada. Contador conservador 90/100, incluyendo fallo y repeticiones. No navegador autenticado ni dispositivos físicos. Ver evidencia pr-2026-covid.
+
+## 2026-12-04 · Aviso de consulta profesional para pérdidas históricas COVID
+
+Por instrucción del propietario se deja de ampliar esta excepción histórica y se priorizan funciones comunes y preparación comercial. v189 añade únicamente orientación condicional al revisar el origen 2020 y al intentar un caso histórico sin la evidencia necesaria: consultar un contable o CPA con licencia vigente en Puerto Rico. No se atribuye una licencia profesional a Hacienda. No cambia el motor, balances, historial ni añade otra sección o botón. TypeScript/lint dirigidos y 3 comprobaciones obligatorias del artefacto aprobados; publicación y hashes comprobados. Bloque de texto: 5 escenarios conservadores, máximo 100. No navegador autenticado ni equipos físicos. Evidencia: docs/stages/evidence/pr-2026-covid-advice.
