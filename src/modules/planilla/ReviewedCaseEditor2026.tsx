@@ -46,6 +46,8 @@ function enumOptions(key:string,path:string,parent:Obj):[string,string][]|undefi
  if(key==='industry')return options(['reseller','Reventa de mercancía'],['services','Servicios'],['manufacturing','Manufactura'],['agriculture','Agricultura']);
  if(key==='method')return 'opening' in parent?options(['FIFO','Primero en entrar, primero en salir'],['weighted-average','Promedio ponderado']):options(['straight-line','Línea recta'],['small-business-two-year','Elección de dos años'],['computer-immediate','Elección de computadora inmediata']);
  if(key==='classification')return options(['unknown','Pendiente'],['computer','Computadora'],['tools','Herramientas'],['furniture','Mobiliario'],['manufacturing10','Maquinaria · clase de 10 años'],['manufacturing15','Maquinaria · clase de 15 años'],['manufacturing20','Maquinaria · clase de 20 años'],['automobile','Automóvil ordinario · calendario documentado'],['residentialRental','Inmueble residencial de alquiler · 30 años'],['otherRealProperty','Otro inmueble depreciable · 35 años'],['land','Terreno (no depreciable)']);
+ if(key==='mode'&&path.startsWith('qualifiedIraWithdrawals.'))return options(['own-age60','Propio titular ·60 años o más'],['individual-beneficiary-after-death','Beneficiario individual · después del fallecimiento']);
+ if(key==='mode'&&path.startsWith('iraRollovers.'))return options(['indirect','Retiro y reinversión en efectivo'],['direct-qualified','Traspaso directo cualificado entre instituciones']);
  if(key==='program')return options(['other-reviewed','Otro crédito de la 482 · requisitos y límite revisados'],['earned-income','Crédito por trabajo · pendiente de regla 2026'],['senior-481.1','Personas de 65 años o más · Formulario 481.1'],['pension-481.1','Pensionados de bajos recursos · Formulario 481.1']);
  if(key==='source')return options(['unverified','Pendiente'],['pr-government','Gobierno de Puerto Rico'],['us-government','Gobierno de Estados Unidos'],['pr-qualified-employer-plan','Plan patronal cualificado en Puerto Rico']);
  if(key==='form')return options(['unknown','Pendiente'],['lifetime','Vitalicia'],['five-year-substantially-equal','Pagos sustancialmente iguales por cinco años'],['required-minimum','Distribución mínima requerida'],['lump-sum','Suma global (fuera del alcance ordinario)']);
@@ -102,6 +104,8 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
  function editObject(parent:Obj,key:string,next:Value,path:string):Obj{
   if(key==='kind'&&path.includes('personalScheduleA.claims'))return claimKind(parent,String(next));
   if(key==='activity'&&'inventory' in parent){const {rentalReview,...rest}=parent;return {...rest,activity:next,inventory:next==='K'?businessTemplate2026(String(parent.id),'K').inventory as unknown as Value:null,...next==='N'?{rentalReview:rentalReviewTemplate2026()}:{}};}
+  if(key==='mode'&&path.startsWith('qualifiedIraWithdrawals.')){const result:Obj={...parent,mode:next};if(next==='individual-beneficiary-after-death')return {...result,deathDate:'',individualBeneficiaryAndDeathReviewed:false,noConversionOrSpecialPurposeReviewed:false};delete result.deathDate;delete result.individualBeneficiaryAndDeathReviewed;delete result.noConversionOrSpecialPurposeReviewed;return result;}
+ if(key==='mode'&&path.startsWith('iraRollovers.')){const result:Obj={...parent,mode:next,withdrawalId:'',withdrawalVersion:0,contributionId:'',contributionVersion:0};if(next==='direct-qualified')return {...result,directInstitutionTransferReviewed:false,noCashReceivedByOwnerReviewed:false};delete result.directInstitutionTransferReviewed;delete result.noCashReceivedByOwnerReviewed;return result;}
   if(key==='costRecoveryMode'){const result={...parent};if(next==='ordinary')result.costRecoveryReview=pensionCostTemplate2026();else delete result.costRecoveryReview;return result;}
   const result={...parent,[key]:next};
   if(key==='classification'){delete result.propertyReview;delete result.automobileReview;if(next==='automobile')result.automobileReview=automobileReviewTemplate2026();if(next==='residentialRental'||next==='otherRealProperty')result.propertyReview=propertyReviewTemplate2026();}
@@ -114,13 +118,15 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   return result;
  }
  function render(input:Value,key:string,path:string,change:(v:Value)=>void,parent:Obj={}):React.ReactNode{
-  const v:Value=obj(input)?{...input,...'annualActualCashContributions' in input&&!('rolloversExcludedReviewed' in input)?{rolloversExcludedReviewed:false}:{},...'eligibilityAndLimitReviewed' in input&&!('program' in input)?{program:'other-reviewed'}:{},...'inventory' in input&&input.activity==='N'&&!obj(input.rentalReview)?{rentalReview:rentalReviewTemplate2026()}:{},...input.classification==='automobile'&&!obj(input.automobileReview)?{automobileReview:automobileReviewTemplate2026()}:{},...['residentialRental','otherRealProperty'].includes(String(input.classification))&&!obj(input.propertyReview)?{propertyReview:propertyReviewTemplate2026()}:{}}:input;
-  if(hidden.has(key)&&!(key==='certificateLineId'&&(path.includes('.priorLosses.')||path.includes('.automobileReview.')||path.includes('.costRecoveryReview.')||path.startsWith('iraRollovers.'))))return null;
+  const v:Value=obj(input)?{...input,...key==='row'&&path.startsWith('qualifiedIraWithdrawals.')&&!('mode' in input)?{mode:'own-age60'}:{},...key==='row'&&path.startsWith('iraRollovers.')?{...!('mode' in input)?{mode:'indirect'}:{},...!('birthDate' in input)?{birthDate:'',birthAndDisbursementReviewed:false,institutionNamedDisbursementReviewed:false}:{}}:{},...'annualActualCashContributions' in input&&!('rolloversExcludedReviewed' in input)?{rolloversExcludedReviewed:false}:{},...'eligibilityAndLimitReviewed' in input&&!('program' in input)?{program:'other-reviewed'}:{},...'inventory' in input&&input.activity==='N'&&!obj(input.rentalReview)?{rentalReview:rentalReviewTemplate2026()}:{},...input.classification==='automobile'&&!obj(input.automobileReview)?{automobileReview:automobileReviewTemplate2026()}:{},...['residentialRental','otherRealProperty'].includes(String(input.classification))&&!obj(input.propertyReview)?{propertyReview:propertyReviewTemplate2026()}:{}}:input;
+  if(hidden.has(key)&&!(key==='certificateLineId'&&(path.includes('.priorLosses.')||path.includes('.automobileReview.')||path.includes('.costRecoveryReview.')||(path.startsWith('iraRollovers.')||path.startsWith('qualifiedIraWithdrawals.')))))return null;
   if(key==='covid2020'&&path.includes('.priorLosses.'))return null;
   if(key==='ordinaryNoSpecialReliefReviewed'&&path.includes('.priorLosses.')&&parent.originYear===2020)return null;
   const label=title(key),reference=refs(key,path);
   if(key==='filers'&&Array.isArray(v)&&v.every(x=>typeof x==='string'))return null;
-  if(key==='mode')return null;
+  if(key==='mode'&&!path.startsWith('iraRollovers.')&&!path.startsWith('qualifiedIraWithdrawals.'))return null;
+  if(parent.mode==='individual-beneficiary-after-death'&&['birthDate','ownQualifiedPrNondeductibleAccountReviewed','noConversionInheritanceOrSpecialPurposeReviewed'].includes(key))return null;
+  if(['withdrawalId','birthDate','birthAndDisbursementReviewed','institutionNamedDisbursementReviewed','noOtherRolloverInPriorYearReviewed'].includes(key)&&parent.mode==='direct-qualified')return null;
   if(reference)return <Choices label={label} value={typeof v==='string'?v:''} options={options(['','Pendiente'],...reference)} onChange={n=>change(n||null)}/>;
   if(obj(v)&&typeof v.cents==='number'&&typeof v.verified==='boolean')return <MoneyFact label={label} value={{cents:v.cents,verified:v.verified}} onChange={change}/>;
   if(v===null||v===undefined){
@@ -193,7 +199,8 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
    {value.married?<Fold title="Distribución entre cónyuges">{render(value.married as unknown as Value,'married','married',n=>update({...root,married:n}))}</Fold>:null}
    <Fold title="Aportaciones y certificaciones IRA">
     <Body>El balance inicial y los rendimientos no se deducen como aportaciones. La certificación anual reemplaza las aportaciones registradas de la misma cuenta; no las suma dos veces.</Body>
-    <Body>Un rollover no es una aportación deducible nueva. Revisa el retiro y la reinversión completos con los comprobantes de las instituciones.</Body>
+    <Body>Un rollover no es una aportación deducible nueva. Revisa el retiro y la reinversión completos o el traspaso directo cualificado con los comprobantes de las instituciones.</Body>
+    {render((value.qualifiedIraWithdrawals??[]) as unknown as Value,'qualifiedIraWithdrawals','qualifiedIraWithdrawals',n=>update({...root,qualifiedIraWithdrawals:n}))}
     {render((value.iraRollovers??[]) as unknown as Value,'iraRollovers','iraRollovers',n=>update({...root,iraRollovers:n}))}
     {render((value.annualIraCertificates??[]) as unknown as Value,'annualIraCertificates','annualIraCertificates',n=>update({...root,annualIraCertificates:n}))}
     <ActionButton secondary title="Conciliar aportaciones con el expediente IRA" onPress={()=>{setError('');try{onChange(importIraFacts2026(value,source));}catch(e){setError(userMessage(e));}}}/>

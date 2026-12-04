@@ -1,3 +1,4 @@
+import {reconcileQualifiedIraWithdrawals2026} from './pr-2026-ira-qualified-withdrawals';
 import {reconcileIraRollovers2026} from './pr-2026-ira-rollovers';
 import type {TaxSnapshot} from '../tax/types';
 import type {ReviewedCase2026} from './pr-2026-reviewed-case';
@@ -8,7 +9,10 @@ import {UserInputError} from '../../core/errors';
  * uses an opening balance. Annual certificates replace that account's cash rows. */
 export function importIraFacts2026(value:ReviewedCase2026,source:TaxSnapshot):ReviewedCase2026{
  if(source.year!==2026||!source.ira||source.ira.problems.length)throw new UserInputError('Revisa las transferencias IRA antes de importar las aportaciones.');
- const rollovers=reconcileIraRollovers2026(source,value.iraRollovers??[],value.married?.filers??(value.working.deductions.exemptions.status==='joint'?['a','b']:['a']));
+ const owners=value.married?.filers??(value.working.deductions.exemptions.status==='joint'?['a','b']:['a']);
+ const qualified=reconcileQualifiedIraWithdrawals2026(source,value.qualifiedIraWithdrawals??[],owners);
+ if(qualified.pending.length)throw new UserInputError('Revisa los documentos y requisitos de la distribución IRA cualificada.');
+ const rollovers=reconcileIraRollovers2026(qualified.source,value.iraRollovers??[],owners);
  if(rollovers.pending.length&&(value.iraRollovers?.length||source.ira.contributions.some(c=>c.rolloverOriginAccountId)))throw new UserInputError('Revisa el rollover y sus transferencias antes de conciliar aportaciones.');
  const taxSource=rollovers.pending.length?source:rollovers.source;
  const certified=reconcileAnnualIraCertificates2026(taxSource,value.annualIraCertificates??[],rollovers.destinationAccountIds);
