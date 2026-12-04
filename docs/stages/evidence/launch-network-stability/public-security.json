@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "initialProbeFailures": [
+    "Assumed JSON on plain text rejection",
+    "Omitted Origin and reached origin guard before authentication"
+  ],
+  "productChangesFromProbe": false,
+  "checks": [
+    {
+      "route": "/api/email-workspace",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "route": "/api/commerce/access",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "route": "/api/tax-rules/research",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "route": "/api/commerce/plans",
+      "status": 200,
+      "passed": true
+    }
+  ]
+}

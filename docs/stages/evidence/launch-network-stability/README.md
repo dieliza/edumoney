@@ -18,3 +18,9 @@ Las solicitudes propias de acceso a la clave de cuenta, administración y compro
 - Hasta resolver precisión, fuentes y certificación, la revisión/PDF continúa siendo preparación orientativa, no radicación SURI ni software certificado. No se cambia el año de formularios 2025 para presentarlos como 2026.
 
 Se completa y publica la corrección de red con evidencia propia, sin bloquearla por estos requisitos externos. No se solicitan contraseñas ni se transmiten datos financieros a las consultas oficiales.
+
+## Entrega final
+
+v190 publicada con fuente de aplicación 729872d y Site 82139e8. Paquete final: tres comprobaciones obligatorias y dos de plazo/recuperación. Entrega HTTP: 36 recursos con hash coincidente. Cuatro verificaciones públicas: clave de espacio, derechos y reglas rechazan falta de sesión; catálogo mantiene pago único y ventas desactivadas. Dos errores del controlador (asumir JSON en rechazo de texto y no enviar Origin) se corrigieron sin cambios del producto. Total conservador del bloque: 88/100, incluyendo todos los intentos.
+
+Supabase actual: checks de seguridad, rendimiento y salud completos; único aviso devuelto, protección de contraseñas filtradas desactivada. No equivale a una auditoría exhaustiva de cada política. No hay herramienta de configuración Auth disponible ni navegador para activarla; no se alteró vía SQL privado ni se contrató un plan. Fuente/remediación: https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection . Consulta read-only guardada en supabase-issues.json, sin datos financieros.

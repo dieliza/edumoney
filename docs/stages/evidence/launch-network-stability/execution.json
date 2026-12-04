@@ -23,12 +23,33 @@
   "newScreensOrButtons": false,
   "authenticatedBrowserVerified": false,
   "physicalDevicesVerified": false,
-  "publication": null,
+  "publication": {
+    "version": 190,
+    "status": "succeeded",
+    "siteCommit": "82139e8ce5c80be6283f7cf3d38722b03bde461a",
+    "applicationCommit": "729872d76363fe466d2b602a863e8fc693510d9e",
+    "deploymentId": "appgdep_6b12ae2a4abc81918f996ece58bb2c71",
+    "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site"
+  },
   "vitestPassed": 64,
   "packagingAttempts": 2,
   "initialPackagingFailure": "Missing imports metadata in publication helper, corrected before mutating the Site",
   "initialBaselineArtifactPassed": 3,
-  "conservativeTotal": 77,
+  "conservativeTotal": 88,
   "sourceTypecheck": "passed",
-  "sourceAndHelperLint": "passed"
+  "sourceAndHelperLint": "passed",
+  "finalArtifactPassed": 3,
+  "packagedNetworkCasesPassed": 2,
+  "liveDelivery": {
+    "passed": true,
+    "resources": 36
+  },
+  "publicSecurityCasesPassed": 4,
+  "publicSecurityFixtureFailures": 2,
+  "supabaseProjectDiscoveryCalls": 3,
+  "supabaseIssuesChecks": 1,
+  "supabaseChangelogReviewed": true,
+  "supabaseConfigurationChanged": false,
+  "supabaseLeakedPasswordProtection": "still_disabled_no_configuration_tool",
+  "countNote": "64 Vitest + 2 packaging attempts + 6 artifact checks including unchanged baseline + 2 packaged network + 1 HTTP batch + 2 tax documentary + 3 Supabase project discovery + 1 issue check + 1 changelog + 6 public probes including two fixture failures. No full suite or broad CI."
 }
