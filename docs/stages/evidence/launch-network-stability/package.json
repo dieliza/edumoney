@@ -1,0 +1,21 @@
+{
+  "baseVersion": 189,
+  "buildName": "launch-network-stability-aa60ad1b66af",
+  "workerBytes": 24046002,
+  "compiled": [
+    {
+      "file": "src/web/accountService.js",
+      "id": 32010,
+      "imports": {},
+      "changedFunctions": [
+        "workspaceKey",
+        "adminAction",
+        "commerceRequest"
+      ],
+      "addedHelper": "accountResponse"
+    }
+  ],
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1540
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-04",
+  "basePublicVersion": 189,
+  "scope": "Launch-critical account response deadlines and regression of existing financial flows",
+  "maximum": 100,
+  "ownerAuthorized": true,
+  "vitestRuns": [
+    44,
+    8,
+    7,
+    5
+  ],
+  "reserved": {
+    "finalArtifact": 3,
+    "packagedNetwork": 2,
+    "httpDelivery": 1,
+    "officialDocumentChecks": 2
+  },
+  "typecheck": "passed",
+  "targetedSourceLint": "passed",
+  "financialRulesChanged": false,
+  "financialRecordsChanged": false,
+  "newScreensOrButtons": false,
+  "authenticatedBrowserVerified": false,
+  "physicalDevicesVerified": false,
+  "publication": null,
+  "vitestPassed": 64,
+  "packagingAttempts": 2,
+  "initialPackagingFailure": "Missing imports metadata in publication helper, corrected before mutating the Site",
+  "initialBaselineArtifactPassed": 3,
+  "conservativeTotal": 77,
+  "sourceTypecheck": "passed",
+  "sourceAndHelperLint": "passed"
+}

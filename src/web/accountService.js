@@ -13,11 +13,18 @@ async function client(){
 async function checked(promise){const result=await promise;if(result.error)throw Error('No se pudo completar. Revisa el correo, la contraseña y la conexión.');return result.data;}
 async function verified(token){const data=await checked((await client()).auth.getUser(token));if(!data?.user?.id||!data.user.email_confirmed_at)throw Error('Confirma primero tu correo electrónico.');return data.user;}
 async function emailHash(email){const value=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(safeEmail(email)));return Array.from(new Uint8Array(value),n=>n.toString(16).padStart(2,'0')).join('');}
+/** Bound both the request and its response body. Never retry a mutation here. */
+async function accountResponse(path,options,consume,timeoutMs=15000){
+ const controller=new AbortController();let timer;
+ const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{reject(Error('La conexión tardó demasiado. Tus registros se conservan. Revisa la conexión y vuelve a intentarlo.'));controller.abort();},timeoutMs);});
+ try{return await Promise.race([(async()=>consume(await fetch(path,{...options,signal:controller.signal})))(),deadline]);}
+ finally{clearTimeout(timer);}
+}
 async function workspaceKey(){
  const data=await checked((await client()).auth.getSession());if(!data?.session?.access_token)throw Error('Inicia sesión con tu correo verificado.');
  const user=await verified(data.session.access_token),binding=await vault.readWebAccountBinding();if(binding&&binding.userId!==user.id)throw Error('Estos registros están vinculados a otra cuenta.');
- const result=await fetch('/api/email-workspace',{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token},cache:'no-store'});
- if(!result.ok)throw Error('No pudimos abrir la protección de tu cuenta. Conserva tus datos e inténtalo más tarde.');const key=await result.text();if(!/^[a-f0-9]{64}$/.test(key))throw Error('La respuesta de protección no es válida.');return {user,key};
+ const key=await accountResponse('/api/email-workspace',{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token},cache:'no-store'},async result=>{if(!result.ok)throw Error('No pudimos abrir la protección de tu cuenta. Conserva tus datos e inténtalo más tarde.');return result.text();});
+ if(!/^[a-f0-9]{64}$/.test(key))throw Error('La respuesta de protección no es válida.');return {user,key};
 }
 async function wrappingKey(password,salt){const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
 async function enroll(user,key,password,fresh=false){
@@ -107,8 +114,8 @@ export async function accountEnrollmentKnown(){return !!await vault.readWebAccou
 export function adminAction(action,payload={}){return exclusiveAccount(async()=>{
  const session=await checked((await client()).auth.getSession());if(!session?.session?.access_token)throw Error('Vuelve a entrar con tu correo y contraseña para administrar.');
  const user=await verified(session.session.access_token);if(user.app_metadata?.edumoney_admin!==true)throw Error('Acceso reservado a la cuenta administradora.');
- const result=await fetch('https://kvjrxcvxwoezajarvtgb.supabase.co/functions/v1/edumoney-admin-users',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.session.access_token},body:JSON.stringify({...payload,action}),cache:'no-store'});
- let data;try{data=await result.json();}catch{throw Error('No pudimos cargar la administración.');}if(!result.ok)throw Error(data.error??'No se pudo completar la administración.');return data;
+ const result=await accountResponse('https://kvjrxcvxwoezajarvtgb.supabase.co/functions/v1/edumoney-admin-users',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.session.access_token},body:JSON.stringify({...payload,action}),cache:'no-store'},async r=>({ok:r.ok,data:await r.json()}));
+ const data=result.data;if(!result.ok)throw Error(data.error??'No se pudo completar la administración.');return data;
 });}
 
 let accountLinkPromise,lastCapturedLink='',recoveryVerified=false;
@@ -148,5 +155,5 @@ export async function receiptReaderAuthorization(){
 
 export async function commerceRequest(path,body){
  if(!['access','checkout','restore'].includes(path))throw Error('Solicitud comercial no válida.');
- const headers=await receiptReaderAuthorization(),r=await fetch('/api/commerce/'+path,{method:body?'POST':'GET',headers:{...headers,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error==='sales_pending'?'Las ventas todavía no están activadas.':data.error==='already_owned'?'Esta cuenta ya tiene ese acceso.':'No pudimos confirmar la compra. Revisa antes de intentar de nuevo.');return data;
+ const headers=await receiptReaderAuthorization(),r=await accountResponse('/api/commerce/'+path,{method:body?'POST':'GET',headers:{...headers,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'},async response=>({ok:response.ok,data:await response.json()}));const data=r.data;if(!r.ok)throw Error(data.error==='sales_pending'?'Las ventas todavía no están activadas.':data.error==='already_owned'?'Esta cuenta ya tiene ese acceso.':'No pudimos confirmar la compra. Revisa antes de intentar de nuevo.');return data;
 }
