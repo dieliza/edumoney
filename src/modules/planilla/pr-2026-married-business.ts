@@ -18,7 +18,7 @@ export function preparePr2026MarriedBusinesses(source:TaxSnapshot,assignments:Ac
  const filers=new Set(f.filers),people=new Set<string>(),businessIds=new Set<string>(),assetIds=new Set<string>(),movementIds=new Set<string>(),priorEvidence=new Set<string>();
  const byFiler:{filerId:string;result:ReturnType<typeof preparePr2026BusinessAdjustments>;movementIds:string[]}[]=[];
  if((f.filingMode!==undefined&&!['optional-joint','separate'].includes(f.filingMode))||f.year!==2026||filers.size!==2||f.filers.some(id=>!id.trim())||!f.people.length||!f.completeSoleOwnerSourcesAndNoSpecialAllocationReviewed)pending.push('married-business-scope');
- if(household.activities.some(b=>!['salary','pension','K','M','N'].includes(b.activity)))pending.push('married-business-activity-scope');
+ if(household.activities.some(b=>!['salary','pension','ordinary-retirement','K','M','N'].includes(b.activity)))pending.push('married-business-activity-scope');
  for(const p of f.people){
   if(!filers.has(p.filerId)||people.has(p.filerId)||!p.adjustments.businesses.length||p.adjustments.qualifyingPensionTaxable)pending.push('married-business-person');
   people.add(p.filerId);
@@ -68,7 +68,7 @@ export function preparePr2026MarriedBusinesses(source:TaxSnapshot,assignments:Ac
    }
   }
  }
- const sum=(key:'adjustedGrossCandidateCents'|'grossForReductionCents')=>safe(byFiler.reduce((n,p)=>n+money(p.result[key]!),BigInt(household.activities.find(a=>a.activity==='salary')?.grossCents??0)));
+ const sum=(key:'adjustedGrossCandidateCents'|'grossForReductionCents')=>safe(byFiler.reduce((n,p)=>n+money(p.result[key]!),BigInt(household.activities.find(a=>a.activity==='salary')?.grossCents??0)+BigInt(household.activities.find(a=>a.activity==='ordinary-retirement')?.grossCents??0)));
  return {...candidateStatus,pending:[...new Set(pending)],byFiler,currentLossCoordination,
   businesses:byFiler.flatMap(p=>p.result.businesses),inventoryResults:byFiler.flatMap(p=>p.result.inventoryResults),depreciationResults:byFiler.flatMap(p=>p.result.depreciationResults),priorLossResults:byFiler.flatMap(p=>p.result.priorLossResults),priorLossSeriesResults:byFiler.flatMap(p=>p.result.priorLossSeriesResults),losses:null,
   adjustedGrossCandidateCents:pending.length?null:sum('adjustedGrossCandidateCents'),grossForReductionCents:pending.length?null:sum('grossForReductionCents')};

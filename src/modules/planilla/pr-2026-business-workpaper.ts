@@ -31,7 +31,7 @@ export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof pre
  const pension=f.qualifyingPensionTaxable;
  if((pensionGross&&!pension?.verified)||(pension?.verified&&pension.cents>pensionGross))pending.push('business-pension-taxable-review');
  const pensionTaxable=pension?.verified?safe(money(pension.cents)):0;
- let grossForReduction=BigInt(workpaper.activities.find(b=>b.activity==='salary')?.grossCents??0)+BigInt(pensionTaxable);
+ let grossForReduction=BigInt(workpaper.activities.find(b=>b.activity==='salary')?.grossCents??0)+BigInt(pensionTaxable)+BigInt(workpaper.activities.find(b=>b.activity==='ordinary-retirement')?.grossCents??0);
  if(!f.completeOrdinarySourcesReviewed)pending.push('business-complete-ordinary-sources-review');
  for(const b of f.businesses){
   if(!b.id.trim()||seen.has(b.id)||seenActivities.has(b.activity)||!['K','M','N'].includes(b.activity)){pending.push(`business-identity:${b.id}`);continue;}
@@ -82,14 +82,14 @@ export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof pre
   businesses.push({id:b.id,net:exact(net)});
   grossForReduction+=businessGross;
  }
- for(const bucket of workpaper.activities)if(!['salary','pension'].includes(bucket.activity)&&!seenActivities.has(bucket.activity))pending.push(`business-unreviewed-activity:${bucket.activity}`);
+ for(const bucket of workpaper.activities)if(!['salary','pension','ordinary-retirement'].includes(bucket.activity)&&!seenActivities.has(bucket.activity))pending.push(`business-unreviewed-activity:${bucket.activity}`);
  for(const debit of workpaper.deferredCosts)if(debit.treatment==='capital'&&!capitalUsed.has(debit.movementId))pending.push(`business-unassigned-capital:${debit.movementId}`);
  if(businesses.some(b=>b.net.denominator!=='1'))pending.push('business-official-rounding-needed');
  if(grossForReduction<0n)pending.push('business-negative-gross-basis-review');
  let losses:ReturnType<typeof candidateCurrentLosses2026>|null=null;
  let adjustedGrossCandidateCents:number|null=null;
  if(!pending.length&&businesses.length){
-  losses=candidateCurrentLosses2026({year:2026,scopeReviewed:true,principalId:f.principalId,businesses:businesses.map(b=>({id:b.id,netCents:safe(BigInt(b.net.numerator)),verified:true})),salaryAndPension:{cents:safe(BigInt(workpaper.activities.find(b=>b.activity==='salary')?.grossCents??0)+BigInt(pensionTaxable)),verified:true}});
+  losses=candidateCurrentLosses2026({year:2026,scopeReviewed:true,principalId:f.principalId,businesses:businesses.map(b=>({id:b.id,netCents:safe(BigInt(b.net.numerator)),verified:true})),salaryAndPension:{cents:safe(BigInt(workpaper.activities.find(b=>b.activity==='salary')?.grossCents??0)+BigInt(pensionTaxable)+BigInt(workpaper.activities.find(b=>b.activity==='ordinary-retirement')?.grossCents??0)),verified:true}});
   pending.push(...losses.pending);
   if(losses.businessIncomeCents!==null&&losses.salaryAndPensionCents!==null)adjustedGrossCandidateCents=safe(money(losses.businessIncomeCents)+money(losses.salaryAndPensionCents));
  }

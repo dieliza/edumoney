@@ -14,7 +14,7 @@ export const PR_2026_MARRIED_RULES={id:'PR-2026-married.13',code:PR_2026_CANDIDA
 export type Married2026Facts={year:number;mode:'optional-joint'|'separate';filers:[string,string];
  livingTogetherAtYearEndAndElectionReviewed:boolean;ordinaryFullYearPrScopeAndCompleteIncomeReviewed:boolean;
  incomes:{movementId:string;movementVersion:number;documentId:string;documentVersion:number;certificateLineId:string;
-  kind:'salary'|'ordinary-interest'|'business'|'pension';ownerId:string|null;taxableAgi:ConfirmedMoney;taxYearNatureAndNoPreferentialRateReviewed:boolean}[];
+  kind:'salary'|'ordinary-interest'|'business'|'pension'|'ordinary-retirement';ownerId:string|null;taxableAgi:ConfirmedMoney;taxYearNatureAndNoPreferentialRateReviewed:boolean}[];
  separateMortgageReview?:SeparateMortgageFacts;
  iraCompensationReview?:IraCompensationReview;
  studentInterestOwners:{claimId:string;filerId:string;ownershipReviewed:boolean}[];
@@ -25,7 +25,7 @@ const half=(v:ExactCents)=>{const x=parseExact(v);return rational(x.n,x.d*2n);};
 /** Allocation/regular tax candidate for ordinary salary, qualifying pensions, ordinary-rate interest or reviewed sole-owner K/M businesses.
  * Joint workpapers establish supported deductions BEFORE division. Separate returns use
  * individual IRA income limits; they never use a spouse's income as their own IRA basis.
- * No live service imports this module. No official 2026 form mapping or ledger writes.
+ * Used by the reviewed estimate. No official 2026 form mapping or ledger writes.
  */
 export function preparePr2026MarriedCase(joint:JointInput,f:Married2026Facts){
  const separate=f.mode==='separate';
@@ -59,7 +59,7 @@ export function preparePr2026MarriedCase(joint:JointInput,f:Married2026Facts){
  const seen=new Set<string>(),lines=new Set<string>();let householdAgi=allocatedBusiness?.byFiler.reduce((n,p)=>n+money(p.result.adjustedGrossCandidateCents??0),0n)??0n;householdAgi+=BigInt(allocatedPension?.taxableCents??0);
  for(const row of f.incomes){
   const key=JSON.stringify([row.documentId,row.certificateLineId]);
-  if(seen.has(row.movementId)||!row.certificateLineId.trim()||lines.has(key)||!row.taxYearNatureAndNoPreferentialRateReviewed||!row.taxableAgi.verified||!['salary','ordinary-interest','business','pension'].includes(row.kind)){pending.push('married-income-identity-review');continue;}seen.add(row.movementId);lines.add(key);
+  if(seen.has(row.movementId)||!row.certificateLineId.trim()||lines.has(key)||!row.taxYearNatureAndNoPreferentialRateReviewed||!row.taxableAgi.verified||!['salary','ordinary-interest','business','pension','ordinary-retirement'].includes(row.kind)){pending.push('married-income-identity-review');continue;}seen.add(row.movementId);lines.add(key);
   const records=joint.source.movements.filter(m=>m.id===row.movementId&&!m.deletedAt&&m.kind==='income'&&/^2026-\d{2}-\d{2}$/.test(m.date));
   const m=records[0],docs=joint.source.documents.filter(d=>d.id===row.documentId&&!d.deletedAt);
   const reviews=joint.source.entries.filter(e=>e.movementId===row.movementId&&e.year===2026&&e.sourceVersion===row.movementVersion&&['received','corrected'].includes(e.status));
@@ -79,6 +79,7 @@ export function preparePr2026MarriedCase(joint:JointInput,f:Married2026Facts){
    continue;
   }
   if(joint.marriedBusinesses&&joint.assignments.some(a=>a.movementId===row.movementId&&['K','M'].includes(a.activity)))pending.push('married-business-income-kind');
+  if(joint.assignments.some(a=>a.movementId===row.movementId&&a.activity==='ordinary-retirement')&&(row.kind!=='ordinary-retirement'||amount!==reported))pending.push('married-IRA-ordinary-income-kind');
   if(row.kind==='salary')salaryByFiler.set(row.ownerId!,salaryByFiler.get(row.ownerId!)!+amount);
   householdAgi+=amount;
   for(const id of f.filers){const share=row.kind==='ordinary-interest'?rational(1n,2n):rational(row.ownerId===id?1n:0n);agi.set(id,plus(agi.get(id)!,rational(amount*share.n,share.d)));gross.set(id,plus(gross.get(id)!,rational(reported*share.n,share.d)));}
@@ -123,7 +124,7 @@ export function preparePr2026MarriedCase(joint:JointInput,f:Married2026Facts){
   const net=maximum(rational(0n),minus(minus(minus(minus(agi.get(id)!,shared),parseExact(ownMortgage)),rational(individual.get(id)!+BigInt(personal+veteran))),dependents));
   let core:CoreCandidateResult|null=null;
   if([agi.get(id)!,gross.get(id)!,shared,parseExact(ownMortgage),dependents,net].some(v=>v.d!==1n))pending.push('married-official-rounding-required');
-  else {const onlySalary=!allocatedBusiness?.byFiler.some(p=>p.filerId===id)&&f.incomes.every(r=>r.kind==='salary'||r.kind==='pension'||(r.kind==='business'&&r.ownerId!==id));const facts:CoreCandidateInput={year:2026,fullYearPrResident:joint.facts.fullYearPrResident,scopeReviewed:joint.facts.scopeReviewed,method:'regular',taxableNet:{cents:safe(net.n),verified:true},grossForReduction:{cents:safe(gross.get(id)!.n),verified:true},personalAndDependentExemptions:{cents:safe(BigInt(personal)+dependents.n),verified:true},onlySalaryOrQualifyingPension:onlySalary,regularForeignCredit:{cents:0,verified:true},alternativeNet:p.alternativeNet,alternativeForeignCredit:p.alternativeForeignCredit};
+  else {const onlySalary=!allocatedBusiness?.byFiler.some(p=>p.filerId===id)&&f.incomes.every(r=>r.kind==='salary'||r.kind==='pension'||(['business','ordinary-retirement'].includes(r.kind)&&r.ownerId!==id));const facts:CoreCandidateInput={year:2026,fullYearPrResident:joint.facts.fullYearPrResident,scopeReviewed:joint.facts.scopeReviewed,method:'regular',taxableNet:{cents:safe(net.n),verified:true},grossForReduction:{cents:safe(gross.get(id)!.n),verified:true},personalAndDependentExemptions:{cents:safe(BigInt(personal)+dependents.n),verified:true},onlySalaryOrQualifyingPension:onlySalary,regularForeignCredit:{cents:0,verified:true},alternativeNet:p.alternativeNet,alternativeForeignCredit:p.alternativeForeignCredit};
    core=simulatePrCoreCandidate(facts);if(core.status!=='candidate-computed')pending.push(...core.pending);
   }
   return {filerId:id,withholdingForReview:exact(withholding.get(id)!),grossForReduction:exact(gross.get(id)!),adjustedGrossIncome:exact(agi.get(id)!),sharedDeduction:exact(shared),mortgageDeduction:ownMortgage,individualDeductionCents:safe(individual.get(id)!),dependentExemption:exact(dependents),personalExemptionCents:personal,veteranExemptionCents:veteran,taxableNet:exact(net),core};

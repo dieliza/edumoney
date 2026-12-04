@@ -5,7 +5,7 @@ import type {RespuestaContributiva} from './annual-guided';
 import {simulatePrCoreCandidate, type CoreCandidateInput,type ConfirmedMoney} from './pr-core-candidate';
 
 /** Working classifications, not official 2026 line numbers or approved tax treatments. */
-export type AnnexActivity = 'salary'|'pension'|'J'|'K'|'L'|'M'|'N';
+export type AnnexActivity = 'salary'|'pension'|'ordinary-retirement'|'J'|'K'|'L'|'M'|'N';
 export type ActivityAssignment = {movementId:string;movementVersion:number;activity:AnnexActivity;expenseTreatment?:'operating'|'inventory'|'capital'};
 export type AnnexBucket = {activity:AnnexActivity;grossCents:number;reviewedExpenseCents:number;withheldCents:number;operatingNetCents:number;movementIds:string[]};
 const validMoney=(n:unknown):n is number=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0;
@@ -32,7 +32,7 @@ export function preparePr2026AnnexWorkpaper(source:TaxSnapshot, assignments:Acti
     const choices=assignments.filter(a=>a.movementId===m.id);
     if(choices.length!==1||choices[0].movementVersion!==m.version){pending.push(`activity-review:${m.id}`);continue;}
     const activity=choices[0].activity;
-    if(!['salary','pension','J','K','L','M','N'].includes(activity))throw new UserInputError('Actividad no reconocida.');
+    if(!['salary','pension','ordinary-retirement','J','K','L','M','N'].includes(activity))throw new UserInputError('Actividad no reconocida.');
     const reviews=source.entries.filter(e=>e.movementId===m.id&&e.year===2026&&e.sourceVersion===m.version&&['received','corrected'].includes(e.status));
     if(reviews.length!==1){pending.push(`current-review:${m.id}`);continue;}
     const review=reviews[0];
@@ -43,7 +43,7 @@ export function preparePr2026AnnexWorkpaper(source:TaxSnapshot, assignments:Acti
       bucket.grossCents=add(bucket.grossCents,m.grossCents);bucket.withheldCents=add(bucket.withheldCents,m.withholdingCents);
       eligible.set(m.id,{version:m.version,gross:m.grossCents,withheld:m.withholdingCents});
     }else{
-      if(activity==='salary'||activity==='pension'||review.useKind==='personal')continue;
+      if(activity==='salary'||activity==='pension'||activity==='ordinary-retirement'||review.useKind==='personal')continue;
       const stamp=decisions.get(`deducible-version:${m.id}`);
       if(stamp!==deductionApprovalStamp(m.version,review.id,review.version)){pending.push(`expense-approval:${m.id}`);continue;}
       if(decisions.get(`deducible:${m.id}`)===false)continue;

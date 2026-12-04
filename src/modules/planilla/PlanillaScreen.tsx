@@ -652,8 +652,10 @@ export default function PlanillaScreen() {
       </> : <>
       {year===2026?<Body>{saved?.closure.review2026?.enabled!==false&&saved?.closure.review2026?'Revisión de ingresos y anejos de Puerto Rico 2026.':'Estimación salarial de 2026 antes de créditos.'} No es una planilla radicada ni una instrucción de pago.</Body>:null}
       <Body>Año {result.year}. {result.finalAmountCents === null
-        ? 'Saldo no determinado. Revisa los datos pendientes y el alcance del cálculo.'
-        : `Saldo calculado: ${result.balanceType === 'refund' ? 'sobrepago' : result.balanceType === 'payment' ? 'pendiente de pago' : 'cero'} · ${dollars(Math.abs(result.finalAmountCents))}. Basado en los componentes declarados.`}</Body>
+        ? year===2026&&saved?.closure.review2026?.married?.mode==='separate'&&result.calculationAvailable&&saved.closure.review2026.marriedSettlement
+          ? 'Saldos estimados por separado para cada cónyuge. Consulta el pago o sobrepago de cada uno más abajo.'
+          : 'Saldo no determinado. Revisa los datos pendientes y el alcance del cálculo.'
+        : `Saldo ${year===2026?'estimado revisado':'calculado'}: ${result.balanceType === 'refund' ? 'sobrepago' : result.balanceType === 'payment' ? 'pendiente de pago' : 'cero'} · ${dollars(Math.abs(result.finalAmountCents))}. Basado en los componentes declarados.`}</Body>
       {pdfStatus && synthetic ? <Body>{pdfStatus}</Body> : null}
       {result.fields.map(f => <Body key={f.id}>{year===2026?'':`Línea ${f.id} · `}{f.label}: {fieldStateLabels[f.state]} · {f.state === 'not_applicable' ? 'No aplica' : f.valueCents === null ? missing : decimal(f.valueCents)}{year===2026&&f.valueCents===null?` · ${f.reason}`:''}</Body>)}
       {[...result.missing, ...result.excluded, ...result.validationPending].map((text, i) => <Body key={i}>{text}</Body>)}

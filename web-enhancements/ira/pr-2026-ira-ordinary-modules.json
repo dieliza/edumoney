@@ -1,0 +1,170 @@
+[
+  {
+    "file": "src/modules/planilla/PlanillaScreen.tsx",
+    "id": 971,
+    "imports": {
+      "react/jsx-runtime": 7,
+      "./ReviewedCaseEditor2026": 65200,
+      "../../storage/changeEvents": 871,
+      "./pr-2026-readiness": 65000,
+      "../ira/IRATaxPanel": 60011,
+      "../../ui/saveFeedback": 802,
+      "react": 13,
+      "expo-router": 790,
+      "../../design/ThemeProvider": 792,
+      "../../ui/components": 796,
+      "../money/fields": 797,
+      "../money/localStore": 798,
+      "../../core/money": 814,
+      "../../core/errors": 799,
+      "./engine": 972,
+      "./store": 973,
+      "./catalog": 976,
+      "../tax/domain": 901,
+      "./services": 974,
+      "./guided-questions": 64010,
+      "./annual-snapshot": 64004,
+      "./year-rules": 64016,
+      "./form482-intake-2025": 64008,
+      "./form482-resolve-2025": 64009
+    }
+  },
+  {
+    "file": "src/modules/planilla/ReviewedCaseEditor2026.tsx",
+    "id": 65200,
+    "imports": {
+      "react/jsx-runtime": 7,
+      "react": 13,
+      "../../ui/components": 796,
+      "../money/fields": 797,
+      "../../core/money": 814,
+      "../../core/errors": 799,
+      "../tax/domain": 901,
+      "./pr-2026-case-templates": 65201,
+      "./pr-2026-ira-import": 65202,
+      "./pr-2026-review-labels": 65205
+    }
+  },
+  {
+    "file": "src/modules/planilla/pdf.ts",
+    "id": 979,
+    "imports": {
+      "./pr-2026-candidate": 65001,
+      "pdf-lib": 923,
+      "./catalog": 976,
+      "./form482-resolve-2025": 64009,
+      "./official-ct-2025": 64012,
+      "../tax/domain": 901,
+      "./official-drafts": 64013
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-ira-ordinary-withdrawals.ts",
+    "id": 66200,
+    "imports": {
+      "../../core/money": 814,
+      "./pr-2026-candidate": 65001,
+      "./pr-2026-exact": 65204
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-annex-workpaper.ts",
+    "id": 65211,
+    "imports": {
+      "../../core/errors": 799,
+      "./annual-snapshot": 64004,
+      "./pr-core-candidate": 65101
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-business-workpaper.ts",
+    "id": 65212,
+    "imports": {
+      "./pr-2026-prior-loss-series": 65500,
+      "./pr-2026-business-adjustments": 65213,
+      "./pr-2026-exact": 65204
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-married-business.ts",
+    "id": 65208,
+    "imports": {
+      "./pr-2026-current-spouse-businesses": 65400,
+      "./pr-2026-annex-workpaper": 65211,
+      "./pr-2026-business-workpaper": 65212,
+      "./pr-2026-exact": 65204
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-married.ts",
+    "id": 65223,
+    "imports": {
+      "./pr-2026-ira-compensation": 65224,
+      "./pr-core-candidate": 65101,
+      "./pr-2026-preparation": 65207,
+      "./pr-2026-deduction-workpaper": 65214,
+      "./pr-2026-separate-mortgage": 65225,
+      "./pr-2026-candidate": 65001,
+      "./pr-2026-exact": 65204
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-preparation.ts",
+    "id": 65207,
+    "imports": {
+      "./pr-2026-payment-evidence": 65301,
+      "./pr-2026-married-business": 65208,
+      "../../core/errors": 799,
+      "./pr-2026-annex-workpaper": 65211,
+      "./pr-2026-deduction-workpaper": 65214,
+      "./pr-2026-business-workpaper": 65212,
+      "./pr-2026-pensions": 65216,
+      "./pr-2026-exact": 65204,
+      "./pr-2026-alternative-credits": 65217,
+      "./pr-2026-personal-schedule-a": 65219,
+      "./pr-2026-education": 65221,
+      "./pr-2026-special-deductions": 65222
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-reviewed-case.ts",
+    "id": 65206,
+    "imports": {
+      "./pr-2026-ira-ordinary-withdrawals": 66200,
+      "./pr-2026-ira-qualified-withdrawals": 66100,
+      "./pr-2026-ira-rollovers": 66000,
+      "./pr-2026-settlement-evidence": 65900,
+      "./pr-2026-review-labels": 65205,
+      "./pr-2026-exact": 65204,
+      "./pr-2026-salary-basis": 65300,
+      "./pr-2026-ira-certificates": 65203,
+      "../../core/errors": 799,
+      "./pr-2026-preparation": 65207,
+      "./pr-2026-married": 65223,
+      "./pr-2026-credits-payments": 65218,
+      "./pr-2026-married-settlement": 65226,
+      "./pr-2026-ira-compensation": 65224
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-case-templates.ts",
+    "id": 65201,
+    "imports": {}
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-review-labels.ts",
+    "id": 65205,
+    "imports": {}
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-ira-import.ts",
+    "id": 65202,
+    "imports": {
+      "./pr-2026-ira-ordinary-withdrawals": 66200,
+      "./pr-2026-ira-qualified-withdrawals": 66100,
+      "./pr-2026-ira-rollovers": 66000,
+      "./pr-2026-ira-certificates": 65203,
+      "../../core/errors": 799
+    }
+  }
+]

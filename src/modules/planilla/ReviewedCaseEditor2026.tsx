@@ -38,7 +38,7 @@ function MoneyFact({label,value,onChange}:{label:string;value:{cents:number;veri
 function enumOptions(key:string,path:string,parent:Obj):[string,string][]|undefined{
  if(key==='ledgerBasis')return options(['already-taxable','El registro ya contiene salarios tributables'],['payroll-gross','El registro contiene bruto de nómina antes de exclusiones']);
  if(key==='statementGrossBasis')return options(['taxable-box11','La informativa registra el encasillado 11'],['payroll-gross','La informativa registra bruto de nómina']);
- if(key==='activity')return options(['salary','Salarios'],['pension','Pensión'],['J','Manufactura · J'],['K','Venta de mercancía · K'],['L','Agricultura · L'],['M','Servicios · M'],['N','Alquiler · N']);
+ if(key==='activity')return options(['salary','Salarios'],['pension','Pensión'],['ordinary-retirement','Retiro IRA a tasa ordinaria'],['J','Manufactura · J'],['K','Venta de mercancía · K'],['L','Agricultura · L'],['M','Servicios · M'],['N','Alquiler · N']);
  if(key==='expenseTreatment')return options(['operating','Gasto operacional'],['inventory','Compra de inventario'],['capital','Adquisición de activo']);
  if(key==='status'||key==='filingStatus')return options(['individual','Individual'],['joint','Conjunta']);
  if(key==='accountType')return options(['pr_deductible','IRA deducible de Puerto Rico'],['pr_nondeductible','IRA no deducible de Puerto Rico'],['traditional','Tradicional federal (requiere coordinación)'],['roth','Roth (requiere coordinación)']);
@@ -58,7 +58,7 @@ function enumOptions(key:string,path:string,parent:Obj):[string,string][]|undefi
   if(path.includes('annualIra')||path.includes('.ira.contributions'))return options(['contribution','Aportación']);
   if(path.includes('credits'))return options(['nonrefundable','No reembolsable'],['refundable','Reembolsable']);
   if(path.includes('settlement')||path.includes('Settlement'))return options(['withholding','Retención'],['estimated','Pago estimado'],['extension','Pago con prórroga'],['prior-year-overpayment','Sobrepago anterior aplicado']);
-  if(path.includes('married.incomes'))return options(['salary','Salario'],['ordinary-interest','Interés a tasa ordinaria'],['business','Ingreso de negocio'],['pension','Pensión']);
+  if(path.includes('married.incomes'))return options(['salary','Salario'],['ordinary-interest','Interés a tasa ordinaria'],['business','Ingreso de negocio'],['pension','Pensión'],['ordinary-retirement','Retiro IRA a tasa ordinaria']);
   if(path.includes('priorLoss'))return options(['principal','Principal'],['secondary','Secundario']);
   if(path.includes('personalScheduleA'))return options(['mortgage-interest','Intereses hipotecarios'],['charitable-cash','Donativo en efectivo'],['student-interest','Intereses estudiantiles']);
   if(path.includes('casualtyReview'))return options(['principal-residence','Residencia principal'],['household','Bienes personales']);
@@ -92,6 +92,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   if(key==='contributionId')return source.ira?.contributions.filter(c=>!c.reversed).map(c=>[c.id,`${source.ira!.accounts.find(a=>a.id===c.accountId)?.institution??'IRA'} · ${c.date} · USD ${decimal(c.amountCents)}`])??[];
   if(key==='statementId')return source.statements.filter(s=>['received','corrected'].includes(s.status)&&!source.statements.some(n=>n.supersedesId===s.id&&['received','corrected'].includes(n.status))).map(s=>[s.id,`${s.formType} · ${s.payer}`]);
   if(key==='documentId'||key==='evidenceId')return source.documents.filter(d=>!d.deletedAt&&!source.documents.some(n=>n.supersedesId===d.id&&!n.deletedAt)).map((d,i)=>[d.id,`${d.description||'Documento'} · ${i+1}`]);
+  if(key==='existingIncomeMovementId')return [['','Sin ingreso financiero separado'],...source.movements.filter(m=>!m.deletedAt&&m.kind==='income').map(m=>[m.id,`${m.description} · ${m.date} · USD ${decimal(m.amountCents)}`] as [string,string])];
   if(key==='movementId'||key==='acquisitionMovementId')return source.movements.filter(m=>!m.deletedAt).map(m=>[m.id,`${m.description} · ${m.date} · USD ${decimal(m.amountCents)}`]);
   if(['taxpayerId','filerId','ownerId','claimantId','beneficiaryFilerId'].includes(key))return actors;
   if(key==='personId')return collect('persons');
@@ -114,12 +115,14 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   if(key==='contributionId')result.contributionVersion=source.ira?.contributions.find(c=>c.id===next)?.version??0;
   if(key==='statementId')result.statementVersion=source.statements.find(s=>s.id===next)?.version??0;
   if(key==='documentId'||key==='evidenceId')result.documentVersion=source.documents.find(d=>d.id===next)?.version??0;
+  if(key==='existingIncomeMovementId')result.existingIncomeMovementVersion=source.movements.find(m=>m.id===next)?.version??0;
   if(key==='movementId'||key==='acquisitionMovementId')result.movementVersion=source.movements.find(m=>m.id===next)?.version??0;
   return result;
  }
  function render(input:Value,key:string,path:string,change:(v:Value)=>void,parent:Obj={}):React.ReactNode{
   const v:Value=obj(input)?{...input,...key==='row'&&path.startsWith('qualifiedIraWithdrawals.')&&!('mode' in input)?{mode:'own-age60'}:{},...key==='row'&&path.startsWith('iraRollovers.')?{...!('mode' in input)?{mode:'indirect'}:{},...!('birthDate' in input)?{birthDate:'',birthAndDisbursementReviewed:false,institutionNamedDisbursementReviewed:false}:{}}:{},...'annualActualCashContributions' in input&&!('rolloversExcludedReviewed' in input)?{rolloversExcludedReviewed:false}:{},...'eligibilityAndLimitReviewed' in input&&!('program' in input)?{program:'other-reviewed'}:{},...'inventory' in input&&input.activity==='N'&&!obj(input.rentalReview)?{rentalReview:rentalReviewTemplate2026()}:{},...input.classification==='automobile'&&!obj(input.automobileReview)?{automobileReview:automobileReviewTemplate2026()}:{},...['residentialRental','otherRealProperty'].includes(String(input.classification))&&!obj(input.propertyReview)?{propertyReview:propertyReviewTemplate2026()}:{}}:input;
-  if(hidden.has(key)&&!(key==='certificateLineId'&&(path.includes('.priorLosses.')||path.includes('.automobileReview.')||path.includes('.costRecoveryReview.')||(path.startsWith('iraRollovers.')||path.startsWith('qualifiedIraWithdrawals.')))))return null;
+  if(key==='existingIncomeMovementVersion')return null;
+  if(hidden.has(key)&&!(key==='certificateLineId'&&(path.includes('.priorLosses.')||path.includes('.automobileReview.')||path.includes('.costRecoveryReview.')||(path.startsWith('iraRollovers.')||path.startsWith('qualifiedIraWithdrawals.')||path.startsWith('ordinaryIraWithdrawals.')))))return null;
   if(key==='covid2020'&&path.includes('.priorLosses.'))return null;
   if(key==='ordinaryNoSpecialReliefReviewed'&&path.includes('.priorLosses.')&&parent.originYear===2020)return null;
   const label=title(key),reference=refs(key,path);
@@ -200,6 +203,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
    <Fold title="Aportaciones y certificaciones IRA">
     <Body>El balance inicial y los rendimientos no se deducen como aportaciones. La certificación anual reemplaza las aportaciones registradas de la misma cuenta; no las suma dos veces.</Body>
     <Body>Un rollover no es una aportación deducible nueva. Revisa el retiro y la reinversión completos o el traspaso directo cualificado con los comprobantes de las instituciones.</Body>
+    {render((value.ordinaryIraWithdrawals??[]) as unknown as Value,'ordinaryIraWithdrawals','ordinaryIraWithdrawals',n=>update({...root,ordinaryIraWithdrawals:n}))}
     {render((value.qualifiedIraWithdrawals??[]) as unknown as Value,'qualifiedIraWithdrawals','qualifiedIraWithdrawals',n=>update({...root,qualifiedIraWithdrawals:n}))}
     {render((value.iraRollovers??[]) as unknown as Value,'iraRollovers','iraRollovers',n=>update({...root,iraRollovers:n}))}
     {render((value.annualIraCertificates??[]) as unknown as Value,'annualIraCertificates','annualIraCertificates',n=>update({...root,annualIraCertificates:n}))}

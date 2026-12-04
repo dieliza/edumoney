@@ -33,7 +33,9 @@ export async function buildClosurePDF(c:Closure,result:ReturnType<typeof evaluat
  for(const note of transferNotes)line(note);
  line('La revisión puede registrarla el usuario; no se exige un CPA para calcular. Los créditos, anejos y redondeos pendientes se identifican expresamente. No existe certificación de Hacienda ni envío a SURI.');
  if(c.year===2026){
- line('Estimación salarial 2026 antes de créditos; no es un Formulario 482 ni un saldo final.',true);
+ line(result.catalogVersion==='PR-2026-reviewed-case.1'?'Revisión contributiva de Puerto Rico 2026: estimación con los ingresos, deducciones, créditos y pagos revisados. No es un Formulario 482 oficial ni una planilla radicada.':'Estimación salarial 2026 antes de créditos; no es un Formulario 482 ni un saldo final.',true);
+ if(result.finalAmountCents!==null)line(`Saldo estimado revisado: ${result.balanceType==='refund'?'sobrepago':result.balanceType==='payment'?'pago':'cero'} USD ${decimal(Math.abs(result.finalAmountCents))}.`,true);
+ else if(c.review2026?.married?.mode==='separate'&&result.calculationAvailable&&c.review2026.marriedSettlement)line('Los saldos de cada cónyuge se presentan por separado; no se compensan ni se suman como una sola planilla.',true);
  for(const field of result.fields){line(field.label,true);line(`Estado: ${fieldStateLabels[field.state]}. USD: ${decimal(field.valueCents)}. ${field.reason}`);}
  for(const item of [...result.missing,...result.excluded,...result.validationPending])line(item);
  line(`Fuente: ${PR_2026_CANDIDATE.code.url}`);

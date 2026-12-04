@@ -18,8 +18,8 @@ type WorkingFacts=Omit<CoreCandidateInput,'year'|'method'|'grossForReduction'|'t
  adjustedGrossIncome:ConfirmedMoney;
  otherAllowedPersonalDeductions:ConfirmedMoney;
 };
-/** Single read-only laboratory entry point. Connects the existing ledger, versioned reviews,
- * A/A1 working deductions and the candidate regular/CBA engine. No live services import it.
+/** Read-only calculation entry point for the reviewed live estimate and controlled cases.
+ * Connects existing source records, versioned reviews and regular/CBA calculations.
  */
 export function preparePr2026ControlledCase(input:{
  source:Parameters<typeof preparePr2026AnnexWorkpaper>[0];
@@ -77,6 +77,8 @@ export function preparePr2026ControlledCase(input:{
    if(claims.some(c=>c.kind!=='student-interest'||!payments.some(p=>paymentReferences2026(c).some(r=>r.movementId===p.movementId)))||payments.some(p=>!claims.some(c=>paymentReferences2026(c).some(r=>r.movementId===p.movementId))))pending.push('student-principal-interest-certificate-reconciliation');
   }
  }
+ const ordinaryRetirement=annexes.activities.find(a=>a.activity==='ordinary-retirement')?.grossCents??0;
+ if(ordinaryRetirement&&input.facts.onlySalaryOrQualifyingPension!==false)pending.push('IRA-ordinary-withdrawal-alternative-scope');
  const pensions=input.pensions?preparePr2026Pensions(input.source,annexes,input.pensions):null;
  if(pensions){
   pending.push(...pensions.pending);
@@ -95,10 +97,14 @@ export function preparePr2026ControlledCase(input:{
  }:businessBase;
  let pensionOnlyGross:number|null=null;
  if(pensions&&!business&&pensions.pending.length===0&&pensions.taxableCents!==null){
-  if(annexes.activities.some(a=>!['salary','pension'].includes(a.activity)))pending.push('pension-business-adjustments-required');
-  pensionOnlyGross=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(pensions.taxableCents));
+  if(annexes.activities.some(a=>!['salary','pension','ordinary-retirement'].includes(a.activity)))pending.push('pension-business-adjustments-required');
+  pensionOnlyGross=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(pensions.taxableCents)+money(ordinaryRetirement));
   if(pensionOnlyGross!==input.facts.adjustedGrossIncome.cents)pending.push('pension-AGI-reconciliation');
-  if(input.facts.onlySalaryOrQualifyingPension!==true)pending.push('pension-only-scope-review');
+  if(input.facts.onlySalaryOrQualifyingPension!==!ordinaryRetirement)pending.push('pension-only-scope-review');
+ }
+ if(!pensions&&!business&&ordinaryRetirement){
+  pensionOnlyGross=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(ordinaryRetirement));
+  if(annexes.activities.some(a=>!['salary','ordinary-retirement'].includes(a.activity))||pensionOnlyGross!==input.facts.adjustedGrossIncome.cents)pending.push('IRA-ordinary-withdrawal-AGI-reconciliation');
  }
  if(business){
   pending.push(...business.pending);
