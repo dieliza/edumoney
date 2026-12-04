@@ -2,7 +2,7 @@
 
 ## Publicación comprobada
 
-**Versión 187**, ampliada desde las versiones 184–185. Web: https://edumoney-web.diegoluissantospabon.chatgpt.site . Aplicación fuente: `3ec3e58bf387491636820dd32d6e1d9d9c061ed7`, rama `feat/pr-2026-tax-completion` de `dieliza/edumoney`. Site: `09e111942817582035918577f3a35cef2178f202`. No se publicó una aplicación nativa Android/iOS.
+**Versión 188**, ampliada desde las versiones 184–185. Web: https://edumoney-web.diegoluissantospabon.chatgpt.site . Aplicación fuente: `d16f3bcdf52bfcc73f12c18631a657e9063a6819`, rama `feat/pr-2026-tax-completion` de `dieliza/edumoney`. Site: `a3a158f13ce3337bdd492e808bebf286987e840f`. No se publicó una aplicación nativa Android/iOS.
 
 Se atendieron consecutivamente motor, atribución, integración de producto, conciliación anual, verificaciones y publicación; no se solicitó otro comando del propietario entre etapas.
 
@@ -18,7 +18,7 @@ Se atendieron consecutivamente motor, atribución, integración de producto, con
 
 ## Pruebas
 
-437 ejecuciones Vitest aprobadas entre los cinco bloques sustanciales, incluidas repeticiones (98 de coordinación, 86 de integración, 89 de fuentes anuales, 84 de pérdidas corrientes, 80 de arrastres ordinarios). Contadores conservadores por bloque: 100, 99, 100, 97 y 98 con sus comprobaciones documentales/artefacto/entrega. No se ejecutó la suite completa ni CI que excediera el límite. TypeScript y lint dirigido aprobados; la deuda general anterior de lint no se presenta como corregida.
+501 ejecuciones Vitest aprobadas entre los seis bloques sustanciales, incluidas repeticiones (98 de coordinación, 86 de integración, 89 de fuentes anuales, 84 de pérdidas corrientes, 80 de arrastres ordinarios y 64 de remanentes COVID). Contadores conservadores por bloque: 100, 99, 100, 97, 98 y 90 con sus comprobaciones documentales/artefacto/entrega. No se ejecutó la suite completa ni CI que excediera el límite. TypeScript y lint dirigido aprobados; la deuda general anterior de lint no se presenta como corregida.
 
 Los recursos entregados se comprueban mediante sus hashes y las cabeceras de revalidación del HTML y service worker. No se tocaron registros financieros reales, no se hicieron cobros ni transferencias bancarias y no se enviaron datos financieros personales a investigación.
 
@@ -36,3 +36,5 @@ Detalles: `COORDINATION_COMPLETION.md`, `REVIEWED_INTEGRATION.md`, `ANNUAL_SOURC
 Ampliación de pérdidas corrientes: `CURRENT_SPOUSE_BUSINESSES.md`, con evidencia de publicación en `docs/stages/evidence/pr-2026-current-loss`.
 
 Arrastres ordinarios: v187 integra varios orígenes 2021–2025 con un solo límite y evidencia por año dentro de la entrevista/PDF existentes. Incluye titularidad y casos CO inequívocos. Los periodos anteriores, 2020 especial y cruces que requieren otra ordenación no se declaran terminados. Ver `PRIOR_LOSS_SERIES.md` y `docs/stages/evidence/pr-2026-carryover`.
+
+Remanente COVID: v188 integra el principal documentado de 2020 cuando no quedan pérdidas previas pendientes, descuenta el uso histórico y aplica después un solo límite ordinario sobre el ingreso residual. Se corrigió una omisión del manifiesto antes de publicar; el paquete final pasó 3 comprobaciones obligatorias y 7 casos de motor/PDF. Evidencia: `COVID_LOSS_RESIDUAL.md` y `docs/stages/evidence/pr-2026-covid`. No certifica la preparación completa.

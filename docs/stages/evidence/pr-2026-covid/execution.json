@@ -36,5 +36,22 @@
   "targetedLint": "passed",
   "authenticatedBrowserVerified": false,
   "physicalDeviceVerified": false,
-  "publication": null
+  "publication": {
+    "version": 188,
+    "status": "succeeded",
+    "siteCommit": "a3a158f13ce3337bdd492e808bebf286987e840f",
+    "applicationCommit": "d16f3bcdf52bfcc73f12c18631a657e9063a6819",
+    "deploymentId": "appgdep_6b123a10e9b88191841309637f8b1406",
+    "versionId": "appgprj_6af65a2177c48191b95b917e1ca2a2f0~appgver_f4d21ce4c4c081918fe98020c7f902c5",
+    "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site"
+  },
+  "finalArtifactPassed": 3,
+  "finalPackagedEngineAndPdfPassed": 7,
+  "liveDelivery": {
+    "passed": true,
+    "resources": 36
+  },
+  "protectedUnrelatedFactories": 1529,
+  "conservativeTotal": 90,
+  "countNote": "64 Vitest + 3 documentary checks + 2 package preservation + 6 mandatory artifact + 7 initial engine reservations including one failed and one PDF not reached + 7 final engine/PDF + 1 HTTP batch. Not all reservations are passes."
 }

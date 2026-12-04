@@ -14,3 +14,7 @@ Se continúa la autorización sin solicitar otra etapa. Se amplía CO a compensa
 ## 2026-12-04 · Arrastres ordinarios por año
 
 Se integra el historial 2021–2025 en el control existente de pérdidas, con una sola base/capacidad derivada del negocio, evidencia vigente por renglón y remanentes por año. Se mantienen compatibilidad del registro único, titularidad, límites de CO y separación de alivios 2020. 80 ejecuciones Vitest aprobadas (repeticiones incluidas), TypeScript/lint dirigidos. El bloque conserva un máximo de 100 y registra empaquetados/artefacto/HTTP. Fuente y límites: `PRIOR_LOSS_SERIES.md`; publicación se confirma únicamente tras el despliegue.
+
+## 2026-12-04 · Remanente principal COVID de 2020
+
+Se continúa sin otra aprobación de etapa. Se verifica DA 21-09 y se integra el caso documentado sin pérdidas anteriores pendientes en la entrevista/PDF existentes. 64 ejecuciones Vitest, TypeScript y lint dirigido aprobados. Una omisión del manifiesto de publicación fue detectada, corregida y comprobada antes de publicar v188. Paquete final: 3 comprobaciones obligatorias, 7 casos motor/PDF; entrega HTTP comprobada. Contador conservador 90/100, incluyendo fallo y repeticiones. No navegador autenticado ni dispositivos físicos. Ver evidencia pr-2026-covid.

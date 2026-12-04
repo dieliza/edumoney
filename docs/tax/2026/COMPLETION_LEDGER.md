@@ -18,3 +18,5 @@ Continuación de fuentes anuales: conciliación de nómina/encasillado 11, pagos
 2026-12-04: v186 publicada y comprobada. CO admite también compensaciones corrientes inequívocas con negocios secundarios, preserva los remanentes y explica los repartos pendientes. Permanecen fuera de esta ampliación los arrastres anteriores y las elecciones de distribución ambiguas; ver `CURRENT_SPOUSE_BUSINESSES.md`.
 
 2026-12-04: v187 publicada y comprobada: arrastres ordinarios 2021–2025 por año, límite único por actividad, evidencia vigente, importes utilizados/remanentes en revisión y PDF, y casos propios/CO inequívocos. Los periodos anteriores y alivios especiales de 2020 continúan fuera de esta ruta; no se pide otra autorización.
+
+2026-12-04: v188 publicada y comprobada. Remanente principal COVID de 2020 con prueba vigente, historial incluido el retroarrastre y ausencia comprobada de pérdidas anteriores. Se aplica antes de 2021–2025, sin repetir límites ni descontar salarios/pensiones. No se implementan nuevos reintegros históricos, tratamientos anteriores a 2020 o CO ambiguo. Ver `COVID_LOSS_RESIDUAL.md`.

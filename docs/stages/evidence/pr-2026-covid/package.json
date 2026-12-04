@@ -1,8 +1,23 @@
 {
   "baseVersion": 187,
-  "buildName": "pr-2026-covid-cf9aee7dab84",
-  "workerBytes": 24041453,
+  "buildName": "pr-2026-covid-276710442d0c",
+  "workerBytes": 24042312,
   "compiled": [
+    {
+      "file": "src/modules/planilla/pr-2026-business-rules.ts",
+      "id": 65210,
+      "imports": {
+        "./pr-2026-candidate": 65001
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-prior-loss-series.ts",
+      "id": 65500,
+      "imports": {
+        "./pr-2026-business-adjustments": 65213,
+        "./pr-2026-exact": 65204
+      }
+    },
     {
       "file": "src/modules/planilla/pr-2026-business-adjustments.ts",
       "id": 65213,
@@ -109,5 +124,5 @@
   ],
   "relocated": [],
   "historicalAssetsCompressed": 0,
-  "protectedModules": 1531
+  "protectedModules": 1529
 }
