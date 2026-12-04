@@ -9,7 +9,7 @@ import type {Closure} from './engine';
 import type {ReviewedCase2026} from './pr-2026-reviewed-case';
 import {arrayRowTemplate2026,businessTemplate2026,emptyReviewedCase2026,marriedTemplate2026,optionalWorkingTemplate2026,unconfirmedMoney,zeroForeignCredits2026} from './pr-2026-case-templates';
 import {importIraFacts2026} from './pr-2026-ira-import';
-import {reviewLabels2026 as labels} from './pr-2026-review-labels';
+import {reviewLabels2026 as labels,covidHistoricalAdvice2026} from './pr-2026-review-labels';
 
 type Value=null|undefined|string|number|boolean|Value[]|{[key:string]:Value};
 type Obj={[key:string]:Value};
@@ -144,7 +144,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
    if(path.includes('deductions.ira.contributions')&&['cents','verified','kind','accountType'].includes(k))return k==='cents'?<Body key={k}>Aportación conciliada: USD {decimal(Number(x))}</Body>:null;
    return <FragmentField key={k}>{render(x,k,path+'.'+k,n=>change(editObject(v,k,n,path)),v)}</FragmentField>;
   })}
-   {path.includes('.priorLosses.')&&key==='row'&&v.originYear===2020?<Fold title={title('covid2020')}>{Object.entries(obj(v.covid2020)?v.covid2020:{pandemicOriginReviewed:false,noPre2020RemainingReviewed:false,carrybackAndLaterUseIncludedReviewed:false}).map(([k,x])=><FragmentField key={k}>{render(x,k,path+'.covid2020.'+k,n=>change({...v,covid2020:{...obj(v.covid2020)?v.covid2020:{},[k]:n}}),v)}</FragmentField>)}</Fold>:null}
+   {path.includes('.priorLosses.')&&key==='row'&&v.originYear===2020?<><Body>{covidHistoricalAdvice2026}</Body><Fold title={title('covid2020')}>{Object.entries(obj(v.covid2020)?v.covid2020:{pandemicOriginReviewed:false,noPre2020RemainingReviewed:false,carrybackAndLaterUseIncludedReviewed:false}).map(([k,x])=><FragmentField key={k}>{render(x,k,path+'.covid2020.'+k,n=>change({...v,covid2020:{...obj(v.covid2020)?v.covid2020:{},[k]:n}}),v)}</FragmentField>)}</Fold></>:null}
    {path==='working.deductions.ira'&&!v.jointReview&&status==='joint'?<ActionButton secondary title="Revisar coordinación IRA conjunta" onPress={()=>change({...v,jointReview:{year:2026,spousesAndOrdinaryJointReturnReviewed:false,completeContributionsAndEligibleIncomeReviewed:false,noQualifiedOrFederalEmployerPlanCoordinationNeededReviewed:false,combinedEligibleEarnedIncome:unconfirmedMoney()}})}/>:null}
    {path==='working.deductions.ira'&&!v.employerPlanReview?<ActionButton secondary title="Revisar planes patronales" onPress={()=>change({...v,employerPlanReview:{year:2026,completeAllPlansAndPayrollReviewed:false,people:[]}})}/>:null}
    {path==='married'&&!v.iraCompensationReview?<ActionButton secondary title="Revisar remuneración de negocio por cónyuge" onPress={()=>change({...v,iraCompensationReview:{year:2026,completeSourcesAndAdjustmentsReviewed:false,businesses:[]}})}/>:null}

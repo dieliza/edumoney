@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-04",
+  "basePublicVersion": 188,
+  "scope": "Conditional professional consultation advice for historical COVID loss deductions only",
+  "ownerAuthorized": true,
+  "maximum": 100,
+  "reservedCases": {
+    "packagingAndPreservation": 1,
+    "mandatoryArtifact": 3,
+    "httpDelivery": 1
+  },
+  "conservativeTotal": 5,
+  "typecheck": "passed",
+  "targetedLint": "passed",
+  "financialRulesChanged": false,
+  "financialRecordsChanged": false,
+  "newScreensOrButtons": false,
+  "authenticatedBrowserVerified": false,
+  "physicalDeviceVerified": false,
+  "publication": null
+}
