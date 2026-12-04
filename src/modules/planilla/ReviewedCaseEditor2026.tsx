@@ -106,7 +106,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   return result;
  }
  function render(v:Value,key:string,path:string,change:(v:Value)=>void,parent:Obj={}):React.ReactNode{
-  if(hidden.has(key))return null;
+  if(hidden.has(key)&&!(key==='certificateLineId'&&path.includes('.priorLosses.')))return null;
   const label=title(key),reference=refs(key,path);
   if(key==='filers'&&Array.isArray(v)&&v.every(x=>typeof x==='string'))return null;
   if(key==='mode')return null;
@@ -131,7 +131,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
     {render(row,key==='filerBirthDates'?'birthDate':key==='priorYearsUsed'?'originYear':'row',path+'.'+i,n=>change(v.map((old,j)=>j===i?n:old)))}
     <ActionButton secondary title="Quitar de esta revisión" onPress={()=>change(v.filter((_,j)=>i!==j))}/>
    </Fold>)}
-   {key!=='contributions'&&key!=='assignments'&&key!=='incomeYears'&&arrayRowTemplate2026(path,'new')!==undefined||key==='annualIraCertificates'||key==='businesses'&&path.includes('CompensationReview')||key==='people'&&path.includes('employerPlanReview')?<ActionButton secondary title={`Añadir · ${label}`} onPress={()=>{
+   {key!=='priorLosses'&&key!=='contributions'&&key!=='assignments'&&key!=='incomeYears'&&arrayRowTemplate2026(path,'new')!==undefined||key==='annualIraCertificates'||key==='businesses'&&path.includes('CompensationReview')||key==='people'&&path.includes('employerPlanReview')?<ActionButton secondary title={`Añadir · ${label}`} onPress={()=>{
     const prefix='revision-'+Date.now().toString(36)+'-'+v.length;
     const next=key==='people'&&path.includes('employerPlanReview')?{taxpayerId:'',ordinaryNonFederalScopeReviewed:false,plans:[]}:key==='annualIraCertificates'?{id:prefix,accountId:'',taxpayerId:'',year:2026,documentId:'',documentVersion:0,certificateLineId:prefix,annualActualCashContributions:unconfirmedMoney(),institutionTaxYearCashAndReturnsReviewed:false,notOpeningBalanceOrEarningsReviewed:false,notAlreadyExcludedFromTaxableWagesReviewed:false}:key==='businesses'&&path.includes('CompensationReview')?{businessId:'',taxpayerId:'',documentId:'',documentVersion:0,certificateLineId:prefix,professionOrOccupationAndTaxYearReviewed:false,capitalRentAndExemptIncomeExcludedReviewed:false,eligibleAdjustedProfit:unconfirmedMoney()}:arrayRowTemplate2026(path,prefix);
     if(next!==undefined)change([...v,next as Value]);
@@ -146,7 +146,12 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
    {path==='married'&&!v.iraCompensationReview?<ActionButton secondary title="Revisar remuneración de negocio por cónyuge" onPress={()=>change({...v,iraCompensationReview:{year:2026,completeSourcesAndAdjustmentsReviewed:false,businesses:[]}})}/>:null}
    {path==='working.deductions.ira.jointReview'&&!v.allocation?<ActionButton secondary title="Revisar distribución del límite compartido" onPress={()=>change({...v,allocation:[]})}/>:null}
    {path.includes('personalScheduleA.claims')&&'amount' in v&&'movementId' in v&&!v.paymentReferences?<ActionButton secondary title="Vincular otros pagos de la certificación anual" onPress={()=>change({...v,paymentReferences:[]})}/>:null}
-   {'inventory' in v&&!v.priorLoss?<ActionButton secondary title="Revisar pérdida de años anteriores" onPress={()=>change({...v,priorLoss:{year:2026,businessId:v.id,scopeReviewed:false,kind:'principal',originYear:2025,original:unconfirmedMoney(),previouslyUsed:unconfirmedMoney(),adjustments:unconfirmedMoney(),reviewedNetBasis:unconfirmedMoney(),incomeBusinessId:v.id}})}/>:null}
+   {'inventory' in v?<ActionButton secondary title={v.priorLosses?'Revisar otro año de pérdida':'Revisar pérdidas de años anteriores'} onPress={()=>{
+    const id='perdida-'+Date.now().toString(36)+'-'+(Array.isArray(v.priorLosses)?v.priorLosses.length:0),row=arrayRowTemplate2026('priorLosses',id) as Obj;
+    const {priorLoss,...rest}=v;
+    const rows=Array.isArray(v.priorLosses)?v.priorLosses:obj(priorLoss)?[{...row,...Object.fromEntries(Object.entries(priorLoss).filter(([key])=>key!=='reviewedNetBasis')),documentId:'',documentVersion:0,interveningYearsAndAdjustmentsReviewed:false,ordinaryNoSpecialReliefReviewed:false}]:[];
+    change({...rest,priorLosses:obj(priorLoss)&&!v.priorLosses?rows:[...rows,{...row,businessId:v.id,incomeBusinessId:v.id,kind:'principal'}]});
+   }}/>:null}
   </>;
  }
  function enable(){onChange({...value??emptyReviewedCase2026(source,closure),enabled:true});}

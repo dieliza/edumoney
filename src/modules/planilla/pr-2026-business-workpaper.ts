@@ -1,3 +1,5 @@
+import {preparePriorLossSeries2026,type PriorLossYear2026} from './pr-2026-prior-loss-series';
+import type {TaxSnapshot} from '../tax/types';
 import type {ConfirmedMoney} from './pr-core-candidate';
 import type {preparePr2026AnnexWorkpaper,AnnexActivity} from './pr-2026-annex-workpaper';
 import {candidateInventory2026,candidateDepreciation2026,candidateCurrentLosses2026,candidatePriorLoss2026,type InventoryFacts,type DepreciationAsset} from './pr-2026-business-adjustments';
@@ -11,18 +13,20 @@ export type BusinessAdjustmentFacts={
   id:string;activity:'K'|'M';inventory:InventoryFacts|null;
   assets:{facts:DepreciationAsset;acquisitionMovementId:string|null;ledgerAcquisition:ConfirmedMoney|null}[];
   priorLoss?:Parameters<typeof candidatePriorLoss2026>[0];
+  priorLosses?:PriorLossYear2026[];
  }[];
 };
 /** Replaces acquisition debits with reviewed COGS/depreciation once, then limits losses.
  * External historical assets need reviewed basis/history; a 2026 acquisition must reconcile
  * with an excluded capital debit in the current ledger. Does not write ledger or prior losses.
  */
-export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof preparePr2026AnnexWorkpaper>,f:BusinessAdjustmentFacts){
- const pending=[...workpaper.pending],seen=new Set<string>(),seenActivities=new Set<AnnexActivity>(),assetsUsed=new Set<string>(),capitalUsed=new Set<string>();
+export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof preparePr2026AnnexWorkpaper>,f:BusinessAdjustmentFacts,source?:TaxSnapshot){
+ const pending=[...workpaper.pending],seen=new Set<string>(),seenActivities=new Set<AnnexActivity>(),assetsUsed=new Set<string>(),capitalUsed=new Set<string>(),priorEvidence=new Set<string>();
  const businesses:{id:string;net:ReturnType<typeof exact>}[]=[];
  const inventoryResults:ReturnType<typeof candidateInventory2026>[]=[];
  const depreciationResults:ReturnType<typeof candidateDepreciation2026>[]=[];
  const priorLossResults:ReturnType<typeof candidatePriorLoss2026>[]=[];
+ const priorLossSeriesResults:ReturnType<typeof preparePriorLossSeries2026>[]=[];
  const pensionGross=workpaper.activities.find(b=>b.activity==='pension')?.grossCents??0;
  const pension=f.qualifyingPensionTaxable;
  if((pensionGross&&!pension?.verified)||(pension?.verified&&pension.cents>pensionGross))pending.push('business-pension-taxable-review');
@@ -57,7 +61,13 @@ export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof pre
    const result=candidateDepreciation2026(asset.facts);depreciationResults.push(result);pending.push(...result.pending);
    if(result.deduction)net=minus(net,parseExact(result.deduction));
   }
-  if(b.priorLoss){
+  for(const row of b.priorLosses??[]){const key=JSON.stringify([row.documentId,row.certificateLineId]);if(priorEvidence.has(key))pending.push('business-prior-loss-evidence-reuse');priorEvidence.add(key);}
+  if(b.priorLoss&&b.priorLosses?.length)pending.push(`business-prior-loss-duplicate-input:${b.id}`);
+  if(b.priorLosses?.length&&!b.priorLoss){
+   if(net.d!==1n||net.n<0n)pending.push(`business-prior-loss-basis:${b.id}`);
+   else{const result=preparePriorLossSeries2026(source,{businessId:b.id,kind:b.id===f.principalId?'principal':'secondary',reviewedNetBasis:{cents:safe(net.n),verified:true},losses:b.priorLosses});priorLossSeriesResults.push(result);pending.push(...result.pending);if(result.deduction)net=minus(net,parseExact(result.deduction));}
+  }
+  if(b.priorLoss&&!b.priorLosses?.length){
    const p=b.priorLoss;
    const expectedKind=b.id===f.principalId?'principal':'secondary';
    if(p.businessId!==b.id||p.incomeBusinessId!==b.id||p.kind!==expectedKind||net.d!==1n||net.n<0n||p.reviewedNetBasis.cents!==safe(net.n))pending.push(`business-prior-loss-basis:${b.id}`);
@@ -80,5 +90,5 @@ export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof pre
   pending.push(...losses.pending);
   if(losses.businessIncomeCents!==null&&losses.salaryAndPensionCents!==null)adjustedGrossCandidateCents=safe(money(losses.businessIncomeCents)+money(losses.salaryAndPensionCents));
  }
- return {...candidateStatus,pending:[...new Set(pending)],businesses,inventoryResults,depreciationResults,priorLossResults,losses,adjustedGrossCandidateCents,grossForReductionCents:pending.length?null:safe(grossForReduction)};
+ return {...candidateStatus,pending:[...new Set(pending)],businesses,inventoryResults,depreciationResults,priorLossResults,priorLossSeriesResults,losses,adjustedGrossCandidateCents,grossForReductionCents:pending.length?null:safe(grossForReduction)};
 }

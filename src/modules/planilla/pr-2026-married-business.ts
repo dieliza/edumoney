@@ -14,7 +14,7 @@ export type MarriedBusinessFacts={
 };
 export function preparePr2026MarriedBusinesses(source:TaxSnapshot,assignments:ActivityAssignment[],answers:Parameters<typeof preparePr2026AnnexWorkpaper>[2],f:MarriedBusinessFacts){
  const household=preparePr2026AnnexWorkpaper(source,assignments,answers),pending=[...household.pending];
- const filers=new Set(f.filers),people=new Set<string>(),businessIds=new Set<string>(),assetIds=new Set<string>(),movementIds=new Set<string>();
+ const filers=new Set(f.filers),people=new Set<string>(),businessIds=new Set<string>(),assetIds=new Set<string>(),movementIds=new Set<string>(),priorEvidence=new Set<string>();
  const byFiler:{filerId:string;result:ReturnType<typeof preparePr2026BusinessAdjustments>;movementIds:string[]}[]=[];
  if((f.filingMode!==undefined&&!['optional-joint','separate'].includes(f.filingMode))||f.year!==2026||filers.size!==2||f.filers.some(id=>!id.trim())||!f.people.length||!f.completeSoleOwnerSourcesAndNoSpecialAllocationReviewed)pending.push('married-business-scope');
  if(household.activities.some(b=>!['salary','pension','K','M'].includes(b.activity)))pending.push('married-business-activity-scope');
@@ -23,6 +23,7 @@ export function preparePr2026MarriedBusinesses(source:TaxSnapshot,assignments:Ac
   people.add(p.filerId);
   for(const b of p.adjustments.businesses){
    if(businessIds.has(b.id))pending.push('married-business-duplicate-source');businessIds.add(b.id);
+   for(const row of b.priorLosses??[]){const key=JSON.stringify([row.documentId,row.certificateLineId]);if(priorEvidence.has(key))pending.push('married-business-prior-loss-evidence-reuse');priorEvidence.add(key);}
    for(const a of b.assets){if(assetIds.has(a.facts.id))pending.push('married-business-duplicate-asset');assetIds.add(a.facts.id);}
   }
  }
@@ -43,16 +44,22 @@ export function preparePr2026MarriedBusinesses(source:TaxSnapshot,assignments:Ac
  if(!pending.length)for(const p of f.people){
   const ids=new Set(f.movements.filter(r=>r.filerId===p.filerId).map(r=>r.movementId));
   const subset={...source,movements:source.movements.filter(m=>ids.has(m.id)),statements:[],links:[]};
-  const result=preparePr2026BusinessAdjustments(preparePr2026AnnexWorkpaper(subset,assignments.filter(a=>ids.has(a.movementId)),answers),p.adjustments);
+  const result=preparePr2026BusinessAdjustments(preparePr2026AnnexWorkpaper(subset,assignments.filter(a=>ids.has(a.movementId)),answers),p.adjustments,source);
   pending.push(...result.pending);byFiler.push({filerId:p.filerId,result,movementIds:[...ids]});
  }
  let currentLossCoordination:ReturnType<typeof coordinatePr2026CurrentSpouseBusinesses>|null=null;
  const hasLoss=byFiler.some(p=>p.result.businesses.some(b=>BigInt(b.net.numerator)<0n));
- const hasPriorLoss=f.people.some(p=>p.adjustments.businesses.some(b=>b.priorLoss));
+ const hasPriorLoss=f.people.some(p=>p.adjustments.businesses.some(b=>b.priorLoss||b.priorLosses?.length));
+ const hasPrincipalPrior=f.people.some(p=>p.adjustments.businesses.some(b=>b.id===p.adjustments.principalId&&(b.priorLoss||b.priorLosses?.length)));
+ const hasPrincipalLoss=byFiler.some(p=>p.result.businesses.some(b=>b.id===f.people.find(person=>person.filerId===p.filerId)?.adjustments.principalId&&BigInt(b.net.numerator)<0n));
+ const principalPriorOwners=f.people.filter(p=>p.adjustments.businesses.some(b=>b.id===p.adjustments.principalId&&(b.priorLoss||b.priorLosses?.length)));
+ const uniquePriorPrincipal=principalPriorOwners.length===1?principalPriorOwners[0].adjustments.principalId:null;
+ const principalPriorIsUnambiguous=uniquePriorPrincipal!==null&&!hasPrincipalLoss&&byFiler.every(p=>p.result.businesses.every(b=>b.id===uniquePriorPrincipal||BigInt(b.net.numerator)<=0n));
+
  if(f.filingMode!=='separate'&&f.people.length>1&&(hasLoss||hasPriorLoss)){
-  if(f.filingMode!=='optional-joint'||hasPriorLoss||pending.length)pending.push('married-business-cross-spouse-loss-coordination-review');
+  if(f.filingMode!=='optional-joint'||hasPrincipalPrior&&!principalPriorIsUnambiguous||hasPriorLoss&&hasPrincipalLoss||pending.length)pending.push('married-business-cross-spouse-loss-coordination-review');
   else{
-   currentLossCoordination=coordinatePr2026CurrentSpouseBusinesses({year:2026,noPriorLossesReviewed:true,people:byFiler.map(p=>({taxpayerId:p.filerId,principalId:f.people.find(person=>person.filerId===p.filerId)!.adjustments.principalId,businesses:p.result.businesses.map(b=>({id:b.id,netCents:safe(BigInt(b.net.numerator))}))}))});
+   currentLossCoordination=coordinatePr2026CurrentSpouseBusinesses({year:2026,noPriorLossesReviewed:!hasPriorLoss,ownCarryoversAlreadyReconciledReviewed:hasPriorLoss&&!hasPrincipalLoss&&(!hasPrincipalPrior||principalPriorIsUnambiguous),people:byFiler.map(p=>({taxpayerId:p.filerId,principalId:f.people.find(person=>person.filerId===p.filerId)!.adjustments.principalId,businesses:p.result.businesses.map(b=>({id:b.id,netCents:safe(BigInt(b.net.numerator))}))}))});
    pending.push(...currentLossCoordination.pending);
    for(const p of byFiler){const row=currentLossCoordination.byTaxpayer.find(r=>r.taxpayerId===p.filerId);if(!row)continue;
     p.result.adjustedGrossCandidateCents=row.businessIncomeCents;
@@ -62,6 +69,6 @@ export function preparePr2026MarriedBusinesses(source:TaxSnapshot,assignments:Ac
  }
  const sum=(key:'adjustedGrossCandidateCents'|'grossForReductionCents')=>safe(byFiler.reduce((n,p)=>n+money(p.result[key]!),BigInt(household.activities.find(a=>a.activity==='salary')?.grossCents??0)));
  return {...candidateStatus,pending:[...new Set(pending)],byFiler,currentLossCoordination,
-  businesses:byFiler.flatMap(p=>p.result.businesses),inventoryResults:byFiler.flatMap(p=>p.result.inventoryResults),depreciationResults:byFiler.flatMap(p=>p.result.depreciationResults),priorLossResults:byFiler.flatMap(p=>p.result.priorLossResults),losses:null,
+  businesses:byFiler.flatMap(p=>p.result.businesses),inventoryResults:byFiler.flatMap(p=>p.result.inventoryResults),depreciationResults:byFiler.flatMap(p=>p.result.depreciationResults),priorLossResults:byFiler.flatMap(p=>p.result.priorLossResults),priorLossSeriesResults:byFiler.flatMap(p=>p.result.priorLossSeriesResults),losses:null,
   adjustedGrossCandidateCents:pending.length?null:sum('adjustedGrossCandidateCents'),grossForReductionCents:pending.length?null:sum('grossForReductionCents')};
 }

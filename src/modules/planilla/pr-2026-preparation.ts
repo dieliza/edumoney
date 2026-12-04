@@ -85,7 +85,7 @@ export function preparePr2026ControlledCase(input:{
  else if(annexes.activities.some(a=>a.activity==='pension'))pending.push('pension-eligibility-review-required');
  if(input.marriedBusinesses&&(input.businessAdjustments||input.deductions.exemptions.status!=='joint'))pending.push('married-business-conflicting-preparation');
  const marriedBusinesses=input.marriedBusinesses?preparePr2026MarriedBusinesses(input.source,input.assignments,input.answers,input.marriedBusinesses):null;
- const businessBase=marriedBusinesses??(input.businessAdjustments?preparePr2026BusinessAdjustments(annexes,{...input.businessAdjustments,qualifyingPensionTaxable:pensions?.taxableCents!==null&&pensions?.taxableCents!==undefined&&pensions.pending.length===0?{cents:pensions.taxableCents,verified:true}:undefined}):null);
+ const businessBase=marriedBusinesses??(input.businessAdjustments?preparePr2026BusinessAdjustments(annexes,{...input.businessAdjustments,qualifyingPensionTaxable:pensions?.taxableCents!==null&&pensions?.taxableCents!==undefined&&pensions.pending.length===0?{cents:pensions.taxableCents,verified:true}:undefined},input.source):null);
  // Business allocations retain only each owner's business result. H/IE separately
  // assigns each pension exemption once. Add its taxable total only to the
  // household reconciliation; never treat pensions as business profit or IRA pay.

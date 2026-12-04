@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-04",
+  "basePublicVersion": 186,
+  "baseSiteCommit": "5e6cfdeb7d16ffe23ecf1cdc0e33185f81be4270",
+  "ownerAuthorized": true,
+  "scope": "Multiple post-2020 ordinary own-business carryovers, source-backed history and unambiguous spouse cases in existing interview/PDF",
+  "vitest": {
+    "passed": 80,
+    "executions": 80,
+    "runs": [
+      16,
+      56,
+      2,
+      1,
+      1,
+      2,
+      2
+    ]
+  },
+  "documentaryChecksConservative": 3,
+  "reserved": {
+    "packaging": 2,
+    "mandatoryArtifact": 6,
+    "packagedMotorAndPdf": 6,
+    "liveDelivery": 1
+  },
+  "maximum": 100,
+  "plannedConservativeTotal": 98,
+  "financialRecordsChanged": false,
+  "newScreens": false,
+  "physicalDeviceVerified": false,
+  "authenticatedBrowserVerified": false,
+  "publication": "pending",
+  "typecheck": "passed",
+  "targetedLint": "passed",
+  "packagedEngineNote": "Six engine/PDF cases passed; final UI-only regeneration preserves those calculation factories. Required artifact check repeated after final packaging.",
+  "packagingPasses": 2,
+  "packagedEngineCasesPassed": 6,
+  "initialMandatoryArtifactPassed": 3,
+  "finalMandatoryArtifact": {
+    "passed": 3
+  },
+  "browserNote": "No browser-authenticated or physical-device verification claimed",
+  "mandatoryArtifactPassedTotal": 6,
+  "protectedUnrelatedFactories": 1531,
+  "conservativeBeforeHttp": 97
+}

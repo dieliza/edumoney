@@ -10,3 +10,7 @@ Se continúa tras publicar v184. Se completan vista contributiva de nómina/enca
 ## 2026-12-04 · Pérdidas corrientes con negocios secundarios
 
 Se continúa la autorización sin solicitar otra etapa. Se amplía CO a compensaciones corrientes con resultado único, preservando principal/secundario y rechazando repartos ambiguos o arrastres anteriores sin validación. 84 ejecuciones Vitest aprobadas, TypeScript/lint dirigidos y artefacto comprobados; publicación se registra solo tras confirmar el despliegue. Ver `CURRENT_SPOUSE_BUSINESSES.md` y evidencia del bloque, máximo 100.
+
+## 2026-12-04 · Arrastres ordinarios por año
+
+Se integra el historial 2021–2025 en el control existente de pérdidas, con una sola base/capacidad derivada del negocio, evidencia vigente por renglón y remanentes por año. Se mantienen compatibilidad del registro único, titularidad, límites de CO y separación de alivios 2020. 80 ejecuciones Vitest aprobadas (repeticiones incluidas), TypeScript/lint dirigidos. El bloque conserva un máximo de 100 y registra empaquetados/artefacto/HTTP. Fuente y límites: `PRIOR_LOSS_SERIES.md`; publicación se confirma únicamente tras el despliegue.

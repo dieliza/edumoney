@@ -3,14 +3,14 @@ import {candidateStatus,money,safe} from './pr-2026-exact';
 /** 1033.01(b)(1), 1033.02: first combine the two principal activities.
  * Secondary losses stay with their own activity. Extend only uniquely determined
  * current-year absorption, without inventing an ordering election or old losses. */
-export function coordinatePr2026CurrentSpouseBusinesses(f:{year:number;noPriorLossesReviewed:boolean;people:{taxpayerId:string;principalId:string;businesses:{id:string;netCents:number}[]}[]}){
+export function coordinatePr2026CurrentSpouseBusinesses(f:{year:number;noPriorLossesReviewed:boolean;ownCarryoversAlreadyReconciledReviewed?:boolean;people:{taxpayerId:string;principalId:string;businesses:{id:string;netCents:number}[]}[]}){
  const pending:string[]=[],owners=new Set<string>(),ids=new Set<string>();
  for(const p of f.people){
   if(!p.taxpayerId.trim()||owners.has(p.taxpayerId)||p.businesses.filter(b=>b.id===p.principalId).length!==1)pending.push('spouse-current-business-owner');owners.add(p.taxpayerId);
   for(const b of p.businesses){if(!b.id.trim()||ids.has(b.id)||!Number.isSafeInteger(b.netCents))pending.push('spouse-current-business-identity');ids.add(b.id);}
  }
  const base={...candidateStatus,ruleVersion:'PR-2026-spouse-current-businesses.1',pending,byBusiness:[] as {taxpayerId:string;businessId:string;principal:boolean;businessIncomeCents:number;lossAbsorbedCents:number;unabsorbedOriginLossCents:number;expiresYear:number|null}[],byTaxpayer:[] as {taxpayerId:string;businessId:string;businessIncomeCents:number;lossAbsorbedCents:number;unabsorbedOriginLossCents:number;originYear:number;expiresYear:number|null}[],businessIncomeCents:null as number|null};
- if(f.year!==2026||!f.noPriorLossesReviewed||f.people.length!==2)pending.push('spouse-current-business-scope');
+ if(f.year!==2026||(!f.noPriorLossesReviewed&&!f.ownCarryoversAlreadyReconciledReviewed)||f.people.length!==2)pending.push('spouse-current-business-scope');
  if(pending.length)return {...base,pending:[...new Set(pending)]};
  // CO attributes business income by owner. Do not assume which profitable
  // principal/secondary should absorb a partial loss when that choice changes
