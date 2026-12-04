@@ -1,0 +1,77 @@
+[
+  {
+    "file": "src/modules/planilla/ReviewedCaseEditor2026.tsx",
+    "id": 65200,
+    "imports": {
+      "react/jsx-runtime": 7,
+      "react": 13,
+      "../../ui/components": 796,
+      "../money/fields": 797,
+      "../../core/money": 814,
+      "../../core/errors": 799,
+      "../tax/domain": 901,
+      "./pr-2026-case-templates": 65201,
+      "./pr-2026-ira-import": 65202,
+      "./pr-2026-review-labels": 65205
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-ira-source.ts",
+    "id": 65227,
+    "imports": {
+      "../ira/store": 60013
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-ira-certificates.ts",
+    "id": 65203,
+    "imports": {
+      "./pr-2026-exact": 65204
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-ira-import.ts",
+    "id": 65202,
+    "imports": {
+      "./pr-2026-ira-rollovers": 66000,
+      "./pr-2026-ira-certificates": 65203,
+      "../../core/errors": 799
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-ira-rollovers.ts",
+    "id": 66000,
+    "imports": {
+      "./pr-2026-candidate": 65001,
+      "./pr-2026-exact": 65204
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-reviewed-case.ts",
+    "id": 65206,
+    "imports": {
+      "./pr-2026-ira-rollovers": 66000,
+      "./pr-2026-settlement-evidence": 65900,
+      "./pr-2026-review-labels": 65205,
+      "./pr-2026-exact": 65204,
+      "./pr-2026-salary-basis": 65300,
+      "./pr-2026-ira-certificates": 65203,
+      "../../core/errors": 799,
+      "./pr-2026-preparation": 65207,
+      "./pr-2026-married": 65223,
+      "./pr-2026-credits-payments": 65218,
+      "./pr-2026-married-settlement": 65226,
+      "./pr-2026-ira-compensation": 65224
+    }
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-case-templates.ts",
+    "id": 65201,
+    "imports": {}
+  },
+  {
+    "file": "src/modules/planilla/pr-2026-review-labels.ts",
+    "id": 65205,
+    "imports": {}
+  }
+]

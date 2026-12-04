@@ -5,7 +5,7 @@ import type {FundTransfer} from '../funds/types';
 import type {SqlDb} from '../money/store';
 export type IraTaxYearSource={
  accounts:{id:string;type:string;institution:string;opened:string;version:number;archived:boolean}[];
- contributions:{id:string;accountId:string;taxYear:number;amountCents:number;date:string;version:number;reversed:boolean}[];
+ contributions:{id:string;accountId:string;taxYear:number;amountCents:number;date:string;version:number;reversed:boolean;rolloverOriginAccountId?:string}[];
  withdrawals:{id:string;accountId:string;amountCents:number;date:string;version:number}[];
  taxInputs:{year:number;jurisdiction:string;age:number;earnedCents:number;eligibility:number}[];
  problems:string[];
@@ -19,7 +19,7 @@ export function projectIraTaxYear(snapshot:{accounts:Pick<IraAccount,'id'|'type'
  for(const row of snapshot.contributions.filter(c=>c.taxYear===year)){
   const transfers=snapshot.funds.transfers.filter(t=>t.id===row.transferId);
   if(seen.has(row.transferId)||transfers.length!==1||!accountIds.has(row.accountId)||transfers[0].scope!=='personal'||transfers[0].toId!==row.accountId||!Number.isSafeInteger(transfers[0].amountCents)||transfers[0].amountCents<0){problems.push('IRA-contribution-source-reconciliation');continue;}seen.add(row.transferId);
-  const t=transfers[0];contributions.push({id:t.id,accountId:row.accountId,taxYear:row.taxYear,amountCents:t.amountCents,date:t.date,version:t.version,reversed:!!t.reversedAt});
+  const t=transfers[0];contributions.push({id:t.id,accountId:row.accountId,taxYear:row.taxYear,amountCents:t.amountCents,date:t.date,version:t.version,reversed:!!t.reversedAt,...t.fromId!==null&&accountIds.has(t.fromId)?{rolloverOriginAccountId:t.fromId}:{}});
  }
  const withdrawals=snapshot.funds.transfers.filter(t=>t.scope==='personal'&&!t.reversedAt&&t.fromId!==null&&accountIds.has(t.fromId)&&t.toId===null&&t.date.startsWith(String(year)+'-')).map(t=>({id:t.id,accountId:t.fromId!,amountCents:t.amountCents,date:t.date,version:t.version}));
  return {accounts,contributions,withdrawals,taxInputs:snapshot.taxInputs.filter(p=>p.year===year&&p.jurisdiction==='PR').map(p=>({year:p.year,jurisdiction:p.jurisdiction,age:p.age,earnedCents:p.earnedCents,eligibility:p.eligibility})),problems:[...new Set(problems)]};

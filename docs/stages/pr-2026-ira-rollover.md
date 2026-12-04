@@ -1,0 +1,24 @@
+# Puerto Rico2026 — rollover IRA completo revisado
+
+Alcance integrado: retiro en efectivo completo y reinversión íntegra dentro de60 días, en el mismo2026, entre dos IRA deducibles cualificadas de Puerto Rico del mismo titular. Los importes, fechas y versiones provienen de transferencias ya registradas; los comprobantes vigentes deben confirmar titularidad, efectivo completo sin retención/evento especial e historial de ausencia de otro rollover durante el año anterior. La comparación de filas impide dos rollovers del mismo titular dentro de2026; el historial externo/anterior debe revisarse documentalmente. No se presume por usar la misma contraseña ni por el nombre de la institución.
+
+Se devuelve una vista contributiva de solo lectura que excluye la reinversión de las aportaciones deducibles nuevas y permite revisar ese retiro como rollover no tributable. El libro financiero, el dinero disponible y las cuentas permanecen intactos. No se ejecutan operaciones bancarias. El botón existente de conciliar aportaciones sustituye hechos de revisión; no crea transferencias. Si el importe estaba reclamado como aportación ordinaria, el cálculo queda pendiente hasta conciliarlo. Las certificaciones anuales del destino deben confirmar que excluyen rollovers. La revisión y el PDF identifican el importe de rollover sin presentarlo como deducción ni ahorro contributivo.
+
+Integridad: se rechazan filas duplicadas, reutilización de transferencias, importes parciales/cero/inseguros, fechas invertidas/día61, versiones antiguas, documentos borrados/sustituidos, cuentas no cualificadas y fechas de apertura posteriores al movimiento. Las cuentas cerradas conservan su historial y pueden respaldar la revisión. La proyección de fuentes identifica aportaciones financiadas directamente desde otra IRA y las deja pendientes de su ruta específica; evita confundirlas automáticamente con efectivo nuevo deducible.
+
+Fuentes oficiales revisadas4 diciembre2026:
+
+- Código, revisión impresa28 mayo2026, §1081.02(d)(4)(A),(B), páginas507–508 y §1081.02(a)(1): https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf . Recuperado directamente de Hacienda y leído localmente. No se infiere la fecha legal por el nombre del archivo. La regla de60 días y la limitación del año anterior están expresas en la disposición de Puerto Rico; no se desarrolla planilla federal.
+- La búsqueda oficial mostró también textos históricos y reglas de conversiones a IRA no deducibles. No se utilizan para habilitar una conversión exenta ni para aplicar tasas de huracanes o desastres antiguos a2026.
+
+Limitaciones: no cubre reinversión parcial, otro año calendario, una misma cuenta, traspaso directo entre fiduciarios, cónyuge distinto, beneficiarios/herencia, activos en especie, IRA federal/Roth/no deducible, conversiones, prepago, devoluciones de excesos ni retiros ordinarios tributables. Esos casos permanecen pendientes; no reciben una exención por parecido. Las certificaciones manuales necesitan revisión de su contenido: la versión del documento por sí sola no certifica elegibilidad. No se recalcula la titularidad bancaria ni se envían datos financieros a fuentes externas.
+
+Validación:74 pruebas iniciales aprobadas y1 prueba adicional de apertura de cuentas aprobada (75 ejecuciones, sin repetir suite). Se conserva la separación de aportaciones, ingresos, retenciones y salarios. TypeScript detectó una incompatibilidad de tipos en el fixture nuevo de proyección (tipo de cuenta/estado archivado); se corrigió sin cambiar el dominio financiero. ESLint dirigido aprobado. Presupuesto conservador:6 comprobaciones de fuentes (incluida la huella) y1 verificación de copia de trabajo más75 pruebas=82/100 antes de empaquetar.
+
+Entorno: se conservó exactamente el HEAD del Site y todos sus archivos al preparar una copia local superficial. El historial completo sigue en el repositorio remoto; la copia local anterior se conservó temporalmente fuera del disco de trabajo. No hubo cambios de acceso ni en el código publicado por esa operación. Se recuperó espacio de trabajo sin eliminar registros o artefactos del usuario.
+
+Pendiente comprobar paquete y entrega efectiva. No se realizaron pruebas autenticadas en dispositivos físicos. Los parámetros oficiales finales2026 y otros casos especiales continúan pendientes.
+
+Huella oficial comprobada: SHA2562551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f.
+
+Paquete final:1 empaquetado,3 comprobaciones obligatorias de dashboard/lector/PWA y3 escenarios del motor/revisión/PDF empaquetados aprobados. Los módulos ajenos al cambio y los archivos de servidor permanecen íntegros. Alias del service worker coherentes y caché de publicación distinta. Presupuesto conservador89/100 antes de HTTP. Pendiente registrar despliegue efectivo.

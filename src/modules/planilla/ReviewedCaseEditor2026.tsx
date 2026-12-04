@@ -19,7 +19,7 @@ const yes=options(['unknown','Pendiente'],['yes','Sí, comprobado'],['no','No'])
 const actors=options(['a','Contribuyente'],['b','Cónyuge']);
 const moneyKeys=new Set(['alternativeNet','alternativeForeignCredit','regularForeignCredit','ledgerAcquisition','qualifyingPensionTaxable']);
 const boolKeys=new Set(['fullYearPrResident','onlySalaryOrQualifyingPension','eligible','eligibilityReviewed']);
-const hidden=new Set(['schemaVersion','enabled','id','year','movementVersion','statementVersion','documentVersion','certificateLineId','valuationLineId']);
+const hidden=new Set(['schemaVersion','enabled','id','year','movementVersion','statementVersion','documentVersion','withdrawalVersion','contributionVersion','certificateLineId','valuationLineId']);
 const title=(key:string)=>labels[key]??'Dato adicional pendiente de revisión';
 const labelForRow=(path:string,index:number)=>`${title(path.split('.').at(-1)!)} · ${index+1}`;
 
@@ -86,6 +86,8 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   if(root)walk(root,'');return found.filter(([id],i,a)=>a.findIndex(([other])=>id===other)===i);
  }
  function refs(key:string,path:string):[string,string][]|undefined{
+  if(key==='withdrawalId')return source.ira?.withdrawals.map(w=>[w.id,`${source.ira!.accounts.find(a=>a.id===w.accountId)?.institution??'IRA'} · ${w.date} · USD ${decimal(w.amountCents)}`])??[];
+  if(key==='contributionId')return source.ira?.contributions.filter(c=>!c.reversed).map(c=>[c.id,`${source.ira!.accounts.find(a=>a.id===c.accountId)?.institution??'IRA'} · ${c.date} · USD ${decimal(c.amountCents)}`])??[];
   if(key==='statementId')return source.statements.filter(s=>['received','corrected'].includes(s.status)&&!source.statements.some(n=>n.supersedesId===s.id&&['received','corrected'].includes(n.status))).map(s=>[s.id,`${s.formType} · ${s.payer}`]);
   if(key==='documentId'||key==='evidenceId')return source.documents.filter(d=>!d.deletedAt&&!source.documents.some(n=>n.supersedesId===d.id&&!n.deletedAt)).map((d,i)=>[d.id,`${d.description||'Documento'} · ${i+1}`]);
   if(key==='movementId'||key==='acquisitionMovementId')return source.movements.filter(m=>!m.deletedAt).map(m=>[m.id,`${m.description} · ${m.date} · USD ${decimal(m.amountCents)}`]);
@@ -104,14 +106,16 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   const result={...parent,[key]:next};
   if(key==='classification'){delete result.propertyReview;delete result.automobileReview;if(next==='automobile')result.automobileReview=automobileReviewTemplate2026();if(next==='residentialRental'||next==='otherRealProperty')result.propertyReview=propertyReviewTemplate2026();}
   if(key==='originYear'&&path.includes('.priorLosses.')){if(next===2020)result.covid2020={pandemicOriginReviewed:false,noPre2020RemainingReviewed:false,carrybackAndLaterUseIncludedReviewed:false};else delete result.covid2020;}
+  if(key==='withdrawalId')result.withdrawalVersion=source.ira?.withdrawals.find(w=>w.id===next)?.version??0;
+  if(key==='contributionId')result.contributionVersion=source.ira?.contributions.find(c=>c.id===next)?.version??0;
   if(key==='statementId')result.statementVersion=source.statements.find(s=>s.id===next)?.version??0;
   if(key==='documentId'||key==='evidenceId')result.documentVersion=source.documents.find(d=>d.id===next)?.version??0;
   if(key==='movementId'||key==='acquisitionMovementId')result.movementVersion=source.movements.find(m=>m.id===next)?.version??0;
   return result;
  }
  function render(input:Value,key:string,path:string,change:(v:Value)=>void,parent:Obj={}):React.ReactNode{
-  const v:Value=obj(input)?{...input,...'eligibilityAndLimitReviewed' in input&&!('program' in input)?{program:'other-reviewed'}:{},...'inventory' in input&&input.activity==='N'&&!obj(input.rentalReview)?{rentalReview:rentalReviewTemplate2026()}:{},...input.classification==='automobile'&&!obj(input.automobileReview)?{automobileReview:automobileReviewTemplate2026()}:{},...['residentialRental','otherRealProperty'].includes(String(input.classification))&&!obj(input.propertyReview)?{propertyReview:propertyReviewTemplate2026()}:{}}:input;
-  if(hidden.has(key)&&!(key==='certificateLineId'&&(path.includes('.priorLosses.')||path.includes('.automobileReview.')||path.includes('.costRecoveryReview.'))))return null;
+  const v:Value=obj(input)?{...input,...'annualActualCashContributions' in input&&!('rolloversExcludedReviewed' in input)?{rolloversExcludedReviewed:false}:{},...'eligibilityAndLimitReviewed' in input&&!('program' in input)?{program:'other-reviewed'}:{},...'inventory' in input&&input.activity==='N'&&!obj(input.rentalReview)?{rentalReview:rentalReviewTemplate2026()}:{},...input.classification==='automobile'&&!obj(input.automobileReview)?{automobileReview:automobileReviewTemplate2026()}:{},...['residentialRental','otherRealProperty'].includes(String(input.classification))&&!obj(input.propertyReview)?{propertyReview:propertyReviewTemplate2026()}:{}}:input;
+  if(hidden.has(key)&&!(key==='certificateLineId'&&(path.includes('.priorLosses.')||path.includes('.automobileReview.')||path.includes('.costRecoveryReview.')||path.startsWith('iraRollovers.'))))return null;
   if(key==='covid2020'&&path.includes('.priorLosses.'))return null;
   if(key==='ordinaryNoSpecialReliefReviewed'&&path.includes('.priorLosses.')&&parent.originYear===2020)return null;
   const label=title(key),reference=refs(key,path);
@@ -140,7 +144,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
    </Fold>)}
    {key!=='priorLosses'&&key!=='contributions'&&key!=='assignments'&&key!=='incomeYears'&&arrayRowTemplate2026(path,'new')!==undefined||key==='annualIraCertificates'||key==='businesses'&&path.includes('CompensationReview')||key==='people'&&path.includes('employerPlanReview')?<ActionButton secondary title={`Añadir · ${label}`} onPress={()=>{
     const prefix='revision-'+Date.now().toString(36)+'-'+v.length;
-    const next=key==='people'&&path.includes('employerPlanReview')?{taxpayerId:'',ordinaryNonFederalScopeReviewed:false,plans:[]}:key==='annualIraCertificates'?{id:prefix,accountId:'',taxpayerId:'',year:2026,documentId:'',documentVersion:0,certificateLineId:prefix,annualActualCashContributions:unconfirmedMoney(),institutionTaxYearCashAndReturnsReviewed:false,notOpeningBalanceOrEarningsReviewed:false,notAlreadyExcludedFromTaxableWagesReviewed:false}:key==='businesses'&&path.includes('CompensationReview')?{businessId:'',taxpayerId:'',documentId:'',documentVersion:0,certificateLineId:prefix,professionOrOccupationAndTaxYearReviewed:false,capitalRentAndExemptIncomeExcludedReviewed:false,eligibleAdjustedProfit:unconfirmedMoney()}:arrayRowTemplate2026(path,prefix);
+    const next=key==='people'&&path.includes('employerPlanReview')?{taxpayerId:'',ordinaryNonFederalScopeReviewed:false,plans:[]}:key==='annualIraCertificates'?{id:prefix,accountId:'',taxpayerId:'',year:2026,documentId:'',documentVersion:0,certificateLineId:prefix,annualActualCashContributions:unconfirmedMoney(),institutionTaxYearCashAndReturnsReviewed:false,notOpeningBalanceOrEarningsReviewed:false,notAlreadyExcludedFromTaxableWagesReviewed:false,rolloversExcludedReviewed:false}:key==='businesses'&&path.includes('CompensationReview')?{businessId:'',taxpayerId:'',documentId:'',documentVersion:0,certificateLineId:prefix,professionOrOccupationAndTaxYearReviewed:false,capitalRentAndExemptIncomeExcludedReviewed:false,eligibleAdjustedProfit:unconfirmedMoney()}:arrayRowTemplate2026(path,prefix);
     if(next!==undefined)change([...v,next as Value]);
    }}/> : null}
   </Fold>;
@@ -189,6 +193,8 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
    {value.married?<Fold title="Distribución entre cónyuges">{render(value.married as unknown as Value,'married','married',n=>update({...root,married:n}))}</Fold>:null}
    <Fold title="Aportaciones y certificaciones IRA">
     <Body>El balance inicial y los rendimientos no se deducen como aportaciones. La certificación anual reemplaza las aportaciones registradas de la misma cuenta; no las suma dos veces.</Body>
+    <Body>Un rollover no es una aportación deducible nueva. Revisa el retiro y la reinversión completos con los comprobantes de las instituciones.</Body>
+    {render((value.iraRollovers??[]) as unknown as Value,'iraRollovers','iraRollovers',n=>update({...root,iraRollovers:n}))}
     {render((value.annualIraCertificates??[]) as unknown as Value,'annualIraCertificates','annualIraCertificates',n=>update({...root,annualIraCertificates:n}))}
     <ActionButton secondary title="Conciliar aportaciones con el expediente IRA" onPress={()=>{setError('');try{onChange(importIraFacts2026(value,source));}catch(e){setError(userMessage(e));}}}/>
     {value.iraCompensationReview?render(value.iraCompensationReview as unknown as Value,'iraCompensationReview','iraCompensationReview',n=>update({...root,iraCompensationReview:n})):<ActionButton secondary title="Revisar remuneración de negocio para IRA" onPress={()=>onChange({...value,iraCompensationReview:{year:2026,completeSourcesAndAdjustmentsReviewed:false,businesses:[]}})}/>}
