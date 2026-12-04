@@ -21,7 +21,7 @@ const mutations:{name:string;change:(i:ReturnType<typeof fixture>)=>void;reason:
  {name:'wrong business owner',change:i=>{i.facts.incomes[2].ownerId='b';},reason:'married-business-income-reconciliation'},
  {name:'net income substituted for gross',change:i=>{i.facts.incomes[2].taxableAgi=k(800000);},reason:'married-business-income-reconciliation'},
  {name:'business disguised as interest',change:i=>{i.facts.incomes[2].kind='ordinary-interest';i.facts.incomes[2].ownerId=null;},reason:'married-business-income-kind'},
- {name:'unsupported rental or industrial activity',change:i=>{i.joint.assignments[2].activity='N';},reason:'married-business-activity-scope'},
+ {name:'unsupported industrial activity',change:i=>{i.joint.assignments[2].activity='J';},reason:'married-business-activity-scope'},
  {name:'unreviewed special allocation',change:i=>{i.joint.marriedBusinesses!.completeSoleOwnerSourcesAndNoSpecialAllocationReviewed=false;},reason:'married-business-scope'},
  {name:'conflicting aggregate engine',change:i=>{i.joint.businessAdjustments=i.joint.marriedBusinesses!.people[0].adjustments;},reason:'married-business-conflicting-preparation'},
  {name:'unknown filer configuration',change:i=>{i.joint.marriedBusinesses!.filers=['a','c'];},reason:'married-business-filers'},

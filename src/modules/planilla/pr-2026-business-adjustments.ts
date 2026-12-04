@@ -1,3 +1,5 @@
+import type {TaxSnapshot} from '../tax/types';
+import {reviewedAutomobileDepreciation2026,type AutomobileReview2026} from './pr-2026-vehicle-depreciation';
 import type {ConfirmedMoney} from './pr-core-candidate';
 import {PR_2026_BUSINESS_RULES as rules} from './pr-2026-business-rules';
 import {candidateStatus,exact,money,safe,rational,minimum,minus,type Rational} from './pr-2026-exact';
@@ -34,7 +36,9 @@ export function candidateInventory2026(f:InventoryFacts){
 
 export type DepreciationAsset={
  id:string;businessId:string;year:number;
- classification:keyof typeof rules.depreciation.recoveryYears|'automobile'|'land'|'unknown';
+ classification:keyof typeof rules.depreciation.recoveryYears|'automobile'|'residentialRental'|'otherRealProperty'|'land'|'unknown';
+ automobileReview?:AutomobileReview2026;
+ propertyReview?:{classificationTaxableUseAndLandExclusionReviewed:boolean;noPersonalUseConversionOrSpecialRegimeReviewed:boolean};
  method:'straight-line'|'small-business-two-year'|'computer-immediate'|'accelerated';
  acquiredOn:string;placedInServiceOn:string;disposedOn:string|null;
  /** Full reviewed original depreciable basis, without land; prior is the business deduction. */
@@ -45,19 +49,22 @@ export type DepreciationAsset={
  computerNewAndInstalledInYear:boolean;
 };
 const validDate=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
-export function candidateDepreciation2026(a:DepreciationAsset){
+export function candidateDepreciation2026(a:DepreciationAsset,source?:TaxSnapshot){
  const pending:string[]=[];
  const base={...candidateStatus,ruleVersion:rules.id,assetId:a.id,businessId:a.businessId,pending,deduction:null as ReturnType<typeof exact>|null,remainingBasis:null as ReturnType<typeof exact>|null};
  if(a.year!==2026||!a.id.trim()||!a.businessId.trim())pending.push('asset-identity-year');
  if(!validDate(a.acquiredOn)||!validDate(a.placedInServiceOn)||a.acquiredOn>a.placedInServiceOn||a.acquiredOn<'2011-01-01'||a.placedInServiceOn>'2026-12-31')pending.push('asset-acquisition-service-dates');
  if(a.disposedOn!==null)pending.push('asset-disposal-review');
- if(a.classification==='automobile')pending.push('asset-automobile-life-and-special-rules');
+ const real=a.classification==='residentialRental'||a.classification==='otherRealProperty';
+ if(real&&(!a.propertyReview?.classificationTaxableUseAndLandExclusionReviewed||!a.propertyReview.noPersonalUseConversionOrSpecialRegimeReviewed||a.businessUseBps!==10000||a.method!=='straight-line'))pending.push('asset-real-property-qualification');
+ if(a.classification==='automobile'&&a.method!=='straight-line')pending.push('asset-automobile-method');
  if(!a.ordinaryIndividualScopeReviewed||!a.noSpecialDecreeOrRelatedParty||!a.basisAndClassificationReviewed||!a.stableBusinessUseReviewed)pending.push('asset-eligibility-basis-and-use');
  if(!Number.isInteger(a.businessUseBps)||a.businessUseBps<0||a.businessUseBps>10000)pending.push('asset-business-share');
  if(a.basis.verified!==true||a.priorBusinessDepreciation.verified!==true||a.priorThroughYear!==2025)pending.push('asset-reviewed-basis-history');
  if(!['straight-line','small-business-two-year','computer-immediate'].includes(a.method))pending.push('asset-method-not-supported');
- if(!['computer','tools','furniture','manufacturing10','manufacturing15','manufacturing20','automobile'].includes(a.classification))pending.push('asset-classification-not-supported');
+ if(!['computer','tools','furniture','manufacturing10','manufacturing15','manufacturing20','automobile','residentialRental','otherRealProperty'].includes(a.classification))pending.push('asset-classification-not-supported');
  if(pending.length)return base;
+ if(a.classification==='automobile'){if(a.placedInServiceOn.startsWith('2026-')&&a.priorBusinessDepreciation.cents!==0)return {...base,pending:['asset-prior-before-service']};return reviewedAutomobileDepreciation2026(source,a);}
  const basis=money(a.basis.cents),prior=money(a.priorBusinessDepreciation.cents);
  const share=rational(basis*BigInt(a.businessUseBps),10000n);
  if(prior*share.d>share.n){pending.push('asset-prior-exceeds-business-basis');return base;}
@@ -69,14 +76,14 @@ export function candidateDepreciation2026(a:DepreciationAsset){
   if(money(a.grossIncome.cents)>=BigInt(rules.depreciation.computerImmediateGrossExclusiveCapCents)){pending.push('asset-computer-gross-threshold');return base;}
   deduction=share;
  }else{
-  let years:number=rules.depreciation.recoveryYears[a.classification as keyof typeof rules.depreciation.recoveryYears];
+  let years:number=real?(a.classification==='residentialRental'?rules.depreciation.realProperty.residentialYears:rules.depreciation.realProperty.otherYears):rules.depreciation.recoveryYears[a.classification as keyof typeof rules.depreciation.recoveryYears];
   if(a.method==='small-business-two-year'){
    if(!a.electionReviewed||!a.turnover.verified||['computer','automobile'].includes(a.classification)){pending.push('asset-two-year-election');return base;}
    if(money(a.turnover.cents)>BigInt(rules.depreciation.smallBusinessTurnoverCapCents)){pending.push('asset-two-year-turnover-threshold');return base;}
    years=rules.depreciation.smallBusinessElectionYears;
   }
-  const half=a.placedInServiceOn.startsWith('2026-')?2n:1n;
-  deduction=minimum(rational(share.n,share.d*BigInt(years)*half),remaining);
+  const first=a.placedInServiceOn.startsWith('2026-'),half=first?2n:1n;
+  deduction=real?minimum(rational(share.n*BigInt(first?25-2*Number(a.placedInServiceOn.slice(5,7)):24),share.d*BigInt(years)*24n),remaining):minimum(rational(share.n,share.d*BigInt(years)*half),remaining);
 
  }
  return {...base,deduction:exact(deduction),remainingBasis:exact(minus(remaining,deduction))};

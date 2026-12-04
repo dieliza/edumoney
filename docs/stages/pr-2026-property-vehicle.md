@@ -1,0 +1,19 @@
+# Puerto Rico 2026 — vehículos y alquiler ordinario
+
+Implementación: integra alquiler ordinario tributable N en las rutas individual y por cónyuge existentes; no incluye alquiler exento, alojamiento transitorio, uso personal, entidades conducto ni decretos. Los gastos continúan vinculados a movimientos revisados. La adquisición de un activo se excluye del gasto corriente y se sustituye una sola vez por su depreciación; no se reescribe el libro financiero.
+
+Inmuebles: base revisada sin terreno, 30 años residencial y 35 otros inmuebles, línea recta, convención de mitad de mes para el primer año; años posteriores completos y límite de base restante. Se conservan fracciones exactas: no se inventa redondeo de planilla. Clasificación residencial y exclusiones deben comprobarse. No se incluyen disposiciones, conversiones ni activos anteriores a 2011.
+
+Automóvil: calendario anual documentado, vigente y revisado, sobre base legal limitada; deducción máxima ordinaria $6,000/año y $30,000 de base acumulada, reducida según uso comercial y depreciación previa. No se deduce la compra y el calendario a la vez. No se infiere una vida útil dividiendo topes ni se copia una regla federal general. Arrendamientos, vendedores y disposiciones quedan pendientes. Se rechaza reutilizar la misma línea de evidencia entre activos o cónyuges. No es cálculo autónomo completo de todo automóvil.
+
+Fuentes oficiales revisadas el 4 de diciembre de 2026:
+
+- Código de Rentas Internas, revisión impresa 28 mayo 2026, §§1033.07(a)(1),(3) y 1040.12(d)–(f): https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf . SHA256 2551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f. La fecha del nombre de archivo no sustituye la revisión impresa.
+- Compilación reglamentaria julio 2026, reglamentos hasta febrero 2024: https://hacienda.pr.gov/sites/default/files/publicaciones/2026/07/compilacion_del_reglamento_del_codigo_de_rentas_internas_de_puerto_rico_de_2011_segun_enmendado_-_rev._13_jul_26.pdf . SHA256 85799d09116f35f98862bc93cba71d5ea96e94fc6b32a3f352bef2ed07e5749e. No se encontró allí una vida útil individual actual suficiente para automatizar todos los automóviles.
+- Instrucciones individuales **2025**: https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf . Contraste histórico de Anejos E/N, no instrucciones finales 2026. N requiere separar alquiler ordinario del exento bajo Ley132-2010/Ley66-2025; no se supone todo alquiler tributable.
+
+Retiro y créditos: se mantiene la ruta de pensión periódica ordinaria y los créditos ya disponibles. No se activa recuperación de costo, suma global, beneficiarios o créditos indexados sin la documentación específica que permita comprobar su cálculo 2026. No se aplica un valor de 2025 como si fuera 2026. IRA no recibe remuneración elegible automáticamente por existir beneficio de alquiler. No se desarrolla una planilla federal.
+
+Validación: 77 casos iniciales (76 aprobados, 1 expectativa antigua de rechazo general de N), más 1 repetición corregida aprobada. Se reserva un conteo conservador de 4 comprobaciones de fuentes de esta investigación: 82 casos antes del paquete. La prueba antigua conserva rechazo de manufactura J; las nuevas cubren alquiler N no revisado. TypeScript y ESLint dirigidos aprobados. Quedan por registrar paquete, artefacto y entrega real. No hay prueba autenticada en dispositivos físicos; no se declara radicación oficial ni preparación integral completa.
+
+Paquete verificado: 1 empaquetado, 3 comprobaciones obligatorias del artefacto y 3 recorridos del motor/PDF realmente empaquetado, todos aprobados. Conteo conservador antes de entrega HTTP: 89/100. El empaquetador comprobó que las fábricas de módulos ajenos al cambio, los módulos de servidor y los alias del service worker se conservaron. Pendiente registrar la publicación efectiva.

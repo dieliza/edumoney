@@ -9,8 +9,8 @@ export function emptyReviewedCase2026(source:TaxSnapshot,c:Closure):ReviewedCase
  const full=c.answers.noDependents==='yes'?0:null;
  return {schemaVersion:1,working:{assignments:[],deductions:{exemptions:{status:'individual',fullDependents:full,sharedDependents:full,qualifyingVeterans:null,eligibilityReviewed:false},medical:{adjustedGrossIncome:unconfirmedMoney(),unreimbursedEligibleExpenses:unconfirmedMoney()},ira:{taxpayers:[],contributions:[]}},facts:{fullYearPrResident:c.answers.fullYearPR==='yes'?true:c.answers.fullYearPR==='no'?false:null,scopeReviewed:false,grossBasisMatchesLedger:false,adjustedGrossIncome:unconfirmedMoney(),otherAllowedPersonalDeductions:unconfirmedMoney(),onlySalaryOrQualifyingPension:null,alternativeNet:null,regularForeignCredit:null,alternativeForeignCredit:null}}};
 }
-export function businessTemplate2026(id:string,activity:'K'|'M'='M'){
- return {id,activity,inventory:activity==='K'?{year:2026,businessId:id,industry:'reseller' as const,method:'FIFO' as const,methodConsistencyReviewed:false,ownershipAndCountReviewed:false,noConsignmentOrWriteDowns:false,opening:unconfirmedMoney(),closing:unconfirmedMoney(),purchases:unconfirmedMoney(),purchaseReturns:unconfirmedMoney(),purchaseDiscounts:unconfirmedMoney(),freightIn:unconfirmedMoney(),insuranceIn:unconfirmedMoney(),importDuties:unconfirmedMoney(),ivuOnPurchases:unconfirmedMoney()}:null,assets:[]};
+export function businessTemplate2026(id:string,activity:'K'|'M'|'N'='M'){
+ return {id,activity,...activity==='N'?{rentalReview:rentalReviewTemplate2026()}:{},inventory:activity==='K'?{year:2026,businessId:id,industry:'reseller' as const,method:'FIFO' as const,methodConsistencyReviewed:false,ownershipAndCountReviewed:false,noConsignmentOrWriteDowns:false,opening:unconfirmedMoney(),closing:unconfirmedMoney(),purchases:unconfirmedMoney(),purchaseReturns:unconfirmedMoney(),purchaseDiscounts:unconfirmedMoney(),freightIn:unconfirmedMoney(),insuranceIn:unconfirmedMoney(),importDuties:unconfirmedMoney(),ivuOnPurchases:unconfirmedMoney()}:null,assets:[]};
 }
 export function marriedTemplate2026(mode:'optional-joint'|'separate'):NonNullable<ReviewedCase2026['married']>{return {year:2026,mode,filers:['a','b'],livingTogetherAtYearEndAndElectionReviewed:false,ordinaryFullYearPrScopeAndCompleteIncomeReviewed:false,incomes:[],studentInterestOwners:[],people:['a','b'].map(filerId=>({filerId,qualifyingVeteran:false,eligibilityReviewed:false,alternativeNet:null,alternativeForeignCredit:null}))};}
 export function optionalWorkingTemplate2026(key:string,status:'individual'|'joint'){
@@ -55,3 +55,7 @@ export function arrayRowTemplate2026(path:string,id:string){
  return undefined;
 }
 export function zeroForeignCredits2026(value:ReviewedCase2026):ReviewedCase2026{return {...value,working:{...value.working,facts:{...value.working.facts,regularForeignCredit:zero(),alternativeForeignCredit:zero()}}};}
+
+export const rentalReviewTemplate2026=()=>({ordinaryTaxableRentalReviewed:false,noPersonalTransientUseOrSpecialExemptionReviewed:false,leasesAndExpenseAllocationReviewed:false});
+export const propertyReviewTemplate2026=()=>({classificationTaxableUseAndLandExclusionReviewed:false,noPersonalUseConversionOrSpecialRegimeReviewed:false});
+export const automobileReviewTemplate2026=()=>({documentId:'',documentVersion:0,certificateLineId:'',ordinaryOwnedPassengerCarNoLeaseSellerOrSpecialRegimeReviewed:false,limitedBasisAndAnnualScheduleReviewed:false,priorAllowedDepreciationAndStableUseReviewed:false,annualBeforeUseAndAnnualCap:unconfirmedMoney()});

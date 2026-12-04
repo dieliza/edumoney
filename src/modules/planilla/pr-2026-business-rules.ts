@@ -2,7 +2,7 @@ import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 
 /** Research candidates only. Source revisions do not establish a complete amendment sweep. */
 export const PR_2026_BUSINESS_RULES={
- id:'PR-INDIVIDUAL-2026-business.2',year:2026,status:'pending-owner-approval',
+ id:'PR-INDIVIDUAL-2026-business.3',year:2026,status:'pending-owner-approval',
  code:PR_2026_CANDIDATE.code,
  inventory:{
   sections:['1031.01(a)(2)','1040.02'],
@@ -18,6 +18,8 @@ export const PR_2026_BUSINESS_RULES={
   smallBusinessElectionYears:2,smallBusinessTurnoverCapCents:300_000_000,
   computerImmediateGrossExclusiveCapCents:300_000_000,
   automobileAnnualCapCents:600_000,automobileLifetimeCapCents:3_000_000,
+  realProperty:{residentialYears:30,otherYears:35,firstYearConvention:'mid-month'},
+  automobileReviewedScheduleOnly:true,
   halfYear:true,
  },
  losses:{sections:['1033.01(b)(1)','1033.02(a),(c)','1033.14(b)(1)(C),(D)'],principalCarryYears:10,principalCapBps:9000},

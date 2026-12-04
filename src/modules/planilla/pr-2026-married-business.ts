@@ -4,7 +4,7 @@ import {preparePr2026AnnexWorkpaper,type ActivityAssignment} from './pr-2026-ann
 import {preparePr2026BusinessAdjustments,type BusinessAdjustmentFacts} from './pr-2026-business-workpaper';
 import {candidateStatus,money,safe} from './pr-2026-exact';
 
-/** Sole-owner ordinary K/M sources only. Ownership is explicit, never inferred from
+/** Sole-owner ordinary K/M and reviewed taxable N sources. Ownership is explicit, never inferred from
  * account names, movement order or the spouse with the highest income.
  */
 export type MarriedBusinessFacts={
@@ -13,18 +13,19 @@ export type MarriedBusinessFacts={
  movements:{movementId:string;movementVersion:number;businessId:string;filerId:string;ownershipReviewed:boolean}[];
 };
 export function preparePr2026MarriedBusinesses(source:TaxSnapshot,assignments:ActivityAssignment[],answers:Parameters<typeof preparePr2026AnnexWorkpaper>[2],f:MarriedBusinessFacts){
+ const carScheduleLines=new Set<string>();
  const household=preparePr2026AnnexWorkpaper(source,assignments,answers),pending=[...household.pending];
  const filers=new Set(f.filers),people=new Set<string>(),businessIds=new Set<string>(),assetIds=new Set<string>(),movementIds=new Set<string>(),priorEvidence=new Set<string>();
  const byFiler:{filerId:string;result:ReturnType<typeof preparePr2026BusinessAdjustments>;movementIds:string[]}[]=[];
  if((f.filingMode!==undefined&&!['optional-joint','separate'].includes(f.filingMode))||f.year!==2026||filers.size!==2||f.filers.some(id=>!id.trim())||!f.people.length||!f.completeSoleOwnerSourcesAndNoSpecialAllocationReviewed)pending.push('married-business-scope');
- if(household.activities.some(b=>!['salary','pension','K','M'].includes(b.activity)))pending.push('married-business-activity-scope');
+ if(household.activities.some(b=>!['salary','pension','K','M','N'].includes(b.activity)))pending.push('married-business-activity-scope');
  for(const p of f.people){
   if(!filers.has(p.filerId)||people.has(p.filerId)||!p.adjustments.businesses.length||p.adjustments.qualifyingPensionTaxable)pending.push('married-business-person');
   people.add(p.filerId);
   for(const b of p.adjustments.businesses){
    if(businessIds.has(b.id))pending.push('married-business-duplicate-source');businessIds.add(b.id);
    for(const row of b.priorLosses??[]){const key=JSON.stringify([row.documentId,row.certificateLineId]);if(priorEvidence.has(key))pending.push('married-business-prior-loss-evidence-reuse');priorEvidence.add(key);}
-   for(const a of b.assets){if(assetIds.has(a.facts.id))pending.push('married-business-duplicate-asset');assetIds.add(a.facts.id);}
+   for(const a of b.assets){if(a.facts.automobileReview){const r=a.facts.automobileReview,key=JSON.stringify([r.documentId,r.certificateLineId]);if(carScheduleLines.has(key))pending.push('asset-automobile-evidence-reuse');carScheduleLines.add(key);}if(assetIds.has(a.facts.id))pending.push('married-business-duplicate-asset');assetIds.add(a.facts.id);}
   }
  }
  for(const row of f.movements){
@@ -37,7 +38,7 @@ export function preparePr2026MarriedBusinesses(source:TaxSnapshot,assignments:Ac
  }
  for(const m of source.movements){
   if(m.deletedAt||!m.date.startsWith('2026-')||!['income','expense'].includes(m.kind))continue;
-  if(assignments.some(a=>a.movementId===m.id&&['K','M'].includes(a.activity))&&!movementIds.has(m.id))pending.push('married-business-incomplete-movements');
+  if(assignments.some(a=>a.movementId===m.id&&['K','M','N'].includes(a.activity))&&!movementIds.has(m.id))pending.push('married-business-incomplete-movements');
  }
  // Reconciliation runs on the complete source above. A certificate spanning spouses
  // is not duplicated as income or spuriously re-reconciled against only half its links.

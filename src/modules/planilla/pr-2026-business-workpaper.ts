@@ -6,11 +6,11 @@ import {candidateInventory2026,candidateDepreciation2026,candidateCurrentLosses2
 import {candidateStatus,exact,money,safe,rational,parseExact,minus} from './pr-2026-exact';
 
 export type BusinessAdjustmentFacts={
- /** This route covers one ordinary K or M activity per schedule, plus taxable salary only. */
+ /** This route covers ordinary K, M or reviewed taxable N activities, plus taxable salary only. */
  completeOrdinarySourcesReviewed:boolean;principalId:string;
  qualifyingPensionTaxable?:ConfirmedMoney;
  businesses:{
-  id:string;activity:'K'|'M';inventory:InventoryFacts|null;
+  id:string;activity:'K'|'M'|'N';rentalReview?:{ordinaryTaxableRentalReviewed:boolean;noPersonalTransientUseOrSpecialExemptionReviewed:boolean;leasesAndExpenseAllocationReviewed:boolean};inventory:InventoryFacts|null;
   assets:{facts:DepreciationAsset;acquisitionMovementId:string|null;ledgerAcquisition:ConfirmedMoney|null}[];
   priorLoss?:Parameters<typeof candidatePriorLoss2026>[0];
   priorLosses?:PriorLossYear2026[];
@@ -21,7 +21,7 @@ export type BusinessAdjustmentFacts={
  * with an excluded capital debit in the current ledger. Does not write ledger or prior losses.
  */
 export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof preparePr2026AnnexWorkpaper>,f:BusinessAdjustmentFacts,source?:TaxSnapshot){
- const pending=[...workpaper.pending],seen=new Set<string>(),seenActivities=new Set<AnnexActivity>(),assetsUsed=new Set<string>(),capitalUsed=new Set<string>(),priorEvidence=new Set<string>();
+ const pending=[...workpaper.pending],seen=new Set<string>(),seenActivities=new Set<AnnexActivity>(),assetsUsed=new Set<string>(),capitalUsed=new Set<string>(),priorEvidence=new Set<string>(),assetScheduleLines=new Set<string>();
  const businesses:{id:string;net:ReturnType<typeof exact>}[]=[];
  const inventoryResults:ReturnType<typeof candidateInventory2026>[]=[];
  const depreciationResults:ReturnType<typeof candidateDepreciation2026>[]=[];
@@ -34,8 +34,9 @@ export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof pre
  let grossForReduction=BigInt(workpaper.activities.find(b=>b.activity==='salary')?.grossCents??0)+BigInt(pensionTaxable);
  if(!f.completeOrdinarySourcesReviewed)pending.push('business-complete-ordinary-sources-review');
  for(const b of f.businesses){
-  if(!b.id.trim()||seen.has(b.id)||seenActivities.has(b.activity)||!['K','M'].includes(b.activity)){pending.push(`business-identity:${b.id}`);continue;}
+  if(!b.id.trim()||seen.has(b.id)||seenActivities.has(b.activity)||!['K','M','N'].includes(b.activity)){pending.push(`business-identity:${b.id}`);continue;}
   seen.add(b.id);seenActivities.add(b.activity);
+  if(b.activity==='N'&&(!b.rentalReview?.ordinaryTaxableRentalReviewed||!b.rentalReview.noPersonalTransientUseOrSpecialExemptionReviewed||!b.rentalReview.leasesAndExpenseAllocationReviewed))pending.push('business-rental-scope-review');
   const bucket=workpaper.activities.find(a=>a.activity===b.activity);
   if(!bucket){pending.push(`business-missing-ledger:${b.id}`);continue;}
   let net=rational(money(bucket.grossCents)-money(bucket.reviewedExpenseCents));
@@ -58,7 +59,8 @@ export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof pre
     if(!debit||capitalUsed.has(debit.movementId)||!asset.ledgerAcquisition?.verified||asset.ledgerAcquisition.cents!==debit.cents){pending.push(`business-capital-ledger-reconciliation:${asset.facts.id}`);continue;}
     money(asset.ledgerAcquisition.cents);capitalUsed.add(debit.movementId);
    }else if(asset.acquisitionMovementId!==null){pending.push(`business-historical-asset-link:${asset.facts.id}`);continue;}
-   const result=candidateDepreciation2026(asset.facts);depreciationResults.push(result);pending.push(...result.pending);
+   if(asset.facts.automobileReview){const r=asset.facts.automobileReview,key=JSON.stringify([r.documentId,r.certificateLineId]);if(assetScheduleLines.has(key))pending.push('asset-automobile-evidence-reuse');assetScheduleLines.add(key);}
+   const result=candidateDepreciation2026(asset.facts,source);depreciationResults.push(result);pending.push(...result.pending);
    if(result.deduction)net=minus(net,parseExact(result.deduction));
   }
   for(const row of b.priorLosses??[]){const key=JSON.stringify([row.documentId,row.certificateLineId]);if(priorEvidence.has(key))pending.push('business-prior-loss-evidence-reuse');priorEvidence.add(key);}

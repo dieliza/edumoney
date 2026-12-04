@@ -7,7 +7,7 @@ import {decimal} from '../tax/domain';
 import type {TaxSnapshot} from '../tax/types';
 import type {Closure} from './engine';
 import type {ReviewedCase2026} from './pr-2026-reviewed-case';
-import {arrayRowTemplate2026,businessTemplate2026,emptyReviewedCase2026,marriedTemplate2026,optionalWorkingTemplate2026,unconfirmedMoney,zeroForeignCredits2026} from './pr-2026-case-templates';
+import {arrayRowTemplate2026,businessTemplate2026,rentalReviewTemplate2026,propertyReviewTemplate2026,automobileReviewTemplate2026,emptyReviewedCase2026,marriedTemplate2026,optionalWorkingTemplate2026,unconfirmedMoney,zeroForeignCredits2026} from './pr-2026-case-templates';
 import {importIraFacts2026} from './pr-2026-ira-import';
 import {reviewLabels2026 as labels,covidHistoricalAdvice2026} from './pr-2026-review-labels';
 
@@ -45,7 +45,7 @@ function enumOptions(key:string,path:string,parent:Obj):[string,string][]|undefi
  if(key==='role')return options(['principal','Residencia principal'],['second','Segunda residencia']);
  if(key==='industry')return options(['reseller','Reventa de mercancía'],['services','Servicios'],['manufacturing','Manufactura'],['agriculture','Agricultura']);
  if(key==='method')return 'opening' in parent?options(['FIFO','Primero en entrar, primero en salir'],['weighted-average','Promedio ponderado']):options(['straight-line','Línea recta'],['small-business-two-year','Elección de dos años'],['computer-immediate','Elección de computadora inmediata']);
- if(key==='classification')return options(['unknown','Pendiente'],['computer','Computadora'],['tools','Herramientas'],['furniture','Mobiliario'],['manufacturing10','Maquinaria · clase de 10 años'],['manufacturing15','Maquinaria · clase de 15 años'],['manufacturing20','Maquinaria · clase de 20 años'],['automobile','Automóvil (requiere regla específica)'],['land','Terreno (no depreciable)']);
+ if(key==='classification')return options(['unknown','Pendiente'],['computer','Computadora'],['tools','Herramientas'],['furniture','Mobiliario'],['manufacturing10','Maquinaria · clase de 10 años'],['manufacturing15','Maquinaria · clase de 15 años'],['manufacturing20','Maquinaria · clase de 20 años'],['automobile','Automóvil ordinario · calendario documentado'],['residentialRental','Inmueble residencial de alquiler · 30 años'],['otherRealProperty','Otro inmueble depreciable · 35 años'],['land','Terreno (no depreciable)']);
  if(key==='source')return options(['unverified','Pendiente'],['pr-government','Gobierno de Puerto Rico'],['us-government','Gobierno de Estados Unidos'],['pr-qualified-employer-plan','Plan patronal cualificado en Puerto Rico']);
  if(key==='form')return options(['unknown','Pendiente'],['lifetime','Vitalicia'],['five-year-substantially-equal','Pagos sustancialmente iguales por cinco años'],['required-minimum','Distribución mínima requerida'],['lump-sum','Suma global (fuera del alcance ordinario)']);
  if(key==='student')return options(['self','Contribuyente'],['spouse','Cónyuge'],['dependent','Dependiente']);
@@ -98,16 +98,18 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
  }
  function editObject(parent:Obj,key:string,next:Value,path:string):Obj{
   if(key==='kind'&&path.includes('personalScheduleA.claims'))return claimKind(parent,String(next));
-  if(key==='activity'&&'inventory' in parent)return {...parent,activity:next,inventory:next==='K'?businessTemplate2026(String(parent.id),'K').inventory as unknown as Value:null};
+  if(key==='activity'&&'inventory' in parent){const {rentalReview,...rest}=parent;return {...rest,activity:next,inventory:next==='K'?businessTemplate2026(String(parent.id),'K').inventory as unknown as Value:null,...next==='N'?{rentalReview:rentalReviewTemplate2026()}:{}};}
   const result={...parent,[key]:next};
+  if(key==='classification'){delete result.propertyReview;delete result.automobileReview;if(next==='automobile')result.automobileReview=automobileReviewTemplate2026();if(next==='residentialRental'||next==='otherRealProperty')result.propertyReview=propertyReviewTemplate2026();}
   if(key==='originYear'&&path.includes('.priorLosses.')){if(next===2020)result.covid2020={pandemicOriginReviewed:false,noPre2020RemainingReviewed:false,carrybackAndLaterUseIncludedReviewed:false};else delete result.covid2020;}
   if(key==='statementId')result.statementVersion=source.statements.find(s=>s.id===next)?.version??0;
   if(key==='documentId'||key==='evidenceId')result.documentVersion=source.documents.find(d=>d.id===next)?.version??0;
   if(key==='movementId'||key==='acquisitionMovementId')result.movementVersion=source.movements.find(m=>m.id===next)?.version??0;
   return result;
  }
- function render(v:Value,key:string,path:string,change:(v:Value)=>void,parent:Obj={}):React.ReactNode{
-  if(hidden.has(key)&&!(key==='certificateLineId'&&path.includes('.priorLosses.')))return null;
+ function render(input:Value,key:string,path:string,change:(v:Value)=>void,parent:Obj={}):React.ReactNode{
+  const v:Value=obj(input)?{...input,...'inventory' in input&&input.activity==='N'&&!obj(input.rentalReview)?{rentalReview:rentalReviewTemplate2026()}:{},...input.classification==='automobile'&&!obj(input.automobileReview)?{automobileReview:automobileReviewTemplate2026()}:{},...['residentialRental','otherRealProperty'].includes(String(input.classification))&&!obj(input.propertyReview)?{propertyReview:propertyReviewTemplate2026()}:{}}:input;
+  if(hidden.has(key)&&!(key==='certificateLineId'&&(path.includes('.priorLosses.')||path.includes('.automobileReview.'))))return null;
   if(key==='covid2020'&&path.includes('.priorLosses.'))return null;
   if(key==='ordinaryNoSpecialReliefReviewed'&&path.includes('.priorLosses.')&&parent.originYear===2020)return null;
   const label=title(key),reference=refs(key,path);
