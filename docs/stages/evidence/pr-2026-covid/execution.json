@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-04",
+  "basePublicVersion": 187,
+  "baseSiteCommit": "09e111942817582035918577f3a35cef2178f202",
+  "scope": "Source-backed COVID-2020 principal residual, no remaining pre-2020 losses; existing interview and PDF",
+  "ownerAuthorized": true,
+  "maximum": 100,
+  "vitest": {
+    "passed": 64,
+    "executions": 64,
+    "runs": [
+      30,
+      2,
+      32
+    ]
+  },
+  "documentaryChecksConservative": 3,
+  "packagingPasses": 2,
+  "initialPackage": {
+    "mandatoryArtifactPassed": 3,
+    "enginePassed": 5,
+    "engineFailed": 1,
+    "pdfNotReached": true,
+    "published": false,
+    "cause": "Prior-loss-series source was missing from changed-factory list; corrected before final packaging"
+  },
+  "reserved": {
+    "finalArtifact": 3,
+    "finalPackagedEngineAndPdf": 7,
+    "liveDelivery": 1
+  },
+  "conservativeTotalReserved": 90,
+  "financialRecordsChanged": false,
+  "newScreens": false,
+  "typecheck": "passed",
+  "targetedLint": "passed",
+  "authenticatedBrowserVerified": false,
+  "physicalDeviceVerified": false,
+  "publication": null
+}

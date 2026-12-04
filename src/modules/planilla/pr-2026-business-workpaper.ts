@@ -70,7 +70,8 @@ export function preparePr2026BusinessAdjustments(workpaper:ReturnType<typeof pre
   if(b.priorLoss&&!b.priorLosses?.length){
    const p=b.priorLoss;
    const expectedKind=b.id===f.principalId?'principal':'secondary';
-   if(p.businessId!==b.id||p.incomeBusinessId!==b.id||p.kind!==expectedKind||net.d!==1n||net.n<0n||p.reviewedNetBasis.cents!==safe(net.n))pending.push(`business-prior-loss-basis:${b.id}`);
+   if(p.originYear===2020)pending.push('prior-loss-2020-current-evidence-required');
+   else if(p.businessId!==b.id||p.incomeBusinessId!==b.id||p.kind!==expectedKind||net.d!==1n||net.n<0n||p.reviewedNetBasis.cents!==safe(net.n))pending.push(`business-prior-loss-basis:${b.id}`);
    else{
     const result=candidatePriorLoss2026(p);priorLossResults.push(result);pending.push(...result.pending);
     if(result.deduction)net=minus(net,parseExact(result.deduction));

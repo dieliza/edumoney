@@ -100,6 +100,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   if(key==='kind'&&path.includes('personalScheduleA.claims'))return claimKind(parent,String(next));
   if(key==='activity'&&'inventory' in parent)return {...parent,activity:next,inventory:next==='K'?businessTemplate2026(String(parent.id),'K').inventory as unknown as Value:null};
   const result={...parent,[key]:next};
+  if(key==='originYear'&&path.includes('.priorLosses.')){if(next===2020)result.covid2020={pandemicOriginReviewed:false,noPre2020RemainingReviewed:false,carrybackAndLaterUseIncludedReviewed:false};else delete result.covid2020;}
   if(key==='statementId')result.statementVersion=source.statements.find(s=>s.id===next)?.version??0;
   if(key==='documentId'||key==='evidenceId')result.documentVersion=source.documents.find(d=>d.id===next)?.version??0;
   if(key==='movementId'||key==='acquisitionMovementId')result.movementVersion=source.movements.find(m=>m.id===next)?.version??0;
@@ -107,6 +108,8 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
  }
  function render(v:Value,key:string,path:string,change:(v:Value)=>void,parent:Obj={}):React.ReactNode{
   if(hidden.has(key)&&!(key==='certificateLineId'&&path.includes('.priorLosses.')))return null;
+  if(key==='covid2020'&&path.includes('.priorLosses.'))return null;
+  if(key==='ordinaryNoSpecialReliefReviewed'&&path.includes('.priorLosses.')&&parent.originYear===2020)return null;
   const label=title(key),reference=refs(key,path);
   if(key==='filers'&&Array.isArray(v)&&v.every(x=>typeof x==='string'))return null;
   if(key==='mode')return null;
@@ -141,6 +144,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
    if(path.includes('deductions.ira.contributions')&&['cents','verified','kind','accountType'].includes(k))return k==='cents'?<Body key={k}>Aportación conciliada: USD {decimal(Number(x))}</Body>:null;
    return <FragmentField key={k}>{render(x,k,path+'.'+k,n=>change(editObject(v,k,n,path)),v)}</FragmentField>;
   })}
+   {path.includes('.priorLosses.')&&key==='row'&&v.originYear===2020?<Fold title={title('covid2020')}>{Object.entries(obj(v.covid2020)?v.covid2020:{pandemicOriginReviewed:false,noPre2020RemainingReviewed:false,carrybackAndLaterUseIncludedReviewed:false}).map(([k,x])=><FragmentField key={k}>{render(x,k,path+'.covid2020.'+k,n=>change({...v,covid2020:{...obj(v.covid2020)?v.covid2020:{},[k]:n}}),v)}</FragmentField>)}</Fold>:null}
    {path==='working.deductions.ira'&&!v.jointReview&&status==='joint'?<ActionButton secondary title="Revisar coordinación IRA conjunta" onPress={()=>change({...v,jointReview:{year:2026,spousesAndOrdinaryJointReturnReviewed:false,completeContributionsAndEligibleIncomeReviewed:false,noQualifiedOrFederalEmployerPlanCoordinationNeededReviewed:false,combinedEligibleEarnedIncome:unconfirmedMoney()}})}/>:null}
    {path==='working.deductions.ira'&&!v.employerPlanReview?<ActionButton secondary title="Revisar planes patronales" onPress={()=>change({...v,employerPlanReview:{year:2026,completeAllPlansAndPayrollReviewed:false,people:[]}})}/>:null}
    {path==='married'&&!v.iraCompensationReview?<ActionButton secondary title="Revisar remuneración de negocio por cónyuge" onPress={()=>change({...v,iraCompensationReview:{year:2026,completeSourcesAndAdjustmentsReviewed:false,businesses:[]}})}/>:null}

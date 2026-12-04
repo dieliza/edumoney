@@ -2,7 +2,7 @@ import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 
 /** Research candidates only. Source revisions do not establish a complete amendment sweep. */
 export const PR_2026_BUSINESS_RULES={
- id:'PR-INDIVIDUAL-2026-business.1',year:2026,status:'pending-owner-approval',
+ id:'PR-INDIVIDUAL-2026-business.2',year:2026,status:'pending-owner-approval',
  code:PR_2026_CANDIDATE.code,
  inventory:{
   sections:['1031.01(a)(2)','1040.02'],
@@ -21,6 +21,7 @@ export const PR_2026_BUSINESS_RULES={
   halfYear:true,
  },
  losses:{sections:['1033.01(b)(1)','1033.02(a),(c)','1033.14(b)(1)(C),(D)'],principalCarryYears:10,principalCapBps:9000},
+ covid2020:{section:'Ley 57-2020, Art.5(c)(1)',url:'https://hacienda.pr.gov/node/4942',determination:'DA 21-09, III-D',verifiedOn:'2026-12-04',principalResidualOnly:true,requiresNoPre2020Remaining:true,requiresHistoricalCarrybackReconciliation:true},
  foreignCredit:{section:'1051.01(b)(1),(2)',separateCountryAndOverallLimits:true},
  unresolved:['post-May-amendment-sweep','official-2026-mapping-and-rounding','complete-special-cases','owner-approval'],
  productionEnabled:false,filingReady:false,

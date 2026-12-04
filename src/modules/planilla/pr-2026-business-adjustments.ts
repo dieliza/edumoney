@@ -101,14 +101,16 @@ export function candidateCurrentLosses2026(f:{year:number;scopeReviewed:boolean;
  return {...base,businessIncomeCents:safe(positives-used),salaryAndPensionCents:f.salaryAndPension.cents,principalLossUsedCents:safe(used),carryforward};
 }
 
-/** Narrow single-origin post-2020 principal carryforward. Separate from secondary excess expenses.
+/** Single-origin ordinary carryforward or explicitly reviewed COVID-2020 principal residual.
+ * Separate from secondary excess expenses; historical carryback use must be included.
  * No copying 2025's reviewer-supplied expiration or treating every loss as nonexpiring.
  */
-export function candidatePriorLoss2026(f:{year:number;businessId:string;scopeReviewed:boolean;kind:'principal'|'secondary';originYear:number;original:ConfirmedMoney;previouslyUsed:ConfirmedMoney;adjustments:ConfirmedMoney;reviewedNetBasis:ConfirmedMoney;incomeBusinessId:string}){
+export function candidatePriorLoss2026(f:{year:number;businessId:string;scopeReviewed:boolean;kind:'principal'|'secondary';originYear:number;original:ConfirmedMoney;previouslyUsed:ConfirmedMoney;adjustments:ConfirmedMoney;reviewedNetBasis:ConfirmedMoney;incomeBusinessId:string;covid2020?:{pandemicOriginReviewed:boolean;noPre2020RemainingReviewed:boolean;carrybackAndLaterUseIncludedReviewed:boolean}}){
  const pending:string[]=[];
  const base={...candidateStatus,ruleVersion:rules.id,pending,deduction:null as ReturnType<typeof exact>|null,remaining:null as ReturnType<typeof exact>|null,expiresYear:null as number|null};
  if(f.year!==2026||!f.scopeReviewed||!f.businessId.trim()||!['principal','secondary'].includes(f.kind))pending.push('prior-loss-scope');
- if(!Number.isInteger(f.originYear)||f.originYear<2021||f.originYear>2025)pending.push('prior-loss-origin-special-review');
+ const covid=f.originYear===2020&&f.kind==='principal'&&f.covid2020?.pandemicOriginReviewed===true&&f.covid2020.noPre2020RemainingReviewed===true&&f.covid2020.carrybackAndLaterUseIncludedReviewed===true;
+ if(!Number.isInteger(f.originYear)||((f.originYear<2021||f.originYear>2025)&&!covid))pending.push('prior-loss-origin-special-review');
  for(const [key,v] of Object.entries({original:f.original,previouslyUsed:f.previouslyUsed,adjustments:f.adjustments,reviewedNetBasis:f.reviewedNetBasis})){if(!v.verified)pending.push(`prior-loss-${key}`);else money(v.cents);}
  if(f.businessId!==f.incomeBusinessId)pending.push('prior-loss-same-business-required');
  if(pending.length)return base;
@@ -116,7 +118,7 @@ export function candidatePriorLoss2026(f:{year:number;businessId:string;scopeRev
  if(used+adjustments>original){pending.push('prior-loss-history-mismatch');return base;}
  const available=rational(original-used-adjustments);
  const basis=money(f.reviewedNetBasis.cents);
- const cap=f.kind==='principal'?rational(basis*BigInt(rules.losses.principalCapBps),10000n):rational(basis);
+ const cap=f.kind==='principal'&&!covid?rational(basis*BigInt(rules.losses.principalCapBps),10000n):rational(basis);
  const deduction=minimum(available,cap);
  return {...base,deduction:exact(deduction),remaining:exact(minus(available,deduction)),expiresYear:f.kind==='principal'?f.originYear+rules.losses.principalCarryYears:null};
 }
