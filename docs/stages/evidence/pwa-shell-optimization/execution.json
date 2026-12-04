@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-04",
+  "basePublicVersion": 191,
+  "scope": "Remove obsolete Expo modules from precache and preserve old tabs; bounded offline navigation",
+  "ownerAuthorized": true,
+  "maximum": 100,
+  "previousWorkBlockConservative": 44,
+  "initialInspectionCases": 2,
+  "vitestSourcePassed": 8,
+  "reserved": {
+    "package": 1,
+    "artifact": 3,
+    "packagedPwa": 3,
+    "http": 1
+  },
+  "plannedConservativeTotal": 18,
+  "combinedConservativeTotal": 62,
+  "financialRecordsChanged": false,
+  "financialCodeChanged": false,
+  "indexedDbTouched": false,
+  "forcedReloads": false,
+  "authenticatedBrowserVerified": false,
+  "physicalDevicesVerified": false,
+  "publication": null,
+  "packagedPwaPassed": 3,
+  "mandatoryArtifactPassed": 3,
+  "typecheck": "passed",
+  "targetedLint": "passed",
+  "protectedFactories": 1542,
+  "precache": {
+    "beforeEntries": 119,
+    "afterEntries": 87,
+    "beforeUncompressedBytes": 42008290,
+    "afterUncompressedBytes": 18154820,
+    "retiredScripts": 32
+  },
+  "conservativeTotal": 18
+}
