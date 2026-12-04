@@ -14,3 +14,5 @@ Autorización vigente: el propietario pidió terminar sin solicitar otra orden p
 Se continúa de una tarea a la siguiente sin pedir confirmación. Un bloqueo oficial no detiene tareas independientes. Un resultado calculado en laboratorio no se convierte en una declaración de cobertura comercial completa.
 
 Continuación de fuentes anuales: conciliación de nómina/encasillado 11, pagos agrupados, IRA conjunta respaldada por titular y convivencia ordinaria de negocios/pensiones implementadas y probadas; la publicación correspondiente se comprobó como v185 en `docs/stages/evidence/pr-2026-annual/execution.json`.
+
+2026-12-04: v186 publicada y comprobada. CO admite también compensaciones corrientes inequívocas con negocios secundarios, preserva los remanentes y explica los repartos pendientes. Permanecen fuera de esta ampliación los arrastres anteriores y las elecciones de distribución ambiguas; ver `CURRENT_SPOUSE_BUSINESSES.md`.

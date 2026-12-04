@@ -28,11 +28,23 @@
   "federalReturnAdded": false,
   "browserAuthenticatedVerified": false,
   "physicalDevicesVerified": false,
-  "publication": "pending",
+  "publication": {
+    "version": 186,
+    "status": "succeeded",
+    "siteCommit": "5e6cfdeb7d16ffe23ecf1cdc0e33185f81be4270",
+    "applicationCommit": "da34abb322e19bfe5bdfdb9cf164fdd47806433f",
+    "deploymentId": "appgdep_6b1231e6472881918893ff9a664f9147",
+    "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site"
+  },
   "typecheck": "passed",
   "targetedLint": "passed",
   "mandatoryArtifactPassed": 3,
   "packagedMotorPdfPassed": 5,
   "protectedUnrelatedFactories": 1534,
-  "conservativeTotalBeforeHttp": 96
+  "conservativeTotalBeforeHttp": 96,
+  "liveDelivery": {
+    "passed": true,
+    "resources": 36
+  },
+  "conservativeTotal": 97
 }

@@ -1,14 +1,14 @@
-# Entrega de EduMoney Web · 3 de diciembre de 2026
+# Entrega de EduMoney Web · 4 de diciembre de 2026
 
 ## Publicación comprobada
 
-**Versión 185**, sobre la v184 publicada durante esta misma continuación. Web: https://edumoney-web.diegoluissantospabon.chatgpt.site . Aplicación fuente: `167c3f9d957d360fb150cdbf46c3284f782bf0d3`, rama `feat/pr-2026-tax-completion` de `dieliza/edumoney`. Site: `08290fcdb4ca47389096811cef2f786034f504b0`. No se publicó una aplicación nativa Android/iOS.
+**Versión 186**, ampliada desde las versiones 184–185. Web: https://edumoney-web.diegoluissantospabon.chatgpt.site . Aplicación fuente: `da34abb322e19bfe5bdfdb9cf164fdd47806433f`, rama `feat/pr-2026-tax-completion` de `dieliza/edumoney`. Site: `5e6cfdeb7d16ffe23ecf1cdc0e33185f81be4270`. No se publicó una aplicación nativa Android/iOS.
 
 Se atendieron consecutivamente motor, atribución, integración de producto, conciliación anual, verificaciones y publicación; no se solicitó otro comando del propietario entre etapas.
 
 | Área | Resultado entregado | Límite real |
 |---|---|---|
-| Pérdidas entre cónyuges | Separada conserva las pérdidas de cada dueño. CO coordina los dos principales únicos sin pérdidas previas; no reduce salarios ni pensiones. | CO con secundarios, varios orígenes anteriores u órdenes especiales no se declara completo. |
+| Pérdidas entre cónyuges | Separada conserva las pérdidas de cada dueño. CO coordina principales y casos secundarios con absorción corriente determinada; conserva los remanentes por origen y no reduce salarios ni pensiones. | CO con repartos ambiguos, varios orígenes anteriores u órdenes especiales no se declara completo. |
 | IRA | Aportaciones reales, reversiones, certificación anual que reemplaza en vez de duplicar efectivo, remuneración por persona y deducción diferenciada de ahorro contributivo. | Distribuciones, casos de tipo/jurisdicción y situaciones especiales sin reglas/evidencia completas permanecen pendientes. |
 | Salarios | Concilia nómina, encasillado 11, documentos/versiones y retención; la vista contributiva no modifica el libro. | No inventa exclusiones ni distribuye un total anual entre talonarios sin cifras comprobadas. |
 | Deducciones | Usa varios pagos existentes bajo una certificación anual; conserva límites, titularidad y controles de doble uso. | No convierte cualquier documento en evidencia de elegibilidad ni genera créditos automáticamente. |
@@ -18,17 +18,19 @@ Se atendieron consecutivamente motor, atribución, integración de producto, con
 
 ## Pruebas
 
-273 ejecuciones Vitest aprobadas entre los tres bloques sustanciales, incluidas repeticiones (98 de coordinación, 86 de integración, 89 de fuentes anuales). Contadores conservadores por bloque: 100, 99 y 100 con sus comprobaciones documentales/artefacto/entrega. No se ejecutó la suite completa ni CI que excediera el límite. TypeScript y lint dirigido aprobados; la deuda general anterior de lint no se presenta como corregida.
+357 ejecuciones Vitest aprobadas entre los cuatro bloques sustanciales, incluidas repeticiones (98 de coordinación, 86 de integración, 89 de fuentes anuales, 84 de pérdidas corrientes). Contadores conservadores por bloque: 100, 99, 100 y 97 con sus comprobaciones documentales/artefacto/entrega. No se ejecutó la suite completa ni CI que excediera el límite. TypeScript y lint dirigido aprobados; la deuda general anterior de lint no se presenta como corregida.
 
 Los recursos entregados se comprueban mediante sus hashes y las cabeceras de revalidación del HTML y service worker. No se tocaron registros financieros reales, no se hicieron cobros ni transferencias bancarias y no se enviaron datos financieros personales a investigación.
 
 ## Lo que impide declarar completa la preparación contributiva
 
 1. Falta identificar/verificar el paquete final 482, instrucciones y parámetros CT del **año contributivo 2026**, y comprobar precisión/orden de redondeo oficial. Las publicaciones localizadas en 2026 que corresponden al año contributivo 2025 se conservan solo como referencias de ese año.
-2. Quedan tratamientos específicos de alcance especial: múltiples pérdidas anteriores/negocios secundarios en CO, distribuciones y tipos especiales de retiro, créditos cuya elegibilidad no está automatizada y ciertos eventos hipotecarios. No se atribuye esa programación a Hacienda ni se activa con un supuesto genérico.
+2. Quedan tratamientos específicos de alcance especial: múltiples pérdidas anteriores/repartos ambiguos entre negocios en CO, distribuciones y tipos especiales de retiro, créditos cuya elegibilidad no está automatizada y ciertos eventos hipotecarios. No se atribuye esa programación a Hacienda ni se activa con un supuesto genérico.
 3. Falta la validación integral de expedientes completos contra resultados oficiales y recorridos autenticados con una cuenta vacía designada. No hay una cuenta de prueba designada ni verificación de iPhone/iPad/Android físicos en estos bloques; no se usaron cuentas reales para suplirla.
 4. Preparar un resumen o borrador no radica oficialmente ni acredita certificación de EduMoney como proveedor autorizado.
 
 La autorización para continuar ya está dada; ninguno de estos puntos se describe como una nueva aprobación pendiente del propietario. La preparación completa permanece pendiente de resolver estos límites.
 
 Detalles: `COORDINATION_COMPLETION.md`, `REVIEWED_INTEGRATION.md`, `ANNUAL_SOURCE_RECONCILIATION.md` y las evidencias `docs/stages/evidence/pr-2026-{coordination-completion,reviewed,annual}`.
+
+Ampliación de pérdidas corrientes: `CURRENT_SPOUSE_BUSINESSES.md`, con evidencia de publicación en `docs/stages/evidence/pr-2026-current-loss`.
