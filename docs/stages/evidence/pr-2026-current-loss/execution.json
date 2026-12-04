@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-04",
+  "basePublicVersion": 185,
+  "baseSiteCommit": "08290fcdb4ca47389096811cef2f786034f504b0",
+  "ownerAuthorized": true,
+  "scope": "Ordinary current spouse business losses including uniquely determined secondary cases; no prior carryovers or invented allocation order",
+  "vitest": {
+    "executions": 84,
+    "passed": 84,
+    "runs": [
+      68,
+      14,
+      2
+    ]
+  },
+  "documentaryChecksConservative": 2,
+  "packagingPassesConservative": 2,
+  "packagingNote": "First preserved artifact regenerated to include a precise pending-allocation explanation; no formula change after tests",
+  "reserved": {
+    "mandatoryArtifact": 3,
+    "packagedEngineAndPdf": 5,
+    "liveDelivery": 1
+  },
+  "maximumCases": 100,
+  "plannedConservativeTotal": 97,
+  "financialRecordsChanged": false,
+  "newScreens": false,
+  "federalReturnAdded": false,
+  "browserAuthenticatedVerified": false,
+  "physicalDevicesVerified": false,
+  "publication": "pending",
+  "typecheck": "passed",
+  "targetedLint": "passed",
+  "mandatoryArtifactPassed": 3,
+  "packagedMotorPdfPassed": 5,
+  "protectedUnrelatedFactories": 1534,
+  "conservativeTotalBeforeHttp": 96
+}

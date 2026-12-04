@@ -127,7 +127,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   }
   if(Array.isArray(v))return <Fold title={label}>
    {!v.length?<Body muted>No hay elementos registrados en esta revisión.</Body>:null}
-   {v.map((row,i)=><Fold key={obj(row)&&typeof row.id==='string'?row.id:i} title={labelForRow(path,i)}>
+   {v.map((row,i)=><Fold key={obj(row)&&typeof row.id==='string'&&row.id?row.id:i} title={labelForRow(path,i)}>
     {render(row,key==='filerBirthDates'?'birthDate':key==='priorYearsUsed'?'originYear':'row',path+'.'+i,n=>change(v.map((old,j)=>j===i?n:old)))}
     <ActionButton secondary title="Quitar de esta revisión" onPress={()=>change(v.filter((_,j)=>i!==j))}/>
    </Fold>)}

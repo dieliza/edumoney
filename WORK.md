@@ -6,3 +6,7 @@ Se completó y subió `6b67b6e` (coordinación de remuneración IRA de negocios,
 ## 2026-12-03 · Fuentes anuales y casos combinados
 
 Se continúa tras publicar v184. Se completan vista contributiva de nómina/encasillado 11 sin modificar el libro, certificados anuales con pagos existentes agrupados, remuneración IRA conjunta respaldada por titular y negocios con pensiones en CO/separada. 89 ejecuciones Vitest aprobadas, TypeScript y lint dirigido. El bloque usa un máximo conservador de 100, incluido un manifiesto de empaquetado desactualizado corregido antes de mutar el Site. Ver `ANNUAL_SOURCE_RECONCILIATION.md`.
+
+## 2026-12-04 · Pérdidas corrientes con negocios secundarios
+
+Se continúa la autorización sin solicitar otra etapa. Se amplía CO a compensaciones corrientes con resultado único, preservando principal/secundario y rechazando repartos ambiguos o arrastres anteriores sin validación. 84 ejecuciones Vitest aprobadas, TypeScript/lint dirigidos y artefacto comprobados; publicación se registra solo tras confirmar el despliegue. Ver `CURRENT_SPOUSE_BUSINESSES.md` y evidencia del bloque, máximo 100.
