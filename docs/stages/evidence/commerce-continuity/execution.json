@@ -18,10 +18,24 @@
   "realCharges": false,
   "realStripeCalls": false,
   "financialRecordsChanged": false,
-  "publication": null,
+  "publication": {
+    "version": 191,
+    "status": "succeeded",
+    "applicationCommit": "b3a2723bb0c93a35ddd0aa992d87bafbf2db9aa5",
+    "siteCommit": "ec68bbd76335aa810199cfec9a802f741c1c2888",
+    "deploymentId": "appgdep_6b12b23c0cc481919b56afab00681d8b",
+    "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site"
+  },
   "packagedCommercePassed": 3,
   "mandatoryArtifactPassed": 3,
   "packagedCommerceIncludedInVitest": true,
   "conservativeTotal": 44,
-  "countNote": "32 initial/repeated source/component cases + 3 packaged-commerce Vitest + 1 package preservation + 3 mandatory artifact + 2 official-reference reviews + 3 reserved public delivery checks. Two initial test fixture failures corrected; no real provider calls."
+  "countNote": "32 initial/repeated source/component cases + 3 packaged-commerce Vitest + 1 package preservation + 3 mandatory artifact + 2 official-reference reviews + 3 reserved public delivery checks. Two initial test fixture failures corrected; no real provider calls.",
+  "httpDelivery": {
+    "passed": true,
+    "resources": 36
+  },
+  "publicApiChecksPassed": 2,
+  "protectedUnrelatedFactories": 1540,
+  "salesEnabled": false
 }

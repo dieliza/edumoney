@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "route": "/api/commerce/plans",
+      "status": 200,
+      "salesEnabled": false,
+      "restoreEnabled": false,
+      "passed": true
+    },
+    {
+      "route": "/api/commerce/restore",
+      "status": 401,
+      "passed": true
+    }
+  ]
+}
