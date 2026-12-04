@@ -16,3 +16,5 @@ Se continúa de una tarea a la siguiente sin pedir confirmación. Un bloqueo ofi
 Continuación de fuentes anuales: conciliación de nómina/encasillado 11, pagos agrupados, IRA conjunta respaldada por titular y convivencia ordinaria de negocios/pensiones implementadas y probadas; la publicación correspondiente se comprobó como v185 en `docs/stages/evidence/pr-2026-annual/execution.json`.
 
 2026-12-04: v186 publicada y comprobada. CO admite también compensaciones corrientes inequívocas con negocios secundarios, preserva los remanentes y explica los repartos pendientes. Permanecen fuera de esta ampliación los arrastres anteriores y las elecciones de distribución ambiguas; ver `CURRENT_SPOUSE_BUSINESSES.md`.
+
+2026-12-04: v187 publicada y comprobada: arrastres ordinarios 2021–2025 por año, límite único por actividad, evidencia vigente, importes utilizados/remanentes en revisión y PDF, y casos propios/CO inequívocos. Los periodos anteriores y alivios especiales de 2020 continúan fuera de esta ruta; no se pide otra autorización.

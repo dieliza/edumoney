@@ -2,7 +2,7 @@
 
 ## Publicación comprobada
 
-**Versión 186**, ampliada desde las versiones 184–185. Web: https://edumoney-web.diegoluissantospabon.chatgpt.site . Aplicación fuente: `da34abb322e19bfe5bdfdb9cf164fdd47806433f`, rama `feat/pr-2026-tax-completion` de `dieliza/edumoney`. Site: `5e6cfdeb7d16ffe23ecf1cdc0e33185f81be4270`. No se publicó una aplicación nativa Android/iOS.
+**Versión 187**, ampliada desde las versiones 184–185. Web: https://edumoney-web.diegoluissantospabon.chatgpt.site . Aplicación fuente: `3ec3e58bf387491636820dd32d6e1d9d9c061ed7`, rama `feat/pr-2026-tax-completion` de `dieliza/edumoney`. Site: `09e111942817582035918577f3a35cef2178f202`. No se publicó una aplicación nativa Android/iOS.
 
 Se atendieron consecutivamente motor, atribución, integración de producto, conciliación anual, verificaciones y publicación; no se solicitó otro comando del propietario entre etapas.
 
@@ -18,7 +18,7 @@ Se atendieron consecutivamente motor, atribución, integración de producto, con
 
 ## Pruebas
 
-357 ejecuciones Vitest aprobadas entre los cuatro bloques sustanciales, incluidas repeticiones (98 de coordinación, 86 de integración, 89 de fuentes anuales, 84 de pérdidas corrientes). Contadores conservadores por bloque: 100, 99, 100 y 97 con sus comprobaciones documentales/artefacto/entrega. No se ejecutó la suite completa ni CI que excediera el límite. TypeScript y lint dirigido aprobados; la deuda general anterior de lint no se presenta como corregida.
+437 ejecuciones Vitest aprobadas entre los cinco bloques sustanciales, incluidas repeticiones (98 de coordinación, 86 de integración, 89 de fuentes anuales, 84 de pérdidas corrientes, 80 de arrastres ordinarios). Contadores conservadores por bloque: 100, 99, 100, 97 y 98 con sus comprobaciones documentales/artefacto/entrega. No se ejecutó la suite completa ni CI que excediera el límite. TypeScript y lint dirigido aprobados; la deuda general anterior de lint no se presenta como corregida.
 
 Los recursos entregados se comprueban mediante sus hashes y las cabeceras de revalidación del HTML y service worker. No se tocaron registros financieros reales, no se hicieron cobros ni transferencias bancarias y no se enviaron datos financieros personales a investigación.
 
@@ -34,3 +34,5 @@ La autorización para continuar ya está dada; ninguno de estos puntos se descri
 Detalles: `COORDINATION_COMPLETION.md`, `REVIEWED_INTEGRATION.md`, `ANNUAL_SOURCE_RECONCILIATION.md` y las evidencias `docs/stages/evidence/pr-2026-{coordination-completion,reviewed,annual}`.
 
 Ampliación de pérdidas corrientes: `CURRENT_SPOUSE_BUSINESSES.md`, con evidencia de publicación en `docs/stages/evidence/pr-2026-current-loss`.
+
+Arrastres ordinarios: v187 integra varios orígenes 2021–2025 con un solo límite y evidencia por año dentro de la entrevista/PDF existentes. Incluye titularidad y casos CO inequívocos. Los periodos anteriores, 2020 especial y cruces que requieren otra ordenación no se declaran terminados. Ver `PRIOR_LOSS_SERIES.md` y `docs/stages/evidence/pr-2026-carryover`.

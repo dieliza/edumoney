@@ -30,7 +30,14 @@
   "newScreens": false,
   "physicalDeviceVerified": false,
   "authenticatedBrowserVerified": false,
-  "publication": "pending",
+  "publication": {
+    "version": 187,
+    "status": "succeeded",
+    "siteCommit": "09e111942817582035918577f3a35cef2178f202",
+    "applicationCommit": "3ec3e58bf387491636820dd32d6e1d9d9c061ed7",
+    "deploymentId": "appgdep_6b1236c981688191b96cb3135cda1868",
+    "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site"
+  },
   "typecheck": "passed",
   "targetedLint": "passed",
   "packagedEngineNote": "Six engine/PDF cases passed; final UI-only regeneration preserves those calculation factories. Required artifact check repeated after final packaging.",
@@ -43,5 +50,10 @@
   "browserNote": "No browser-authenticated or physical-device verification claimed",
   "mandatoryArtifactPassedTotal": 6,
   "protectedUnrelatedFactories": 1531,
-  "conservativeBeforeHttp": 97
+  "conservativeBeforeHttp": 97,
+  "liveDelivery": {
+    "passed": true,
+    "resources": 36
+  },
+  "conservativeTotal": 98
 }
