@@ -1,3 +1,4 @@
+import {reconcileIraHomeDeferrals2026} from './pr-2026-ira-home-deferrals';
 import {reconcileOrdinaryIraWithdrawals2026} from './pr-2026-ira-ordinary-withdrawals';
 import {reconcileQualifiedIraWithdrawals2026} from './pr-2026-ira-qualified-withdrawals';
 import {reconcileIraRollovers2026} from './pr-2026-ira-rollovers';
@@ -11,7 +12,9 @@ import {UserInputError} from '../../core/errors';
 export function importIraFacts2026(value:ReviewedCase2026,source:TaxSnapshot):ReviewedCase2026{
  if(source.year!==2026||!source.ira||source.ira.problems.length)throw new UserInputError('Revisa las transferencias IRA antes de importar las aportaciones.');
  const owners=value.married?.filers??(value.working.deductions.exemptions.status==='joint'?['a','b']:['a']);
- const ordinary=reconcileOrdinaryIraWithdrawals2026(source,value.ordinaryIraWithdrawals??[],owners);
+ const home=reconcileIraHomeDeferrals2026(source,value.iraHomeDeferrals??[],owners);
+ if(home.pending.length)throw new UserInputError('Revisa el diferimiento IRA para primera residencia y los documentos vigentes.');
+ const ordinary=reconcileOrdinaryIraWithdrawals2026(home.source,value.ordinaryIraWithdrawals??[],owners);
  if(ordinary.pending.length)throw new UserInputError('Revisa la distribución IRA ordinaria y su conciliación de ingreso.');
  const qualified=reconcileQualifiedIraWithdrawals2026(ordinary.source,value.qualifiedIraWithdrawals??[],owners);
  if(qualified.pending.length)throw new UserInputError('Revisa los documentos y requisitos de la distribución IRA cualificada.');
