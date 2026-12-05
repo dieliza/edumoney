@@ -17,3 +17,7 @@ Pendientes que no se presentan como resueltos: retenciones de retirosIRA y su co
 Pendiente registrar paquete y publicación efectivos.
 
 Paquete final comprobado:pr-2026-ira-basis-a63c4ccfd9c9,24078210bytes. Las3 comprobaciones obligatorias y los4 escenarios del paquete aprobaron. Se conservan los módulos ajenos, protección del lector, recepción de cambios del dashboard y alias dePWA. TypeScript y ESLint dirigido aprobaron sobre la fuente final. Conteo antes deHTTP:88/100 conservadores. No se publicó una prueba fallida ni un paquete de fuente distinta.
+
+Entrega efectiva:versión199, https://edumoney-web.diegoluissantospabon.chatgpt.site . Coinciden los36 recursosHTTP; HTML y service worker revalidan. FuenteApp b0d39120fb47ab1c3e17a3215dc64049dae5f1a4; fuenteSite 7815ad5355670f49661e76118807f600dfeb6ab1. Conteo conservador final89/100.
+
+Investigación siguiente ya iniciada: §1081.02(d)(6), primera residencia, exige certificación al fiduciario, uso íntegro en15 días y constancia en escritura. Es diferimiento que revierte a ingreso ordinario al disponer de la residencia, no una exención permanente. Su integración requiere preservar y recuperar la obligación entre años. No se habilitó como ingreso permanentemente exento.

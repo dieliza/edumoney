@@ -1,0 +1,23 @@
+{
+  "version": 199,
+  "status": "succeeded",
+  "projectId": "appgprj_6af65a2177c48191b95b917e1ca2a2f0",
+  "versionId": "appgprj_6af65a2177c48191b95b917e1ca2a2f0~appgver_8a453143eb0081919c66062c50638c04",
+  "deploymentId": "appgdep_6b13562e10c881919bad4006456a74f2",
+  "siteCommit": "7815ad5355670f49661e76118807f600dfeb6ab1",
+  "appCommit": "b0d39120fb47ab1c3e17a3215dc64049dae5f1a4",
+  "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site",
+  "fullTaxPreparationComplete": false,
+  "physicalDeviceQa": false,
+  "authenticatedBrowserQa": false,
+  "financialUserDataModified": false,
+  "testExecutions": 74,
+  "testPassed": 74,
+  "artifactChecksPassed": 3,
+  "packagedScenariosPassed": 4,
+  "httpResourcesMatched": 36,
+  "conservativeBlockTotal": 89,
+  "maximumPerBlock": 100,
+  "typecheck": "passed",
+  "targetedEslint": "passed"
+}
