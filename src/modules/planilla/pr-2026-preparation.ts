@@ -102,7 +102,7 @@ export function preparePr2026ControlledCase(input:{
   if(pensionOnlyGross!==input.facts.adjustedGrossIncome.cents)pending.push('pension-AGI-reconciliation');
   if(input.facts.onlySalaryOrQualifyingPension!==!ordinaryRetirement)pending.push('pension-only-scope-review');
  }
- if(!pensions&&!business&&ordinaryRetirement){
+ if(!pensions&&!business&&annexes.activities.some(a=>a.activity==='ordinary-retirement')){
   pensionOnlyGross=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(ordinaryRetirement));
   if(annexes.activities.some(a=>!['salary','ordinary-retirement'].includes(a.activity))||pensionOnlyGross!==input.facts.adjustedGrossIncome.cents)pending.push('IRA-ordinary-withdrawal-AGI-reconciliation');
  }
