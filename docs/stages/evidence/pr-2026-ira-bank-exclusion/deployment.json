@@ -1,0 +1,12 @@
+{
+  "version": 208,
+  "deploymentId": "appgdep_6b180d31bdc481918fcc6b549014a465",
+  "status": "succeeded",
+  "appCommit": "3f54de6",
+  "siteCommit": "fa9fef10db67b6c548d0de96a8e40c724fc485ac",
+  "httpVerified": true,
+  "resources": 36,
+  "conservativeBlockExecutions": 91,
+  "monthlyResearchConfirmed": true,
+  "fullTaxPreparationComplete": false
+}
