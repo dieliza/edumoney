@@ -1,6 +1,6 @@
 # PR2026 — elección de conversión IRA sobre rendimientos no bancarios PR
 
-Estado: fuente implementada y verificada; paquete verificado. No publicada todavía.
+Estado: implementada, verificada y publicada como versión224.
 
 ## Alcance
 
@@ -23,3 +23,7 @@ Código oficial2026 y SHA ya comprobados en `pr-2026-ira-indirect-conversion.md`
 Esta rama aún no admite retiro público bajo(D), mezcla de categorías, elección bancaria de conversión, elección de conversión sin retención efectivamente registrada, cómputo opcional/separado con retención, conversión intracuenta o cruce de años. Son desarrollos internos pendientes, no una afirmación de que la ley los prohíba. Siguen pendientes las demás coberturas del ledger y las verificaciones externas482/CT2026/redondeos/certificación. No hubo prueba autenticada ni de dispositivos físicos por falta de cuenta vacía designada.
 
 Paquete pr-2026-ira-conversion-pr-election-54d7fd4d158b:27,278,758bytes, profundidad máxima8. Fábricas ajenas y aliasSW conservados; artefactoWeb3/3 y cálculo/guardas/PDF del paquete3/3 aprobados.66 casos ejecutados antes deHTTP. Nuevo módulo67600; el motor de tasas existente se reutiliza sin modificarlo.
+
+## Publicación verificada
+
+App2760fd0; Site79ac4679aae8b19e1d0ac787f68cdcc028412864; versión224/appgver_3131348178948191bda8afc04169a64f; despliegueappgdep_6b18532090fc8191a007bed12bd9c898 succeeded. HTTP36/36 con hashes y caché verificados.67 casos ejecutados, más1 empaquetado comprobado:68/100 conservador. Sin CI/suite general, cuentas reales o dispositivos físicos.
