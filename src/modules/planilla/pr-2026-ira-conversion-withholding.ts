@@ -3,9 +3,10 @@ import type {ConfirmedMoney} from './pr-core-candidate';
 import type {IraOrdinaryInterestCredit2026} from './pr-2026-ira-ordinary-withdrawals';
 import {money,safe} from './pr-2026-exact';
 
-/** Ordinary bank-interest credit only. Preferential tax, penalties, commissions,
+/** Ordinary bank-interest evidence, with certified retention or certified zero.
+ * Preferential tax, penalties, commissions,
  * and exclusion already applied at source need their own coordinated review. */
-export type IraConversionBankWithholding2026={
+export type IraConversionBankWithholding2026={retentionMode?:'retained'|'none';certifiedNoWithholdingReviewed?:boolean;
  documentId:string;documentVersion:number;certificateLineId:string;
  adjustmentId:string;certifiedWithheld:ConfirmedMoney;
  certifiedEligibleBankInterest:ConfirmedMoney;
@@ -26,6 +27,7 @@ export function verifyIraConversionBankWithholding2026(
  source:TaxSnapshot,proof:IraConversionBankWithholding2026,context:IraConversionWithholdingContext2026,
  reservedAdjustmentIds:readonly string[]=[],
 ){
+ const noWithholding=proof.retentionMode==='none';
  const pending:string[]=[];
  let interestCreditReview:IraOrdinaryInterestCredit2026|null=null;
  let withheldCents:number|null=null;
@@ -33,23 +35,23 @@ export function verifyIraConversionBankWithholding2026(
  const origins=source.ira?.accounts.filter(a=>a.id===context.originAccountId)??[],origin=origins[0];
  const validDate=/^2026-\d{2}-\d{2}$/.test(context.date)&&Number.isFinite(Date.parse(context.date+'T00:00:00Z'))&&new Date(context.date+'T00:00:00Z').toISOString().slice(0,10)===context.date;
  if(source.year!==2026||!source.ira||source.ira.problems.length||origins.length!==1||origin.type!=='pr_deductible'||!validDate||origin.opened>context.date)pending.push('IRA-conversion-withholding-source');
- if(!proof.ordinaryReturnElectionAndCurrentYearInterestReviewed||!proof.noOtherWithholdingCategoriesIncludedReviewed||!proof.retainedAndRemittedNotPenaltyOrFinalTaxReviewed||!proof.noFeesAndNoExclusionAtSourceReviewed||!proof.otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed)pending.push('IRA-conversion-withholding-category');
+ if(!proof.ordinaryReturnElectionAndCurrentYearInterestReviewed||!proof.noOtherWithholdingCategoriesIncludedReviewed||(noWithholding?proof.certifiedNoWithholdingReviewed!==true||proof.retainedAndRemittedNotPenaltyOrFinalTaxReviewed!==false:!proof.retainedAndRemittedNotPenaltyOrFinalTaxReviewed)||proof.retentionMode!==undefined&&!['retained','none'].includes(proof.retentionMode)||!proof.noFeesAndNoExclusionAtSourceReviewed||!proof.otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed)pending.push('IRA-conversion-withholding-category');
  const docs=source.documents.filter(d=>d.id===proof.documentId&&!d.deletedAt),doc=docs[0];
  if(docs.length!==1||doc.version!==proof.documentVersion||!['received','corrected'].includes(doc.status)||source.documents.some(d=>d.supersedesId===proof.documentId&&!d.deletedAt)||!proof.certificateLineId.trim())pending.push('IRA-conversion-withholding-document');
  else evidenceLineKey=JSON.stringify([/^[a-f0-9]{64}$/i.test(doc.sha256)?doc.sha256.toLowerCase():doc.id,proof.certificateLineId.trim()]);
  const adjustments=source.ira?.withdrawalAdjustments?.filter(a=>a.id===proof.adjustmentId)??[],adjustment=adjustments[0];
- if(adjustments.length!==1||adjustment.reversed||adjustment.accountId!==context.originAccountId||adjustment.date!==context.date||reservedAdjustmentIds.includes(proof.adjustmentId))pending.push('IRA-conversion-withholding-adjustment');
+ if(noWithholding?proof.adjustmentId!=='':adjustments.length!==1||adjustment.reversed||adjustment.accountId!==context.originAccountId||adjustment.date!==context.date||reservedAdjustmentIds.includes(proof.adjustmentId))pending.push('IRA-conversion-withholding-adjustment');
  try{
   if(!proof.certifiedWithheld.verified||!proof.certifiedEligibleBankInterest.verified||!proof.certifiedAnnualExclusionAppliedElsewhere.verified)pending.push('IRA-conversion-withholding-certified');
   const gross=money(context.grossCents),base=money(context.allocatedBaseCents),net=money(context.netTransferredCents),withheld=money(proof.certifiedWithheld.cents),interest=money(proof.certifiedEligibleBankInterest.cents),outside=money(proof.certifiedAnnualExclusionAppliedElsewhere.cents);
   if(base>0n&&proof.accountBasisExcludesAnnualBankExclusionReviewed!==true)pending.push('IRA-conversion-withholding-basis-and-exclusion');
-  if(gross===0n||net===0n||base>gross||withheld===0n||withheld>gross||gross-withheld!==net||interest>gross-base||interest!==withheld*10n||outside>10000n||adjustment?.amountCents!==-proof.certifiedWithheld.cents)pending.push('IRA-conversion-withholding-reconciliation');
+  if(gross===0n||net===0n||base>gross||(noWithholding?withheld!==0n:withheld===0n)||withheld>gross||gross-withheld!==net||interest===0n||interest>gross-base||(!noWithholding&&interest!==withheld*10n)||outside>10000n||(!noWithholding&&adjustment?.amountCents!==-proof.certifiedWithheld.cents))pending.push('IRA-conversion-withholding-reconciliation');
   if(!pending.length){
    withheldCents=safe(withheld);
-   interestCreditReview={sourceKind:'eligible-bank-interest-ordinary-election',certifiedEligibleTaxableInterest:{...proof.certifiedEligibleBankInterest},certifiedAnnualExclusionAtSource:{cents:0,verified:true},annualExclusionAllocation:proof.annualExclusionAllocation?{...proof.annualExclusionAllocation}:undefined,accountBasisExcludesAnnualBankExclusionReviewed:proof.accountBasisExcludesAnnualBankExclusionReviewed===true,ordinaryReturnElectionAndCurrentYearInterestReviewed:true,noOtherWithholdingCategoriesIncludedReviewed:true,exclusionDocumentId:proof.documentId,exclusionDocumentVersion:proof.documentVersion,exclusionCertificateLineId:proof.certificateLineId,certifiedAnnualExclusionAppliedElsewhere:{...proof.certifiedAnnualExclusionAppliedElsewhere},otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed:true};
+   interestCreditReview={sourceKind:noWithholding?'eligible-bank-interest-ordinary-no-withholding':'eligible-bank-interest-ordinary-election',certifiedEligibleTaxableInterest:{...proof.certifiedEligibleBankInterest},certifiedAnnualExclusionAtSource:{cents:0,verified:true},annualExclusionAllocation:proof.annualExclusionAllocation?{...proof.annualExclusionAllocation}:undefined,accountBasisExcludesAnnualBankExclusionReviewed:proof.accountBasisExcludesAnnualBankExclusionReviewed===true,ordinaryReturnElectionAndCurrentYearInterestReviewed:true,noOtherWithholdingCategoriesIncludedReviewed:true,exclusionDocumentId:proof.documentId,exclusionDocumentVersion:proof.documentVersion,exclusionCertificateLineId:proof.certificateLineId,certifiedAnnualExclusionAppliedElsewhere:{...proof.certifiedAnnualExclusionAppliedElsewhere},otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed:true};
   }
  }catch{pending.push('IRA-conversion-withholding-invalid-amount');}
- return {pending:[...new Set(pending)],withheldCents,interestCreditReview,evidenceLineKey:pending.length?null:evidenceLineKey,adjustmentId:pending.length?null:proof.adjustmentId,financialWrites:false as const,annualIntegrationReady:false as const};
+ return {pending:[...new Set(pending)],withheldCents,interestCreditReview,evidenceLineKey:pending.length?null:evidenceLineKey,adjustmentId:pending.length||noWithholding?null:proof.adjustmentId,financialWrites:false as const,annualIntegrationReady:false as const};
 }
 
-export function iraConversionBankWithholdingTemplate2026(documentId='',documentVersion=0,certificateLineId=''):IraConversionBankWithholding2026{return {accountBasisExcludesAnnualBankExclusionReviewed:false,documentId,documentVersion,certificateLineId,adjustmentId:'',certifiedWithheld:{cents:0,verified:false},certifiedEligibleBankInterest:{cents:0,verified:false},certifiedAnnualExclusionAppliedElsewhere:{cents:0,verified:false},annualExclusionAllocation:{cents:0,verified:false},ordinaryReturnElectionAndCurrentYearInterestReviewed:false,noOtherWithholdingCategoriesIncludedReviewed:false,retainedAndRemittedNotPenaltyOrFinalTaxReviewed:false,noFeesAndNoExclusionAtSourceReviewed:false,otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed:false};}
+export function iraConversionBankWithholdingTemplate2026(documentId='',documentVersion=0,certificateLineId='',retentionMode:'retained'|'none'='retained'):IraConversionBankWithholding2026{return {retentionMode,certifiedNoWithholdingReviewed:false,accountBasisExcludesAnnualBankExclusionReviewed:false,documentId,documentVersion,certificateLineId,adjustmentId:'',certifiedWithheld:{cents:0,verified:false},certifiedEligibleBankInterest:{cents:0,verified:false},certifiedAnnualExclusionAppliedElsewhere:{cents:0,verified:false},annualExclusionAllocation:{cents:0,verified:false},ordinaryReturnElectionAndCurrentYearInterestReviewed:false,noOtherWithholdingCategoriesIncludedReviewed:false,retainedAndRemittedNotPenaltyOrFinalTaxReviewed:false,noFeesAndNoExclusionAtSourceReviewed:false,otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed:false};}
