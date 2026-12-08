@@ -1,6 +1,6 @@
 # PR2026 — residencia principal de cónyuges en conjunto ordinario
 
-Estado: implementado y verificado; publicación en curso.
+Estado: implementado, verificado y publicado como versión230.
 
 ## Cobertura y evidencia
 
@@ -29,3 +29,7 @@ Otras modalidades matrimoniales y el resto del alcance contributivo del ledger s
 Paquete definitivo pr-2026-capital-residence-spouses-eee3d5c0080d,27,657,942bytes, profundidad8. Se conservan las fábricas ajenas, aliasSW y guard32. Se regeneró desde la versión229 limpia después de completar la comprobación de convivencia del inciso(D)(vii); no se ejecutaron comprobaciones funcionales del artefacto sobre el paquete preliminar.
 
 ArtefactoWeb3/3 y paquete5/5 aprobados después del empaquetado definitivo. Incluyen el cálculo conjunto y su fuente inmutable, precio de venta financiero intacto, elección vigente, PDF y callbacks reales de la entrevista con fronteras visuales simuladas.87ejecuciones antes deHTTP, todas aprobadas. Las pruebas aisladas no equivalen a pruebas autenticadas ni de dispositivos físicos.
+
+## Publicación verificada
+
+Fuente original78688ed305b1ce8dbfba2736e8e79dd7391cbefd/GitHub4b6b90d664475ce252b4688d88710d6c12d82a0a, mismo árbolaebee4049b60762d16f0288ce11ece83516cefac. Site61938ee9e07bce82aa48a2ce8626c8e922e5fa77; versión230/appgver_48432bb21dd88191b7e610804ef242a2; despliegueappgdep_6b186c755c3c8191b079ea4faf9d9184 succeeded. HTTP36/36 con hashes y caché aprobado.88ejecuciones funcionales aprobadas,90/100 conservador incluyendo ambos empaquetados. No CI/suite general ni pruebas autenticadas/dispositivos físicos. El objetivo contributivo sigue activo mientras reste desarrollo interno.
