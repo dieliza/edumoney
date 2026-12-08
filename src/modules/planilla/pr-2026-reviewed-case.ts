@@ -1,12 +1,9 @@
-import {coordinateIraBankQuarterExclusion2026} from './pr-2026-ira-bank-quarter-coordination';
-import {iraInterestTreatment2026} from './pr-2026-ira-bank-exclusion';
-import {reviewDirectIraConversions2026,type DirectIraConversion2026} from './pr-2026-ira-conversions';
-import {coordinateIraBankExclusion2026} from './pr-2026-ira-bank-coordination';
+import {reconcileIraDistributions2026} from './pr-2026-ira-distribution-projection';
 import {reconcileCapitalShort2026,type CapitalShortReview2026} from './pr-2026-capital-short';
-import {reconcileIraHomeDeferrals2026,type IraHomeDeferral2026} from './pr-2026-ira-home-deferrals';
-import {reconcileOrdinaryIraWithdrawals2026,type OrdinaryIraWithdrawal2026} from './pr-2026-ira-ordinary-withdrawals';
-import {reconcileQualifiedIraWithdrawals2026,type QualifiedIraWithdrawal2026} from './pr-2026-ira-qualified-withdrawals';
-import {reconcileIraRollovers2026,type IraRollover2026} from './pr-2026-ira-rollovers';
+import type {IraHomeDeferral2026} from './pr-2026-ira-home-deferrals';
+import type {OrdinaryIraWithdrawal2026} from './pr-2026-ira-ordinary-withdrawals';
+import type {QualifiedIraWithdrawal2026} from './pr-2026-ira-qualified-withdrawals';
+import type {IraRollover2026} from './pr-2026-ira-rollovers';
 import {reviewSettlementEvidence2026} from './pr-2026-settlement-evidence';
 import {covidHistoricalAdvice2026} from './pr-2026-review-labels';
 import {exact,rational,safe} from './pr-2026-exact';
@@ -79,21 +76,11 @@ export function evaluateReviewedCase2026(c:Closure,mode:'review'|'laboratory',co
   if(capital.pending.length)return {...base,missing:capital.pending.map(explanation)};
   if(facts.capitalShort?.trades.length&&(facts.working.businessAdjustments||facts.working.marriedBusinesses))return {...base,missing:[explanation('capital-short-business-combination')]};
   if(capital.source.reviewedCurrentCapitalLoss&&facts.married)return {...base,missing:[explanation('capital-loss-limit-married-coordination')]};
-  const homeDeferrals=reconcileIraHomeDeferrals2026(capital.source,facts.iraHomeDeferrals??[],iraOwners);
-  if(homeDeferrals.pending.length)return {...base,missing:homeDeferrals.pending.map(explanation)};
-  const conversionRows=(facts.iraRollovers??[]).filter(r=>r.mode==='direct-taxable-conversion'||r.mode==='indirect-taxable-conversion').map(r=>({...r,...r.conversionReview,conversionKind:r.mode==='indirect-taxable-conversion'?'indirect':'direct'}) as DirectIraConversion2026);
-  const distributionLines=new Set<string>();for(const row of [...(facts.ordinaryIraWithdrawals??[]),...conversionRows]){const d=homeDeferrals.source.documents.find(d=>d.id===row.documentId&&!d.deletedAt),key=JSON.stringify([/^[a-f0-9]{64}$/i.test(d?.sha256??'')?d!.sha256.toLowerCase():row.documentId,row.certificateLineId.trim()]);if(distributionLines.has(key))return {...base,missing:[explanation('IRA-conversion-document-line-reuse')]};distributionLines.add(key);}
-  const conversionPreview=reviewDirectIraConversions2026(homeDeferrals.source,conversionRows,iraOwners);
-  if(conversionPreview.pending.length)return {...base,missing:conversionPreview.pending.map(explanation)};
-  const ordinaryBankRows=(facts.ordinaryIraWithdrawals??[]).filter(r=>iraInterestTreatment2026(r)==='eligible-reviewed'&&r.interestCreditReview);
-  if(ordinaryBankRows.some(r=>r.interestCreditReview?.bankQuarterReview&&r.prSourceElectionReview?.bankQuarterReview&&JSON.stringify(r.interestCreditReview.bankQuarterReview)!==JSON.stringify(r.prSourceElectionReview.bankQuarterReview)))return {...base,missing:[explanation('IRA-bank-election-quarter-contradictory-proof')]};
-  const bankQuarter=coordinateIraBankQuarterExclusion2026(homeDeferrals.source,[...ordinaryBankRows.map(r=>({id:'ordinary:'+r.id,taxpayerId:r.taxpayerId,paymentDate:homeDeferrals.source.ira?.withdrawals.find(w=>w.id===r.withdrawalId)?.date??'',certifiedEligibleInterest:r.interestCreditReview!.certifiedEligibleTaxableInterest,certifiedExclusionAtSource:r.interestCreditReview!.certifiedAnnualExclusionAtSource??{cents:0,verified:true},quarterReview:r.interestCreditReview!.bankQuarterReview??r.prSourceElectionReview?.bankQuarterReview})),...conversionPreview.reviewed.filter(r=>r.interestCreditReview).map(r=>({id:'conversion:'+r.id,taxpayerId:r.taxpayerId,paymentDate:r.date,certifiedEligibleInterest:r.interestCreditReview!.certifiedEligibleTaxableInterest,certifiedExclusionAtSource:r.interestCreditReview!.certifiedAnnualExclusionAtSource??{cents:0,verified:true},quarterReview:r.interestCreditReview!.bankQuarterReview}))],iraOwners);
-  if(bankQuarter.pending.length)return {...base,missing:bankQuarter.pending.map(explanation)};
-  const bankCoordination=coordinateIraBankExclusion2026(facts.ordinaryIraWithdrawals??[],conversionPreview.reviewed.filter(r=>r.interestCreditReview).map(r=>({id:r.id,taxpayerId:r.taxpayerId,interestTreatment:'eligible-reviewed' as const,interestCreditReview:r.interestCreditReview})));
-  if(bankCoordination.pending.length)return {...base,missing:bankCoordination.pending.map(explanation)};
-  const ordinaryWithdrawals=reconcileOrdinaryIraWithdrawals2026(homeDeferrals.source,facts.ordinaryIraWithdrawals??[],iraOwners,bankCoordination.ordinary);
-  if(ordinaryWithdrawals.pending.length)return {...base,missing:ordinaryWithdrawals.pending.map(explanation)};
+  const iraProjection=reconcileIraDistributions2026(capital.source,facts,iraOwners);
+  if(iraProjection.pending.length||!iraProjection.rollovers)return {...base,missing:iraProjection.pending.map(explanation)};
+  const {homeDeferrals,ordinaryWithdrawals,qualifiedWithdrawals,rollovers}=iraProjection;
   if(ordinaryWithdrawals.preferentialPayments.length&&facts.married)return {...base,missing:[explanation('IRA-final-married-columns-review')]};
+  if(rollovers.conversionWithheldCents&&facts.married)return {...base,missing:[explanation('IRA-conversion-married-retention-review')]};
   let settlement=facts.settlement;
   if(settlement&&ordinaryWithdrawals.preferentialPayments.length){
    const grouped=new Map<string,{documentVersion:number;amountCents:number}>();
@@ -101,11 +88,6 @@ export function evaluateReviewedCase2026(c:Closure,mode:'review'|'laboratory',co
    const payments=[...grouped].filter(([id])=>!settlement!.payments.some(p=>p.kind==='withholding'&&p.evidenceId===id)).map(([id,p])=>({id:'ira-preferential-withholding:'+id,evidenceId:id,documentVersion:p.documentVersion,year:2026,kind:'withholding' as const,amount:{cents:p.amountCents,verified:true},appliedToThisYearReviewed:true}));
    settlement={...settlement,payments:[...settlement.payments,...payments]};
   }
-  const qualifiedWithdrawals=reconcileQualifiedIraWithdrawals2026(ordinaryWithdrawals.source,facts.qualifiedIraWithdrawals??[],iraOwners);
-  if(qualifiedWithdrawals.pending.length)return {...base,missing:qualifiedWithdrawals.pending.map(explanation)};
-  const rollovers=reconcileIraRollovers2026(qualifiedWithdrawals.source,facts.iraRollovers??[],iraOwners,{bankExclusion:bankCoordination.conversions,reservedAdjustmentIds:ordinaryWithdrawals.usedAdjustmentIds});
-  if(rollovers.pending.length)return {...base,missing:rollovers.pending.map(explanation)};
-  if(rollovers.conversionWithheldCents&&facts.married)return {...base,missing:[explanation('IRA-conversion-married-retention-review')]};
   if(settlement&&rollovers.withholdingPayments.length){const grouped=new Map<string,{documentVersion:number;amountCents:number}>();for(const p of rollovers.withholdingPayments){const prior=grouped.get(p.documentId);grouped.set(p.documentId,{documentVersion:p.documentVersion,amountCents:safe(BigInt(prior?.amountCents??0)+BigInt(p.amountCents))});}settlement={...settlement,payments:[...settlement.payments,...[...grouped].filter(([id])=>!settlement!.payments.some(p=>p.kind==='withholding'&&p.evidenceId===id)).map(([id,p])=>({id:'ira-conversion-withholding:'+id,evidenceId:id,documentVersion:p.documentVersion,year:2026,kind:'withholding' as const,amount:{cents:p.amountCents,verified:true},appliedToThisYearReviewed:true}))]};}
   const taxSource=rollovers.source,ira=taxSource.ira;
   const claimed=facts.working.deductions.ira.contributions.filter(c=>c.year===2026&&c.kind!=='opening-balance');
