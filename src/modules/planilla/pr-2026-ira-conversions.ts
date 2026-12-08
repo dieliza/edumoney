@@ -34,3 +34,9 @@ export function reviewDirectIraConversions2026(source:TaxSnapshot,rows:DirectIra
  }
  return {ruleVersion:PR_2026_IRA_CONVERSION_RULE.id,pending:[...new Set(pending)],reviewed:pending.length?[]:reviewed,conversionTaxableCents:pending.length?null:safe(taxable),excludedContributionIds:pending.length?[]:[...transfers],destinationAccountIds:pending.length?[]:[...destinations],financialWrites:false as const,annualIntegrationReady:false as const};
 }
+export type DirectIraConversionProof2026=Omit<DirectIraConversion2026,'id'|'taxpayerId'|'contributionId'|'contributionVersion'|'documentId'|'documentVersion'|'certificateLineId'>;
+export const directIraConversionProofTemplate2026=():DirectIraConversionProof2026=>({originAccountVersion:0,destinationAccountVersion:0,certifiedGross:{cents:0,verified:false},certifiedAllocatedBase:{cents:0,verified:false},certifiedTaxable:{cents:0,verified:false},sameOwnerInstitutionQualifiedPrConversionReviewed:false,directInstitutionsAndNoCashReceivedReviewed:false,ordinaryIncomeWithoutPreferentialElectionReviewed:false,noInheritanceExcessPrepaidTaxOrOtherSpecialEventReviewed:false,allocatedBaseForThisDistributionReviewed:false,noSourceWithholdingOrFeesReviewed:false,noSeparateFinancialIncomeRecordedReviewed:false});
+/** Selecting a transfer again preserves amounts, but requires current evidence. */
+export function resetDirectIraConversionTransfer2026(proof:DirectIraConversionProof2026,originAccountVersion:number,destinationAccountVersion:number):DirectIraConversionProof2026{
+ return {...proof,...directIraConversionProofTemplate2026(),originAccountVersion,destinationAccountVersion,certifiedGross:{...proof.certifiedGross,verified:false},certifiedAllocatedBase:{...proof.certifiedAllocatedBase,verified:false},certifiedTaxable:{...proof.certifiedTaxable,verified:false}};
+}
