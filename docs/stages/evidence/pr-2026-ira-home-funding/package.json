@@ -1,0 +1,57 @@
+{
+  "baseVersion": 239,
+  "buildName": "pr-2026-ira-home-funding-1dd449e6330e",
+  "workerBytes": 28070403,
+  "compiled": [
+    {
+      "file": "src/modules/planilla/pr-2026-ira-home-funding.ts",
+      "id": 68500,
+      "imports": {
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-home-deferrals.ts",
+      "id": 66300,
+      "imports": {
+        "./pr-2026-ira-home-funding": 68500,
+        "./pr-2026-ira-home-capital": 68100,
+        "./pr-2026-ira-penalty-exceptions": 66400,
+        "../../core/money": 814,
+        "./pr-2026-candidate": 65001,
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-prior-home.ts",
+      "id": 68400,
+      "imports": {
+        "./pr-2026-ira-home-funding": 68500,
+        "./pr-2026-ira-home-capital": 68100,
+        "../../core/money": 814,
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-distribution-projection.ts",
+      "id": 67700,
+      "imports": {
+        "./pr-2026-ira-home-funding": 68500,
+        "./pr-2026-exact": 65204,
+        "./pr-2026-ira-prior-home": 68400,
+        "./pr-2026-ira-home-capital": 68100,
+        "./pr-2026-ira-bank-quarter-coordination": 67500,
+        "./pr-2026-ira-bank-exclusion": 66500,
+        "./pr-2026-ira-conversions": 67302,
+        "./pr-2026-ira-bank-coordination": 67400,
+        "./pr-2026-ira-home-deferrals": 66300,
+        "./pr-2026-ira-ordinary-withdrawals": 66200,
+        "./pr-2026-ira-qualified-withdrawals": 66100,
+        "./pr-2026-ira-rollovers": 66000
+      }
+    }
+  ],
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1573
+}

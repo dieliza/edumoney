@@ -1,3 +1,4 @@
+import {matchesIraHomeFunding2026} from './pr-2026-ira-home-funding';
 import type {IraPriorHomeReview2026} from './pr-2026-ira-prior-home';
 import {verifyIraHomeCapitalLink2026,type IraHomeCapitalContext2026,type IraHomeCapitalLink2026,type IraHomePropertyGainTreatment2026} from './pr-2026-ira-home-capital';
 import {verifyIraPenaltyAffidavit2026,type IraPenaltyAffidavit2026} from './pr-2026-ira-penalty-exceptions';
@@ -28,7 +29,7 @@ const date=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse
 /** Tax-only current-year deferral. Exempt basis never becomes a future tax liability.
  * Full cash use, contract/deed totals and the 15-day period are reconciled separately.
  */
-export function reconcileIraHomeDeferrals2026(source:TaxSnapshot,rows:IraHomeDeferral2026[],owners:readonly string[]=['a'],capitalContext?:IraHomeCapitalContext2026){
+export function reconcileIraHomeDeferrals2026(source:TaxSnapshot,rows:IraHomeDeferral2026[],owners:readonly string[]=['a'],capitalContext?:IraHomeCapitalContext2026,fundingCoverage?:object){
  const pending:string[]=[],ids=new Set<string>(),used=new Set<string>(),lines=new Set<string>(),properties=new Map<string,string>();
  const documentTotals=new Map<string,{total:bigint;used:bigint;propertyRef:string}>();
  const obligations:IraHomeObligation[]=[];let deferred=0n,exempt=0n,grossTotal=0n,recognized=0n;
@@ -88,7 +89,7 @@ export function reconcileIraHomeDeferrals2026(source:TaxSnapshot,rows:IraHomeDef
   properties.set(r.taxpayerId,r.propertyRef.trim());used.add(w.id);lines.add(line);exempt+=basis;grossTotal+=gross;
   if(taxable>0n&&r.noDispositionThroughTaxYearEndReviewed)obligations.push({originYear:2026,id:r.id,taxpayerId:r.taxpayerId,propertyRef:r.propertyRef.trim(),withdrawalId:w.id,withdrawalVersion:w.version,amountCents:safe(taxable),grossCents:safe(gross),exemptBasisCents:safe(basis),purpose,documentRefs:[institution,contract,application].map(d=>({id:d.id,version:d.version})),documentIds:[...new Set([institution.id,contract.id,application.id])],status:'review-required',reason:'prior-year-review'});
  }
- for(const document of documentTotals.values())if(document.total!==document.used)pending.push('IRA-home-deferral-deed-total');
+ for(const [key,document] of documentTotals)if(document.total!==document.used&&!matchesIraHomeFunding2026(fundingCoverage,'current-year-withdrawal',key,document.total,document.used))pending.push('IRA-home-deferral-deed-total');
  const ok=!pending.length;
  return {ruleVersion:PR_2026_IRA_HOME_RULES.id,pending:[...new Set(pending)],deferredIncomeCents:ok?safe(deferred):null,recognizedIncomeCents:ok?safe(recognized):null,assignments:ok?assignments:[],incomeOwners:ok?incomeOwners:[],exemptBasisCents:ok?safe(exempt):null,reviewedGrossCents:ok?safe(grossTotal):null,obligations:ok?obligations:[],
  source:ok&&rows.length&&source.ira?{...source,movements:[...source.movements,...additions],entries:[...source.entries,...entries],ira:{...source.ira,withdrawals:source.ira.withdrawals.filter(w=>!used.has(w.id))}}:source};

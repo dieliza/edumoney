@@ -1,3 +1,4 @@
+import {matchesIraHomeFunding2026} from './pr-2026-ira-home-funding';
 import type {TaxSnapshot} from '../tax/types';
 import type {ConfirmedMoney} from './pr-core-candidate';
 import type {IraHomeDeferral2026,IraHomeObligation} from './pr-2026-ira-home-deferrals';
@@ -35,7 +36,7 @@ export function priorHomeObligationRecord2026(raw:unknown):{pending:string[];obl
 }
 /** A filed 2025 deferral, not another 2026 transfer, contribution or exemption.
  * The 2026 recognition is ordinary income regardless of property capital gain. */
-export function reconcilePriorIraHome2026(source:TaxSnapshot,rows:IraHomeDeferral2026[],owners:readonly string[],capitalContext?:IraHomeCapitalContext2026){
+export function reconcilePriorIraHome2026(source:TaxSnapshot,rows:IraHomeDeferral2026[],owners:readonly string[],capitalContext?:IraHomeCapitalContext2026,fundingCoverage?:object){
  const pending:string[]=[],ids=new Set<string>(),lines=new Set<string>(),properties=new Map<string,string>(),deeds=new Map<string,{gross:bigint;total:bigint;property:string}>();
  const additions:TaxSnapshot['movements']=[],entries:TaxSnapshot['entries']=[],assignments:ActivityAssignment[]=[],incomeOwners:Married2026Facts['incomes']=[],obligations:IraHomeObligation[]=[];let recognized=0n,outstanding=0n;
  const current=(id:string,version:number)=>{const ds=source.documents.filter(d=>d.id===id&&!d.deletedAt);return ds.length===1&&ds[0].version===version&&['received','corrected'].includes(ds[0].status)&&!source.documents.some(d=>d.supersedesId===id&&!d.deletedAt)?ds[0]:null;};
@@ -47,6 +48,7 @@ export function reconcilePriorIraHome2026(source:TaxSnapshot,rows:IraHomeDeferra
   const docs=obligation.documentRefs.map(d=>current(d.id,d.version));if(docs.some(d=>!d)){pending.push('IRA-home-prior-current-evidence');continue;}const institution=docs[0]!,application=docs[r.purpose==='construction'?2:1]!;
   if(r.purpose==='construction'&&(r.constructionContractCostsStagesSubmittedReviewed!==true||r.principalResidenceConstructionReviewed!==true)){pending.push('IRA-home-prior-construction-proof');continue;}
   if(institution.movementId&&source.movements.some(m=>m.id===institution.movementId&&!m.deletedAt&&m.kind==='income'&&m.date.startsWith('2026-'))){pending.push('IRA-home-prior-current-cash-conflict');continue;}
+  if(source.statements.some(s=>s.year===2026&&s.documentId===r.documentId&&['received','corrected'].includes(s.status)&&source.links.some(l=>l.statementId===s.id&&source.movements.some(m=>m.id===l.movementId&&!m.deletedAt&&m.kind==='income')))){pending.push('IRA-home-prior-current-statement-conflict');continue;}
   const key=JSON.stringify([/^[a-f0-9]{64}$/i.test(institution.sha256)?institution.sha256.toLowerCase():institution.id,r.certificateLineId.trim()]);if(lines.has(key)||properties.has(r.taxpayerId)&&properties.get(r.taxpayerId)!==identity(r.propertyRef)){pending.push('IRA-home-prior-duplicate-or-property');continue;}lines.add(key);properties.set(r.taxpayerId,identity(r.propertyRef));
   const deedKey=/^[a-f0-9]{64}$/i.test(application.sha256)?application.sha256.toLowerCase():application.id,previous=deeds.get(deedKey),total=money(r.certifiedDeedIraTotal.cents);if(previous&&(previous.total!==total||previous.property!==identity(r.propertyRef))){pending.push('IRA-home-prior-deed-total');continue;}deeds.set(deedKey,{gross:(previous?.gross??0n)+money(r.certifiedGross.cents),total,property:identity(r.propertyRef)});
   if(r.noDispositionThroughTaxYearEndReviewed===true){if(r.dispositionReview){pending.push('IRA-home-prior-conflicting-disposition');continue;}outstanding+=BigInt(obligation.amountCents);obligations.push(obligation);continue;}
@@ -58,7 +60,7 @@ export function reconcilePriorIraHome2026(source:TaxSnapshot,rows:IraHomeDeferra
   entries.push({id:movementId,year:2026,movementId,documentId:deed.id,classification:'other_income',useKind:'personal',businessBps:null,status:'received',notes:'No registra efectivo ni otra aportación IRA.',sourceVersion:r.documentVersion,version:1});assignments.push({movementId,movementVersion:r.documentVersion,activity:'ordinary-retirement'});incomeOwners.push({movementId,movementVersion:r.documentVersion,documentId:deed.id,documentVersion:deed.version,certificateLineId:r.certificateLineId,kind:'ordinary-retirement',ownerId:r.taxpayerId,taxableAgi:{cents:obligation.amountCents,verified:true},taxYearNatureAndNoPreferentialRateReviewed:true});recognized+=BigInt(obligation.amountCents);
   obligations.push({...obligation,reviewedRecognition:{year:2026,date:sale.date,amountCents:obligation.amountCents,documentRefs:[{id:deed.id,version:deed.version},{id:tax.id,version:tax.version}]}});
  }
- for(const d of deeds.values())if(d.gross!==d.total)pending.push('IRA-home-prior-deed-total');const ok=pending.length===0;
+ for(const [key,d] of deeds)if(d.gross!==d.total&&!matchesIraHomeFunding2026(fundingCoverage,'certified-prior-year',key,d.total,d.gross))pending.push('IRA-home-prior-deed-total');const ok=pending.length===0;
  return {pending:[...new Set(pending)],recognizedIncomeCents:ok?safe(recognized):null,outstandingDeferredCents:ok?safe(outstanding):null,reviewedCount:ok?rows.length:0,assignments:ok?assignments:[],incomeOwners:ok?incomeOwners:[],obligations:ok?obligations:[],source:ok&&rows.length?{...source,movements:[...source.movements,...additions],entries:[...source.entries,...entries]}:source};
 }
 

@@ -1,0 +1,15 @@
+# Financiación IRA de primera residencia entre2025 y2026
+
+Se elimina la limitación artificial que rechazaba una misma residencia por tener distribuciones documentadas de ambos años. La coordinación agrupa certificado de uso/escritura por identidad del documento, residencia, propósito, fecha y total íntegro. Suma cada distribución una vez y mantiene su origen. Una compra requiere la misma escritura y fecha de adquisición; construcción admite un pago compartido o distintos pagos documentados. Los hechos de disposición de esa misma residencia deben coincidir.
+
+Cada rama conserva su validación completa: retiro2026 registrado, cuenta, documentos,15d y base; obligación2025 según certificado y planilla radicada, sin nuevo retiro. La conciliación no cambia los importes certificados para hacerlos cuadrar. El token de cobertura solo existe en memoria y lo reconoce un WeakMap privado: un objeto serializado de la entrevista no puede saltarse el total de ninguna rama. Se conservan los totales brutos completos y la trazabilidad de cada ejercicio; la base2025 no vuelve a excluirse en2026. Al disponer en2026, ambos ingresos diferidos se reconocen una sola vez, separados de la ganancia de la vivienda y sin efectivo adicional.
+
+También se detectó y corrigió una omisión en la rama2025: un certificado vinculado indirectamente a un ingreso actual mediante comprobante/statement debe impedir duplicar reconocimiento, igual que su vínculo directo. La prueba específica aprobó antes del paquete definitivo. No se alteran balances, transferencias ni registros reales.
+
+Base: Código1081.02(d)(6), aplicación íntegra15d y reconocimiento ordinario al disponer. Fuente oficial: https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf SHA2562551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f. Ninguna elección federal ni formulario2025 presentado como2026.
+
+85ejecuciones previas al paquete aprobadas:15iniciales,4adicionales(compra/construcción y capital),65regresiones y1conflicto de comprobante actual. TypeScript y ESLint dirigidos. Se recompila el paquete tras añadir la comprobación de duplicados; el paquete preliminar no se sometió a pruebas funcionales ni se publicó. Solo se restauraron los archivos generados propios a Site5f972dea antes de reconstruir. Máximo100incluyendo repeticiones/paquetes/HTTP; previsión97conservador con2empaquetados,3artefacto,6paquete y1HTTP.
+
+Objetivo activo. Quedan desarrollos internos como reinversión con construcción/costos, coordinación1034.04(m)(6), otros casos de capital/IRA y coberturas específicas. Los documentos finales482/CT2026, redondeo y certificación siguen sin verificación plena y no se inventan. No pruebas autenticadas ni dispositivos físicos sin cuenta vacía designada.
+
+Paquete definitivo1dd449e6330e/28,070,403bytes/profundidad8. Artefacto3/3 y paquete6/6 aprobados.94funcionalesPASS antes deHTTP,96conservadorincluye2empaquetados. Guard32, servidor, módulos financieros, aliasSW y actualización manual segura conservados.
