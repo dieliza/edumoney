@@ -204,3 +204,32 @@ InspeccionararquitecturaIraTaxYearSource/IraStore/taxInputs ypr-2026-ira-rollove
 Otrosinternos:conversiones,mixedbank/nonbank,beneficiarios/menores60,penalidadexcesiva,CO/separada,capitalinmuebles/bases,deducciones/créditosconpreferencias. Fuentesfinales4822026/CT/redondeos/certificaciónexternas separadas. ObjetivoNOcompleto;continuarautónomamente.
 
 Próximopaquete base218,registroañadirpr-2026-ira-bank-election;67300disponible(67200usado). Clonarpack/manifiesto/verificador218,cap8/guard32/verifyartifactpostpack/PWAmanual/HTTP obligatorios. Appbaselineúltimocódigopublicadod708e88;Site/workspace/sites/edumoney-ira mainae2c8d0. Renovarcredentialantesdepushear,tokenretiradomemoria. No pedir otroprosigue.
+
+## Conversión: base interna preparada, NO nueva versiónWeb
+
+App0d9b730; ver docs/stages/pr-2026-ira-conversion-foundation.md. Producción sigue218/Siteae2c8d053beddb534a2f08d3195930e52b436628,HTTP36/36. ObjetivoACTIVO: continuar integración sin pedirprosigue/autorización.
+
+Bloque cerrado94/100:89 ejecucionescódigo(20setupfallos porIDsinira:,20repetidas19pasaron1expectativasubbalanceincorrecta,1repetición corregidaaprobó,16evidencia,32regresiónIRA),5fuentes/arquitectura. TS/ESLint finalesaprobados,diffchecklimpio. Falta inicialTSnullablemovementIdcorregido conguard(no fórmula). No repetirbloque sincausa. Sinpack/artefacto/HTTPnuevo porque todavía noestáintegrado/activado.
+
+Cambios:
+- IraStore.convertBetweenPrIras registra transf.directarestringidaPRdeducible->PRnodeducible usandoledger.transaction yFundsStore.transferInTransaction(iraOperationtrue),INSERTira_contributions atómico;efectivodisponiblenocambia, no gasto/ingreso, no banca real. Idempotenciaconcurrente,collision/reversalrechazadas,fechaañocuentas/saldovalidados. MétodoNOllamadoaúndesdeUI.
+- contributionTotals.ts iraCashContributionsForYear(snapshot,year,accountIds?) excluyetransferenciasfromIRA de nuevacaja anual, conservaapertura/rendimientos/historia ycashdesdeavailable/budget. IRAScreen/IRATaxPanel computansucontributed conhelper(todavíaNOpublicados).
+- pr-2026-ira-conversions.ts reviewDirectIraConversions2026 purovalidaPReventdirecto/cuentasversiones/titular/docactual/base/gross/taxable/noretencióncomisiones/ningúnpref/herenciaprepago. Rechazaingresofinancieroligadoalcertificado yduplicados; multipleconversionsmismoownerpermitidos e1. Devuelve reviewed/excludedContributionIds/destinationAccountIds/conversionTaxableCents;financialWritesfalse yannualIntegrationReadyfalse(hastaintegraciónporcapas, nofeatureflagenproducción). No proyección/mapeoroot todavía.
+
+Fuentes:1081.03d4Ai ingresoordinariosegún1081.02d, Aii NOpenalidadtemprana;Aiii12.5soloantes1jul2003(OMITIRnoampliarhistóricos). d4B/C+e1 transferencia cualificada/convertible, noparticipalímite1081.02d4B; eúltimopárrafodescuentaretenciones. Reg8299Art1081.03d2b2/c confirma ingreso año-transferencia menosbase/noearlypenalty. CasoinicialDIRECTO propioPRelegible,completo,sinretenciones/comisiones/prepagos/herencia/pref. No federales,noCOVID. Leertexto completoantes deampliarindirecta/intracuenta.
+
+PRÓXIMO BLOQUE SUSTANTIVO:
+1. Integrartaxconversión eniraRollovers(mode direct-taxable-conversion, revisiónanidada) yroot:
+   - source contiene c.rolloverOriginAccountId ya desdelectorexistente(no sourcewithdrawpara transferdirecta).
+   - sourceTaxOnly income(gross=taxable,amount0,withheld0), views/assignmentsordinary-retirement/incomeOwnersowner;NOasientofinancieroni ingresoavailable.
+   - removercontributionIDconvertido de taxSource.ira.contributions(sinborrardatos), anexardest IDsarollovers.destinationAccountIds. Annualcerthelperdyaadmite dest sirolloversExcludedReviewedtrue ycompara recordedtrasfiltrar, noexcluyetodala cuenta. claimedlist no puede volveradeducirconversion.
+   - taxableIRAtaxyearAGI sum,baseexenta/verifiedNoTaxableIncome igualvistafiscal, no aplicarpenalidadg, ni12.5histórico, ni tasa10automática.
+   - detectarcolisiones tax-onlyID/no doccashingresoduplicado,múltiplesconversionespermitidas, no consumirretirorolloverordinario.
+2. Conectar métodoenflujoexistente IRA(sinbotón/secciónnueva): reutilizarAportación conselectororigenIRAparadestPRnonD, llamarmétodoatomic directo cuando elegido, no oldcontribute presupuesto. Etiquetartraspaso/historia para no fingirgasto/retirodisponible. No diseño nuevo. Lo anterior noestáhecho.
+3. Pruebasroot/UI/source/balances/backup(paqueteTS/ESLint después). Primerbloque nuevo cuentacasosdesde0, no repetir89 deestafundación;seleccionar nuevos yregresionesjustificadas.
+
+PACKAGING IMPORTANTE:base218,registroañadirpr-2026-ira-bank-election. Hay IDs realesNOenpr-módulos:60013IraStore,60010IRAScreen,60011IRATaxPanel. Sembrar entries/registry desde docs/stages/evidence/ira/package.json(report compiled/id/imports) yweb-enhancements/ira/filemap.json,antes de asignarnuevos. Storeimports:BudgetStore33003/BudgetDomain33000,JurisdictionDomain60017,cadence60012,errors799,money814,moneydomain813,FundsStore21009/read21007/domain21010,types60014. Screen importsreactnative dict como package/deletion.cjs; panelreact13/jsx7/router790. No autoasignarnuevoIDa pantallas/claseexistentes ni recorrerotraarbolnativo. Próximosnuevos67300+.
+
+Antes desustituir factoriesUIcompletas,compararbaseline fuenteAppd708e88 confactoryWebactual60010/60011(que pudo tenerajustesJSmanuales). Si nodifierensalvocambiosprevistos,compilar; si haydiferencias conservarlasaplicandocambioespecífico. Verpackage.cjs/deletion.cjs paraesquemaoriginal ymetadatosimports. Packeractualpr-registry no semillaesosentries,ampliarlo correctamente. Assets/cap8/guard32/PWAmanual/verifyartifactpostpack/HTTPobligatorios. Source/appfeature NOpublicadosdesde0d9b730hasta completar integración. FuenteSite /workspace/sites/edumoney-ira;últimoAppcódigopublicadod708e88(difffuentesdesdeahí). Credencialeliminada;renovarantesSitepush.
+
+Restointerno:conversionindirecta/intracuenta/pref/retenciones,mixedbanco/noBanco,beneficiarios/menores60,penalidadexcesiva,CO/separada,capitalinmuebles/bases,deducciones/créditosespeciales. Externos4822026/CT/redondeos/certificación separados,no detenertrabajoindependiente.
