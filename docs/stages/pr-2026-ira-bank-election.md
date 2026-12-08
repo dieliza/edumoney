@@ -34,3 +34,7 @@ Ejemplos sintéticos:interésIRA5,000USD+pensión tributable15,000USD,exclusión
 Distribuciones mixtas bancarias/no bancarias requieren componentes y conciliación propios, no se finge que banco puro cubre todo. Menores60/beneficiarios preferenciales,conversiones,CO/separada y otras coberturas delledger siguen desarrollo interno. Documentos finales4822026/CT/redondeos/certificación no completamente verificados son externos separados. Continuar trabajo independiente y no declarar objetivo terminado por este bloque.
 
 Paquete final pr-2026-ira-bank-election-851e8f2ba99c: Worker27,252,171bytes, profundidad8 sin elevarguard32. Aprobaron3 comprobaciones del artefacto y4 empaquetadas(PDF no radicado incluido);97/100 antes deHTTP. Módulos ajenos ySWalias preservados.
+
+## Publicación218 verificada
+
+Appd708e88; Siteae2c8d053beddb534a2f08d3195930e52b436628. Versión218 appgver_f1403346b62c8191926719fe12fe9a89. Deploymentappgdep_6b183abe5b64819192efa8b6b998db91 succeeded. PrimeraHTTP detectó/index.html no coincidente durante publicación; segundaHTTP36/36 SHA/caché correctos. Evidenciahttp.json/attempts.json. Conteo final99/100, ambasHTTP incluidas. SinQA autenticada/física ni declaración de cobertura completa. Continuar conversiones/otras coberturas internas.

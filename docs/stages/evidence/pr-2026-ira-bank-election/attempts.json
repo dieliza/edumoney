@@ -1,0 +1,16 @@
+{
+  "attempts": [
+    {
+      "number": 1,
+      "passed": false,
+      "reason": "/index.html SHA mismatch after deployment status succeeded"
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "resources": 36
+    }
+  ],
+  "blockExecutionCount": 99,
+  "maximum": 100
+}
