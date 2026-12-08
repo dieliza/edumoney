@@ -233,3 +233,12 @@ PACKAGING IMPORTANTE:base218,registroañadirpr-2026-ira-bank-election. Hay IDs r
 Antes desustituir factoriesUIcompletas,compararbaseline fuenteAppd708e88 confactoryWebactual60010/60011(que pudo tenerajustesJSmanuales). Si nodifierensalvocambiosprevistos,compilar; si haydiferencias conservarlasaplicandocambioespecífico. Verpackage.cjs/deletion.cjs paraesquemaoriginal ymetadatosimports. Packeractualpr-registry no semillaesosentries,ampliarlo correctamente. Assets/cap8/guard32/PWAmanual/verifyartifactpostpack/HTTPobligatorios. Source/appfeature NOpublicadosdesde0d9b730hasta completar integración. FuenteSite /workspace/sites/edumoney-ira;últimoAppcódigopublicadod708e88(difffuentesdesdeahí). Credencialeliminada;renovarantesSitepush.
 
 Restointerno:conversionindirecta/intracuenta/pref/retenciones,mixedbanco/noBanco,beneficiarios/menores60,penalidadexcesiva,CO/separada,capitalinmuebles/bases,deducciones/créditosespeciales. Externos4822026/CT/redondeos/certificación separados,no detenertrabajoindependiente.
+
+
+## Continuación 2026-12-08 — conversión directa integrada y publicada219
+
+La lista PRÓXIMO BLOQUE SUSTANTIVO anterior ya se implementó. App94efe81, Siteff4f869bc0b2709f738332ffc70ae9719e189453, versión219/appgver_005e5957d8d48191a85d19991dbf148a, deploymentappgdep_6b1843d7f4e48191868b9f21e55934d7 succeeded. HTTP36/36; TS/ESLint dirigidos aprobados; bloque44/100=37fuente+3artefacto+3paquetePDF+1HTTP. Profundidad8, guard32 sin cambio. Paqueteade4ea58d831. Docs pr-2026-ira-conversion-integration.md. Credencial eliminada.
+
+60013/60010/60011 coinciden con baselinepublicado: recompilación conserva diseño. Nuevos67300contributionTotals,67301conversion-view,67302conversion-proof. Manifiesto/packer/verificador pr-2026-ira-conversion-integration listos. La conversión solo reconoce taxable certificado, base exenta, no efectivo/no nueva deducción; registro explícito usa transferencia IRA atómica existente.
+
+Siguiente trabajo independiente: ampliar conversión directa con retenciones documentadas, sin tratar retención como gasto de consumo ni duplicar aportación. Consultar reglamento8299/art1081.03(d)-2 y Código2026 antes de cambios. Fuente8299 descargada de nuevo SHA b2c1b39395bc81368d91a27b27dced936e98fd10a8fa0cb739a9ff80c1cf5221; archivos/dev/shm requieren permisos adicionales read/write para verse entre comandos. Restan asimismo otras modalidades, mixedbanco/noBanco, CO/separada, capitalinmuebles/bases, deducciones/créditosespeciales. No declarar objetivo completo.

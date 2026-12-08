@@ -1,6 +1,6 @@
 # PR2026 — integración de conversiones IRA directas
 
-Estado: implementación y pruebas de fuente completadas; paquete verificado. No publicada todavía. Sigue pendiente el resto del alcance contributivo.
+Estado: implementada, verificada y publicada como versión 219. Sigue pendiente el resto del alcance contributivo.
 
 ## Alcance
 
@@ -23,3 +23,7 @@ El cálculo reconoce solamente el importe tributable certificado, conserva la ba
 No incluye aún conversiones indirectas, dentro de la misma cuenta, con retenciones/cargos, elecciones preferenciales, herencias ni contribuciones prepagadas. El fundamento legal y sus fuentes oficiales están en `pr-2026-ira-conversion-foundation.md`. No se usa una tasa histórica de 2003 para 2026. No se afirma radicación, certificación ni disponibilidad del formulario final 482 de 2026. Sin pruebas autenticadas ni dispositivos físicos por falta de cuenta vacía designada.
 
 Paquete: pr-2026-ira-conversion-integration-ade4ea58d831; 27,260,845 bytes; profundidad estática máxima 8. Verify Web artifact 3/3; integración empaquetada y PDF 3/3. Todas las fábricas ajenas y los alias SW conservados.
+
+## Publicación
+
+App 94efe81; Site ff4f869bc0b2709f738332ffc70ae9719e189453; versión 219, appgver_005e5957d8d48191a85d19991dbf148a; despliegue appgdep_6b1843d7f4e48191868b9f21e55934d7 succeeded. HTTP 36/36 aprobado, incluyendo hashes y caché de index/SW. Total bloque 44/100 casos, contando la comprobación HTTP como caso coherente. Primer archivo de despliegue rechazado por ruta de entrada; se corrigió a dist/server sin cambiar el JavaScript verificado.
