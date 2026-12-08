@@ -27,3 +27,5 @@ El repositorio de individuos consultado sigue enlazando la482 de2025; el índice
 Se reservan conservadoramente8 comprobaciones de investigación,1 empaquetado y1 recorridoHTTP:58/100 previstos para este bloque, sin reiniciar el contador ni ejecutar suite general/CI. No hay cuenta vacía designada para pruebas autenticadas ni dispositivos físicos certificados. No se usan datos financieros reales.
 
 Se continúa con retencionesIRA y después con disposición de residencia e integración final. No se declara terminada toda la preparación contributiva.
+
+Entrega confirmada:versión201, https://edumoney-web.diegoluissantospabon.chatgpt.site. Coinciden los36 recursosHTTP. FuenteApp 4c3019755cb911a62c2589cbba9c4b0406b8b574; fuenteSite 0e5730e7d960b994910a61d535c63a9bfceef326. Conteo conservador final58/100. La continuación autorizada pasa al registro y conciliación de retencionesIRA; no se solicita otra aprobación.
