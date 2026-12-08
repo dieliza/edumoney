@@ -1,6 +1,6 @@
 # PR2026 — exclusión bancaria trimestral coordinada en IRA
 
-Estado: implementación y fuente verificadas; paquete verificado. No publicada todavía.
+Estado: implementada, verificada y publicada como versión223.
 
 ## Alcance
 
@@ -29,3 +29,7 @@ Se corrigió además la transición de importe cero a una exclusión positiva: i
 ## Paquete final
 
 pr-2026-ira-bank-quarter-coordination-54637c5a33ca,27,275,039bytes, profundidad máxima8; fábricas ajenas y aliasSW conservados. ArtefactoWeb3/3 y cálculo/guardas/PDF del paquete3/3 aprobados.82 casos ejecutados antes deHTTP,84/100 conservador incluyendo los dos empaquetados con comprobación de invariantes. Módulo nuevo67500.
+
+## Publicación verificada
+
+App0c35d6c; Site23334adabfb21c4928fb878740a30bfcb704bddc; versión223/appgver_a013c503420c81918e0b4be2987c2cb4; despliegueappgdep_6b184ffff1788191953e8d520e8b769a succeeded. HTTP36/36 con hashes y caché de index/SW.83 casos ejecutados y2 empaquetados comprobados:85/100 conservador. Todos aprobados; sin CI/suite general, cuentas reales ni dispositivos físicos.
