@@ -25,3 +25,7 @@ Ejemplos sintéticos:AGI20,000USD y retención IRA500USD generan contribución48
 4 comprobaciones coherentes de arquitectura/alcance suman86/100 antes del paquete. Reservados1pack,3artefacto,4paquete/PDF y1HTTP:95/100 siHTTP no se repite; repeticiones cuentan. TypeScript yESLint dirigidos finales aprobaron. Sin suite general/CI/usuarios reales/QA autenticada o física. Revisión mensual y aprobación de reglas automáticas exclusivamente por propietario intactas.
 
 Paquete final pr-2026-ira-election-integration-c853dd254140: Worker26,901,438bytes, profundidad8. Aprobaron3 comprobaciones obligatorias del artefacto y4 empaquetadas, incluidoPDF no radicado. Antes deHTTP94/100. Módulos ajenos y aliasSW intactos.
+
+## Publicación216
+
+App257ccfd; Site4141c84d365540c4c079d90a626d4258ef56596d. Versión216 appgver_1eecabe9734881918a9c220727cfb63c. Despliegueappgdep_6b1833ccc6c4819186758657aed86ad4 succeeded. HTTP36/36 SHA/caché correctos, evidenciahttp.json. Una ejecuciónHTTP:95/100 total. SinQA autenticada/física. No se declara cobertura total ni radicación/certificación. Continúa desarrollo de categoríasIRA restantes y otras coberturas internas.
