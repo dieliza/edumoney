@@ -81,3 +81,6 @@ Antes de publicar cambios de JavaScript de EduMoney Web, ejecutar `npm run verif
 ## Alcance contributivo actual: Puerto Rico
 
 Por instrucción del propietario, completar actualmente solo la planilla de Puerto Rico y sus anejos. No desarrollar preparación ni radicación de planillas federales. Consultar referencias federales únicamente cuando una disposición de Puerto Rico las incorpore expresamente, por ejemplo límites IRA o coordinación de planes de retiro en el cálculo de Puerto Rico. No eliminar capacidades ni datos existentes de otras jurisdicciones por este alcance de trabajo.
+
+## Eventos contributivos históricos
+Por instrucción del propietario del8 de diciembre de2026, no ampliar módulos de eventos especiales anteriores a2025 (por ejemploCOVID2020) sin consultarlo. Continuar autónomamente con el trabajo contributivo aplicable desde2025, conservando la trazabilidad, bases y arrastres existentes que siguen siendo pertinentes al cálculo actual. No se elimina información histórica.

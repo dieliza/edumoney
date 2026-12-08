@@ -36,6 +36,7 @@ function MoneyFact({label,value,onChange}:{label:string;value:{cents:number;veri
  }}/><Choices label={`¿Comprobaste ${label.toLowerCase()}?`} value={value.verified?'yes':'unknown'} options={options(['unknown','Pendiente'],['yes','Sí, comprobado'])} onChange={v=>{if(error||!text.trim())return;onChange({...value,verified:v==='yes'});}}/><ErrorNotice message={error}/></>;
 }
 function enumOptions(key:string,path:string,parent:Obj):[string,string][]|undefined{
+ if(key==='purpose'&&path.startsWith('iraHomeDeferrals.'))return options(['purchase','Compra de primera residencia'],['construction','Construcción de primera residencia']);
  if(key==='ledgerBasis')return options(['already-taxable','El registro ya contiene salarios tributables'],['payroll-gross','El registro contiene bruto de nómina antes de exclusiones']);
  if(key==='statementGrossBasis')return options(['taxable-box11','La informativa registra el encasillado 11'],['payroll-gross','La informativa registra bruto de nómina']);
  if(key==='activity')return options(['salary','Salarios'],['pension','Pensión'],['ordinary-retirement','Retiro IRA a tasa ordinaria'],['J','Manufactura · J'],['K','Venta de mercancía · K'],['L','Agricultura · L'],['M','Servicios · M'],['N','Alquiler · N']);
@@ -91,7 +92,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   if(key==='withdrawalId')return source.ira?.withdrawals.map(w=>[w.id,`${source.ira!.accounts.find(a=>a.id===w.accountId)?.institution??'IRA'} · ${w.date} · USD ${decimal(w.amountCents)}`])??[];
   if(key==='contributionId')return source.ira?.contributions.filter(c=>!c.reversed).map(c=>[c.id,`${source.ira!.accounts.find(a=>a.id===c.accountId)?.institution??'IRA'} · ${c.date} · USD ${decimal(c.amountCents)}`])??[];
   if(key==='statementId')return source.statements.filter(s=>['received','corrected'].includes(s.status)&&!source.statements.some(n=>n.supersedesId===s.id&&['received','corrected'].includes(n.status))).map(s=>[s.id,`${s.formType} · ${s.payer}`]);
-  if(key==='documentId'||key==='evidenceId'||key==='deedDocumentId'||key==='purchaseOptionDocumentId')return source.documents.filter(d=>!d.deletedAt&&!source.documents.some(n=>n.supersedesId===d.id&&!n.deletedAt)).map((d,i)=>[d.id,`${d.description||'Documento'} · ${i+1}`]);
+  if(key==='documentId'||key==='evidenceId'||key==='deedDocumentId'||key==='purchaseOptionDocumentId'||key==='constructionContractDocumentId'||key==='constructionPaymentDocumentId')return source.documents.filter(d=>!d.deletedAt&&!source.documents.some(n=>n.supersedesId===d.id&&!n.deletedAt)).map((d,i)=>[d.id,`${d.description||'Documento'} · ${i+1}`]);
   if(key==='existingIncomeMovementId')return [['','Sin ingreso financiero separado'],...source.movements.filter(m=>!m.deletedAt&&m.kind==='income').map(m=>[m.id,`${m.description} · ${m.date} · USD ${decimal(m.amountCents)}`] as [string,string])];
   if(key==='movementId'||key==='acquisitionMovementId')return source.movements.filter(m=>!m.deletedAt).map(m=>[m.id,`${m.description} · ${m.date} · USD ${decimal(m.amountCents)}`]);
   if(['taxpayerId','filerId','ownerId','claimantId','beneficiaryFilerId'].includes(key))return actors;
@@ -103,6 +104,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   return undefined;
  }
  function editObject(parent:Obj,key:string,next:Value,path:string):Obj{
+  if(key==='purpose'&&path.startsWith('iraHomeDeferrals.')&&next==='construction')return {constructionContractDocumentId:'',constructionContractDocumentVersion:0,constructionPaymentDocumentId:'',constructionPaymentDocumentVersion:0,constructionContractCostsStagesSubmittedReviewed:false,principalResidenceConstructionReviewed:false,...parent,purpose:next};
   if(key==='kind'&&path.includes('personalScheduleA.claims'))return claimKind(parent,String(next));
   if(key==='activity'&&'inventory' in parent){const {rentalReview,...rest}=parent;return {...rest,activity:next,inventory:next==='K'?businessTemplate2026(String(parent.id),'K').inventory as unknown as Value:null,...next==='N'?{rentalReview:rentalReviewTemplate2026()}:{}};}
   if(key==='mode'&&path.startsWith('qualifiedIraWithdrawals.')){const result:Obj={...parent,mode:next};if(next==='individual-beneficiary-after-death')return {...result,deathDate:'',individualBeneficiaryAndDeathReviewed:false,noConversionOrSpecialPurposeReviewed:false};delete result.deathDate;delete result.individualBeneficiaryAndDeathReviewed;delete result.noConversionOrSpecialPurposeReviewed;return result;}
@@ -114,6 +116,8 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   if(key==='withdrawalId')result.withdrawalVersion=source.ira?.withdrawals.find(w=>w.id===next)?.version??0;
   if(key==='contributionId')result.contributionVersion=source.ira?.contributions.find(c=>c.id===next)?.version??0;
   if(key==='statementId')result.statementVersion=source.statements.find(s=>s.id===next)?.version??0;
+  if(key==='constructionContractDocumentId')result.constructionContractDocumentVersion=source.documents.find(d=>d.id===next)?.version??0;
+  if(key==='constructionPaymentDocumentId')result.constructionPaymentDocumentVersion=source.documents.find(d=>d.id===next)?.version??0;
   if(key==='purchaseOptionDocumentId')result.purchaseOptionDocumentVersion=source.documents.find(d=>d.id===next)?.version??0;
   if(key==='deedDocumentId')result.deedDocumentVersion=source.documents.find(d=>d.id===next)?.version??0;
   if(key==='documentId'||key==='evidenceId')result.documentVersion=source.documents.find(d=>d.id===next)?.version??0;
@@ -122,8 +126,13 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   return result;
  }
  function render(input:Value,key:string,path:string,change:(v:Value)=>void,parent:Obj={}):React.ReactNode{
-  const v:Value=obj(input)?{...input,...key==='row'&&path.startsWith('ordinaryIraWithdrawals.')&&!('certifiedTaxable' in input)?{certifiedTaxable:unconfirmedMoney(),distributionBasisAllocationReviewed:false}:{},...key==='row'&&path.startsWith('qualifiedIraWithdrawals.')&&!('mode' in input)?{mode:'own-age60'}:{},...key==='row'&&path.startsWith('iraRollovers.')?{...!('mode' in input)?{mode:'indirect'}:{},...!('birthDate' in input)?{birthDate:'',birthAndDisbursementReviewed:false,institutionNamedDisbursementReviewed:false}:{}}:{},...'annualActualCashContributions' in input&&!('rolloversExcludedReviewed' in input)?{rolloversExcludedReviewed:false}:{},...'eligibilityAndLimitReviewed' in input&&!('program' in input)?{program:'other-reviewed'}:{},...'inventory' in input&&input.activity==='N'&&!obj(input.rentalReview)?{rentalReview:rentalReviewTemplate2026()}:{},...input.classification==='automobile'&&!obj(input.automobileReview)?{automobileReview:automobileReviewTemplate2026()}:{},...['residentialRental','otherRealProperty'].includes(String(input.classification))&&!obj(input.propertyReview)?{propertyReview:propertyReviewTemplate2026()}:{}}:input;
-  if(['existingIncomeMovementVersion','deedDocumentVersion','purchaseOptionDocumentVersion'].includes(key))return null;
+  const v:Value=obj(input)?{...input,...key==='row'&&path.startsWith('iraHomeDeferrals.')?{purpose:typeof input.purpose==='string'?input.purpose:'purchase',...!('certifiedTaxable' in input)?{certifiedTaxable:unconfirmedMoney(),distributionBasisAllocationReviewed:false,noConversionInheritanceOrOtherSpecialEventReviewed:input.zeroExemptBasisAndNoConversionInheritanceOrOtherSpecialEventReviewed===true}:{}}:{},...key==='row'&&path.startsWith('ordinaryIraWithdrawals.')&&!('certifiedTaxable' in input)?{certifiedTaxable:unconfirmedMoney(),distributionBasisAllocationReviewed:false}:{},...key==='row'&&path.startsWith('qualifiedIraWithdrawals.')&&!('mode' in input)?{mode:'own-age60'}:{},...key==='row'&&path.startsWith('iraRollovers.')?{...!('mode' in input)?{mode:'indirect'}:{},...!('birthDate' in input)?{birthDate:'',birthAndDisbursementReviewed:false,institutionNamedDisbursementReviewed:false}:{}}:{},...'annualActualCashContributions' in input&&!('rolloversExcludedReviewed' in input)?{rolloversExcludedReviewed:false}:{},...'eligibilityAndLimitReviewed' in input&&!('program' in input)?{program:'other-reviewed'}:{},...'inventory' in input&&input.activity==='N'&&!obj(input.rentalReview)?{rentalReview:rentalReviewTemplate2026()}:{},...input.classification==='automobile'&&!obj(input.automobileReview)?{automobileReview:automobileReviewTemplate2026()}:{},...['residentialRental','otherRealProperty'].includes(String(input.classification))&&!obj(input.propertyReview)?{propertyReview:propertyReviewTemplate2026()}:{}}:input;
+  if(path.startsWith('iraHomeDeferrals.')){
+   if(key==='zeroExemptBasisAndNoConversionInheritanceOrOtherSpecialEventReviewed')return null;
+   if(parent.purpose==='construction'&&['deedDocumentId','purchaseOptionDocumentId','principalResidencePurchaseReviewed','optionContractSubmittedToTrusteeReviewed','deedPricePortionAndIraAccountReferenceReviewed'].includes(key))return null;
+   if(parent.purpose!=='construction'&&['constructionContractDocumentId','constructionPaymentDocumentId','constructionContractCostsStagesSubmittedReviewed','principalResidenceConstructionReviewed'].includes(key))return null;
+  }
+  if(['constructionContractDocumentVersion','constructionPaymentDocumentVersion','existingIncomeMovementVersion','deedDocumentVersion','purchaseOptionDocumentVersion'].includes(key))return null;
   if(hidden.has(key)&&!(key==='certificateLineId'&&(path.includes('.priorLosses.')||path.includes('.automobileReview.')||path.includes('.costRecoveryReview.')||(path.startsWith('iraRollovers.')||path.startsWith('qualifiedIraWithdrawals.')||path.startsWith('ordinaryIraWithdrawals.')||path.startsWith('iraHomeDeferrals.')))))return null;
   if(key==='covid2020'&&path.includes('.priorLosses.'))return null;
   if(key==='ordinaryNoSpecialReliefReviewed'&&path.includes('.priorLosses.')&&parent.originYear===2020)return null;

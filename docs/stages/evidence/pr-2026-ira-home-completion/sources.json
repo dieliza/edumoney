@@ -1,0 +1,42 @@
+{
+  "sources": [
+    {
+      "url": "https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf",
+      "checkedAt": "2026-12-08",
+      "sha256": "2551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f",
+      "bytes": 9237051,
+      "purpose": "code"
+    },
+    {
+      "url": "https://hacienda.pr.gov/sites/default/files/8299.pdf",
+      "checkedAt": "2026-12-08",
+      "sha256": "b2c1b39395bc81368d91a27b27dced936e98fd10a8fa0cb739a9ff80c1cf5221",
+      "bytes": 1469156,
+      "purpose": "ira-reg"
+    },
+    {
+      "url": "https://hacienda.pr.gov/planillas-formularios-y-anejos/repositorio?field_documentos_contribuyente_value=individuos&field_documentos_n_mero_value=482",
+      "checkedAt": "2026-12-08",
+      "sha256": "266ebf39507b41667fe5c8cf72dc3bccec89e214d4ec875ae118acc340cceb90",
+      "bytes": 51581,
+      "purpose": "482"
+    },
+    {
+      "url": "https://hacienda.pr.gov/node/4999",
+      "checkedAt": "2026-12-08",
+      "sha256": "756e6df0bcda8ca100022907f7bd30109b8c8b5b1fbbce9d06c931e955fd706d",
+      "bytes": 36159,
+      "purpose": "ct"
+    },
+    {
+      "url": "https://hacienda.pr.gov/sobre-hacienda/publicaciones/area-de-rentas-internas-y-area-de-politica-contributiva/publicaciones-oficiales",
+      "checkedAt": "2026-12-08",
+      "sha256": "5243163ae8ba29c82b0a8daf3609da763e733d82194852d3725a367a2ed8060e",
+      "bytes": 44909,
+      "purpose": "publications"
+    }
+  ],
+  "form4822026Verified": false,
+  "ct2026Verified": false,
+  "notFoundDoesNotProveNonexistence": true
+}

@@ -24,6 +24,7 @@ type WorkingFacts=Omit<CoreCandidateInput,'year'|'method'|'grossForReduction'|'t
 export function preparePr2026ControlledCase(input:{
  source:Parameters<typeof preparePr2026AnnexWorkpaper>[0];
  assignments:Parameters<typeof preparePr2026AnnexWorkpaper>[1];
+ sourceBackedNonTaxableIncomeCents?:number;
  answers?:Parameters<typeof preparePr2026AnnexWorkpaper>[2];
  deductions:Parameters<typeof preparePr2026Deductions>[0];
  facts:WorkingFacts;
@@ -124,7 +125,8 @@ export function preparePr2026ControlledCase(input:{
   const total=BigInt(e.personalCents)+BigInt(e.dependentCents)+BigInt(e.veteranCents)+BigInt(deductions.medical.numerator)+BigInt(deductions.iraDeductionCents)+BigInt(facts.otherAllowedPersonalDeductions.cents)+BigInt(personalScheduleA?.additionalDeduction?.numerator??'0')+BigInt(education?.deductionCents??0)+BigInt(studentPrincipal?.additionalDeduction?.numerator??'0')+BigInt(casualties?.additionalDeduction?.numerator??'0');
   const net=BigInt(facts.adjustedGrossIncome.cents)-total;
   const reviewedGross=business?.grossForReductionCents??pensionOnlyGross;
-  core=simulatePr2026FromWorkpaper(annexes,{...facts,deferredAdjustmentsReviewed:business!==null&&business.pending.length===0,reviewedGrossForReduction:reviewedGross!==null&&reviewedGross!==undefined?{cents:reviewedGross,verified:true}:undefined,method:'regular',taxableNet:{cents:Number(net>0n?net:0n),verified:true},personalAndDependentExemptions:{cents:e.gradualCapExemptionsCents,verified:true}});
+  const verifiedNoTaxableIncome=!!input.sourceBackedNonTaxableIncomeCents&&input.sourceBackedNonTaxableIncomeCents>0&&facts.adjustedGrossIncome.verified&&facts.adjustedGrossIncome.cents===0&&annexes.totals.grossCents===0&&!input.source.movements.some(m=>m.kind==='income'&&!m.deletedAt&&m.date.startsWith('2026-'));
+  core=simulatePr2026FromWorkpaper(annexes,{...facts,verifiedNoTaxableIncome,deferredAdjustmentsReviewed:business!==null&&business.pending.length===0,reviewedGrossForReduction:reviewedGross!==null&&reviewedGross!==undefined?{cents:reviewedGross,verified:true}:undefined,method:'regular',taxableNet:{cents:Number(net>0n?net:0n),verified:true},personalAndDependentExemptions:{cents:e.gradualCapExemptionsCents,verified:true}});
  }
  let foreignCredits:ReturnType<typeof applyPr2026ForeignCredits>|null=null;
  let previousAlternativeCredit:ReturnType<typeof applyPr2026PreviousAlternativeCredit>|null=null;
