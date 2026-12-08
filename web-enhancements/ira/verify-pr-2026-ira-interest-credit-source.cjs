@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('fs'),path=require('path'),ts=require('typescript');
+const g=require('../funds-trial/host-graph.cjs')(process.argv[2]);
+const cache=new Map([[923,{exports:require('pdf-lib')}]]);
+function load(id){if(cache.has(id))return cache.get(id).exports;const d=g.defs.get(id);assert(d,'Missing packaged module '+id);const m={exports:{}};cache.set(id,m);new Function('return ('+d.factory+')')()(globalThis,load,load,load,m,m.exports,d.deps);return m.exports;}
+const files=new Map(['pending-requests','pr-2026-foundation','pr-2026-dossier','pr-2026-salary','pr-2026-reviewed','pr-2026-annual','pr-2026-current-loss','pr-2026-carryover','pr-2026-covid','pr-2026-covid-advice','commerce-continuity','pr-2026-property-vehicle','pr-2026-pension-cost','pr-2026-credit-evidence','pr-2026-ira-rollover','pr-2026-ira-distributions','pr-2026-ira-ordinary','pr-2026-ira-basis','pr-2026-ira-home','pr-2026-ira-home-completion','pr-2026-ira-withholding','pr-2026-ira-home-disposition','pr-2026-ira-early','pr-2026-ira-penalty-exceptions','pr-2026-ira-purpose-exceptions','pr-2026-ira-interest-credit-source'].flatMap(n=>require('./'+n+'-modules.json')).map(e=>[path.resolve(e.file),e.id]));files.set(path.resolve('src/core/money.ts'),814);files.set(path.resolve('src/modules/planilla/engine.ts'),972);
+function fixture(file){file=path.resolve(file);const js=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText;const m={exports:{}};new Function('require','exports','module',js)(p=>{const f=path.resolve(path.dirname(file),p)+'.ts';return files.has(f)?load(files.get(f)):fixture(f);},m.exports,m);return m.exports;}
+
+
+
+
+
+const {iraWithholdingFixture2026:make}=fixture('tests/fixtures/pr-2026-ira-withholding.ts'),{evaluateClosure}=load(972),i=make(),before=JSON.stringify(i),context=i=>({source:i.source,fingerprint:JSON.stringify(i.source)}),r=evaluateClosure(i.c,'review',context(i));assert.equal(r.calculationAvailable,true);assert.equal(r.fields.find(f=>f.id==='ira-ordinary-withheld').valueCents,50000);assert.equal(JSON.stringify(i),before);console.log('PASS packaged source-backed eligible interest credit');
+i.ordinary.interestCreditReview.sourceKind='other-pending';assert.equal(evaluateClosure(i.c,'review',context(i)).calculationAvailable,false);i.ordinary.interestCreditReview.sourceKind='eligible-bank-interest-ordinary-election';console.log('PASS packaged generic or other IRA retention cannot manufacture an ordinary credit');
+const p=fixture('tests/fixtures/pr-2026-ira-purpose-exceptions.ts').purposeExceptionFixture2026('asume');assert.equal(evaluateClosure(p.c,'review',context(p)).calculationAvailable,true);console.log('PASS packaged combined current-purpose exceptions retained');
+(async()=>{const bytes=await load(979).buildClosurePDF(i.c,r),pdf=await require('pdf-lib').PDFDocument.load(bytes);assert(pdf.getPageCount()>0);assert(pdf.getTitle().includes('no radicado'));console.log('PASS packaged interest source review PDF');})().catch(e=>{console.error(e);process.exitCode=1;});

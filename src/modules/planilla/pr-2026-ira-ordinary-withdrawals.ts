@@ -5,11 +5,12 @@ import type {ConfirmedMoney} from './pr-core-candidate';
 import type {ActivityAssignment} from './pr-2026-annex-workpaper';
 import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 import {money,safe} from './pr-2026-exact';
-export const PR_2026_ORDINARY_IRA_WITHDRAWAL_RULES={id:'PR-2026-IRA-ordinary-withdrawal.5',year:2026,code:PR_2026_CANDIDATE.code,section:'1081.02(d)(1)(A);1081.02(g)(1);1031.02(a)(13)',penaltyFreeAgeAtPayment:60,earlyPenaltyBasisPoints:1000} as const;
+export const PR_2026_ORDINARY_IRA_WITHDRAWAL_RULES={id:'PR-2026-IRA-ordinary-withdrawal.6',year:2026,code:PR_2026_CANDIDATE.code,section:'1081.02(d)(1)(A);1081.02(g)(1);1031.02(a)(13)',penaltyFreeAgeAtPayment:60,earlyPenaltyBasisPoints:1000} as const;
 export type IraEarlyPenalty2026={documentId:string;documentVersion:number;adjustmentId:string;certifiedPenalty:ConfirmedMoney;noPenaltyExceptionAppliesReviewed:boolean;penaltyRetainedAndRemittedByTrusteeReviewed:boolean;notOrdinaryWithholdingCreditReviewed:boolean};
+export type IraOrdinaryInterestCredit2026={sourceKind:'eligible-bank-interest-ordinary-election'|'other-pending';certifiedEligibleTaxableInterest:ConfirmedMoney;ordinaryReturnElectionAndCurrentYearInterestReviewed:boolean;noOtherWithholdingCategoriesIncludedReviewed:boolean;exclusionDocumentId:string;exclusionDocumentVersion:number;exclusionCertificateLineId:string;certifiedAnnualExclusionAppliedElsewhere:ConfirmedMoney;otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed:boolean};
 export type OrdinaryIraWithdrawal2026={id:string;taxpayerId:string;withdrawalId:string;withdrawalVersion:number;birthDate:string;
  documentId:string;documentVersion:number;certificateLineId:string;existingIncomeMovementId:string|null;existingIncomeMovementVersion:number;
- withdrawalAgeMode?:'age60-or-older'|'early-ordinary-penalty-paid'|'early-documented-exception';penaltyExceptionReview?:IraPenaltyException2026;earlyPenaltyReview?:IraEarlyPenalty2026;withholdingAdjustmentId?:string;ordinaryWithholdingNotPenaltyOrFinalTaxReviewed?:boolean;
+ withdrawalAgeMode?:'age60-or-older'|'early-ordinary-penalty-paid'|'early-documented-exception';penaltyExceptionReview?:IraPenaltyException2026;earlyPenaltyReview?:IraEarlyPenalty2026;interestCreditReview?:IraOrdinaryInterestCredit2026;withholdingAdjustmentId?:string;ordinaryWithholdingNotPenaltyOrFinalTaxReviewed?:boolean;
  distributionBasisAllocationReviewed?:boolean;certifiedTaxable?:ConfirmedMoney;
  certifiedGross:ConfirmedMoney;certifiedWithheld:ConfirmedMoney;certifiedExemptBasis:ConfirmedMoney;
  ownQualifiedPrDeductibleAccountReviewed:boolean;ordinaryRateWithoutPreferentialElectionReviewed:boolean;
@@ -25,6 +26,7 @@ const date=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse
  * Preferential/final tax and early-distribution penalties are not ordinary credits.
  */
 export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:OrdinaryIraWithdrawal2026[],owners:readonly string[]=['a']){
+ const exemptionOwners=new Map<string,string>();
  const purposeTotals=new Map<string,{cost:bigint;used:bigint}>(),singleOwners=new Set<string>(),applications=new Set<string>();
  const adjustmentsUsed=new Set<string>(),views:NonNullable<TaxSnapshot['reviewedIraIncomeViews']>=[];
  const pending:string[]=[],ids=new Set<string>(),withdrawals=new Set<string>(),lines=new Set<string>(),incomes=new Set<string>(),births=new Map<string,string>();
@@ -49,6 +51,11 @@ export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:Ordi
   if(gross===0n||withheld+penalty>gross||gross-withheld-penalty!==money(w.amountCents)||basis>gross){pending.push('IRA-ordinary-withdrawal-gross-basis-withholding');continue;}
   if(withheld>0n){const adjustments=source.ira?.withdrawalAdjustments?.filter(a=>a.id===r.withholdingAdjustmentId)??[],a=adjustments[0];if(r.ordinaryWithholdingNotPenaltyOrFinalTaxReviewed!==true||adjustments.length!==1||a.accountId!==w.accountId||a.date!==w.date||a.reversed!==false||a.amountCents!==-r.certifiedWithheld.cents||adjustmentsUsed.has(a.id)){pending.push('IRA-ordinary-withdrawal-withholding-adjustment');continue;}adjustmentsUsed.add(a.id);}
   const taxable=gross-basis;
+  if(withheld>0n){const credit=r.interestCreditReview,proof=credit?source.documents.filter(d=>d.id===credit.exclusionDocumentId&&!d.deletedAt):[],d=proof[0];
+   if(!credit||credit.sourceKind!=='eligible-bank-interest-ordinary-election'||!credit.certifiedEligibleTaxableInterest.verified||money(credit.certifiedEligibleTaxableInterest.cents)>taxable||money(credit.certifiedEligibleTaxableInterest.cents)!==withheld*10n||credit.ordinaryReturnElectionAndCurrentYearInterestReviewed!==true||credit.noOtherWithholdingCategoriesIncludedReviewed!==true||!credit.certifiedAnnualExclusionAppliedElsewhere.verified||credit.certifiedAnnualExclusionAppliedElsewhere.cents!==10000||credit.otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed!==true||proof.length!==1||d.version!==credit.exclusionDocumentVersion||!['received','corrected'].includes(d.status)||source.documents.some(n=>n.supersedesId===d.id&&!n.deletedAt)||!credit.exclusionCertificateLineId.trim()){pending.push('IRA-ordinary-withdrawal-interest-credit-source');continue;}
+   const key=JSON.stringify([/^[a-f0-9]{64}$/i.test(d.sha256)?d.sha256.toLowerCase():d.id,credit.exclusionCertificateLineId.trim()]);if(exemptionOwners.has(key)&&exemptionOwners.get(key)!==r.taxpayerId){pending.push('IRA-ordinary-withdrawal-interest-exclusion-owner');continue;}exemptionOwners.set(key,r.taxpayerId);
+  }
+
   if(exception&&!verifyIraPenaltyException2026(source,r.penaltyExceptionReview,w.date,r.certifiedGross.cents)){pending.push('IRA-ordinary-withdrawal-penalty-exception-evidence');continue;}
   if(exception){const e=r.penaltyExceptionReview!,kind=e.exceptionKind;
    if(['mortgage-hardship','asume'].includes(kind)&&withheld!==0n){pending.push('IRA-ordinary-withdrawal-direct-payment-withholding');continue;}

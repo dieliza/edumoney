@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-08",
+  "requests": [
+    {
+      "url": "https://hacienda.pr.gov/individuos/convocatoria-desarrolladores-de-programas-de-preparacion-de-planillas-para-el-ano-contributivo-2026",
+      "status": 200,
+      "bytes": 30180,
+      "sha256": "6220b858568be6e6b97c64dbbb03405ef02b4eae15fb509c1de6d6545f10c62a"
+    },
+    {
+      "url": "https://hacienda.pr.gov/planillas-formularios-y-anejos/repositorio?field_documentos_contribuyente_value=individuos&field_documentos_n_mero_value=&field_documentos_tema_value=All&field_documentos_tipo_contrib_value=contribucion-sobre-ingresos&field_documentos_tipo_value=planilla",
+      "status": 200,
+      "bytes": 52895,
+      "sha256": "4b864e981117a8d4d1845393a841b6b534455ce3985f14863fdef82a7686a97f"
+    },
+    {
+      "url": "https://hacienda.pr.gov/node/4999",
+      "status": 200,
+      "bytes": 36159,
+      "sha256": "756e6df0bcda8ca100022907f7bd30109b8c8b5b1fbbce9d06c931e955fd706d"
+    },
+    {
+      "url": "https://hacienda.pr.gov/publicaciones/publication-26-03-developer-guide-informative-returns-electronic-filing-requirements-tax-year-2026",
+      "status": 200,
+      "bytes": 31456,
+      "sha256": "1e45d4ba91297c120e3cf4878d600c51403cdee4404b711fe415586ca6620519"
+    },
+    {
+      "url": "https://hacienda.pr.gov/sites/default/files/convocatoria_desarrolladores_efile_planilla_2026_13.07.2026_rev_ddd_rev_jrq_limpio.pdf",
+      "status": 200,
+      "bytes": 396045,
+      "sha256": "0917accbfe1a9fe75285000c1e996bda5aff5410c0084142b65955a28695cf98"
+    },
+    {
+      "url": "https://hacienda.pr.gov/sites/default/files/publicaciones/2026/11/publication_26-03_vers._2.pdf",
+      "status": 200,
+      "bytes": 4098274,
+      "sha256": "04d9cfc274aa3ed2abfaf4511357da1bca7e3610822eaff837e8e0dd630907f8"
+    }
+  ]
+}
