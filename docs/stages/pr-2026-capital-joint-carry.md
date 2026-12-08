@@ -23,3 +23,7 @@ Un solo límite90% sobre neto agregado, no multiplicado por cónyuges. Aplicaci�
 Tres comprobaciones coherentes de fuente/alcance más76 ejecuciones consumen79/100. Se reservan1 pack,3 obligatorias,4 empaquetadas y1HTTP:88/100. Sin suite general niCI. Sin usuarios reales niQA autenticada/física; se mantiene la necesidad de cuenta vacía designada. PWA/manual y módulos ajenos protegidos. No se declara482 final2026,CT/redondeos o certificación verificados. Objetivo activo: faltanCO/separadas,IRA y otras coberturas internas.
 
 Paquete final `pr-2026-capital-joint-carry-7436a02da41f`: Worker26,892,238 bytes, profundidad estática8. Aprobaron las3 verificaciones obligatorias del artefacto y4 casos del cálculo/PDF empaquetados:87/100 antes del HTTP.
+
+## Publicación214
+
+App5f78cbc; Site2073aef2a76cc0318645a74ed95237a832c63024. Versión214, appgver_944f67eea908819187064301124854c3; despliegueappgdep_6b182b5432548191ba92eab931052a09 succeeded. HTTP36/36 con SHA/caché correctos. La primera ejecución HTTP detectó /sw.js anterior durante propagación; repetida aprobó. Conteo final89/100, incluyendo ambas ejecuciones HTTP. Evidencia http.json. No QA autenticada/física.

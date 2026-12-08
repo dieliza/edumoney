@@ -102,3 +102,13 @@ IRA aún interno:tasas electivas/finales10% según categoría y elección previa
 También pendientes: capital de inmuebles y otras bases, deducciones/créditos con preferencias, combinaciones de negocio. Todos son desarrollo interno aún posible; no marcar objetivo completo por haber publicado213. Fuentes finales4822026/CT/redondeos/certificación permanecen pendientes externos separados. No mensajes/solicitudes aHacienda ni cuentas reales.
 
 Siguiente paquete base213, nuevos módulos67100; añadir registro pr-2026-capital-carryovers. Clonar packer/manifiesto/verificador213. Mantenercap8/guard32, PWA/manual y flujo exactoGit+archivoRAM. Credencial temporal eliminada al cerrar fase; renovar antes deSource/Sitespush. Continuar autónomamente sin otroprosigue.
+
+## Cierre214: objetivo sigue activo
+
+Publicada214, HTTP36/36. App5f78cbc; Site2073aef2a76cc0318645a74ed95237a832c63024. Despliegueappgdep_6b182b5432548191ba92eab931052a09 succeeded. Buildpr-2026-capital-joint-carry-7436a02da41f, Worker26,892,238bytes, profundidad8. Conteo89/100:76 código,3 fuente/alcance,1pack,3artefacto,4paquete,2HTTP (primero /sw.js anterior durante propagación, segundo36/36). TS/ESLint finales aprobados.
+
+Mismos módulos, sin67100 nuevo. Arrastre conjunta ordinaria exige mismos cónyuges desde origen y declaraciones conjuntas, pool conjunto certificado, current routing conjunto y owner shared; no suma saldos individuales. Cambio de modalidad preserva montos/documentos pero invalida confirmaciones y titularidad; requiere revisión. CO/separada sigue pendiente de interpretación documentada, sin límite federal importado.
+
+CONTINUAR: IRA electiva/final10% por categoría/conversión, heredada deducible y penalidad excesiva; capital inmuebles/bases y deducciones/créditos con preferencias siguen desarrollo interno posible. No declarar objetivo completo. Leer fuentes vigentes antes de ampliar. Heredada ordinaria60+ puede ser siguiente bloque verificando1081.02(a)/(b)/(d)/(g) y reglamento8299, regla5años y beneficiarios, sin inventar exención federal por muerte para menores60 ni step-up sobre IRA. Referencias oficiales finales4822026/CT/redondeos/certificación siguen pendientes externos separados.
+
+Próximo paquete base214, registro añadirpr-2026-capital-joint-carry, próximo ID67100 disponible. Cap8/guard32/PWA/manual intactos. Sin usuarios reales/QA física ni nuevas autorizaciones. Credencial retirada de memoria al cierre; renovar antes de publicación siguiente.
