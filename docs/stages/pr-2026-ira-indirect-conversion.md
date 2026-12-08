@@ -1,6 +1,6 @@
 # PR2026 — conversión indirecta IRA con reinversión completa
 
-Estado: implementada; verificaciones de fuente aprobadas; paquete verificado. No publicada todavía.
+Estado: implementada, verificada y publicada como versión220.
 
 ## Regla y alcance
 
@@ -24,3 +24,7 @@ El panel financiero registra la reinversión en efectivo como tal; la exclusión
 Conversiones con retenciones/cargos, conversiones sin traslado a otra cuenta, elecciones y coordinación con intereses bancarios, y reinversiones que crucen el cierre anual requieren ampliar evidencia y conciliación. Sigue pendiente el resto del alcance contributivo interno. Formulario final482/CT2026, redondeos oficiales y certificación no se dan por verificados. Sin cuenta vacía no se ejecutaron pruebas autenticadas ni de dispositivos físicos.
 
 Paquete final: pr-2026-ira-indirect-conversion-07ea75aa721b,27,263,149bytes, profundidad máxima8. ArtefactoWeb3/3 y paquete/cálculo/PDF3/3 aprobados.68 casos ejecutados de100 antes deHTTP; dos contrastes legales/arquitectura adicionales dejan margen conservador70/100. Un primer empaquetado no publicado fue sustituido para incluir el texto actualizado de validación; no se repitieron las pruebas de fuente.
+
+## Publicación verificada
+
+App6b5445d; Site9aed2f3486e0ccbbd1c3c4d327b45f6b11687101; versión220/appgver_c7b9d17d6fb08191a4eb69e25f293399; despliegueappgdep_6b184663194881918390c9b862b4e195 succeeded. HTTP36/36 con hashes/caché verificados.69 casos ejecutados; con los dos contrastes legales/arquitectura,71/100 conservador. No se probaron cuentas reales ni dispositivos físicos.
