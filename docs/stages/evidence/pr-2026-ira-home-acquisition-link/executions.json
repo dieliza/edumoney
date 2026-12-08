@@ -1,0 +1,16 @@
+{
+  "prepackTests": 60,
+  "prepackPassed": 60,
+  "artifact": 3,
+  "package": 5,
+  "http": 0,
+  "limit": 100,
+  "typecheck": "passed",
+  "directedEslint": "passed",
+  "ciRuns": 0,
+  "authenticatedTests": false,
+  "physicalDevices": false,
+  "functionalExecutions": 68,
+  "packagingAttempts": 1,
+  "conservativeUsed": 69
+}

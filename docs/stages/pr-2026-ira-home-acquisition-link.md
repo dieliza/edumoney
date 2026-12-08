@@ -1,0 +1,11 @@
+# Trazabilidad de adquisición IRA/vivienda2026
+
+La coordinación de la venta con capital verifica ahora también la adquisición original: para el subconjunto de compra ordinaria al contado, la fecha de adquisición en capital debe coincidir con la fecha documentada de aplicación de fondos IRA, y la escritura de compra y su versión deben ser las mismas. No basta igualar propiedad, titular y venta. Las fechas distintas requieren conciliación; la construcción requiere su modelo de base correspondiente y no se interpreta como una compra al contado. Se conserva el cálculo separado del ingreso ordinario IRA y de la ganancia de propiedad. La institución,15días, base y documentación de la IRA siguen pasando las verificaciones anteriores.
+
+Se reutilizan documentos, campos y explicaciones existentes, sin botones ni pantallas nuevas. La validación se comparte con el estimador IRA. No modifica movimientos financieros ni balances. El caso externo documentado de ganancia cero y las construcciones con su evidencia anterior siguen su flujo verificado; no se habilita una base de propiedad construida mediante pruebas de compra ordinaria.
+
+Fundamento:1081.02(d)(6)(A)–(C) y reconocimiento al disponer de la misma residencia;1034.02 costo/base y reglas de capital ya implementadas. Código2026oficial: https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf ; SHA2562551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f. No se usan reglas federales autónomas ni formularios2025 como2026final.
+
+60casos previos al paquete aprobados, incluidos5nuevos de fecha/escritura/versión/construcción/aplicación y regresiones del estimador/disposición. TypeScript y ESLint dirigidos aprobados. No suite general/CI/cuentas reales/autenticación/dispositivos físicos. Artefacto/paquete/HTTP pendientes; límite100por bloque. El objetivo contributivo continúa activo y conserva sus pendientes internos y externos del ledger.
+
+Paquete definitivo8cc379570a61/28,050,401bytes/profundidad8; se aplanó una capa estática para respetar el límite preventivo, sin elevar guard32. Artefacto3/3 y paquete5/5 aprobados después de empaquetar;68ejecuciones funcionales aprobadas antes deHTTP,69conservadorincluyeempaquetado. Fábricas ajenas y PWA manual segura preservadas.
