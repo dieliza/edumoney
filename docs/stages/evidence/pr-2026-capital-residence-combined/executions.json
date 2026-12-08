@@ -8,15 +8,17 @@
   "prepackPassed": 78,
   "artifact": 3,
   "package": 5,
-  "http": 0,
+  "http": 1,
   "limit": 100,
   "typecheck": "passed",
   "directedEslint": "passed",
   "ciRuns": 0,
   "authenticatedTests": false,
   "physicalDevices": false,
-  "functionalExecutions": 86,
+  "functionalExecutions": 87,
   "packagingAttempts": 1,
-  "conservativeUsed": 88,
-  "officialSourceResearchGroups": 1
+  "conservativeUsed": 89,
+  "officialSourceResearchGroups": 1,
+  "productionVersion": 235,
+  "productionResourcesVerified": 36
 }
