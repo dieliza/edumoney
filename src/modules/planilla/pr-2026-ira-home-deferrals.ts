@@ -1,3 +1,4 @@
+import {verifyIraPenaltyAffidavit2026,type IraPenaltyAffidavit2026} from './pr-2026-ira-penalty-exceptions';
 import type {TaxSnapshot} from '../tax/types';
 import {cents} from '../../core/money';
 import type {ActivityAssignment} from './pr-2026-annex-workpaper';
@@ -5,10 +6,10 @@ import type {Married2026Facts} from './pr-2026-married';
 import type {ConfirmedMoney} from './pr-core-candidate';
 import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 import {money,safe} from './pr-2026-exact';
-export const PR_2026_IRA_HOME_RULES={id:'PR-2026-IRA-first-home.3',year:2026,code:PR_2026_CANDIDATE.code,section:'1081.02(d)(6)',regulation:{url:'https://hacienda.pr.gov/sites/default/files/8299.pdf',article:'1081.02(d)-6',scope:'PR-first-principal-residence-purchase-or-construction'},maximumDaysToUse:15,treatment:'deferred-until-residence-disposition'} as const;
+export const PR_2026_IRA_HOME_RULES={id:'PR-2026-IRA-first-home.4',year:2026,code:PR_2026_CANDIDATE.code,section:'1081.02(d)(6)',regulation:{url:'https://hacienda.pr.gov/sites/default/files/8299.pdf',article:'1081.02(d)-6',scope:'PR-first-principal-residence-purchase-or-construction'},maximumDaysToUse:15,treatment:'deferred-until-residence-disposition'} as const;
 export type IraHomeDisposition2026={date:string;documentId:string;documentVersion:number;propertyTaxDocumentId:string;propertyTaxDocumentVersion:number;ordinaryIncomeRegardlessOfPropertyGainReviewed:boolean;propertyGainOrLossAndExemptionReviewed:boolean;certifiedTaxablePropertyGain:ConfirmedMoney;noSeparateDeferredIncomeRecordedReviewed:boolean};
 export type IraHomeDeferral2026={id:string;taxpayerId:string;propertyRef:string;withdrawalId:string;withdrawalVersion:number;
- purpose?:'purchase'|'construction';dispositionReview?:IraHomeDisposition2026;
+ birthDate?:string;penaltyAffidavit?:IraPenaltyAffidavit2026;purpose?:'purchase'|'construction';dispositionReview?:IraHomeDisposition2026;
  constructionContractDocumentId?:string;constructionContractDocumentVersion?:number;constructionPaymentDocumentId?:string;constructionPaymentDocumentVersion?:number;
  constructionContractCostsStagesSubmittedReviewed?:boolean;principalResidenceConstructionReviewed?:boolean;
  certifiedTaxable?:ConfirmedMoney;distributionBasisAllocationReviewed?:boolean;noConversionInheritanceOrOtherSpecialEventReviewed?:boolean;
@@ -44,6 +45,9 @@ export function reconcileIraHomeDeferrals2026(source:TaxSnapshot,rows:IraHomeDef
   const accounts=source.ira!.accounts.filter(a=>a.id===w.accountId),account=accounts[0];
   if(accounts.length!==1||account.type!=='pr_deductible'||!date(account.opened)||account.opened>w.date){pending.push('IRA-home-deferral-account');continue;}
   if(!date(w.date)||!w.date.startsWith('2026-')||!date(r.paidDate)||r.paidDate<w.date||(Date.parse(r.paidDate+'T00:00:00Z')-Date.parse(w.date+'T00:00:00Z'))/86400000>15){pending.push('IRA-home-deferral-fifteen-days');continue;}
+  if(!r.birthDate||!date(r.birthDate)||r.birthDate>w.date){pending.push('IRA-home-deferral-birth-date');continue;}
+  const age=Number(w.date.slice(0,4))-Number(r.birthDate.slice(0,4))-(w.date.slice(5)<r.birthDate.slice(5)?1:0);
+  if(age<60&&!verifyIraPenaltyAffidavit2026(source,r.penaltyAffidavit,w.date)){pending.push('IRA-home-deferral-notarized-affidavit');continue;}
   const gross=money(r.certifiedGross.cents),basis=money(r.certifiedExemptBasis.cents);
   if(gross===0n||gross!==money(w.amountCents)||money(r.certifiedWithheld.cents)!==0n||basis>gross||money(r.certifiedHomeUse.cents)!==gross){pending.push('IRA-home-deferral-complete-proceeds');continue;}
   const taxable=gross-basis;
