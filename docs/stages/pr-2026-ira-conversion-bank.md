@@ -1,6 +1,6 @@
 # PR2026 — conversión IRA con retención bancaria ordinaria
 
-Estado: integración implementada; fuente y paquete verificados. Aún no publicada.
+Estado: implementada, verificada y publicada como versión221.
 
 ## Comportamiento
 
@@ -37,3 +37,7 @@ TypeScript y ESLint dirigidos aprobados. Ninguna suite general ni CI. Sin prueba
 ## Paquete verificado
 
 pr-2026-ira-conversion-bank-ff9502aad6ae,27,267,561bytes, profundidad máxima8. Protegidas las fábricas ajenas y todos los aliasSW. Artefacto Web3/3 y cálculo/guardas/PDF del paquete3/3 aprobados.85/100 ejecuciones antes deHTTP. IDs nuevos67400 coordinación bancaria y67401 prueba de retención.
+
+## Publicación
+
+App99a2975; Site413a861b6c892e71990a1bfa1340bc857acaf63a; versión221/appgver_37a9e55c4c6081919e3b34f4e267598b; despliegueappgdep_6b184ab146b88191882b8801da0195da succeeded. HTTP36/36 aprobado con hashes y caché de index/SW.86/100 ejecuciones del bloque, incluidos fallos/repeticiones. No CI, pruebas autenticadas ni dispositivos físicos.

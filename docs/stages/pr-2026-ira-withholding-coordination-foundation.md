@@ -28,3 +28,5 @@ Logs locales: `/tmp/edumoney-conversion-withholding-tests.log`, `/tmp/edumoney-b
 5. Reutilizar entrevista y componentes, sin pantallas ni botones adicionales. Empaquetar desde220 con manifiesto de módulos previo `pr-2026-ira-indirect-conversion`, IDs nuevos67400+, profundidad8/guard32, artefacto después del paquete, PDF yHTTP. Publicación Web autorizada; no despliegue nativo.
 
 Siguen pendientes otras modalidades y coberturas internas documentadas en el ledger; no declarar todo el proyecto completado.
+
+Actualización posterior: el fundamento se integró y publicó en221; ver `pr-2026-ira-conversion-bank.md`. El verificador ahora exige también confirmación explícita de que la base no incorpora la exclusión anual. La descripción inicial documenta el estado de aquella etapa, no el estado actual de producción.
