@@ -12,15 +12,17 @@
   "prepackPasses": 76,
   "artifact": 3,
   "package": 7,
-  "http": 0,
+  "http": 1,
   "packagingAttempts": 2,
   "limit": 100,
   "ciRuns": 0,
   "authenticatedTests": false,
   "physicalDevices": false,
-  "functionalExecutions": 90,
-  "passedExecutions": 86,
-  "conservativeUsed": 92,
+  "functionalExecutions": 91,
+  "passedExecutions": 87,
+  "conservativeUsed": 93,
   "typecheck": "passed",
-  "directedEslint": "passed"
+  "directedEslint": "passed",
+  "productionVersion": 236,
+  "productionResourcesVerified": 36
 }
