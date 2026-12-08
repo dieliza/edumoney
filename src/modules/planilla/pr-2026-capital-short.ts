@@ -9,7 +9,7 @@ import type {ActivityAssignment} from './pr-2026-annex-workpaper';
 import type {Married2026Facts} from './pr-2026-married';
 import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 import {money,safe} from './pr-2026-exact';
-export const PR_2026_CAPITAL_SHORT={id:'PR-2026-capital-short.11',year:2026,code:PR_2026_CANDIDATE.code,sections:'1023.02;1033.20;1034.01(a),(b);1034.02;1034.03',scope:'ordinary-listed-securities-land-and-reviewed-residence-gains'} as const;
+export const PR_2026_CAPITAL_SHORT={id:'PR-2026-capital-short.12',year:2026,code:PR_2026_CANDIDATE.code,sections:'1023.02;1033.20;1034.01(a),(b);1034.02;1034.03',scope:'ordinary-listed-securities-land-and-reviewed-residence-gains'} as const;
 export type CapitalShortTrade2026={capitalAssetKind?:CapitalAssetKind2026;investmentLandReview?:InvestmentLandBasis2026;principalResidenceReview?:PrincipalResidenceReview2026;id:string;ownerId:string;assetRef:string;taxTreatment?:'short-term'|'long-term-15-or-normal';acquiredOn:string;soldOn:string;documentId:string;documentVersion:number;certificateLineId:string;grossProceeds:ConfirmedMoney;adjustedBasis:ConfirmedMoney;sellingExpenses:ConfirmedMoney;certifiedWithheld:ConfirmedMoney;
  ownershipAndMaritalPropertyReviewed:boolean;brokerDatesAdjustedBasisGrossAndFeesReviewed:boolean;noGiftInheritanceReorgOptionShortSaleRelatedPartyOrDecreeReviewed:boolean;
  existingIncomeBasis:'sale-proceeds'|'gain-only'|'pending';existingIncomeMovementId:string|null;existingIncomeMovementVersion:number;noSeparateGainIncomeRecordedReviewed:boolean};

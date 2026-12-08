@@ -1,0 +1,22 @@
+{
+  "initialNew": 19,
+  "reinvestmentAndNoReinvestmentRegressions": 55,
+  "sqliteRestore": 1,
+  "recordedIraAcquisitionGuard": 1,
+  "individualAndJointRegressions": 2,
+  "prepackTests": 78,
+  "prepackPassed": 78,
+  "artifact": 3,
+  "package": 5,
+  "http": 0,
+  "limit": 100,
+  "typecheck": "passed",
+  "directedEslint": "passed",
+  "ciRuns": 0,
+  "authenticatedTests": false,
+  "physicalDevices": false,
+  "functionalExecutions": 86,
+  "packagingAttempts": 1,
+  "conservativeUsed": 88,
+  "officialSourceResearchGroups": 1
+}

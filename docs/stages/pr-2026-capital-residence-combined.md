@@ -1,0 +1,13 @@
+# Exclusión parcial y reinversión efectiva de residencia2026
+
+Para titular individual que cumple la edad, posesión/uso, elección escrita y ausencia de elección vitalicia anterior, se combinan los150,000USD excluidos con la reinversión efectiva documentada. Conforme1031.02(a)(16)(D)(iv), primero se reduce la cantidad realizada por la ganancia excluida y después se compara con el costo de la residencia sustituta bajo1034.04(m). La ganancia remanente que no se reconoce reduce la base de la nueva residencia. Se muestran por separado exclusión permanente, diferimiento y ganancia tributable; no se altera el efectivo registrado.
+
+Ejemplo controlado: cantidad realizada500,000USD, base300,000USD, ganancia200,000USD y exclusión150,000USD. Cantidad ajustada350,000USD/ganancia remanente50,000USD. Con costo de nueva vivienda320,000USD, tributan30,000USD, se difieren20,000USD y la base nueva queda300,000USD. No se compara erróneamente el costo nuevo con los500,000USD originales ni se vuelve a excluir el mismo importe.
+
+Requiere ambas pruebas vigentes, incluida la elección escrita. Cambiar modalidad/titularidad/documentos invalida aprobaciones pertinentes. Reserva la elección vitalicia para impedir otra propiedad con el mismo beneficio. Arrastres y compensaciones usan únicamente la ganancia que tributa. Se conservan las exclusiones de alcance matrimonial, construcción, IRA diferida, uso mixto y otros casos no coordinados; no se crea otro flujo, botón o registro financiero. La entrevista y el PDF son los existentes.
+
+Fuente oficial: Código1031.02(a)(16)(D)(iv),p118 y1034.04(m)(1)–(4),p234–235: https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf ; SHA2562551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f. No se convierte documentación2025 en2026final ni se prepara planilla federal.
+
+78ejecuciones previas al paquete aprobadas:19casos iniciales,55regresiones de reinversión/exclusión sin reinversión,1SQLite de guardar/restaurar,1adquisición IRA registrada y2regresiones individual/conjunta. TypeScript y ESLint dirigidos aprobados. No suite general/CI/pruebas autenticadas/dispositivos físicos. Artefacto/paquete/HTTP pendientes; máximo100por bloque. El objetivo permanece activo con los pendientes internos y externos del ledger.
+
+Paquete definitivo97b9ab236ddd/28,053,922bytes/profundidad8. Artefacto3/3 y paquete5/5 aprobados después de empaquetar, incluidos cálculo combinado, fuente financiera inmutable, elección vigente, PDF y callbacks reales de la entrevista con fronteras visuales simuladas.86casosfuncionales aprobados antes deHTTP;88conservadorincluyeempaquetado y1grupo de investigación oficial. No se eleva guard32 ni se altera la actualización manual segura.

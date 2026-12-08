@@ -73,7 +73,7 @@ export function evaluateReviewedCase2026(c:Closure,mode:'review'|'laboratory',co
   const facts=c.review2026!;validateReviewedCase2026(facts,c.year);
   const iraOwners=facts.married?.filers??(facts.working.deductions.exemptions.status==='joint'?['a','b']:['a']);
   const propertyIdentity=(s:string)=>s.trim().normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
-  if(facts.capitalShort?.trades.some(t=>t.principalResidenceReview?.residenceExclusionTreatment==='no-election-actual-reinvestment'&&facts.iraHomeDeferrals?.some(h=>propertyIdentity(h.propertyRef)===propertyIdentity(t.assetRef))))return {...base,missing:[explanation('IRA-home-capital-reinvestment-ira-coordination')]};
+  if(facts.capitalShort?.trades.some(t=>['no-election-actual-reinvestment','partial-actual-reinvestment'].includes(t.principalResidenceReview?.residenceExclusionTreatment??'full')&&facts.iraHomeDeferrals?.some(h=>propertyIdentity(h.propertyRef)===propertyIdentity(t.assetRef))))return {...base,missing:[explanation('IRA-home-capital-reinvestment-ira-coordination')]};
   const capital=reconcileCapitalShort2026(context.source,facts.capitalShort,iraOwners,!!facts.married||facts.working.deductions.exemptions.status==='joint',!!facts.married);
   if(capital.pending.length)return {...base,missing:capital.pending.map(explanation)};
   const noReinvestment=facts.capitalShort?.trades.find(r=>r.principalResidenceReview?.residenceExclusionTreatment&&['partial-no-reinvestment','no-election-no-reinvestment'].includes(r.principalResidenceReview.residenceExclusionTreatment))?.principalResidenceReview?.noReinvestmentReview;

@@ -16,7 +16,7 @@ export function prepareIraHomeCapitalContext2026(source:TaxSnapshot,facts:Capita
   const movementId=trade.existingIncomeMovementId??'tax-only:pr-capital-short:'+trade.id;
   const views=result.source.reviewedCapitalIncomeViews?.filter(v=>v.movementId===movementId&&v.documentId===trade.documentId&&v.documentVersion===trade.documentVersion)??[];
   if(views.length!==1||views[0].realizedGainCents===undefined||views[0].realizedGainCents<0)return {pending:['IRA-home-capital-sale-view'],sales:[]};
-  sales.push({iraReinvestmentUnsupported:trade.principalResidenceReview?.residenceExclusionTreatment==='no-election-actual-reinvestment',tradeId:trade.id,propertyRef:trade.assetRef,ownerId:trade.ownerId,acquiredOn:trade.acquiredOn,purchaseDocumentId:trade.principalResidenceReview!.purchaseDocumentId,purchaseDocumentVersion:trade.principalResidenceReview!.purchaseDocumentVersion,soldOn:trade.soldOn,documentId:trade.documentId,documentVersion:trade.documentVersion,financialMovementId:trade.existingIncomeMovementId,gainCents:views[0].realizedGainCents});
+  sales.push({iraReinvestmentUnsupported:['no-election-actual-reinvestment','partial-actual-reinvestment'].includes(trade.principalResidenceReview?.residenceExclusionTreatment??'full'),tradeId:trade.id,propertyRef:trade.assetRef,ownerId:trade.ownerId,acquiredOn:trade.acquiredOn,purchaseDocumentId:trade.principalResidenceReview!.purchaseDocumentId,purchaseDocumentVersion:trade.principalResidenceReview!.purchaseDocumentVersion,soldOn:trade.soldOn,documentId:trade.documentId,documentVersion:trade.documentVersion,financialMovementId:trade.existingIncomeMovementId,gainCents:views[0].realizedGainCents});
  }
  return {pending:[],sales};
 }
