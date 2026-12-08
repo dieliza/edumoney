@@ -5,9 +5,10 @@ export const PR_2026_IRA_BANK_EXCLUSION={id:'PR-2026-IRA-bank-interest-exclusion
  * multiple IRA payments requires a reviewed assignment; the engine does not invent
  * an ordering that could change a particular early-distribution penalty.
  */
-export function iraInterestTreatment2026(r:OrdinaryIraWithdrawal2026){return r.interestTreatment??(r.interestCreditReview?.sourceKind==='eligible-bank-interest-ordinary-election'?'eligible-reviewed':'pending');}
-export function prepareIraBankExclusion2026(rows:readonly OrdinaryIraWithdrawal2026[]){
- const pending:string[]=[],allocations=new Map<string,bigint>(),groups=new Map<string,OrdinaryIraWithdrawal2026[]>();
+export type IraBankInterestRow2026=Pick<OrdinaryIraWithdrawal2026,'id'|'taxpayerId'|'interestTreatment'|'interestCreditReview'>;
+export function iraInterestTreatment2026(r:IraBankInterestRow2026){return r.interestTreatment??(r.interestCreditReview?.sourceKind==='eligible-bank-interest-ordinary-election'?'eligible-reviewed':'pending');}
+export function prepareIraBankExclusion2026(rows:readonly IraBankInterestRow2026[]){
+ const pending:string[]=[],allocations=new Map<string,bigint>(),groups=new Map<string,IraBankInterestRow2026[]>();
  for(const r of rows)if(iraInterestTreatment2026(r)==='eligible-reviewed'){const group=groups.get(r.taxpayerId)??[];group.push(r);groups.set(r.taxpayerId,group);}
  let total=0n;
  for(const group of groups.values()){
