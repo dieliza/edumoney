@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-12-08T21:26:00Z",
+  "pages": [
+    {
+      "url": "https://hacienda.pr.gov/planillas-formularios-y-anejos/individuos",
+      "status": 200,
+      "links": [
+        {
+          "href": "/individuos/convocatoria-desarrolladores-de-programas-de-preparacion-de-planillas-para-el-ano-contributivo-2026",
+          "text": "Convocatoria- Desarrolladores de Programas de preparaci\u00f3n de planillas para el a\u00f1o contributivo 2019"
+        }
+      ],
+      "mentions2026": 1,
+      "bytes": 29850
+    },
+    {
+      "url": "https://hacienda.pr.gov/individuos/convocatoria-desarrolladores-de-programas-de-preparacion-de-planillas-para-el-ano-contributivo-2026",
+      "status": 200,
+      "links": [
+        {
+          "href": "/individuos/convocatoria-desarrolladores-de-programas-de-preparacion-de-planillas-para-el-ano-contributivo-2026",
+          "text": "Convocatoria- Desarrolladores de Programas de preparaci\u00f3n de planillas para el a\u00f1o contributivo 2019"
+        },
+        {
+          "href": "/sites/default/files/convocatoria_desarrolladores_efile_planilla_2026_13.07.2026_rev_ddd_rev_jrq_limpio.pdf",
+          "text": "aqu\u00ed."
+        }
+      ]
+    }
+  ],
+  "certificationCall": {
+    "url": "https://hacienda.pr.gov/sites/default/files/convocatoria_desarrolladores_efile_planilla_2026_13.07.2026_rev_ddd_rev_jrq_limpio.pdf",
+    "sha256": "0917accbfe1a9fe75285000c1e996bda5aff5410c0084142b65955a28695cf98",
+    "publishedDate": "2026-07-13",
+    "originalIntentDeadline": "2026-07-31",
+    "certificationStartStated": "2026-08",
+    "notFinal482": true,
+    "noCertificationClaimed": true,
+    "noContactOrApplicationSubmitted": true
+  },
+  "final4822026Verified": false,
+  "absenceFromThesePagesDoesNotProveUnpublished": true
+}
