@@ -1,6 +1,6 @@
 # PR2026 — residencia principal: ganancia completamente excluida
 
-Estado: implementado y verificado; publicación en curso.
+Estado: implementado, verificado y publicado como versión229.
 
 ## Alcance implementado
 
@@ -27,3 +27,7 @@ Exclusión parcial, vivienda de cónyuges, periodos discontinuos, venta con deud
 Paquete pr-2026-capital-principal-residence-e4780c63144e,27,655,233bytes, profundidad8. Fábricas ajenas y aliasSW conservados; guard32 intacto. Se generó desde la versión228 limpia, sin superponer paquetes no publicados.
 
 ArtefactoWeb3/3 y paquete5/5 aprobados después del empaquetado definitivo: exclusión y fuente inmutable, reutilización del precio de venta, elección vigente, PDF y callbacks reales de la entrevista con fronteras visuales simuladas.96ejecuciones antes deHTTP,94comprobaciones distintas vigentes aprobadas y2fallos iniciales de fixture ya corregidos y repetidos. TypeScript y ESLint dirigidos aprobados. No se presentan estas pruebas aisladas como recorridos autenticados ni en dispositivos físicos.
+
+## Publicación verificada
+
+Fuente originalb7e5ef1a9fbb7d57eb65b187c140811160a40882/GitHub0bf07c8d64d93bcd2bf0bb203dfc0376ec5dc93b, mismo árbolf1f5681d59cd5099652055a6799e199d8b818cf8. Siteb8e309d5e5c6e624c6e3252719d833f7e68c72ce; versión229/appgver_9c5615e7f39c8191a096c32fba39f0c2; despliegueappgdep_6b1867a607508191a0e2b8340a41e827 succeeded. HTTP36/36 con hashes y caché aprobado.97ejecuciones funcionales en total:95comprobaciones vigentes aprobadas y2fallos iniciales de datos de prueba corregidos y repetidos dentro de ese total.98/100 conservador incluyendo empaquetado. No CI/suite general ni cuentas reales/dispositivos físicos. Se mantiene el objetivo activo mientras exista desarrollo interno.
