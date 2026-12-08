@@ -1,0 +1,62 @@
+{
+  "baseVersion": 225,
+  "buildName": "pr-2026-ira-conversion-bank-election-bb70ea968046",
+  "workerBytes": 27641952,
+  "compiled": [
+    {
+      "file": "src/modules/planilla/pr-2026-ira-bank-election.ts",
+      "id": 67200,
+      "imports": {
+        "./pr-2026-ira-bank-exclusion": 66500,
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-conversion-withholding.ts",
+      "id": 67401,
+      "imports": {
+        "./pr-2026-ira-bank-quarter-coordination": 67500,
+        "./pr-2026-ira-bank-election": 67200,
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-conversions.ts",
+      "id": 67302,
+      "imports": {
+        "./pr-2026-ira-conversion-pr-election": 67600,
+        "./pr-2026-ira-conversion-withholding": 67401,
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/ReviewedCaseEditor2026.tsx",
+      "id": 65200,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "./pr-2026-ira-conversion-withholding": 67401,
+        "./pr-2026-ira-conversions": 67302,
+        "./pr-2026-ira-bank-election": 67200,
+        "./pr-2026-ira-ordinary-withdrawals": 66200,
+        "./pr-2026-capital-carryovers": 67000,
+        "react": 13,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../../core/money": 814,
+        "../../core/errors": 799,
+        "../tax/domain": 901,
+        "./pr-2026-case-templates": 65201,
+        "./pr-2026-ira-import": 65202,
+        "./pr-2026-review-labels": 65205
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-review-labels.ts",
+      "id": 65205,
+      "imports": {}
+    }
+  ],
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1562
+}
