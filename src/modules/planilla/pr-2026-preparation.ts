@@ -1,3 +1,4 @@
+import {compareReviewedPreferentialRates2026} from './pr-2026-preferential-rates';
 import {limitCurrentCapitalLoss2026} from './pr-2026-capital-loss-limit';
 import {compareCapitalPreference2026} from './pr-2026-capital-preference';
 import {paymentReferences2026} from './pr-2026-payment-evidence';
@@ -145,9 +146,15 @@ export function preparePr2026ControlledCase(input:{
   const verifiedNoTaxableIncome=!!input.sourceBackedNonTaxableIncomeCents&&input.sourceBackedNonTaxableIncomeCents>0&&facts.adjustedGrossIncome.verified&&facts.adjustedGrossIncome.cents===0&&annexes.totals.grossCents===0&&!input.source.movements.some(m=>m.kind==='income'&&!m.deletedAt&&m.date.startsWith('2026-')&&m.grossCents!==0);
   core=simulatePr2026FromWorkpaper(annexes,{...facts,verifiedNoTaxableIncome,deferredAdjustmentsReviewed:business!==null&&business.pending.length===0,reviewedGrossForReduction:reviewedGross!==null&&reviewedGross!==undefined?{cents:reviewedGross,verified:true}:undefined,method:'regular',taxableNet:{cents:Number(net>0n?net:0n),verified:true},personalAndDependentExemptions:{cents:e.gradualCapExemptionsCents,verified:true}});
   const preferredGain=(input.source.reviewedCapitalIncomeViews??[]).reduce((n,v)=>n+BigInt(v.longTermGainCents??0),0n);
-  if(preferredGain>0n){
+  const iraPreferred=(input.source.reviewedIraIncomeViews??[]).filter(v=>v.preferentialRateBasisPoints===1000).reduce((n,v)=>n+BigInt(v.taxableCents),0n);
+  if(preferredGain+iraPreferred>0n){
    if(personalScheduleA||education||studentPrincipal||casualties||facts.otherAllowedPersonalDeductions.cents!==0||input.foreignCreditReview||input.previousAlternativeCreditReview)pending.push('capital-preference-deduction-credit-coordination');
-   else if(core&&'exact' in core){capitalPreference=compareCapitalPreference2026({...facts,year:2026,method:'regular',taxableNet:{cents:safe(net>0n?net:0n),verified:true},grossForReduction:{cents:reviewedGross??annexes.totals.grossCents,verified:true},personalAndDependentExemptions:{cents:e.gradualCapExemptionsCents,verified:true}},facts.adjustedGrossIncome.cents,safe(preferredGain),safe(BigInt(deductions.medical.numerator)+BigInt(deductions.iraDeductionCents)),safe(BigInt(e.personalCents)+BigInt(e.dependentCents)+BigInt(e.veteranCents)));pending.push(...capitalPreference.pending);if(!capitalPreference.pending.length)core=capitalPreference.core;}
+   else if(core&&'exact' in core){
+    const preferenceInput:CoreCandidateInput={...facts,year:2026,method:'regular',taxableNet:{cents:safe(net>0n?net:0n),verified:true},grossForReduction:{cents:reviewedGross??annexes.totals.grossCents,verified:true},personalAndDependentExemptions:{cents:e.gradualCapExemptionsCents,verified:true}};
+    const personalDeductions=safe(BigInt(deductions.medical.numerator)+BigInt(deductions.iraDeductionCents)),exemptions=safe(BigInt(e.personalCents)+BigInt(e.dependentCents)+BigInt(e.veteranCents));
+    capitalPreference=iraPreferred>0n?compareReviewedPreferentialRates2026(preferenceInput,facts.adjustedGrossIncome.cents,[{rateBasisPoints:1000,incomeCents:safe(iraPreferred)},...preferredGain>0n?[{rateBasisPoints:1500 as const,incomeCents:safe(preferredGain)}]:[]],personalDeductions,exemptions):compareCapitalPreference2026(preferenceInput,facts.adjustedGrossIncome.cents,safe(preferredGain),personalDeductions,exemptions);
+    pending.push(...capitalPreference.pending);if(!capitalPreference.pending.length)core=capitalPreference.core;
+   }
   }
  }
  let foreignCredits:ReturnType<typeof applyPr2026ForeignCredits>|null=null;
