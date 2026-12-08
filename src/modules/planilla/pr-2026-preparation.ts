@@ -1,3 +1,4 @@
+import {compareCapitalPreference2026} from './pr-2026-capital-preference';
 import {paymentReferences2026} from './pr-2026-payment-evidence';
 import {preparePr2026MarriedBusinesses,type MarriedBusinessFacts} from './pr-2026-married-business';
 import {UserInputError} from '../../core/errors';
@@ -121,6 +122,7 @@ export function preparePr2026ControlledCase(input:{
  if(facts.adjustedGrossIncome.cents!==input.deductions.medical.adjustedGrossIncome.cents)pending.push('inconsistent-medical-AGI');
  if(deductions.medical&&deductions.medical.denominator!=='1')pending.push('official-rounding-required-for-medical-deduction');
  let core:ReturnType<typeof simulatePr2026FromWorkpaper>|null=null;
+ let capitalPreference:ReturnType<typeof compareCapitalPreference2026>|null=null;
  if(!pending.length&&deductions.exemptions&&deductions.medical&&deductions.iraDeductionCents!==null){
   const e=deductions.exemptions;
   const total=BigInt(e.personalCents)+BigInt(e.dependentCents)+BigInt(e.veteranCents)+BigInt(deductions.medical.numerator)+BigInt(deductions.iraDeductionCents)+BigInt(facts.otherAllowedPersonalDeductions.cents)+BigInt(personalScheduleA?.additionalDeduction?.numerator??'0')+BigInt(education?.deductionCents??0)+BigInt(studentPrincipal?.additionalDeduction?.numerator??'0')+BigInt(casualties?.additionalDeduction?.numerator??'0');
@@ -128,6 +130,11 @@ export function preparePr2026ControlledCase(input:{
   const reviewedGross=business?.grossForReductionCents??pensionOnlyGross;
   const verifiedNoTaxableIncome=!!input.sourceBackedNonTaxableIncomeCents&&input.sourceBackedNonTaxableIncomeCents>0&&facts.adjustedGrossIncome.verified&&facts.adjustedGrossIncome.cents===0&&annexes.totals.grossCents===0&&!input.source.movements.some(m=>m.kind==='income'&&!m.deletedAt&&m.date.startsWith('2026-')&&m.grossCents!==0);
   core=simulatePr2026FromWorkpaper(annexes,{...facts,verifiedNoTaxableIncome,deferredAdjustmentsReviewed:business!==null&&business.pending.length===0,reviewedGrossForReduction:reviewedGross!==null&&reviewedGross!==undefined?{cents:reviewedGross,verified:true}:undefined,method:'regular',taxableNet:{cents:Number(net>0n?net:0n),verified:true},personalAndDependentExemptions:{cents:e.gradualCapExemptionsCents,verified:true}});
+  const preferredGain=(input.source.reviewedCapitalIncomeViews??[]).reduce((n,v)=>n+BigInt(v.longTermGainCents??0),0n);
+  if(preferredGain>0n){
+   if(personalScheduleA||education||studentPrincipal||casualties||facts.otherAllowedPersonalDeductions.cents!==0||input.foreignCreditReview||input.previousAlternativeCreditReview)pending.push('capital-preference-deduction-credit-coordination');
+   else if(core&&'exact' in core){capitalPreference=compareCapitalPreference2026({...facts,year:2026,method:'regular',taxableNet:{cents:safe(net>0n?net:0n),verified:true},grossForReduction:{cents:reviewedGross??annexes.totals.grossCents,verified:true},personalAndDependentExemptions:{cents:e.gradualCapExemptionsCents,verified:true}},facts.adjustedGrossIncome.cents,safe(preferredGain),safe(BigInt(deductions.medical.numerator)+BigInt(deductions.iraDeductionCents)),safe(BigInt(e.personalCents)+BigInt(e.dependentCents)+BigInt(e.veteranCents)));pending.push(...capitalPreference.pending);if(!capitalPreference.pending.length)core=capitalPreference.core;}
+  }
  }
  let foreignCredits:ReturnType<typeof applyPr2026ForeignCredits>|null=null;
  let previousAlternativeCredit:ReturnType<typeof applyPr2026PreviousAlternativeCredit>|null=null;
@@ -139,6 +146,6 @@ export function preparePr2026ControlledCase(input:{
   if(core&&'exact' in core){previousAlternativeCredit=applyPr2026PreviousAlternativeCredit(core,input.previousAlternativeCreditReview);pending.push(...previousAlternativeCredit.pending);core=previousAlternativeCredit.core;}
   else pending.push('prior-CBA-core-unavailable');
  }
- return {year:2026,annexes,deductions,business,marriedBusinesses,pensions,personalScheduleA,education,studentPrincipal,casualties,foreignCredits,previousAlternativeCredit,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
+ return {year:2026,annexes,deductions,capitalPreference,business,marriedBusinesses,pensions,personalScheduleA,education,studentPrincipal,casualties,foreignCredits,previousAlternativeCredit,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
  finalAmountCents:null,officialTransfers:null,productionEnabled:false as const,filingReady:false as const};
 }

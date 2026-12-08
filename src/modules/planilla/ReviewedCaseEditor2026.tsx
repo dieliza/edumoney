@@ -36,6 +36,7 @@ function MoneyFact({label,value,onChange}:{label:string;value:{cents:number;veri
  }}/><Choices label={`¿Comprobaste ${label.toLowerCase()}?`} value={value.verified?'yes':'unknown'} options={options(['unknown','Pendiente'],['yes','Sí, comprobado'])} onChange={v=>{if(error||!text.trim())return;onChange({...value,verified:v==='yes'});}}/><ErrorNotice message={error}/></>;
 }
 function enumOptions(key:string,path:string,parent:Obj):[string,string][]|undefined{
+ if(key==='taxTreatment')return options(['short-term','Corto plazo: no más de un año'],['long-term-15-or-normal','Largo plazo: comparar15% con tasas normales']);
  if(key==='existingIncomeBasis')return options(['pending','Pendiente'],['sale-proceeds','Se registró el efectivo de la venta'],['gain-only','Se registró únicamente la ganancia']);
  if(key==='withdrawalAgeMode')return options(['age60-or-older','Propio titular ·60 años o más'],['early-ordinary-penalty-paid','Antes de60 · penalidad ordinaria ya retenida y remitida'],['early-documented-exception','Antes de60 · excepción documentada a la penalidad']);
  if(key==='interestTreatment')return options(['pending','Composición pendiente de comprobar'],['none-reviewed','Sin interés bancario elegible en este retiro'],['eligible-reviewed','Interés bancario elegible · revisión anual']);
@@ -190,7 +191,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   if(Array.isArray(v))return <Fold title={label}>
    {!v.length?<Body muted>No hay elementos registrados en esta revisión.</Body>:null}
    {v.map((row,i)=><Fold key={obj(row)&&typeof row.id==='string'&&row.id?row.id:i} title={labelForRow(path,i)}>
-    {render(row,key==='filerBirthDates'?'birthDate':key==='priorYearsUsed'?'originYear':'row',path+'.'+i,n=>change(v.map((old,j)=>j===i?n:old)))}
+    {render(path==='capitalShort.trades'&&obj(row)?{taxTreatment:'short-term',...row}:row,key==='filerBirthDates'?'birthDate':key==='priorYearsUsed'?'originYear':'row',path+'.'+i,n=>change(v.map((old,j)=>j===i?n:old)))}
     <ActionButton secondary title="Quitar de esta revisión" onPress={()=>change(v.filter((_,j)=>i!==j))}/>
    </Fold>)}
    {key!=='priorLosses'&&key!=='contributions'&&key!=='assignments'&&key!=='incomeYears'&&arrayRowTemplate2026(path,'new')!==undefined||key==='annualIraCertificates'||key==='businesses'&&path.includes('CompensationReview')||key==='people'&&path.includes('employerPlanReview')?<ActionButton secondary title={`Añadir · ${label}`} onPress={()=>{
@@ -237,9 +238,9 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
    {(['businessAdjustments','marriedBusinesses','pensions','personalScheduleA','educationReview','studentPrincipalReview','casualtyReview'] as const).map(k=><Fold key={k} title={title(k)}>
     {value.working[k]?render(value.working[k] as unknown as Value,k,'working.'+k,n=>onChange({...value,working:{...value.working,[k]:n}})):<ActionButton secondary title={`Completar · ${title(k)}`} onPress={()=>onChange({...value,working:{...value.working,[k]:optionalWorkingTemplate2026(k,status)}})}/>}
    </Fold>)}
-   <Fold title="Ventas de valores y ganancias a corto plazo">
+   <Fold title="Ventas de valores y ganancias de capital">
     {value.married?<Body>En el cómputo opcional y las planillas separadas de cónyuges que viven juntos, estas ganancias se atribuyen50% a cada uno, según la regla de PuertoRico; el titular registral no cambia esa distribución fiscal.</Body>:null}
-    <Body>Revisa valores cotizados fuera de IRA y del negocio, vendidos en efectivo en2026 y poseídos por no más de un año. El precio de venta no es la ganancia: se concilian base ajustada y gastos una sola vez. Largo plazo, pérdidas, arrastres y otros regímenes requieren su cálculo específico. Esta revisión no mueve dinero.</Body>
+    <Body>Revisa valores cotizados fuera de IRA y del negocio, vendidos en efectivo en2026 con revisión del periodo de posesión. El precio de venta no es la ganancia: se concilian base ajustada y gastos una sola vez. El largo plazo compara15% con tasas normales; pérdidas, arrastres y otras combinaciones requieren su cálculo específico. Esta revisión no mueve dinero.</Body>
     {value.capitalShort?render(value.capitalShort as unknown as Value,'capitalShort','capitalShort',n=>update({...root,capitalShort:n})):<ActionButton secondary title="Revisar ventas de valores" onPress={()=>onChange({...value,capitalShort:capitalShortTemplate2026()})}/>}
    </Fold>
    <Fold title="Conciliar salarios tributables y nómina">
