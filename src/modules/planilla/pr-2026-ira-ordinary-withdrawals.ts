@@ -4,10 +4,11 @@ import type {ConfirmedMoney} from './pr-core-candidate';
 import type {ActivityAssignment} from './pr-2026-annex-workpaper';
 import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 import {money,safe} from './pr-2026-exact';
-export const PR_2026_ORDINARY_IRA_WITHDRAWAL_RULES={id:'PR-2026-IRA-ordinary-withdrawal.3',year:2026,code:PR_2026_CANDIDATE.code,section:'1081.02(d)(1)(A);1031.02(a)(13)',minimumAgeAtPayment:60} as const;
+export const PR_2026_ORDINARY_IRA_WITHDRAWAL_RULES={id:'PR-2026-IRA-ordinary-withdrawal.4',year:2026,code:PR_2026_CANDIDATE.code,section:'1081.02(d)(1)(A);1081.02(g)(1);1031.02(a)(13)',penaltyFreeAgeAtPayment:60,earlyPenaltyBasisPoints:1000} as const;
+export type IraEarlyPenalty2026={documentId:string;documentVersion:number;adjustmentId:string;certifiedPenalty:ConfirmedMoney;noPenaltyExceptionAppliesReviewed:boolean;penaltyRetainedAndRemittedByTrusteeReviewed:boolean;notOrdinaryWithholdingCreditReviewed:boolean};
 export type OrdinaryIraWithdrawal2026={id:string;taxpayerId:string;withdrawalId:string;withdrawalVersion:number;birthDate:string;
  documentId:string;documentVersion:number;certificateLineId:string;existingIncomeMovementId:string|null;existingIncomeMovementVersion:number;
- withholdingAdjustmentId?:string;ordinaryWithholdingNotPenaltyOrFinalTaxReviewed?:boolean;
+ withdrawalAgeMode?:'age60-or-older'|'early-ordinary-penalty-paid';earlyPenaltyReview?:IraEarlyPenalty2026;withholdingAdjustmentId?:string;ordinaryWithholdingNotPenaltyOrFinalTaxReviewed?:boolean;
  distributionBasisAllocationReviewed?:boolean;certifiedTaxable?:ConfirmedMoney;
  certifiedGross:ConfirmedMoney;certifiedWithheld:ConfirmedMoney;certifiedExemptBasis:ConfirmedMoney;
  ownQualifiedPrDeductibleAccountReviewed:boolean;ordinaryRateWithoutPreferentialElectionReviewed:boolean;
@@ -15,7 +16,7 @@ export type OrdinaryIraWithdrawal2026={id:string;taxpayerId:string;withdrawalId:
  noSeparateIncomeRecordedReviewed:boolean;
 };
 const date=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
-/** Tax-only projection of ordinary cash with institution-certified taxable and exempt portions paid to the owner age60+.
+/** Tax-only projection of ordinary cash with institution-certified taxable and exempt portions paid to the owner age60+ or before60 with the ordinary10% penalty separately evidenced as already retained/remitted.
  * It never posts a financial income or a second transfer. A linked existing income
  * is reused; otherwise the reviewer confirms the cash has no separate income row.
  * Exempt basis must be allocated to this distribution, not the whole account.
@@ -27,7 +28,7 @@ export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:Ordi
  const pending:string[]=[],ids=new Set<string>(),withdrawals=new Set<string>(),lines=new Set<string>(),incomes=new Set<string>(),births=new Map<string,string>();
  const additions:TaxSnapshot['movements']=[],entries:TaxSnapshot['entries']=[],assignments:ActivityAssignment[]=[];
  const incomeOwners:{movementId:string;movementVersion:number;documentId:string;documentVersion:number;certificateLineId:string;kind:'ordinary-retirement';ownerId:string;taxableAgi:ConfirmedMoney;taxYearNatureAndNoPreferentialRateReviewed:boolean}[]=[];
- let total=0n,exempt=0n,retained=0n;const taxableValues=new Map<string,number>(),exemptValues=new Map<string,bigint>();
+ let total=0n,exempt=0n,retained=0n,penalties=0n;const taxableValues=new Map<string,number>(),exemptValues=new Map<string,bigint>();
  if(source.year!==2026||rows.length&&!source.ira)pending.push('IRA-ordinary-withdrawal-source');
  for(const r of rows){
   if(!r.id.trim()||ids.has(r.id)||withdrawals.has(r.withdrawalId)||!owners.includes(r.taxpayerId)||!r.ownQualifiedPrDeductibleAccountReviewed||!r.ordinaryRateWithoutPreferentialElectionReviewed||!r.noConversionInheritanceExcessPrepaymentOrSpecialEventReviewed||!r.institutionGrossBasisDatesAndBirthReviewed||!r.certifiedGross.verified||!r.certifiedWithheld.verified||!r.certifiedExemptBasis.verified){pending.push('IRA-ordinary-withdrawal-scope');continue;}
@@ -39,11 +40,19 @@ export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:Ordi
   if(!date(w.date)||!w.date.startsWith('2026-')||!date(r.birthDate)||r.birthDate>w.date||(births.has(r.taxpayerId)&&births.get(r.taxpayerId)!==r.birthDate)){pending.push('IRA-ordinary-withdrawal-dates');continue;}
   births.set(r.taxpayerId,r.birthDate);
   const age=Number(w.date.slice(0,4))-Number(r.birthDate.slice(0,4))-(w.date.slice(5)<r.birthDate.slice(5)?1:0);
-  if(age<60){pending.push('IRA-ordinary-withdrawal-early-distribution');continue;}
+  const early=r.withdrawalAgeMode==='early-ordinary-penalty-paid',ageMode=r.withdrawalAgeMode??'age60-or-older';
+  if(!['age60-or-older','early-ordinary-penalty-paid'].includes(ageMode)||age<60&&!early||age>=60&&early||!early&&r.earlyPenaltyReview){pending.push('IRA-ordinary-withdrawal-early-distribution');continue;}
   const gross=money(r.certifiedGross.cents),basis=money(r.certifiedExemptBasis.cents),withheld=money(r.certifiedWithheld.cents);
-  if(gross===0n||withheld>gross||gross-withheld!==money(w.amountCents)||basis>gross){pending.push('IRA-ordinary-withdrawal-gross-basis-withholding');continue;}
+  const p=r.earlyPenaltyReview,penalty=early&&p?.certifiedPenalty.verified?money(p.certifiedPenalty.cents):0n;
+  if(gross===0n||withheld+penalty>gross||gross-withheld-penalty!==money(w.amountCents)||basis>gross){pending.push('IRA-ordinary-withdrawal-gross-basis-withholding');continue;}
   if(withheld>0n){const adjustments=source.ira?.withdrawalAdjustments?.filter(a=>a.id===r.withholdingAdjustmentId)??[],a=adjustments[0];if(r.ordinaryWithholdingNotPenaltyOrFinalTaxReviewed!==true||adjustments.length!==1||a.accountId!==w.accountId||a.date!==w.date||a.reversed!==false||a.amountCents!==-r.certifiedWithheld.cents||adjustmentsUsed.has(a.id)){pending.push('IRA-ordinary-withdrawal-withholding-adjustment');continue;}adjustmentsUsed.add(a.id);}
   const taxable=gross-basis;
+  if(early){
+   const proof=p?source.documents.filter(d=>d.id===p.documentId&&!d.deletedAt):[],a=source.ira?.withdrawalAdjustments?.filter(a=>a.id===p?.adjustmentId)??[];
+   if(!p||!p.certifiedPenalty.verified||p.noPenaltyExceptionAppliesReviewed!==true||p.penaltyRetainedAndRemittedByTrusteeReviewed!==true||p.notOrdinaryWithholdingCreditReviewed!==true||taxable%10n!==0n||penalty!==taxable/10n||proof.length!==1||proof[0].version!==p.documentVersion||!['received','corrected'].includes(proof[0].status)||source.documents.some(d=>d.supersedesId===p.documentId&&!d.deletedAt)||penalty>0n&&(a.length!==1||a[0].accountId!==w.accountId||a[0].date!==w.date||a[0].reversed!==false||a[0].amountCents!==-p.certifiedPenalty.cents||adjustmentsUsed.has(a[0].id))||penalty===0n&&p.adjustmentId!==''){pending.push('IRA-ordinary-withdrawal-early-penalty-reconciliation');continue;}
+   if(penalty>0n)adjustmentsUsed.add(a[0].id);
+  }
+
   if((basis>0n&&(r.distributionBasisAllocationReviewed!==true||!r.certifiedTaxable?.verified))||(r.certifiedTaxable&&(!r.certifiedTaxable.verified||money(r.certifiedTaxable.cents)!==taxable))){pending.push('IRA-ordinary-withdrawal-certified-basis-allocation');continue;}
   const docs=source.documents.filter(d=>d.id===r.documentId&&!d.deletedAt),key=JSON.stringify([r.documentId,r.certificateLineId.trim()]);
   if(docs.length!==1||!['received','corrected'].includes(docs[0].status)||docs[0].version!==r.documentVersion||source.documents.some(d=>d.supersedesId===r.documentId&&!d.deletedAt)||!r.certificateLineId.trim()||lines.has(key)){pending.push('IRA-ordinary-withdrawal-current-evidence');continue;}
@@ -62,7 +71,7 @@ export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:Ordi
   views.push({movementId,movementVersion:version,documentId:r.documentId,documentVersion:r.documentVersion,grossCents:r.certifiedGross.cents,taxableCents:safe(taxable),withheldCents:r.certifiedWithheld.cents});
   assignments.push({movementId,movementVersion:version,activity:'ordinary-retirement'});
   incomeOwners.push({movementId,movementVersion:version,documentId:r.documentId,documentVersion:r.documentVersion,certificateLineId:r.certificateLineId,kind:'ordinary-retirement',ownerId:r.taxpayerId,taxableAgi:{cents:safe(taxable),verified:true},taxYearNatureAndNoPreferentialRateReviewed:true});
-  incomes.add(movementId);withdrawals.add(w.id);lines.add(key);total+=taxable;exempt+=basis;retained+=withheld;taxableValues.set(movementId,safe(taxable));if(r.existingIncomeMovementId)exemptValues.set(movementId,basis);
+  incomes.add(movementId);withdrawals.add(w.id);lines.add(key);total+=taxable;exempt+=basis;retained+=withheld;penalties+=penalty;taxableValues.set(movementId,safe(taxable));if(r.existingIncomeMovementId)exemptValues.set(movementId,basis);
  }
  // Reconcile original statement gross/withholding before making the tax-only
  // adjustment. A source certificate remains unchanged in the stored dossier.
@@ -78,6 +87,6 @@ export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:Ordi
   statementValues.set(statement.id,safe(gross-adjustment));
  }
  const ok=!pending.length;
- return {ruleVersion:PR_2026_ORDINARY_IRA_WITHDRAWAL_RULES.id,pending:[...new Set(pending)],taxableWithdrawalCents:ok?safe(total):null,exemptBasisCents:ok?safe(exempt):null,withholdingCents:ok?safe(retained):null,assignments:ok?assignments:[],incomeOwners:ok?incomeOwners:[],
+ return {ruleVersion:PR_2026_ORDINARY_IRA_WITHDRAWAL_RULES.id,pending:[...new Set(pending)],taxableWithdrawalCents:ok?safe(total):null,exemptBasisCents:ok?safe(exempt):null,withholdingCents:ok?safe(retained):null,paidEarlyPenaltyCents:ok?safe(penalties):null,assignments:ok?assignments:[],incomeOwners:ok?incomeOwners:[],
  source:ok&&rows.length&&source.ira?{...source,reviewedIraIncomeViews:[...(source.reviewedIraIncomeViews??[]),...views],movements:[...source.movements.map(m=>taxableValues.has(m.id)?{...m,grossCents:cents(taxableValues.get(m.id)!)}:m),...additions],statements:source.statements.map(s=>statementValues.has(s.id)?{...s,grossCents:statementValues.get(s.id)!}:s),entries:[...source.entries,...entries],ira:{...source.ira,withdrawals:source.ira.withdrawals.filter(w=>!withdrawals.has(w.id))}}:source};
 }
