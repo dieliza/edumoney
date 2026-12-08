@@ -1,0 +1,19 @@
+{
+  "newCalendarCases": 15,
+  "inheritedAndBeneficiaryRegressions": 45,
+  "prepackExecutions": 60,
+  "prepackPasses": 60,
+  "artifact": 3,
+  "package": 6,
+  "http": 0,
+  "packagingAttempts": 1,
+  "limit": 100,
+  "typecheck": "passed",
+  "directedEslint": "passed",
+  "ciRuns": 0,
+  "authenticatedTests": false,
+  "physicalDevices": false,
+  "functionalExecutions": 69,
+  "passedExecutions": 69,
+  "conservativeUsed": 70
+}

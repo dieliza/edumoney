@@ -1,0 +1,46 @@
+{
+  "baseVersion": 236,
+  "buildName": "pr-2026-ira-inherited-calendar-7ee82f51352b",
+  "workerBytes": 28056496,
+  "compiled": [
+    {
+      "file": "src/modules/planilla/pr-2026-ira-inherited-evidence.ts",
+      "id": 68300,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-ordinary-withdrawals.ts",
+      "id": 66200,
+      "imports": {
+        "./pr-2026-ira-inherited-evidence": 68300,
+        "./pr-2026-ira-bank-election": 67200,
+        "./pr-2026-ira-pr-source-election": 67100,
+        "./pr-2026-ira-bank-exclusion": 66500,
+        "./pr-2026-ira-penalty-exceptions": 66400,
+        "../../core/money": 814,
+        "./pr-2026-candidate": 65001,
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-pr-source-election.ts",
+      "id": 67100,
+      "imports": {
+        "./pr-2026-ira-inherited-evidence": 68300,
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-bank-election.ts",
+      "id": 67200,
+      "imports": {
+        "./pr-2026-ira-inherited-evidence": 68300,
+        "./pr-2026-ira-bank-exclusion": 66500,
+        "./pr-2026-exact": 65204
+      }
+    }
+  ],
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1571
+}

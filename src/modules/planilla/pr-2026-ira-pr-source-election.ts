@@ -6,7 +6,7 @@ import {money,safe} from './pr-2026-exact';
  * under the PR-source category or the named PR public retirement systems. This validates evidence and cash already posted;
  * it does not choose an election, post cash, or settle the annual return.
  */
-export const PR_2026_IRA_PR_SOURCE_ELECTION_RULE={id:'PR-2026-IRA-PR-source-election-evidence.4',year:2026,rateBasisPoints:1000,section:'1081.02(d)(1)(C),(D),(E),(F)'} as const;
+export const PR_2026_IRA_PR_SOURCE_ELECTION_RULE={id:'PR-2026-IRA-PR-source-election-evidence.5',year:2026,rateBasisPoints:1000,section:'1081.02(d)(1)(C),(D),(E),(F)'} as const;
 export type IraElectionCategory2026='pr-source-non-bank'|'pr-public-retiree-non-bank'|'pr-bank-interest';
 export type IraPublicRetireeReview2026={system:'pending'|'pr-government-instrumentalities'|'pr-judiciary'|'pr-teachers';benefitsDocumentId:string;benefitsDocumentVersion:number;benefitsStartedOn:string;namedSystemAndActiveRetirementBenefitsReviewed:boolean;institutionCertifiedNonBankDistributionReviewed:boolean};
 export const iraPublicRetireeReviewTemplate2026=():IraPublicRetireeReview2026=>({system:'pending',benefitsDocumentId:'',benefitsDocumentVersion:0,benefitsStartedOn:'',namedSystemAndActiveRetirementBenefitsReviewed:false,institutionCertifiedNonBankDistributionReviewed:false});

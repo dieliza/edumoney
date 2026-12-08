@@ -4,7 +4,7 @@ import type {OrdinaryIraWithdrawal2026} from './pr-2026-ira-ordinary-withdrawals
 import type {ConfirmedMoney} from './pr-core-candidate';
 import {iraInterestTreatment2026} from './pr-2026-ira-bank-exclusion';
 import {money} from './pr-2026-exact';
-export const PR_2026_IRA_BANK_ELECTION_RULE={id:'PR-2026-IRA-bank-election.2',year:2026,rateBasisPoints:1000,quarterSourceExclusionCents:2500,section:'1081.02(d)(1)(B),(E);1023.04(b)(1)(C),(D);1031.02(a)(3)(K)'} as const;
+export const PR_2026_IRA_BANK_ELECTION_RULE={id:'PR-2026-IRA-bank-election.3',year:2026,rateBasisPoints:1000,quarterSourceExclusionCents:2500,section:'1081.02(d)(1)(B),(E);1023.04(b)(1)(C),(D);1031.02(a)(3)(K)'} as const;
 export type IraBankElectionQuarterReview2026={documentId:string;documentVersion:number;selectedPayingBankRef:string;certifiedQuarterExclusionElsewhere:ConfirmedMoney;selectedInstitutionAndCompleteQuarterReviewed:boolean};
 export const iraBankElectionQuarterTemplate2026=():IraBankElectionQuarterReview2026=>({documentId:'',documentVersion:0,selectedPayingBankRef:'',certifiedQuarterExclusionElsewhere:{cents:0,verified:false},selectedInstitutionAndCompleteQuarterReviewed:false});
 const date=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
