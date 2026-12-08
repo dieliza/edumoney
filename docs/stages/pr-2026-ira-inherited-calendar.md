@@ -11,3 +11,5 @@ Fundamento: Código1081.02(a)(7),(b)(4) y Reglamento8299Art1081.02(a)(7)-1. Cód
 Paquete definitivo7ee82f51352b/28,056,496bytes/profundidad8. Artefacto3/paquete6/HTTP1 pendientes; máximo100por bloque. Continúan los pendientes internos y externos del ledger. Objetivoactivo.
 
 Artefacto3/3 y paquete6/6 aprobados sobre el paquete definitivo. Incluyen las3categorías de elección, herencia ordinaria con prueba vigente, límites exactos2026 y PDF.69ejecuciones funcionales aprobadas antes deHTTP,70conservadorincluyeempaquetado. Se conservan fábricas ajenas, guard32, aliasSW y actualización manual segura.
+
+Publicado como versión237, Site ddcef3299551348c465473a0ecc2a78df87a67ad, despliegue appgdep_6b188677ad188191a553f049036f4276. HTTP36/36 SHA256 y caché aprobados.70 ejecuciones funcionales aprobadas;71/100 conservador. Fuente GitHub eac6aa4795bfd051382bcaa3c40b9865db0009a6, árbol50d94f634749c878a155410043eb2ad76bff0c3d. El objetivo continúa activo.

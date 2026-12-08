@@ -5,7 +5,7 @@
   "prepackPasses": 60,
   "artifact": 3,
   "package": 6,
-  "http": 0,
+  "http": 1,
   "packagingAttempts": 1,
   "limit": 100,
   "typecheck": "passed",
@@ -13,7 +13,7 @@
   "ciRuns": 0,
   "authenticatedTests": false,
   "physicalDevices": false,
-  "functionalExecutions": 69,
-  "passedExecutions": 69,
-  "conservativeUsed": 70
+  "functionalExecutions": 70,
+  "passedExecutions": 70,
+  "conservativeUsed": 71
 }
