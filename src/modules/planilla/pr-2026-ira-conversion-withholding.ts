@@ -10,7 +10,7 @@ export type IraConversionBankWithholding2026={
  adjustmentId:string;certifiedWithheld:ConfirmedMoney;
  certifiedEligibleBankInterest:ConfirmedMoney;
  certifiedAnnualExclusionAppliedElsewhere:ConfirmedMoney;
- annualExclusionAllocation?:ConfirmedMoney;
+ annualExclusionAllocation?:ConfirmedMoney;accountBasisExcludesAnnualBankExclusionReviewed?:boolean;
  ordinaryReturnElectionAndCurrentYearInterestReviewed:boolean;
  noOtherWithholdingCategoriesIncludedReviewed:boolean;
  retainedAndRemittedNotPenaltyOrFinalTaxReviewed:boolean;
@@ -42,11 +42,14 @@ export function verifyIraConversionBankWithholding2026(
  try{
   if(!proof.certifiedWithheld.verified||!proof.certifiedEligibleBankInterest.verified||!proof.certifiedAnnualExclusionAppliedElsewhere.verified)pending.push('IRA-conversion-withholding-certified');
   const gross=money(context.grossCents),base=money(context.allocatedBaseCents),net=money(context.netTransferredCents),withheld=money(proof.certifiedWithheld.cents),interest=money(proof.certifiedEligibleBankInterest.cents),outside=money(proof.certifiedAnnualExclusionAppliedElsewhere.cents);
+  if(base>0n&&proof.accountBasisExcludesAnnualBankExclusionReviewed!==true)pending.push('IRA-conversion-withholding-basis-and-exclusion');
   if(gross===0n||net===0n||base>gross||withheld===0n||withheld>gross||gross-withheld!==net||interest>gross-base||interest!==withheld*10n||outside>10000n||adjustment?.amountCents!==-proof.certifiedWithheld.cents)pending.push('IRA-conversion-withholding-reconciliation');
   if(!pending.length){
    withheldCents=safe(withheld);
-   interestCreditReview={sourceKind:'eligible-bank-interest-ordinary-election',certifiedEligibleTaxableInterest:{...proof.certifiedEligibleBankInterest},certifiedAnnualExclusionAtSource:{cents:0,verified:true},annualExclusionAllocation:proof.annualExclusionAllocation?{...proof.annualExclusionAllocation}:undefined,accountBasisExcludesAnnualBankExclusionReviewed:true,ordinaryReturnElectionAndCurrentYearInterestReviewed:true,noOtherWithholdingCategoriesIncludedReviewed:true,exclusionDocumentId:proof.documentId,exclusionDocumentVersion:proof.documentVersion,exclusionCertificateLineId:proof.certificateLineId,certifiedAnnualExclusionAppliedElsewhere:{...proof.certifiedAnnualExclusionAppliedElsewhere},otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed:true};
+   interestCreditReview={sourceKind:'eligible-bank-interest-ordinary-election',certifiedEligibleTaxableInterest:{...proof.certifiedEligibleBankInterest},certifiedAnnualExclusionAtSource:{cents:0,verified:true},annualExclusionAllocation:proof.annualExclusionAllocation?{...proof.annualExclusionAllocation}:undefined,accountBasisExcludesAnnualBankExclusionReviewed:proof.accountBasisExcludesAnnualBankExclusionReviewed===true,ordinaryReturnElectionAndCurrentYearInterestReviewed:true,noOtherWithholdingCategoriesIncludedReviewed:true,exclusionDocumentId:proof.documentId,exclusionDocumentVersion:proof.documentVersion,exclusionCertificateLineId:proof.certificateLineId,certifiedAnnualExclusionAppliedElsewhere:{...proof.certifiedAnnualExclusionAppliedElsewhere},otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed:true};
   }
  }catch{pending.push('IRA-conversion-withholding-invalid-amount');}
  return {pending:[...new Set(pending)],withheldCents,interestCreditReview,evidenceLineKey:pending.length?null:evidenceLineKey,adjustmentId:pending.length?null:proof.adjustmentId,financialWrites:false as const,annualIntegrationReady:false as const};
 }
+
+export function iraConversionBankWithholdingTemplate2026(documentId='',documentVersion=0,certificateLineId=''):IraConversionBankWithholding2026{return {accountBasisExcludesAnnualBankExclusionReviewed:false,documentId,documentVersion,certificateLineId,adjustmentId:'',certifiedWithheld:{cents:0,verified:false},certifiedEligibleBankInterest:{cents:0,verified:false},certifiedAnnualExclusionAppliedElsewhere:{cents:0,verified:false},annualExclusionAllocation:{cents:0,verified:false},ordinaryReturnElectionAndCurrentYearInterestReviewed:false,noOtherWithholdingCategoriesIncludedReviewed:false,retainedAndRemittedNotPenaltyOrFinalTaxReviewed:false,noFeesAndNoExclusionAtSourceReviewed:false,otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed:false};}

@@ -37,7 +37,7 @@ const date=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse
  * Withholding must reconcile to a distinct existing negative IRA adjustment.
  * Preferential/final tax and early-distribution penalties are not ordinary credits.
  */
-export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:OrdinaryIraWithdrawal2026[],owners:readonly string[]=['a']){
+export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:OrdinaryIraWithdrawal2026[],owners:readonly string[]=['a'],coordinatedBankExclusion?:ReturnType<typeof prepareIraBankExclusion2026>){
  const exemptionOwners=new Map<string,string>();
  const purposeTotals=new Map<string,{cost:bigint;used:bigint}>(),singleOwners=new Set<string>(),applications=new Set<string>();
  const adjustmentsUsed=new Set<string>(),views:NonNullable<TaxSnapshot['reviewedIraIncomeViews']>=[];
@@ -46,7 +46,7 @@ export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:Ordi
  const incomeOwners:{movementId:string;movementVersion:number;documentId:string;documentVersion:number;certificateLineId:string;kind:'ordinary-retirement';ownerId:string;taxableAgi:ConfirmedMoney;taxYearNatureAndNoPreferentialRateReviewed:boolean}[]=[];
  let total=0n,exempt=0n,retained=0n,penalties=0n,preferentialRetained=0n;const preferentialPayments:{documentId:string;documentVersion:number;amountCents:number}[]=[];const taxableValues=new Map<string,number>(),exemptValues=new Map<string,bigint>();
  if(source.year!==2026||rows.length&&!source.ira)pending.push('IRA-ordinary-withdrawal-source');
- const bankExclusion=prepareIraBankExclusion2026(rows);pending.push(...bankExclusion.pending);
+ const bankExclusion=coordinatedBankExclusion??prepareIraBankExclusion2026(rows);pending.push(...bankExclusion.pending);
  for(const r of rows){
   const elected=r.withdrawalAgeMode==='own-pr-source-election10',bankElected=elected&&r.prSourceElectionReview?.electionCategory==='pr-bank-interest';
   if(elected){
@@ -135,6 +135,6 @@ export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:Ordi
  }
  for(const v of purposeTotals.values())if(v.used>v.cost)pending.push('IRA-ordinary-withdrawal-exception-purpose-total');
  const ok=!pending.length;
- return {ruleVersion:PR_2026_ORDINARY_IRA_WITHDRAWAL_RULES.id,pending:[...new Set(pending)],taxableWithdrawalCents:ok?safe(total):null,exemptBasisCents:ok?safe(exempt):null,withholdingCents:ok?safe(retained):null,preferentialWithholdingCents:ok?safe(preferentialRetained):null,preferentialPayments:ok?preferentialPayments:[],paidEarlyPenaltyCents:ok?safe(penalties):null,annualBankInterestExclusionCents:ok?bankExclusion.totalCents:null,assignments:ok?assignments:[],incomeOwners:ok?incomeOwners:[],
+ return {ruleVersion:PR_2026_ORDINARY_IRA_WITHDRAWAL_RULES.id,pending:[...new Set(pending)],taxableWithdrawalCents:ok?safe(total):null,exemptBasisCents:ok?safe(exempt):null,withholdingCents:ok?safe(retained):null,preferentialWithholdingCents:ok?safe(preferentialRetained):null,preferentialPayments:ok?preferentialPayments:[],paidEarlyPenaltyCents:ok?safe(penalties):null,usedAdjustmentIds:ok?[...adjustmentsUsed]:[],annualBankInterestExclusionCents:ok?bankExclusion.totalCents:null,assignments:ok?assignments:[],incomeOwners:ok?incomeOwners:[],
  source:ok&&rows.length&&source.ira?{...source,reviewedIraIncomeViews:[...(source.reviewedIraIncomeViews??[]),...views],movements:[...source.movements.map(m=>taxableValues.has(m.id)?{...m,grossCents:cents(taxableValues.get(m.id)!)}:m),...additions],statements:source.statements.map(s=>statementValues.has(s.id)?{...s,grossCents:statementValues.get(s.id)!}:s),entries:[...source.entries,...entries],ira:{...source.ira,withdrawals:source.ira.withdrawals.filter(w=>!withdrawals.has(w.id))}}:source};
 }

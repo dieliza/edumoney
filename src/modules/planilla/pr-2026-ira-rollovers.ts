@@ -1,3 +1,4 @@
+import type {prepareIraBankExclusion2026} from './pr-2026-ira-bank-exclusion';
 import {projectDirectIraConversions2026} from './pr-2026-ira-conversion-view';
 import type {DirectIraConversion2026,DirectIraConversionProof2026} from './pr-2026-ira-conversions';
 import {PR_2026_CANDIDATE} from './pr-2026-candidate';
@@ -51,10 +52,10 @@ function reconcileOrdinaryRollovers2026(source:TaxSnapshot,rows:IraRollover2026[
 }
 
 /** Shared entry preserves the existing non-taxable rollover path. */
-export function reconcileIraRollovers2026(source:TaxSnapshot,rows:IraRollover2026[],taxpayerIds:readonly string[]=['a']){
+export function reconcileIraRollovers2026(source:TaxSnapshot,rows:IraRollover2026[],taxpayerIds:readonly string[]=['a'],coordination:{bankExclusion?:ReturnType<typeof prepareIraBankExclusion2026>;reservedAdjustmentIds?:readonly string[]}={}){
  const isConversion=(r:IraRollover2026)=>r.mode==='direct-taxable-conversion'||r.mode==='indirect-taxable-conversion';
  const conversions=rows.filter(isConversion),modePending=rows.some(r=>!isConversion(r)&&r.conversionReview)||conversions.some(r=>r.sameOwnerQualifiedPrAccountsReviewed||r.completeGrossCashNoWithholdingOrSpecialEventReviewed||r.mode==='direct-taxable-conversion'&&(r.withdrawalId!==''||r.withdrawalVersion!==0));
- const converted=projectDirectIraConversions2026(source,conversions.map(r=>({...r,...r.conversionReview,conversionKind:r.mode==='indirect-taxable-conversion'?'indirect':'direct'}) as DirectIraConversion2026),taxpayerIds),regular=reconcileOrdinaryRollovers2026(converted.source,rows.filter(r=>!isConversion(r)),taxpayerIds);
+ const converted=projectDirectIraConversions2026(source,conversions.map(r=>({...r,...r.conversionReview,conversionKind:r.mode==='indirect-taxable-conversion'?'indirect':'direct'}) as DirectIraConversion2026),taxpayerIds,coordination),regular=reconcileOrdinaryRollovers2026(converted.source,rows.filter(r=>!isConversion(r)),taxpayerIds);
  const pending=[...converted.pending,...regular.pending,...modePending?['IRA-conversion-mode-review']:[]],ok=!pending.length;
- return {...regular,conversionRuleVersion:converted.ruleVersion,nonTaxableRolloverCents:ok?regular.nonTaxableRolloverCents:null,pending:[...new Set(pending)],source:ok?regular.source:source,excludedContributionIds:ok?[...regular.excludedContributionIds,...converted.excludedContributionIds]:[],destinationAccountIds:ok?[...new Set([...regular.destinationAccountIds,...converted.destinationAccountIds])]:[],conversionTaxableCents:ok?converted.conversionTaxableCents:null,conversionBaseCents:ok?converted.convertedBaseCents:null,assignments:ok?converted.assignments:[],incomeOwners:ok?converted.incomeOwners:[]};
+ return {...regular,conversionBankExclusionCents:ok?converted.convertedBankExclusionCents:null,conversionWithheldCents:ok?converted.conversionWithheldCents:null,withholdingPayments:ok?converted.withholdingPayments:[],conversionRuleVersion:converted.ruleVersion,nonTaxableRolloverCents:ok?regular.nonTaxableRolloverCents:null,pending:[...new Set(pending)],source:ok?regular.source:source,excludedContributionIds:ok?[...regular.excludedContributionIds,...converted.excludedContributionIds]:[],destinationAccountIds:ok?[...new Set([...regular.destinationAccountIds,...converted.destinationAccountIds])]:[],conversionTaxableCents:ok?converted.conversionTaxableCents:null,conversionBaseCents:ok?converted.convertedBaseCents:null,assignments:ok?converted.assignments:[],incomeOwners:ok?converted.incomeOwners:[]};
 }
