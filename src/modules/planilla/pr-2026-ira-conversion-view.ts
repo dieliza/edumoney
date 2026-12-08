@@ -16,6 +16,6 @@ export function projectDirectIraConversions2026(source:TaxSnapshot,rows:DirectIr
   assignments.push({movementId:id,movementVersion:r.contributionVersion,activity:'ordinary-retirement'});
   incomeOwners.push({movementId:id,movementVersion:r.contributionVersion,documentId:r.documentId,documentVersion:r.documentVersion,certificateLineId:r.certificateLineId,kind:'ordinary-retirement',ownerId:r.taxpayerId,taxableAgi:{cents:r.taxableCents,verified:true},taxYearNatureAndNoPreferentialRateReviewed:true});
  }
- const ok=!pending.length,ids=new Set(review.excludedContributionIds);
- return {...review,pending:[...new Set(pending)],source:ok&&rows.length&&source.ira?{...source,movements:[...source.movements,...movements],entries:[...source.entries,...entries],reviewedIraIncomeViews:[...(source.reviewedIraIncomeViews??[]),...views],ira:{...source.ira,contributions:source.ira.contributions.filter(c=>!ids.has(c.id))}}:source,assignments:ok?assignments:[],incomeOwners:ok?incomeOwners:[],convertedBaseCents:ok?safe(review.reviewed.reduce((n,r)=>n+BigInt(r.baseCents),0n)):null};
+ const ok=!pending.length,ids=new Set(review.excludedContributionIds),withdrawals=new Set(review.excludedWithdrawalIds);
+ return {...review,pending:[...new Set(pending)],source:ok&&rows.length&&source.ira?{...source,movements:[...source.movements,...movements],entries:[...source.entries,...entries],reviewedIraIncomeViews:[...(source.reviewedIraIncomeViews??[]),...views],ira:{...source.ira,withdrawals:source.ira.withdrawals.filter(w=>!withdrawals.has(w.id)),contributions:source.ira.contributions.filter(c=>!ids.has(c.id))}}:source,assignments:ok?assignments:[],incomeOwners:ok?incomeOwners:[],convertedBaseCents:ok?safe(review.reviewed.reduce((n,r)=>n+BigInt(r.baseCents),0n)):null};
 }
