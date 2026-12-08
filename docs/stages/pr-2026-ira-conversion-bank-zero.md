@@ -1,6 +1,6 @@
 # PR2026 — intereses bancarios certificados en conversión sin retención
 
-Estado: implementado y probado en fuente; paquete verificado. No publicado todavía.
+Estado: implementado, verificado y publicado como versión222.
 
 La misma entrevista contributiva y la misma prueba institucional admiten ahora «Intereses bancarios certificados · sin retención». Requiere confirmación expresa del cero retenido, importe cero verificado y ausencia de ajuste identificado. Se rechaza cualquier importe positivo, identificación de débito o afirmación de contribución retenida/remitida en esta modalidad. No se infiere retención por el hecho de que haya intereses, ni se crea un crédito o un débito financiero.
 
@@ -19,3 +19,7 @@ Se reutilizan las fuentes oficiales y SHA de `pr-2026-ira-indirect-conversion.md
 No se han hecho pruebas autenticadas ni de dispositivos físicos: no hay cuenta vacía designada. Siguen pendientes casos con exclusión aplicada en origen, preferencias, CO/separada de conversión retenida y otras modalidades ya documentadas. No se declara completa toda la preparación contributiva ni verificados482/CT2026/redondeos/certificación.
 
 Paquete pr-2026-ira-conversion-bank-zero-6a83ba37ac33:27,269,952bytes, profundidad máxima8, fábricas ajenas y aliasSW conservados. ArtefactoWeb3/3 y paquete/cálculo/PDF3/3 aprobados.63/100 casos antes deHTTP.
+
+## Publicación verificada
+
+Appca2b11a; Site1a5ad781e3275fc23bf4a26cb4a294c9a1f7ecab; versión222/appgver_fa06e8a2e3e8819183d9e28ca051df84; despliegueappgdep_6b184cad07a0819188c1f7311221b2a2 succeeded. HTTP36/36 con hashes y caché verificados.64/100 casos del bloque, sin fallos ni repeticiones innecesarias. No se hicieron pruebas autenticadas ni físicas.
