@@ -65,3 +65,5 @@ export const propertyReviewTemplate2026=()=>({classificationTaxableUseAndLandExc
 export const automobileReviewTemplate2026=()=>({documentId:'',documentVersion:0,certificateLineId:'',ordinaryOwnedPassengerCarNoLeaseSellerOrSpecialRegimeReviewed:false,limitedBasisAndAnnualScheduleReviewed:false,priorAllowedDepreciationAndStableUseReviewed:false,annualBeforeUseAndAnnualCap:unconfirmedMoney()});
 
 export const pensionCostTemplate2026=()=>({documentId:'',documentVersion:0,certificateLineId:'',originalAfterTaxCost:unconfirmedMoney(),unrecoveredCostAtStart:unconfirmedMoney(),monthsReceived:0,oneOrdinaryPensionAndCompletePaymentsReviewed:false,statutoryRecoveryNoSpecialPlanOrderReviewed:false,priorRecoveryExemptionsAndTaxYearReviewed:false});
+
+export function iraHomeDispositionTemplate2026(){return {date:'',documentId:'',documentVersion:0,propertyTaxDocumentId:'',propertyTaxDocumentVersion:0,ordinaryIncomeRegardlessOfPropertyGainReviewed:false,propertyGainOrLossAndExemptionReviewed:false,certifiedTaxablePropertyGain:unconfirmedMoney(),noSeparateDeferredIncomeRecordedReviewed:false};}

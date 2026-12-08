@@ -1,0 +1,15 @@
+# Puerto Rico2026: reconocimiento deIRA diferida al disponer de residencia
+
+Se continúa con la autorización vigente, sin extender eventos especiales anteriores a2025 ni preparar planilla federal.
+
+Se completa el reconocimiento ordinario en2026 de la parte tributable de una distribuciónIRA2026 usada para primera residencia que se vende o dispone durante el mismo año. Se reutiliza la entrevista existente: fecha, escritura vigente distinta de los documentos originales y cálculo documentado separado de la ganancia/pérdida o exención de la propiedad. La base exenta no se reconoce como ingreso y no hay otro recibo de efectivo, transferencia ni escritura financiera.
+
+El reconocimiento no depende de la edad ni de que la propiedad produzca ganancia. Una pérdida o exención de la casa no elimina la IRA ordinaria. El cálculo completo de una ganancia de capital tributable tiene su propio alcance pendiente: si se informa una cantidad positiva o desconocida, el cierre permanece pendiente. No se presume que toda venta esté exenta. Las fechas deben ser reales, posteriores al uso de fondos y del mismo2026; documentos sustituidos/pendientes y hechos contradictorios impiden el cálculo.
+
+Se asigna el ingreso reconocido al titular para conjunta opcional o separadas; no es remuneración elegible para nueva deducciónIRA. Se conserva en el historial la obligación de origen y la evidencia del reconocimiento declarado para revisión futura, sin darla por extinguida automáticamente ni volver a añadirla como ingreso del año siguiente. El motor de años futuros todavía exige conciliación del cierre y documentos originales.
+
+Fuente primaria: Código deRentas Internas vigente, §1081.02(d)(6), página508 de1104, revisión impresa28 mayo2026: la distribución cuyo reconocimiento se difirió es ingreso ordinario al vender/disponer, con independencia de ganancia/pérdida y de las secciones de exención indicadas. URL https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf. Reglamento8299 artículo1081.02(d)-6 distingue bruto/base exenta/diferido. Las huellas oficiales se conservan en las fuentes de las entregas201/202.
+
+Pruebas de código:77 ejecuciones en este bloque:20 iniciales/dirigidas de disposición y57 regresiones de construcción/compra/retenciones. Dos fallos de desarrollo en la nueva prueba de integración se debían a omitir el dato obligatorio de crédito extranjero alternativo del ejemplo; se corrigió el ejemplo y se comprobó el recorrido. No se retiró ninguna validación. TypeScript yESLint dirigido aprobados. Se reservan3 comprobaciones obligatorias,4 empaquetadas,1 empaquetado,1 HTTP y2 verificaciones de fuente:88/100 conservadoramente. Sin suite general/CI ni datos reales.
+
+Limitaciones que no se presentan como resueltas: ganancia de capital tributable de la propiedad, retiros tempranos/tasas electivas/conversiones especiales, formularios/mapeos finales482 y parámetrosCT2026 no verificados y recorridos autenticados/dispositivos físicos sin cuenta vacía designada. La autorización del propietario no es un pendiente.
