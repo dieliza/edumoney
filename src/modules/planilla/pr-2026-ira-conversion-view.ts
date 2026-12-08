@@ -1,3 +1,4 @@
+import {coordinateIraBankQuarterExclusion2026} from './pr-2026-ira-bank-quarter-coordination';
 import {prepareIraBankExclusion2026} from './pr-2026-ira-bank-exclusion';
 import {cents} from '../../core/money';
 import type {TaxSnapshot} from '../tax/types';
@@ -7,6 +8,7 @@ import {safe} from './pr-2026-exact';
 export function projectDirectIraConversions2026(source:TaxSnapshot,rows:DirectIraConversion2026[],owners:readonly string[]=['a'],coordination:{bankExclusion?:ReturnType<typeof prepareIraBankExclusion2026>;reservedAdjustmentIds?:readonly string[]}={}){
  const review=reviewDirectIraConversions2026(source,rows,owners,coordination.reservedAdjustmentIds),pending=[...review.pending];
  const bankExclusion=coordination.bankExclusion??prepareIraBankExclusion2026(review.reviewed.filter(r=>r.interestCreditReview).map(r=>({id:r.id,taxpayerId:r.taxpayerId,interestTreatment:'eligible-reviewed' as const,interestCreditReview:r.interestCreditReview})));pending.push(...bankExclusion.pending);
+ const quarter=coordinateIraBankQuarterExclusion2026(source,review.reviewed.filter(r=>r.interestCreditReview).map(r=>({id:r.id,taxpayerId:r.taxpayerId,paymentDate:r.date,certifiedEligibleInterest:r.interestCreditReview!.certifiedEligibleTaxableInterest,certifiedExclusionAtSource:r.interestCreditReview!.certifiedAnnualExclusionAtSource??{cents:0,verified:true},quarterReview:r.interestCreditReview!.bankQuarterReview})),owners);pending.push(...quarter.pending);
  let taxableTotal=0n;
  const movements:TaxSnapshot['movements']=[],entries:TaxSnapshot['entries']=[],views:NonNullable<TaxSnapshot['reviewedIraIncomeViews']>=[],assignments:ActivityAssignment[]=[];
  const incomeOwners:{movementId:string;movementVersion:number;documentId:string;documentVersion:number;certificateLineId:string;kind:'ordinary-retirement';ownerId:string;taxableAgi:{cents:number;verified:boolean};taxYearNatureAndNoPreferentialRateReviewed:boolean}[]=[];

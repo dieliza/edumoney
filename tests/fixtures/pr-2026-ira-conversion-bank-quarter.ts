@@ -1,0 +1,3 @@
+import {iraConversionBankFixture2026} from './pr-2026-ira-conversion-bank';
+import {k} from './pr-2026-married';
+export function iraConversionBankQuarterFixture2026(exclusion=2500){const i=iraConversionBankFixture2026(),p=i.row.conversionReview!.bankWithholdingReview!,withheld=(400000-exclusion)/10;p.certifiedExclusionAtSource=k(exclusion);p.noFeesAndNoExclusionAtSourceReviewed=false;p.noFeesReviewed=true;p.certifiedWithheld=k(withheld);p.bankQuarterReview={documentId:i.row.documentId,documentVersion:1,selectedPayingBankRef:'selected-bank',certifiedQuarterExclusionElsewhere:k(0),selectedInstitutionAndCompleteQuarterReviewed:true};i.source.ira!.contributions[0].amountCents=500000-withheld;i.source.ira!.withdrawalAdjustments![0].amountCents=-withheld;return i;}
