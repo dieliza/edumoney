@@ -8,4 +8,4 @@ Validación de código:66 ejecuciones,65 aprobadas y1 fallo de desarrollo correg
 
 Fuentes: Código vigente y las instrucciones2025 deHacienda, que corroboran la retención IRA del480.7 como crédito. No se importan casillas ni tasas2025 como2026. La482 final2026 y parámetrosCT2026 siguen sin verificación; no se declara radicación oficial ni preparación completa. No se ampliaron módulosCOVID/pre2025 ni planilla federal. No se usaron datos reales ni se realizaron pruebas autenticadas sin cuenta designada.
 
-Pendiente de esta entrega: integración empaquetada y comprobación de publicación. Se continúa después con disposición de residencia y revisión del alcance restante.
+Entrega confirmada: versión202; App8f41e642969968fc07a1c096991f0f39af69ae7d, Sitef71ff99457d059f1a27b658f687176f2a2e7b958. Aprobaron3 escenarios obligatorios,4 empaquetados y36 recursosHTTP. Conteo conservador81/100. Se continúa después con disposición de residencia y revisión del alcance restante.

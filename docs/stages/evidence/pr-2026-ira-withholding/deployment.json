@@ -1,0 +1,10 @@
+{
+  "version": 202,
+  "deploymentId": "appgdep_6b17fb979d3c81918e546d10067bf652",
+  "status": "succeeded",
+  "appCommit": "8f41e642969968fc07a1c096991f0f39af69ae7d",
+  "siteCommit": "f71ff99457d059f1a27b658f687176f2a2e7b958",
+  "url": "https://edumoney-web.diegoluissantospabon.chatgpt.site",
+  "conservativeBlockExecutions": 81,
+  "fullTaxPreparationComplete": false
+}
