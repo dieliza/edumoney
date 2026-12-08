@@ -39,7 +39,9 @@ export function preparePr2026AnnexWorkpaper(source:TaxSnapshot, assignments:Acti
     const bucket=buckets.get(activity)??{activity,grossCents:0,reviewedExpenseCents:0,withheldCents:0,operatingNetCents:0,movementIds:[]};
     if(m.kind==='income'){
       if(review.classification!==(activity==='salary'?'salary':'other_income')){pending.push(`income-classification:${m.id}`);continue;}
-      if(!validMoney(m.grossCents)||!validMoney(m.withholdingCents)||m.withholdingCents>m.grossCents){pending.push(`gross-withholding:${m.id}`);continue;}
+      const views=source.reviewedIraIncomeViews?.filter(v=>v.movementId===m.id&&v.movementVersion===m.version)??[],view=views[0];
+      const grossCeiling=activity==='ordinary-retirement'&&views.length===1&&view.taxableCents===m.grossCents&&view.withheldCents===m.withholdingCents&&validMoney(view.grossCents)&&source.documents.some(d=>d.id===view.documentId&&d.version===view.documentVersion&&!d.deletedAt)?view.grossCents:m.grossCents;
+      if(!validMoney(m.grossCents)||!validMoney(m.withholdingCents)||!validMoney(grossCeiling)||m.withholdingCents>grossCeiling){pending.push(`gross-withholding:${m.id}`);continue;}
       bucket.grossCents=add(bucket.grossCents,m.grossCents);bucket.withheldCents=add(bucket.withheldCents,m.withholdingCents);
       eligible.set(m.id,{version:m.version,gross:m.grossCents,withheld:m.withholdingCents});
     }else{

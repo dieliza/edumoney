@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-08",
+  "sources": [
+    {
+      "url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf",
+      "sha256": "9afb0f5165dba2dc993571dd06db140745058d3849eb7bd0b4c70636b996ef69",
+      "scope": "2025instructions corroborate IRA withheld credit (480.7 box11), not 2026form mapping or rates"
+    },
+    {
+      "url": "https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf",
+      "sha256": "2551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f",
+      "scope": "Current Code: ordinary IRA taxable distributions and credit rules; no early penalty/final tax classified as ordinary credit"
+    }
+  ]
+}

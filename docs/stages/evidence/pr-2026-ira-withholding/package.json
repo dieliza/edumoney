@@ -1,0 +1,82 @@
+{
+  "baseVersion": 201,
+  "buildName": "pr-2026-ira-withholding-c66186d9d87a",
+  "workerBytes": 24092290,
+  "compiled": [
+    {
+      "file": "src/modules/planilla/pr-2026-ira-ordinary-withdrawals.ts",
+      "id": 66200,
+      "imports": {
+        "../../core/money": 814,
+        "./pr-2026-candidate": 65001,
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-source.ts",
+      "id": 65227,
+      "imports": {
+        "../ira/store": 60013
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-annex-workpaper.ts",
+      "id": 65211,
+      "imports": {
+        "../../core/errors": 799,
+        "./annual-snapshot": 64004,
+        "./pr-core-candidate": 65101
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-reviewed-case.ts",
+      "id": 65206,
+      "imports": {
+        "./pr-2026-ira-home-deferrals": 66300,
+        "./pr-2026-ira-ordinary-withdrawals": 66200,
+        "./pr-2026-ira-qualified-withdrawals": 66100,
+        "./pr-2026-ira-rollovers": 66000,
+        "./pr-2026-settlement-evidence": 65900,
+        "./pr-2026-review-labels": 65205,
+        "./pr-2026-exact": 65204,
+        "./pr-2026-salary-basis": 65300,
+        "./pr-2026-ira-certificates": 65203,
+        "../../core/errors": 799,
+        "./pr-2026-preparation": 65207,
+        "./pr-2026-married": 65223,
+        "./pr-2026-credits-payments": 65218,
+        "./pr-2026-married-settlement": 65226,
+        "./pr-2026-ira-compensation": 65224
+      }
+    },
+    {
+      "file": "src/modules/planilla/ReviewedCaseEditor2026.tsx",
+      "id": 65200,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../../core/money": 814,
+        "../../core/errors": 799,
+        "../tax/domain": 901,
+        "./pr-2026-case-templates": 65201,
+        "./pr-2026-ira-import": 65202,
+        "./pr-2026-review-labels": 65205
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-case-templates.ts",
+      "id": 65201,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-review-labels.ts",
+      "id": 65205,
+      "imports": {}
+    }
+  ],
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1543
+}
