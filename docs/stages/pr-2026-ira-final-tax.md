@@ -23,3 +23,7 @@ Revisión impresa28 mayo2026, SHA2562551d6c4e94648cac7a1e53e21c1ac20c949dbf362a2
 ## Siguiente implementación
 
 Reutilizar `ordinaryIraWithdrawals`, entrevista/temas, fuente común y reglas de base/exclusión existentes donde corresponda; evitar nueva sección/botón financiero. La representación anual debe conservarAGI relevante, distinguir ingreso preferencial del ordinario, atribuir deducciones y no acreditar retención final dos veces. Revisar instrucciones oficiales2025 solo como evidencia de mecanismo, no mapearlas a4822026 ni atribuir vigencia a líneas2026. Verificar fuentesPR de(C)(ii) y crédito por exceso aplicable antes de completar. RegímenesB/D/conversiones y otras coberturas siguen internos. Formulario final4822026/CT/redondeos/certificación externos permanecen separados.
+
+## Aclaración posterior durante integración
+
+La evidencia específica del AnejoF2025 indica que la retención de rendimientosPR IRA se acredita contra responsabilidad anual. No se implementa como pago irrevocable fuera de liquidación. El helper aún no publicado se renombró a pr-2026-ira-pr-source-election.ts y campos a retención preferencial. Ver pr-2026-ira-election-coordination.md. El documento anterior describe la etapa de evidencia y no sustituye este hallazgo posterior.
