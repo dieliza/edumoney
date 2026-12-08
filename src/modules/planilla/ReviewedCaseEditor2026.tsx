@@ -1,4 +1,4 @@
-import {changeIraHomeOrigin2026,iraPriorHomeTemplate2026,resetIraPriorHomeReview2026,type IraPriorHomeReview2026} from './pr-2026-ira-prior-home';
+import {changePriorIraHomePurpose2026,changeIraHomeOrigin2026,iraPriorHomeTemplate2026,resetIraPriorHomeReview2026,type IraPriorHomeReview2026} from './pr-2026-ira-prior-home';
 import {residenceReinvestmentTemplate2026,resetResidenceReinvestment2026,changeResidenceReinvestmentDocument2026,type ResidenceReinvestment2026} from './pr-2026-capital-residence-reinvestment';
 import {changeIraHomePropertyGainTreatment2026,changeIraHomeCapitalTrade2026,type IraHomePropertyGainTreatment2026,type IraHomeCapitalLink2026} from './pr-2026-ira-home-capital';
 import type {IraHomeDeferral2026,IraHomeDisposition2026} from './pr-2026-ira-home-deferrals';
@@ -147,10 +147,11 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
  }
  function editObject(parent:Obj,key:string,next:Value,path:string):Obj{
   if(path.startsWith('iraHomeDeferrals.')&&key==='deferralOrigin')return changeIraHomeOrigin2026(parent as unknown as IraHomeDeferral2026,next as NonNullable<IraHomeDeferral2026['deferralOrigin']>) as unknown as Obj;
+  if(path.startsWith('iraHomeDeferrals.')&&key==='purpose'&&obj(parent.priorYearReview))return changePriorIraHomePurpose2026(parent as unknown as IraHomeDeferral2026,next as 'purchase'|'construction') as unknown as Obj;
   if(path.endsWith('.priorYearReview')&&['distributionDate','priorReturnDocumentId','originYear'].includes(key))return {...resetIraPriorHomeReview2026(parent as unknown as IraPriorHomeReview2026),[key]:next,...key==='priorReturnDocumentId'?{priorReturnDocumentVersion:source.documents.find(d=>d.id===next)?.version??0}:{}} as unknown as Obj;
-  if(path.startsWith('iraHomeDeferrals.')&&obj(parent.priorYearReview)&&['taxpayerId','propertyRef','paidDate','documentId','deedDocumentId','certificateLineId'].includes(key)){
+  if(path.startsWith('iraHomeDeferrals.')&&obj(parent.priorYearReview)&&['taxpayerId','propertyRef','paidDate','documentId','deedDocumentId','constructionContractDocumentId','constructionPaymentDocumentId','certificateLineId'].includes(key)){
    const changed={...parent,[key]:next,priorYearReview:resetIraPriorHomeReview2026(parent.priorYearReview as unknown as IraPriorHomeReview2026) as unknown as Value,distributionBasisAllocationReviewed:false};
-   if(key==='documentId'||key==='deedDocumentId')return {...changed,[key.slice(0,-2)+'Version']:source.documents.find(d=>d.id===next)?.version??0};
+   if(['documentId','deedDocumentId','constructionContractDocumentId','constructionPaymentDocumentId'].includes(key))return {...changed,[key.slice(0,-2)+'Version']:source.documents.find(d=>d.id===next)?.version??0};
    return changed;
   }
 
@@ -239,7 +240,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
   if(path.startsWith('ordinaryIraWithdrawals.')&&key==='annualExclusionAllocation'){const index=Number(path.split('.')[1]),row=value?.ordinaryIraWithdrawals?.[index],group=value?.ordinaryIraWithdrawals?.filter(r=>r.taxpayerId===row?.taxpayerId&&(r.interestTreatment??(r.interestCreditReview?.sourceKind==='eligible-bank-interest-ordinary-election'?'eligible-reviewed':'pending'))==='eligible-reviewed')??[],outside=row?.interestCreditReview?.certifiedAnnualExclusionAppliedElsewhere;if(group.length<=1||outside?.verified&&(outside.cents>=10000||group.every(r=>r.interestCreditReview?.certifiedEligibleTaxableInterest.verified)&&group.reduce((n,r)=>n+(r.interestCreditReview?.certifiedEligibleTaxableInterest.cents??0),0)<=10000-outside.cents))return null;}
   if(path.startsWith('ordinaryIraWithdrawals.')&&['withholdingAdjustmentId','ordinaryWithholdingNotPenaltyOrFinalTaxReviewed'].includes(key)&&obj(parent.certifiedWithheld)&&parent.certifiedWithheld.cents===0)return null;
   if(path.startsWith('iraHomeDeferrals.')){
-   if(parent.deferralOrigin==='certified-prior-year'&&['birthDate','penaltyAffidavit','withdrawalId','withdrawalVersion','purpose','purchaseOptionDocumentId','ownQualifiedPrDeductibleAccountReviewed','noPriorOwnedPrincipalResidenceReviewed','certifiedToTrusteeBeforeDistributionReviewed','principalResidencePurchaseReviewed','residenceLocatedInPrReviewed','optionContractSubmittedToTrusteeReviewed','deedPricePortionAndIraAccountReferenceReviewed','fullProceedsUsedAndNoOtherIncomeRecordedReviewed','noConversionInheritanceOrOtherSpecialEventReviewed'].includes(key))return null;
+   if(parent.deferralOrigin==='certified-prior-year'&&['birthDate','penaltyAffidavit','withdrawalId','withdrawalVersion','purchaseOptionDocumentId','ownQualifiedPrDeductibleAccountReviewed','noPriorOwnedPrincipalResidenceReviewed','certifiedToTrusteeBeforeDistributionReviewed','principalResidencePurchaseReviewed','residenceLocatedInPrReviewed','optionContractSubmittedToTrusteeReviewed','deedPricePortionAndIraAccountReferenceReviewed','fullProceedsUsedAndNoOtherIncomeRecordedReviewed','noConversionInheritanceOrOtherSpecialEventReviewed'].includes(key))return null;
    if(key==='priorYearReview'&&parent.deferralOrigin!=='certified-prior-year')return null;
   }
   if(path.endsWith('.priorYearReview.originYear')||key==='priorReturnDocumentVersion')return null;
