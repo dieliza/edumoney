@@ -14,14 +14,16 @@
   },
   "artifact": 3,
   "package": 5,
-  "http": 0,
-  "functionalExecutions": 86,
+  "http": 1,
+  "functionalExecutions": 87,
   "packagingAttempts": 1,
-  "conservativeUsed": 87,
+  "conservativeUsed": 88,
   "limit": 100,
   "typecheck": "passed",
   "directedEslint": "passed",
   "ciRuns": 0,
   "authenticatedTests": false,
-  "physicalDevices": false
+  "physicalDevices": false,
+  "productionVersion": 233,
+  "productionResourcesVerified": 36
 }
