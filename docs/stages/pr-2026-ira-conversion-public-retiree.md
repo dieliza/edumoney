@@ -1,6 +1,6 @@
 # PR2026 — conversión IRA y beneficios públicos de retiro
 
-Estado: fuente implementada y verificada; paquete verificado. No publicada todavía.
+Estado: implementada, verificada y publicada como versión225.
 
 ## Comportamiento
 
@@ -23,3 +23,7 @@ Código2026 y SHA oficiales documentados en `pr-2026-ira-indirect-conversion.md`
 La ley(D) no se presenta como limitada necesariamente a rendimientos no bancarios; esta implementación cubre solamente esa parte ya coordinada. Mezclas/banco, elecciones sin retención, CO/separada con retención, conversión intracuenta/entre años y otras coberturas del ledger siguen como desarrollo interno pendiente.482/CT2026, redondeos finales y certificación no se dan por verificados. No se afirma preparación contributiva completa ni radicación oficial.
 
 Paquete pr-2026-ira-conversion-public-retiree-51262aa540c9:27,280,880bytes, profundidad máxima8, fábricas ajenas y aliasSW conservados. ArtefactoWeb3/3 y cálculo/guardas/PDF del paquete3/3 aprobados.64 casos antes deHTTP, incluyendo una comprobación adicional aislada de la dependencia del selector en el paquete. No se repitieron las tres pruebas del paquete. Se reutilizó67600 y no se añadieron módulos funcionales duplicados.
+
+## Publicación verificada
+
+Fuente local1159d32deafca754a72c9965ccae717023b58ce9; GitHub5675728625b99356d5a3748a360140d2c5091974, mismo árbol b189953f94b37e7f2ba5385e22bdd3eac7f60ae6. El envío Git directo no tenía credencial; se guardó mediante la conexión GitHub con actualización condicional de la rama y se verificó igualdad exacta de contenido. Se conservó el commit local bajo refs/edumoney/local-source. Site7afa80cad83c48d19a5c6f8605104f402cb32879; versión225/appgver_780a37c10bcc8191924408cdc4025d6a; despliegueappgdep_6b18564c6ec8819196512ed05d4ecead succeeded. HTTP36/36 con hashes/caché.65 casos ejecutados,66/100 conservador incluyendo empaquetado. Sin CI/suite general ni cuentas reales/dispositivos físicos.
