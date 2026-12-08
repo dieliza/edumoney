@@ -1,6 +1,6 @@
 # PR2026 — resumen IRA y reinversiones documentadas
 
-Estado: implementado y verificado; publicación en curso.
+Estado: implementado, verificado y publicado como versión227.
 
 ## Corrección
 
@@ -25,3 +25,7 @@ Otras coberturas internas permanecen en el ledger: mezclas IRA, retención omiti
 ## Paquete verificado
 
 pr-2026-ira-contribution-summary-cb0cc77b9836,27,644,497bytes, profundidad8. Fábricas ajenas y aliasSW conservados, guard32 intacto. ArtefactoWeb3/3, paquete7/7 (cálculo y fuente inmutable, resumen, guardas, PDF y tres efectos reales del panel con fronteras de almacenamiento/plataforma simuladas).86casos antes deHTTP,87conservador incluyendo empaquetado. No se presentan las pruebas aisladas como recorridos autenticados o dispositivos físicos.
+
+## Publicación verificada
+
+Fuente local00e1d602bc34e3c6fecf0343964b58b22edde3ff/GitHub54512ac65bea2a0cf19e8ece3bfdfb29a081ef48, árbol idénticobb41ed58993708573609bb57415670ff65bce396. Site8d243b31b82a5110bfbb3056d60d595131896932. Versión227/appgver_1afd8e8949008191b85d703d86f88036; despliegueappgdep_6b185eb539d881918b39e815de5fdc35 succeeded. HTTP36/36 con hashes y caché verificados.87casos ejecutados,88/100 conservador incluyendo empaquetado. Sin CI/suite general, cuentas reales ni dispositivos físicos. Queda desarrollo interno: objetivo activo.
