@@ -1,0 +1,27 @@
+{
+  "newInitial": 25,
+  "newFullAndZero": 2,
+  "noReinvestmentAndIraRegressions": 47,
+  "individualAndJointRegressions": 2,
+  "sqliteInitial": {
+    "count": 1,
+    "passed": false,
+    "reason": "duplicate synthetic document sha256"
+  },
+  "sqliteCorrected": {
+    "count": 1,
+    "passed": true
+  },
+  "artifact": 3,
+  "package": 5,
+  "http": 0,
+  "functionalExecutions": 86,
+  "packagingAttempts": 1,
+  "conservativeUsed": 87,
+  "limit": 100,
+  "typecheck": "passed",
+  "directedEslint": "passed",
+  "ciRuns": 0,
+  "authenticatedTests": false,
+  "physicalDevices": false
+}

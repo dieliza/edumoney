@@ -3,7 +3,7 @@ import {reconcileCapitalShort2026,type CapitalShortReview2026} from './pr-2026-c
 import type {IraHomeDisposition2026} from './pr-2026-ira-home-deferrals';
 export type IraHomePropertyGainTreatment2026='external-zero-review'|'linked-capital-review';
 export type IraHomeCapitalLink2026={tradeId:string;propertyIdentityDatesOwnerAndGainReviewed:boolean};
-export type IraHomeCapitalContext2026={pending:string[];sales:{tradeId:string;propertyRef:string;ownerId:string;soldOn:string;documentId:string;documentVersion:number;financialMovementId:string|null;gainCents:number}[]};
+export type IraHomeCapitalContext2026={pending:string[];sales:{tradeId:string;propertyRef:string;ownerId:string;soldOn:string;documentId:string;documentVersion:number;financialMovementId:string|null;iraReinvestmentUnsupported?:boolean;gainCents:number}[]};
 const identity=(s:string)=>s.trim().normalize('NFKC').toLowerCase().replace(/\s+/g,' ');
 /** Recompute from the original source, not a caller-entered gain or annual net.
  * The capital engine alone validates basis, exclusions and financial reconciliation. */
@@ -16,7 +16,7 @@ export function prepareIraHomeCapitalContext2026(source:TaxSnapshot,facts:Capita
   const movementId=trade.existingIncomeMovementId??'tax-only:pr-capital-short:'+trade.id;
   const views=result.source.reviewedCapitalIncomeViews?.filter(v=>v.movementId===movementId&&v.documentId===trade.documentId&&v.documentVersion===trade.documentVersion)??[];
   if(views.length!==1||views[0].realizedGainCents===undefined||views[0].realizedGainCents<0)return {pending:['IRA-home-capital-sale-view'],sales:[]};
-  sales.push({tradeId:trade.id,propertyRef:trade.assetRef,ownerId:trade.ownerId,soldOn:trade.soldOn,documentId:trade.documentId,documentVersion:trade.documentVersion,financialMovementId:trade.existingIncomeMovementId,gainCents:views[0].realizedGainCents});
+  sales.push({iraReinvestmentUnsupported:trade.principalResidenceReview?.residenceExclusionTreatment==='no-election-actual-reinvestment',tradeId:trade.id,propertyRef:trade.assetRef,ownerId:trade.ownerId,soldOn:trade.soldOn,documentId:trade.documentId,documentVersion:trade.documentVersion,financialMovementId:trade.existingIncomeMovementId,gainCents:views[0].realizedGainCents});
  }
  return {pending:[],sales};
 }
@@ -26,7 +26,7 @@ export function verifyIraHomeCapitalLink2026(sale:IraHomeDisposition2026,propert
  if(mode!=='linked-capital-review'||!link||link.propertyIdentityDatesOwnerAndGainReviewed!==true||context?.pending.length||!context)return {pending:['IRA-home-capital-link-review'],financialMovementId:null};
  const sales=context.sales.filter(s=>s.tradeId===link.tradeId),s=sales[0];
  if(sales.length!==1||identity(s.propertyRef)!==identity(propertyRef)||s.ownerId!==ownerId||s.soldOn!==sale.date||s.documentId!==sale.documentId||s.documentVersion!==sale.documentVersion||s.gainCents!==sale.certifiedTaxablePropertyGain.cents)return {pending:['IRA-home-capital-property-owner-date-gain'],financialMovementId:null};
- return {pending:[],financialMovementId:s.financialMovementId};
+ return {pending:s.iraReinvestmentUnsupported?['IRA-home-capital-reinvestment-ira-coordination']:[],financialMovementId:s.financialMovementId};
 }
 export function changeIraHomePropertyGainTreatment2026(sale:IraHomeDisposition2026,mode:IraHomePropertyGainTreatment2026):IraHomeDisposition2026{
  if((sale.propertyGainTreatment??'external-zero-review')===mode)return {...sale};
