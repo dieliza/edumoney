@@ -1,0 +1,12 @@
+{
+  "version": 206,
+  "deploymentId": "appgdep_6b1805267ab48191b37f1af1c962d5df",
+  "status": "succeeded",
+  "appCommit": "4b5084b",
+  "siteCommit": "43fcbbed69a590c9250280ac30efb324eef5bfe2",
+  "httpVerified": true,
+  "resources": 36,
+  "conservativeBlockExecutions": 99,
+  "applicationJavascriptChanged": false,
+  "financialLedgerWrites": false
+}
