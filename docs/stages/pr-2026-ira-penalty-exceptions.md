@@ -15,3 +15,5 @@ Fuentes oficiales leídas: Código vigente §1081.02(g)(2)(A),(B),(C),(F), pági
 78 pruebas de código aprobadas:28 nuevas de excepciones/edad/notaría y50 de persistencia, respaldo, construcción/base, disposición y retenciones/cónyuges. TypeScript yESLint dirigido aprobados. Se reservan3 comprobaciones obligatorias,4 empaquetadas,1 empaquetado,1 HTTP y2 verificaciones de fuentes:89/100 conservadoramente. Sin suite general/CI ni cuenta real.
 
 Continúan pendientes otras excepciones (computadora, energía, hipoteca, daños,ASUME), conversiones/tasas electivas y ganancias de capital de propiedades. La482 final2026 y parámetrosCT2026 siguen sin verificación; no se declara preparación universal, radicación ni certificación. No se probaron dispositivos físicos ni recorridos autenticados sin cuenta vacía designada.
+
+Entrega confirmada:versión205, App18f84c9, Sitee57de012145f07bb7542801b91d1eb856d5e9f23. Tres comprobaciones obligatorias, cuatro empaquetadas y36 recursosHTTP aprobados. Conteo conservador89/100. La continuación integra otras excepciones actuales con sus límites y pagos documentados.
