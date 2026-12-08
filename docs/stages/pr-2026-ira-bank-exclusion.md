@@ -1,0 +1,17 @@
+# Puerto Rico2026: exclusión bancaria anual dentro de las distribucionesIRA
+
+Se completa el uso del remanente de la exclusión de intereses elegibles de§1031.02(a)(3)(K), separándolo de la base exenta acumulada de laIRA. El máximo lo establece el motor:100USD por individuo; no se introduce como límite manual. Se descuenta la asignación documentada fuera de las distribuciones revisadas, con el mismo titular y todas sus instituciones comprobadas.
+
+Si una sola distribución puede aplicar el remanente, o todas caben íntegramente, se calcula automáticamente. Si varias comparten un límite insuficiente, se exige una distribución revisada entre ellas: no se inventa un orden que pudiera alterar la penalidad de un retiro particular. La suma tiene que coincidir con el importe permitido; no se aceptan excesos, omisiones ni uso externo contradictorio. Cada cónyuge conserva su máximo individual y no puede reutilizar la línea documental del otro.
+
+Se concilian interés antes de exclusión, exención aplicada por el banco al retener, retención efectiva y elección ordinaria. Se admite interés ordinario sin retención. Si existe base exenta de cuenta junto a una exclusión anual nueva, se exige comprobar que no se está restando la misma exclusión dos veces. El certificado de base/parte tributable se concilia antes del ajuste anual; el estado financiero permanece intacto. Las informativas originales conservan sus importes y la vista contributiva refleja solamente la reducción fiscal revisada.
+
+Una distribución de100USD de interés elegible, sin base previa, puede quedar completamente excluida y acreditar10USD realmente retenidos según§1053.04(b), con el origen comprobado. Esto es distinto de una retención genérica sobre5,000USD de base exenta sin interés elegible: ese caso sigue pendiente. No se acredita penalidad ni retención de no residentes.
+
+La entrevista usa los mismos componentes/temas. Se comprueba la composición de la distribución; los borradores viejos sin datos de interés no se presumen completos. Se conserva el caso anterior de interés revisado con exclusión ya agotada, y la exclusión en origen de cero inferible de los importes previos no cambia un balance. Las asignaciones ambiguas requieren revisión documental, sin crear botones o secciones duplicadas.
+
+Fuentes vigentes:§1031.02(a)(3)(K),§1023.04(a),(b),§1053.04(b),§1081.02(d)(1)(B), Código revisado28 mayo2026; guía480.7 para2026. Se reutilizan las fuentes verificadas y sus huellas de la etapa anterior. No se importan reglas federales ni se amplían eventos especiales anteriores a2025.
+
+79 ejecuciones de código aprobadas:13 iniciales,1 caso de base separada,52 regresiones/almacenamiento,6 penalidades/cónyuges,5 propósitos y2 comprobaciones finales de separación de base. TypeScript yESLint dirigido aprobados. Se reservan1 empaquetado,3 escenarios obligatorios,4 empaquetados,1HTTP y2 comprobaciones de fuentes:90/100 conservadoramente. Sin suite general/CI ni información real.
+
+No hay migraciones, escrituras de ingresos financieros, transferencias, créditos de efectivo ni cambios a la disponibilidad. Guardado y restauración conservan el esquema24. La protección de entrega estática8/32 se mantiene. Siguen sin declararse completos otros regímenes electivos/finales, conversiones y ganancias de capital, mapeos finales482/CT2026, redondeos oficiales y certificación de radicación. La autorización del propietario está vigente y no es un pendiente.
