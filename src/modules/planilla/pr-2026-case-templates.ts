@@ -68,7 +68,7 @@ export const automobileReviewTemplate2026=()=>({documentId:'',documentVersion:0,
 
 export const pensionCostTemplate2026=()=>({documentId:'',documentVersion:0,certificateLineId:'',originalAfterTaxCost:unconfirmedMoney(),unrecoveredCostAtStart:unconfirmedMoney(),monthsReceived:0,oneOrdinaryPensionAndCompletePaymentsReviewed:false,statutoryRecoveryNoSpecialPlanOrderReviewed:false,priorRecoveryExemptionsAndTaxYearReviewed:false});
 
-export function iraHomeDispositionTemplate2026(){return {date:'',documentId:'',documentVersion:0,propertyTaxDocumentId:'',propertyTaxDocumentVersion:0,ordinaryIncomeRegardlessOfPropertyGainReviewed:false,propertyGainOrLossAndExemptionReviewed:false,certifiedTaxablePropertyGain:unconfirmedMoney(),noSeparateDeferredIncomeRecordedReviewed:false};}
+export function iraHomeDispositionTemplate2026(){return {propertyGainTreatment:'external-zero-review' as const,date:'',documentId:'',documentVersion:0,propertyTaxDocumentId:'',propertyTaxDocumentVersion:0,ordinaryIncomeRegardlessOfPropertyGainReviewed:false,propertyGainOrLossAndExemptionReviewed:false,certifiedTaxablePropertyGain:unconfirmedMoney(),noSeparateDeferredIncomeRecordedReviewed:false};}
 
 export function iraEarlyPenaltyTemplate2026(){return {documentId:'',documentVersion:0,adjustmentId:'',certifiedPenalty:unconfirmedMoney(),noPenaltyExceptionAppliesReviewed:false,penaltyRetainedAndRemittedByTrusteeReviewed:false,notOrdinaryWithholdingCreditReviewed:false};}
 

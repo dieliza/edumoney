@@ -1,0 +1,97 @@
+{
+  "baseVersion": 231,
+  "buildName": "pr-2026-ira-home-capital-62cd754548dc",
+  "workerBytes": 27666134,
+  "compiled": [
+    {
+      "file": "src/modules/planilla/pr-2026-ira-home-capital.ts",
+      "id": 68100,
+      "imports": {
+        "./pr-2026-capital-short": 66600
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-home-deferrals.ts",
+      "id": 66300,
+      "imports": {
+        "./pr-2026-ira-home-capital": 68100,
+        "./pr-2026-ira-penalty-exceptions": 66400,
+        "../../core/money": 814,
+        "./pr-2026-candidate": 65001,
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-distribution-projection.ts",
+      "id": 67700,
+      "imports": {
+        "./pr-2026-ira-home-capital": 68100,
+        "./pr-2026-ira-bank-quarter-coordination": 67500,
+        "./pr-2026-ira-bank-exclusion": 66500,
+        "./pr-2026-ira-conversions": 67302,
+        "./pr-2026-ira-bank-coordination": 67400,
+        "./pr-2026-ira-home-deferrals": 66300,
+        "./pr-2026-ira-ordinary-withdrawals": 66200,
+        "./pr-2026-ira-qualified-withdrawals": 66100,
+        "./pr-2026-ira-rollovers": 66000
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-reviewed-case.ts",
+      "id": 65206,
+      "imports": {
+        "./pr-2026-ira-distribution-projection": 67700,
+        "./pr-2026-capital-short": 66600,
+        "./pr-2026-settlement-evidence": 65900,
+        "./pr-2026-review-labels": 65205,
+        "./pr-2026-exact": 65204,
+        "./pr-2026-salary-basis": 65300,
+        "./pr-2026-ira-certificates": 65203,
+        "../../core/errors": 799,
+        "./pr-2026-preparation": 65207,
+        "./pr-2026-married": 65223,
+        "./pr-2026-credits-payments": 65218,
+        "./pr-2026-married-settlement": 65226,
+        "./pr-2026-ira-compensation": 65224
+      }
+    },
+    {
+      "file": "src/modules/planilla/ReviewedCaseEditor2026.tsx",
+      "id": 65200,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "./pr-2026-ira-home-capital": 68100,
+        "./pr-2026-capital-residence-no-reinvestment": 68000,
+        "./pr-2026-capital-principal-residence": 67900,
+        "./pr-2026-capital-investment-land": 67800,
+        "./pr-2026-ira-conversion-withholding": 67401,
+        "./pr-2026-ira-conversions": 67302,
+        "./pr-2026-ira-bank-election": 67200,
+        "./pr-2026-ira-ordinary-withdrawals": 66200,
+        "./pr-2026-capital-carryovers": 67000,
+        "react": 13,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../../core/money": 814,
+        "../../core/errors": 799,
+        "../tax/domain": 901,
+        "./pr-2026-case-templates": 65201,
+        "./pr-2026-ira-import": 65202,
+        "./pr-2026-review-labels": 65205
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-review-labels.ts",
+      "id": 65205,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-case-templates.ts",
+      "id": 65201,
+      "imports": {}
+    }
+  ],
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1566
+}

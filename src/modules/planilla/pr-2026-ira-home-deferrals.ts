@@ -1,3 +1,4 @@
+import {verifyIraHomeCapitalLink2026,type IraHomeCapitalContext2026,type IraHomeCapitalLink2026,type IraHomePropertyGainTreatment2026} from './pr-2026-ira-home-capital';
 import {verifyIraPenaltyAffidavit2026,type IraPenaltyAffidavit2026} from './pr-2026-ira-penalty-exceptions';
 import type {TaxSnapshot} from '../tax/types';
 import {cents} from '../../core/money';
@@ -6,8 +7,8 @@ import type {Married2026Facts} from './pr-2026-married';
 import type {ConfirmedMoney} from './pr-core-candidate';
 import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 import {money,safe} from './pr-2026-exact';
-export const PR_2026_IRA_HOME_RULES={id:'PR-2026-IRA-first-home.4',year:2026,code:PR_2026_CANDIDATE.code,section:'1081.02(d)(6)',regulation:{url:'https://hacienda.pr.gov/sites/default/files/8299.pdf',article:'1081.02(d)-6',scope:'PR-first-principal-residence-purchase-or-construction'},maximumDaysToUse:15,treatment:'deferred-until-residence-disposition'} as const;
-export type IraHomeDisposition2026={date:string;documentId:string;documentVersion:number;propertyTaxDocumentId:string;propertyTaxDocumentVersion:number;ordinaryIncomeRegardlessOfPropertyGainReviewed:boolean;propertyGainOrLossAndExemptionReviewed:boolean;certifiedTaxablePropertyGain:ConfirmedMoney;noSeparateDeferredIncomeRecordedReviewed:boolean};
+export const PR_2026_IRA_HOME_RULES={id:'PR-2026-IRA-first-home.5',year:2026,code:PR_2026_CANDIDATE.code,section:'1081.02(d)(6)',regulation:{url:'https://hacienda.pr.gov/sites/default/files/8299.pdf',article:'1081.02(d)-6',scope:'PR-first-principal-residence-purchase-or-construction'},maximumDaysToUse:15,treatment:'deferred-until-residence-disposition'} as const;
+export type IraHomeDisposition2026={propertyGainTreatment?:IraHomePropertyGainTreatment2026;propertyCapitalReview?:IraHomeCapitalLink2026;date:string;documentId:string;documentVersion:number;propertyTaxDocumentId:string;propertyTaxDocumentVersion:number;ordinaryIncomeRegardlessOfPropertyGainReviewed:boolean;propertyGainOrLossAndExemptionReviewed:boolean;certifiedTaxablePropertyGain:ConfirmedMoney;noSeparateDeferredIncomeRecordedReviewed:boolean};
 export type IraHomeDeferral2026={id:string;taxpayerId:string;propertyRef:string;withdrawalId:string;withdrawalVersion:number;
  birthDate?:string;penaltyAffidavit?:IraPenaltyAffidavit2026;purpose?:'purchase'|'construction';dispositionReview?:IraHomeDisposition2026;
  constructionContractDocumentId?:string;constructionContractDocumentVersion?:number;constructionPaymentDocumentId?:string;constructionPaymentDocumentVersion?:number;
@@ -26,7 +27,7 @@ const date=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse
 /** Tax-only current-year deferral. Exempt basis never becomes a future tax liability.
  * Full cash use, contract/deed totals and the 15-day period are reconciled separately.
  */
-export function reconcileIraHomeDeferrals2026(source:TaxSnapshot,rows:IraHomeDeferral2026[],owners:readonly string[]=['a']){
+export function reconcileIraHomeDeferrals2026(source:TaxSnapshot,rows:IraHomeDeferral2026[],owners:readonly string[]=['a'],capitalContext?:IraHomeCapitalContext2026){
  const pending:string[]=[],ids=new Set<string>(),used=new Set<string>(),lines=new Set<string>(),properties=new Map<string,string>();
  const documentTotals=new Map<string,{total:bigint;used:bigint;propertyRef:string}>();
  const obligations:IraHomeObligation[]=[];let deferred=0n,exempt=0n,grossTotal=0n,recognized=0n;
@@ -69,9 +70,9 @@ export function reconcileIraHomeDeferrals2026(source:TaxSnapshot,rows:IraHomeDef
    if(!sale||!date(sale.date)||!sale.date.startsWith('2026-')||sale.date<r.paidDate||sale.ordinaryIncomeRegardlessOfPropertyGainReviewed!==true||sale.propertyGainOrLossAndExemptionReviewed!==true||sale.noSeparateDeferredIncomeRecordedReviewed!==true||!sale.certifiedTaxablePropertyGain.verified){pending.push('IRA-home-disposition-review');continue;}
    // Recognition of deferred IRA income is independent of the home's capital gain.
    // A taxable property gain needs its own verified capital-gains computation.
-   if(money(sale.certifiedTaxablePropertyGain.cents)!==0n){pending.push('IRA-home-disposition-taxable-property-gain');continue;}
+   const capitalLink=verifyIraHomeCapitalLink2026(sale,r.propertyRef,r.taxpayerId,capitalContext);if(capitalLink.pending.length){pending.push(...capitalLink.pending);continue;}
    const deed=proof(sale.documentId,sale.documentVersion),taxProof=proof(sale.propertyTaxDocumentId,sale.propertyTaxDocumentVersion);
-   if(!deed||!taxProof||deed.id===taxProof.id||/^[a-f0-9]{64}$/i.test(deed.sha256)&&deed.sha256.toLowerCase()===taxProof.sha256.toLowerCase()||[institution.id,contract.id,application.id].includes(deed.id)||[institution.id,contract.id,application.id].includes(taxProof.id)||deed.movementId!==null||taxProof.movementId!==null||dispositionDocuments.has(deed.id)&&dispositionDocuments.get(deed.id)!==r.propertyRef.trim()){pending.push('IRA-home-disposition-current-evidence');continue;}
+   if(!deed||!taxProof||deed.id===taxProof.id||/^[a-f0-9]{64}$/i.test(deed.sha256)&&deed.sha256.toLowerCase()===taxProof.sha256.toLowerCase()||[institution.id,contract.id,application.id].includes(deed.id)||[institution.id,contract.id,application.id].includes(taxProof.id)||deed.movementId!==null&&deed.movementId!==capitalLink.financialMovementId||taxProof.movementId!==null||dispositionDocuments.has(deed.id)&&dispositionDocuments.get(deed.id)!==r.propertyRef.trim()){pending.push('IRA-home-disposition-current-evidence');continue;}
    dispositionDocuments.set(deed.id,r.propertyRef.trim());
    if(taxable>0n){const movementId='tax-only:pr-ira-home-disposition:'+w.id;
     if(source.movements.some(m=>m.id===movementId)||source.entries.some(e=>e.id===movementId)){pending.push('IRA-home-disposition-duplicate-income');continue;}
