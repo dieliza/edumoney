@@ -1,6 +1,6 @@
 # PR2026 — terreno vacante de inversión y base ajustada
 
-Estado: implementado y verificado; publicación en curso.
+Estado: implementado, verificado y publicado como versión228.
 
 ## Cobertura
 
@@ -29,3 +29,7 @@ Edificios/residencias, bienes utilizados en alquiler o negocio, depreciación/re
 Paquete definitivo pr-2026-capital-investment-land-b27ff307743a,27,648,598bytes, profundidad8. Mantiene fábricas ajenas y aliasSW; guard32 intacto. Un paquete preliminar se regeneró tras generalizar dos etiquetas del resultado; los intentos sobre ese preliminar fueron rechazados por la protección de identificadores nuevos. Se restablecieron únicamente los dos archivos generados no publicados desde la versión227 verificada y el paquete definitivo se creó desde esa base limpia. No se debilitó la protección ni se modificaron datos. Las verificaciones funcionales del artefacto se ejecutan solo sobre el paquete definitivo.
 
 ArtefactoWeb3/3 y paquete5/5 aprobados después del paquete definitivo: cálculo de ganancia, reutilización de precio de venta financiero, documento vigente, PDF y callbacks reales del editor sobre la selección de activo/documento con fronteras visuales simuladas.94casos ejecutados antes deHTTP. TypeScript y ESLint dirigidos aprobados. Las pruebas aisladas no equivalen a pruebas autenticadas ni en dispositivos físicos.
+
+## Publicación verificada
+
+Fuente original79ca556617f5e5f67e51f6b5417812d858ae300c/GitHub5003e2f155b2ca1a6630ff65825ce55fc757ced8; mismo árbol7cacc3bfd129c0deafc4355cfbe6f1952ea12b48. Siteeebb99c8082912f94fa6a3c339758148d17719f8; versión228/appgver_fd79ea77ca4481918e5b12b45edcdf30; despliegueappgdep_6b1863c09d3c8191950efbac193dcf94 succeeded. HTTP36/36 aprobado con hashes y caché.95casos funcionales ejecutados, contando todos los seleccionados y las comprobaciones finales; ninguna repetición de los86casos previos. Contando conservadoramente las cinco invocaciones del empaquetador(incluidas rechazadas/cancelada),100/100; esos intentos no se presentan como casos funcionales aprobados. Sin CI/suite general ni cuentas reales o dispositivos físicos. Objetivo contributivo activo: todavía quedan coberturas internas.
