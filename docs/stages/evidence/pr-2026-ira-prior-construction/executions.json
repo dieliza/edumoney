@@ -4,13 +4,13 @@
   "initialFailures": 1,
   "failure": "Wrong fixture institution ID assertion, fixed to fixture actual ID",
   "repeatScheduled": 1,
-  "functionalExecutions": 72,
+  "functionalExecutions": 73,
   "limit": 100,
   "ciRuns": 0,
   "repeatPasses": 1,
   "additionalPasses": 2,
   "regressionPasses": 47,
-  "passedExecutions": 71,
+  "passedExecutions": 72,
   "failedExecutions": 1,
   "typecheck": "passed",
   "directedEslint": "passed",
@@ -19,6 +19,6 @@
   "optionalAmountPasses": 1,
   "artifact": 3,
   "package": 5,
-  "http": 0,
-  "conservativeUsed": 73
+  "http": 1,
+  "conservativeUsed": 74
 }
