@@ -1,7 +1,7 @@
 {
   "consistencyAndRegressions": 44,
   "constructionCasesScheduled": 18,
-  "functionalExecutions": 83,
+  "functionalExecutions": 84,
   "limit": 100,
   "ciRuns": 0,
   "authenticatedTests": false,
@@ -10,7 +10,7 @@
   "formulaRegressions": 9,
   "additionalPasses": 2,
   "statementConflictScheduled": 1,
-  "passedExecutions": 83,
+  "passedExecutions": 84,
   "failedExecutions": 0,
   "statementConflictPasses": 1,
   "typecheck": "passed",
@@ -18,7 +18,7 @@
   "packagingAttempts": 1,
   "artifact": 3,
   "package": 6,
-  "http": 0,
+  "http": 1,
   "officialSourceCheckGroups": 1,
-  "conservativeUsed": 85
+  "conservativeUsed": 86
 }
