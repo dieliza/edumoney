@@ -241,7 +241,7 @@ export function ReviewedCaseEditor2026({source,closure,onChange}:{source:TaxSnap
    </Fold>)}
    <Fold title="Ventas de valores y ganancias de capital">
     {value.married?<Body>En el cómputo opcional y las planillas separadas de cónyuges que viven juntos, estas ganancias se atribuyen50% a cada uno, según la regla de PuertoRico; el titular registral no cambia esa distribución fiscal.</Body>:null}
-    <Body>Revisa valores cotizados fuera de IRA y del negocio, vendidos en efectivo en2026 con revisión del periodo de posesión. El precio de venta no es la ganancia: se concilian base ajustada y gastos una sola vez. El largo plazo compara15% con tasas normales; Puedes compensar pérdidas corrientes elegibles mientras no excedan las ganancias anuales; el exceso, los arrastres y otras combinaciones requieren su cálculo específico. Esta revisión no mueve dinero.</Body>
+    <Body>Revisa valores cotizados fuera de IRA y del negocio, vendidos en efectivo en2026 con revisión del periodo de posesión. El precio de venta no es la ganancia: se concilian base ajustada y gastos una sola vez. El largo plazo compara15% con tasas normales; Puedes compensar pérdidas corrientes elegibles y revisar el exceso hasta su límite legal. Los arrastres y otras combinaciones requieren su cálculo específico. Esta revisión no mueve dinero.</Body>
     {value.capitalShort?render({currentYearLossNettingReviewed:false,lossEligibilityAndNoWashSalesOrCarryoversReviewed:false,...value.capitalShort} as unknown as Value,'capitalShort','capitalShort',n=>update({...root,capitalShort:n})):<ActionButton secondary title="Revisar ventas de valores" onPress={()=>onChange({...value,capitalShort:capitalShortTemplate2026()})}/>}
    </Fold>
    <Fold title="Conciliar salarios tributables y nómina">

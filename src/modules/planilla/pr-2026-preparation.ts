@@ -1,3 +1,4 @@
+import {limitCurrentCapitalLoss2026} from './pr-2026-capital-loss-limit';
 import {compareCapitalPreference2026} from './pr-2026-capital-preference';
 import {paymentReferences2026} from './pr-2026-payment-evidence';
 import {preparePr2026MarriedBusinesses,type MarriedBusinessFacts} from './pr-2026-married-business';
@@ -99,14 +100,27 @@ export function preparePr2026ControlledCase(input:{
   grossForReductionCents:marriedBusinesses.grossForReductionCents===null?null:safe(money(marriedBusinesses.grossForReductionCents)+money(pensions.taxableCents)),
  }:businessBase;
  let pensionOnlyGross:number|null=null;
+ let capitalLossLimit:ReturnType<typeof limitCurrentCapitalLoss2026>|null=null;
+ const capitalLoss=input.source.reviewedCurrentCapitalLoss;
+ if(capitalLoss){
+  const realized=(input.source.reviewedCapitalIncomeViews??[]).reduce((n,v)=>n+BigInt(v.realizedGainCents??0),0n),m=input.source.movements.find(m=>m.id===capitalLoss.aggregateMovementId&&!m.deletedAt);
+  if(!Number.isSafeInteger(capitalLoss.excessCents)||capitalLoss.excessCents<=0||realized!==-BigInt(capitalLoss.excessCents)||!m||m.grossCents!==0||!input.assignments.some(a=>a.movementId===m.id&&a.movementVersion===m.version&&a.activity==='ordinary-capital'))pending.push('capital-loss-limit-current-source');
+  else if(business||personalScheduleA||education||studentPrincipal||casualties||input.facts.otherAllowedPersonalDeductions.cents!==0||input.foreignCreditReview||input.previousAlternativeCreditReview)pending.push('capital-loss-limit-deduction-credit-coordination');
+  else if(deductions.exemptions&&deductions.medical&&input.deductions.medical.unreimbursedEligibleExpenses.verified&&deductions.iraDeductionCents!==null&&(!pensions||pensions.pending.length===0&&pensions.taxableCents!==null)){
+   const withoutCapital=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(pensions?.taxableCents??0)+money(ordinaryRetirement));
+   const e=deductions.exemptions;
+   capitalLossLimit=limitCurrentCapitalLoss2026({excessCents:capitalLoss.excessCents,agiWithoutCapitalCents:withoutCapital,medicalExpensesCents:input.deductions.medical.unreimbursedEligibleExpenses.cents,iraDeductionCents:deductions.iraDeductionCents,exemptionsCents:safe(BigInt(e.personalCents)+BigInt(e.dependentCents)+BigInt(e.veteranCents))});pending.push(...capitalLossLimit.pending);
+  }else pending.push('capital-loss-limit-complete-deductions');
+ }
+ const currentCapitalDeduction=capitalLossLimit?.deductionCents??0;
  if(pensions&&!business&&pensions.pending.length===0&&pensions.taxableCents!==null){
   if(annexes.activities.some(a=>!['salary','pension','ordinary-retirement','ordinary-capital'].includes(a.activity)))pending.push('pension-business-adjustments-required');
-  pensionOnlyGross=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(pensions.taxableCents)+money(ordinaryRetirement));
+  pensionOnlyGross=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(pensions.taxableCents)+money(ordinaryRetirement)-money(currentCapitalDeduction));
   if(pensionOnlyGross!==input.facts.adjustedGrossIncome.cents)pending.push('pension-AGI-reconciliation');
-  if(input.facts.onlySalaryOrQualifyingPension!==!ordinaryRetirement)pending.push('pension-only-scope-review');
+  if(!capitalLoss&&input.facts.onlySalaryOrQualifyingPension!==!ordinaryRetirement)pending.push('pension-only-scope-review');
  }
  if(!pensions&&!business&&annexes.activities.some(a=>['ordinary-retirement','ordinary-capital'].includes(a.activity))){
-  pensionOnlyGross=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(ordinaryRetirement));
+  pensionOnlyGross=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(ordinaryRetirement)-money(currentCapitalDeduction));
   if(annexes.activities.some(a=>!['salary','ordinary-retirement','ordinary-capital'].includes(a.activity))||pensionOnlyGross!==input.facts.adjustedGrossIncome.cents)pending.push('IRA-ordinary-withdrawal-AGI-reconciliation');
  }
  if(business){
@@ -146,6 +160,6 @@ export function preparePr2026ControlledCase(input:{
   if(core&&'exact' in core){previousAlternativeCredit=applyPr2026PreviousAlternativeCredit(core,input.previousAlternativeCreditReview);pending.push(...previousAlternativeCredit.pending);core=previousAlternativeCredit.core;}
   else pending.push('prior-CBA-core-unavailable');
  }
- return {year:2026,annexes,deductions,capitalPreference,business,marriedBusinesses,pensions,personalScheduleA,education,studentPrincipal,casualties,foreignCredits,previousAlternativeCredit,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
+ return {year:2026,annexes,deductions,capitalPreference,capitalLossLimit,business,marriedBusinesses,pensions,personalScheduleA,education,studentPrincipal,casualties,foreignCredits,previousAlternativeCredit,core,pending:[...new Set(pending)],withholdingForReviewCents:annexes.totals.withheldCents,
  finalAmountCents:null,officialTransfers:null,productionEnabled:false as const,filingReady:false as const};
 }
