@@ -78,7 +78,8 @@ export function preparePr2026ControlledCase(input:{
    if(claims.some(c=>c.kind!=='student-interest'||!payments.some(p=>paymentReferences2026(c).some(r=>r.movementId===p.movementId)))||payments.some(p=>!claims.some(c=>paymentReferences2026(c).some(r=>r.movementId===p.movementId))))pending.push('student-principal-interest-certificate-reconciliation');
   }
  }
- const ordinaryRetirement=annexes.activities.find(a=>a.activity==='ordinary-retirement')?.grossCents??0;
+ const ordinaryRetirement=safe(annexes.activities.filter(a=>['ordinary-retirement','ordinary-capital'].includes(a.activity)).reduce((n,a)=>n+BigInt(a.grossCents),0n));
+ if(annexes.activities.some(a=>a.activity==='ordinary-capital')&&(input.businessAdjustments||input.marriedBusinesses))pending.push('capital-short-business-combination');
  if(ordinaryRetirement&&input.facts.onlySalaryOrQualifyingPension!==false)pending.push('IRA-ordinary-withdrawal-alternative-scope');
  const pensions=input.pensions?preparePr2026Pensions(input.source,annexes,input.pensions):null;
  if(pensions){
@@ -98,14 +99,14 @@ export function preparePr2026ControlledCase(input:{
  }:businessBase;
  let pensionOnlyGross:number|null=null;
  if(pensions&&!business&&pensions.pending.length===0&&pensions.taxableCents!==null){
-  if(annexes.activities.some(a=>!['salary','pension','ordinary-retirement'].includes(a.activity)))pending.push('pension-business-adjustments-required');
+  if(annexes.activities.some(a=>!['salary','pension','ordinary-retirement','ordinary-capital'].includes(a.activity)))pending.push('pension-business-adjustments-required');
   pensionOnlyGross=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(pensions.taxableCents)+money(ordinaryRetirement));
   if(pensionOnlyGross!==input.facts.adjustedGrossIncome.cents)pending.push('pension-AGI-reconciliation');
   if(input.facts.onlySalaryOrQualifyingPension!==!ordinaryRetirement)pending.push('pension-only-scope-review');
  }
- if(!pensions&&!business&&annexes.activities.some(a=>a.activity==='ordinary-retirement')){
+ if(!pensions&&!business&&annexes.activities.some(a=>['ordinary-retirement','ordinary-capital'].includes(a.activity))){
   pensionOnlyGross=safe(money(annexes.activities.find(a=>a.activity==='salary')?.grossCents??0)+money(ordinaryRetirement));
-  if(annexes.activities.some(a=>!['salary','ordinary-retirement'].includes(a.activity))||pensionOnlyGross!==input.facts.adjustedGrossIncome.cents)pending.push('IRA-ordinary-withdrawal-AGI-reconciliation');
+  if(annexes.activities.some(a=>!['salary','ordinary-retirement','ordinary-capital'].includes(a.activity))||pensionOnlyGross!==input.facts.adjustedGrossIncome.cents)pending.push('IRA-ordinary-withdrawal-AGI-reconciliation');
  }
  if(business){
   pending.push(...business.pending);

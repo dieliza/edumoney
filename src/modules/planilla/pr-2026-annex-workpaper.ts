@@ -5,7 +5,7 @@ import type {RespuestaContributiva} from './annual-guided';
 import {simulatePrCoreCandidate, type CoreCandidateInput,type ConfirmedMoney} from './pr-core-candidate';
 
 /** Working classifications, not official 2026 line numbers or approved tax treatments. */
-export type AnnexActivity = 'salary'|'pension'|'ordinary-retirement'|'J'|'K'|'L'|'M'|'N';
+export type AnnexActivity = 'salary'|'pension'|'ordinary-retirement'|'ordinary-capital'|'J'|'K'|'L'|'M'|'N';
 export type ActivityAssignment = {movementId:string;movementVersion:number;activity:AnnexActivity;expenseTreatment?:'operating'|'inventory'|'capital'};
 export type AnnexBucket = {activity:AnnexActivity;grossCents:number;reviewedExpenseCents:number;withheldCents:number;operatingNetCents:number;movementIds:string[]};
 const validMoney=(n:unknown):n is number=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0;
@@ -32,20 +32,21 @@ export function preparePr2026AnnexWorkpaper(source:TaxSnapshot, assignments:Acti
     const choices=assignments.filter(a=>a.movementId===m.id);
     if(choices.length!==1||choices[0].movementVersion!==m.version){pending.push(`activity-review:${m.id}`);continue;}
     const activity=choices[0].activity;
-    if(!['salary','pension','ordinary-retirement','J','K','L','M','N'].includes(activity))throw new UserInputError('Actividad no reconocida.');
+    if(!['salary','pension','ordinary-retirement','ordinary-capital','J','K','L','M','N'].includes(activity))throw new UserInputError('Actividad no reconocida.');
     const reviews=source.entries.filter(e=>e.movementId===m.id&&e.year===2026&&e.sourceVersion===m.version&&['received','corrected'].includes(e.status));
     if(reviews.length!==1){pending.push(`current-review:${m.id}`);continue;}
     const review=reviews[0];
     const bucket=buckets.get(activity)??{activity,grossCents:0,reviewedExpenseCents:0,withheldCents:0,operatingNetCents:0,movementIds:[]};
     if(m.kind==='income'){
       if(review.classification!==(activity==='salary'?'salary':'other_income')){pending.push(`income-classification:${m.id}`);continue;}
+      if(activity==='ordinary-capital'){const v=source.reviewedCapitalIncomeViews?.filter(v=>v.movementId===m.id&&v.movementVersion===m.version)??[];if(v.length!==1||v[0].gainCents!==m.grossCents||m.withholdingCents!==0||!source.documents.some(d=>d.id===v[0].documentId&&d.version===v[0].documentVersion&&['received','corrected'].includes(d.status)&&!d.deletedAt&&!source.documents.some(n=>n.supersedesId===d.id&&!n.deletedAt))){pending.push('capital-short-current-source');continue;}}
       const views=source.reviewedIraIncomeViews?.filter(v=>v.movementId===m.id&&v.movementVersion===m.version)??[],view=views[0];
       const grossCeiling=activity==='ordinary-retirement'&&views.length===1&&view.taxableCents===m.grossCents&&view.withheldCents===m.withholdingCents&&validMoney(view.grossCents)&&source.documents.some(d=>d.id===view.documentId&&d.version===view.documentVersion&&!d.deletedAt)?view.grossCents:m.grossCents;
       if(!validMoney(m.grossCents)||!validMoney(m.withholdingCents)||!validMoney(grossCeiling)||m.withholdingCents>grossCeiling){pending.push(`gross-withholding:${m.id}`);continue;}
       bucket.grossCents=add(bucket.grossCents,m.grossCents);bucket.withheldCents=add(bucket.withheldCents,m.withholdingCents);
       eligible.set(m.id,{version:m.version,gross:m.grossCents,withheld:m.withholdingCents});
     }else{
-      if(activity==='salary'||activity==='pension'||activity==='ordinary-retirement'||review.useKind==='personal')continue;
+      if(activity==='salary'||activity==='pension'||activity==='ordinary-retirement'||activity==='ordinary-capital'||review.useKind==='personal')continue;
       const stamp=decisions.get(`deducible-version:${m.id}`);
       if(stamp!==deductionApprovalStamp(m.version,review.id,review.version)){pending.push(`expense-approval:${m.id}`);continue;}
       if(decisions.get(`deducible:${m.id}`)===false)continue;

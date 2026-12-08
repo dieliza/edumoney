@@ -27,6 +27,7 @@ export function optionalWorkingTemplate2026(key:string,status:'individual'|'join
  }
 }
 export function arrayRowTemplate2026(path:string,id:string){
+ if(path==='capitalShort.trades')return {id,ownerId:'',assetRef:'',acquiredOn:'',soldOn:'',documentId:'',documentVersion:0,certificateLineId:'',grossProceeds:unconfirmedMoney(),adjustedBasis:unconfirmedMoney(),sellingExpenses:unconfirmedMoney(),certifiedWithheld:unconfirmedMoney(),ownershipAndMaritalPropertyReviewed:false,brokerDatesAdjustedBasisGrossAndFeesReviewed:false,noGiftInheritanceReorgOptionShortSaleRelatedPartyOrDecreeReviewed:false,existingIncomeBasis:'pending',existingIncomeMovementId:null,existingIncomeMovementVersion:0,noSeparateGainIncomeRecordedReviewed:false};
  if(path.startsWith('salaryBasisReview')&&path.endsWith('groups'))return {id,taxpayerId:'',statementId:'',statementVersion:0,documentId:'',documentVersion:0,ledgerBasis:'already-taxable',statementGrossBasis:'taxable-box11',taxYearBox11AndPayrollExclusionsReviewed:false,excludedPayrollNotDeductedAgainReviewed:false,box11TaxableSalary:unconfirmedMoney(),payrollExclusions:unconfirmedMoney(),movements:[]};
  if(path.startsWith('salaryBasisReview')&&path.endsWith('movements'))return {movementId:'',movementVersion:0,taxableSalary:unconfirmedMoney()};
  if(path.endsWith('priorLosses'))return {id,year:2026,businessId:'',scopeReviewed:false,kind:'principal',originYear:-1,original:unconfirmedMoney(),previouslyUsed:unconfirmedMoney(),adjustments:unconfirmedMoney(),incomeBusinessId:'',documentId:'',documentVersion:0,certificateLineId:'',interveningYearsAndAdjustmentsReviewed:false,ordinaryNoSpecialReliefReviewed:false};
@@ -91,3 +92,5 @@ export function iraPenaltyExceptionTemplate2026(exceptionKind='disability'){
 }
 
 export function iraOrdinaryInterestCreditTemplate2026(){return {sourceKind:'other-pending',certifiedEligibleTaxableInterest:unconfirmedMoney(),certifiedAnnualExclusionAtSource:unconfirmedMoney(),annualExclusionAllocation:unconfirmedMoney(),accountBasisExcludesAnnualBankExclusionReviewed:false,ordinaryReturnElectionAndCurrentYearInterestReviewed:false,noOtherWithholdingCategoriesIncludedReviewed:false,exclusionDocumentId:'',exclusionDocumentVersion:0,exclusionCertificateLineId:'',certifiedAnnualExclusionAppliedElsewhere:unconfirmedMoney(),otherAccountSameOwnerAllBanksAndNoDoubleExclusionReviewed:false};}
+
+export function capitalShortTemplate2026(){return {year:2026 as const,completeAllDispositionsNoLossesCarryoversOrOtherCapitalCasesReviewed:false,listedInvestmentsOutsideRetirementAndBusinessReviewed:false,fullYearPrIndividualCashSalesUsdReviewed:false,trades:[]};}
