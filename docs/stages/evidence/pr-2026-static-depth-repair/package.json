@@ -1,0 +1,18 @@
+{
+  "baseVersion": 205,
+  "buildName": "pr-2026-static-depth-repair-eea10c0614e6",
+  "workerBytes": 26531364,
+  "compiled": [],
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1551,
+  "staticDeltaDepth": {
+    "before": 33,
+    "runtimeMaximum": 32,
+    "publicationMaximum": 8,
+    "materializedRevisions": 4,
+    "afterMaximum": 8
+  },
+  "financialLedgerWrites": false,
+  "applicationJavascriptChanged": false
+}

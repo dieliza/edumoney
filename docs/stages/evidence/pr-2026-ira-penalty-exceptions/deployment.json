@@ -5,5 +5,7 @@
   "appCommit": "18f84c9",
   "siteCommit": "e57de012145f07bb7542801b91d1eb856d5e9f23",
   "conservativeBlockExecutions": 89,
-  "fullTaxPreparationComplete": false
+  "fullTaxPreparationComplete": false,
+  "httpVerified": false,
+  "httpProblem": "HTTP500 during first resource verification"
 }

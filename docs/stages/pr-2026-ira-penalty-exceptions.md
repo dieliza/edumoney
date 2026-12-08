@@ -16,4 +16,4 @@ Fuentes oficiales leídas: Código vigente §1081.02(g)(2)(A),(B),(C),(F), pági
 
 Continúan pendientes otras excepciones (computadora, energía, hipoteca, daños,ASUME), conversiones/tasas electivas y ganancias de capital de propiedades. La482 final2026 y parámetrosCT2026 siguen sin verificación; no se declara preparación universal, radicación ni certificación. No se probaron dispositivos físicos ni recorridos autenticados sin cuenta vacía designada.
 
-Entrega confirmada:versión205, App18f84c9, Sitee57de012145f07bb7542801b91d1eb856d5e9f23. Tres comprobaciones obligatorias, cuatro empaquetadas y36 recursosHTTP aprobados. Conteo conservador89/100. La continuación integra otras excepciones actuales con sus límites y pagos documentados.
+Entrega confirmada:versión205, App18f84c9, Sitee57de012145f07bb7542801b91d1eb856d5e9f23. Tres comprobaciones obligatorias y cuatro empaquetadas aprobadas. La primera comprobaciónHTTP devolvió500: no se certifica la entregaHTTP hasta diagnosticarla. Conteo previsto89/100, con una nueva comprobación en curso. La continuación integra otras excepciones actuales con sus límites y pagos documentados.
