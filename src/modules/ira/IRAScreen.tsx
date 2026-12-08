@@ -1,3 +1,4 @@
+import {iraCashContributionsForYear} from './contributionTotals';
 import {useEffect,useState,useRef,useCallback} from 'react';
 import {View} from 'react-native';
 import {onDataCommitted} from '../../storage/changeEvents';
@@ -33,7 +34,7 @@ export default function IRAScreen(){
  async function open(kind:NonNullable<typeof operation>){setAmount('');setDate(localToday());setReason('');setConfirm(false);setFrom('available');setNegative('positive');setOpId(newId());setAvailable(undefined);setOperation(kind);if(kind==='contribution'&&store)try{setAvailable(await store.spendable());}catch(e){setError(userMessage(e));}}
  async function saveOperation(){if(!store||!account||!operation)return;const kind=operation;const okay=await act(async()=>{const value=parseAmount(amount);if(kind==='contribution')await store.contribute({id:opId,accountId:account.id,amountCents:value,date,taxYear:jurisdiction?.year??Number(date.slice(0,4)),fromId:from==='available'?null:from});else if(kind==='withdrawal')await store.withdraw({id:opId,accountId:account.id,amountCents:value,date,reason});else if(kind==='schedule')await store.schedule({id:opId,accountId:account.id,amountCents:value,nextDate:date,cadence:cadence as 'weekly'|'biweekly'|'monthly'|'yearly',active:1});else await store.record({id:opId,accountId:account.id,kind:kind==='yield'?'yield':'correction',amountCents:negative==='negative'?-value:value,date,reason,reversesId:null,createdAt:''});});if(okay)setOperation(undefined);}
  const tx=data?.funds.transfers.filter(t=>!t.reversedAt&&(t.toId===id||t.fromId===id))??[],taxYear=jurisdiction?.year??new Date().getFullYear();
- const contributed=(accountId?:string)=>data?.contributions.filter(c=>(!accountId||c.accountId===accountId)&&c.taxYear===taxYear).reduce((n,c)=>n+(data.funds.transfers.find(t=>t.id===c.transferId&&!t.reversedAt)?.amountCents??0),0)??0;
+ const contributed=(accountId?:string)=>data?iraCashContributionsForYear(data,taxYear,accountId?[accountId]:undefined):0;
  const policy=account?policyFor(rule,account.type):undefined,groupIds=data?.accounts.filter(a=>policy&&policyFor(rule,a.type)?.combinedGroup===policy.combinedGroup).map(a=>a.id)??[];
  const groupContributed=groupIds.reduce((n,id)=>n+contributed(id),0);
  const estimate=account&&jurisdiction?estimateIra({jurisdiction:jurisdiction.residence,year:taxYear,type:account.type,contributedCents:(data?.accounts.filter(a=>policy?.types.includes(a.type)).reduce((n,a)=>n+contributed(a.id),0)??0),combinedCents:groupContributed,age:age?Number(age):null,earnedCents:earned?parseAmount(earned):null,eligibilityConfirmed:eligibility==='yes',taxableIncomeCents:taxable?parseAmount(taxable):null},rule):null;

@@ -71,6 +71,20 @@ export class IraStore{
 
  }
 
+ /** Records an already arranged direct PR IRA conversion as one atomic restricted
+  * transfer. It does not execute a bank transfer or decide the tax treatment.
+  */
+ async convertBetweenPrIras(p:{id:string;originAccountId:string;destinationAccountId:string;amountCents:number;date:string;taxYear:number}){
+  if(!validDate(p.date)||p.date>this.today()||!Number.isInteger(p.taxYear)||p.taxYear!==Number(p.date.slice(0,4))||cents(p.amountCents)<=0||p.originAccountId===p.destinationAccountId)fail('Revisa cuentas, fecha, año e importe de la conversión.');
+  return this.ledger.transaction(async db=>{
+   const origin=await this.account(db,p.originAccountId),destination=await this.account(db,p.destinationAccountId);
+   if(origin.type!=='pr_deductible'||destination.type!=='pr_nondeductible'||p.date<origin.opened||p.date<destination.opened)fail('La conversión directa requiere IRA deducible y destino no deducible de Puerto Rico ya abiertos.');
+   const old=await db.getFirstAsync<{fromId:string|null;toId:string|null;amount:number;date:string;reversedAt:string|null;accountId:string|null;taxYear:number|null}>('SELECT t.from_id AS fromId,t.to_id AS toId,t.amount_cents AS amount,t.date,t.reversed_at AS reversedAt,c.account_id AS accountId,c.tax_year AS taxYear FROM fund_transfers t LEFT JOIN ira_contributions c ON c.transfer_id=t.id WHERE t.id=?',p.id);
+   if(old){if(old.reversedAt)fail('Esta conversión fue revertida; no se registró nuevamente.');if(old.fromId===p.originAccountId&&old.toId===p.destinationAccountId&&old.amount===p.amountCents&&old.date===p.date&&old.accountId===p.destinationAccountId&&old.taxYear===p.taxYear)return;fail('El identificador ya corresponde a otro registro.');}
+   await this.funds.transferInTransaction(db,{id:p.id,scope:'personal',fromId:p.originAccountId,toId:p.destinationAccountId,amountCents:p.amountCents,date:p.date,description:'Conversión IRA · traspaso entre activos restringidos'},undefined,undefined,true);
+   await db.runAsync('INSERT INTO ira_contributions(transfer_id,account_id,tax_year) VALUES(?,?,?)',p.id,p.destinationAccountId,p.taxYear);
+  });
+ }
  async withdraw(p:{id:string;accountId:string;amountCents:number;date:string;reason:string}){
   if(!p.reason.trim()||p.reason.length>240)fail('Indica el motivo del retiro.');
   return this.ledger.transaction(async db=>{await this.account(db,p.accountId);await this.funds.transferInTransaction(db,{id:p.id,scope:'personal',fromId:p.accountId,toId:null,amountCents:p.amountCents,date:p.date,description:'Retiro IRA · '+p.reason},undefined,undefined,true);});
