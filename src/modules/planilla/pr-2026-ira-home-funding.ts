@@ -17,7 +17,6 @@ export function coordinateIraHomeFunding2026(source:TaxSnapshot,rows:IraHomeDefe
  }
  for(const g of groups.values())if(g.total!==g.used)pending.push('IRA-home-prior-funding-total');
  for(const rs of properties.values()){
-  if(new Set(rs.map(r=>r.deferralOrigin??'current-year-withdrawal')).size<2)continue;
   const first=rs[0];
   for(const r of rs){if((r.purpose??'purchase')!==(first.purpose??'purchase')||r.noDispositionThroughTaxYearEndReviewed!==first.noDispositionThroughTaxYearEndReviewed)pending.push('IRA-home-prior-funding-property');
    if((r.purpose??'purchase')==='purchase'&&(r.paidDate!==first.paidDate||iraHomeFundingDocumentKey2026(source,r)!==iraHomeFundingDocumentKey2026(source,first)))pending.push('IRA-home-prior-funding-acquisition');

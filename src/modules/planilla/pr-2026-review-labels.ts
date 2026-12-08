@@ -1,6 +1,17 @@
 export const covidHistoricalAdvice2026='Si deseas deducir pérdidas históricas relacionadas con COVID-19, es aconsejable consultar a un contable o a un CPA con licencia vigente en Puerto Rico antes de incluirlas en tu planilla.';
 /** Labels for the existing tax interview. Internal identifiers are never form labels. */
 export const reviewLabels2026:Record<string,string>={
+acquisitionMode:'Forma de adquirir la vivienda de reemplazo',
+constructionReview:'Costos reales capitalizables de la vivienda construida',
+soleOwnerOrdinaryPrConstructionReviewed:'¿Es construcción ordinaria en Puerto Rico del único titular, sin donación, herencia, uso mixto ni régimen especial?',
+allCapitalCostsInWindowNoPriorBasisReviewed:'¿Todos los costos de capital de la propiedad están dentro del plazo, sin base previa ni costos fuera de la ventana?',
+allAmountsActualNoEstimatesReviewed:'¿Son costos reales documentados y pagados, sin estimados de trabajos futuros?',
+noSeparateExpenseOrOtherPropertyClaimReviewed:'¿No se dedujeron ni reclamaron estos costos por separado o para otra propiedad?',
+incurredOn:'Fecha en que se incurrió el costo capitalizable',
+paidOn:'Fecha de pago documentado',
+capitalCost:'Costo de capital según evidencia',
+capitalizationAndNoOtherDeductionReviewed:'¿Es adquisición, construcción, reconstrucción o mejora capitalizable, sin otra deducción?',
+
 distributionDate:'Fecha de la distribución original de2025',deferralOrigin:'Origen del diferimiento IRA',
 priorYearReview:'Evidencia de la obligación IRA de2025 (no es otro movimiento de dinero)',
 priorReturnDocumentId:'Planilla2025 radicada y evidencia del diferimiento',

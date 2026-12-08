@@ -1,0 +1,90 @@
+{
+  "baseVersion": 240,
+  "buildName": "pr-2026-residence-construction-cost-d63938beca10",
+  "workerBytes": 28072419,
+  "compiled": [
+    {
+      "file": "src/modules/planilla/pr-2026-residence-construction-cost.ts",
+      "id": 68600,
+      "imports": {
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-capital-residence-reinvestment.ts",
+      "id": 68200,
+      "imports": {
+        "./pr-2026-residence-construction-cost": 68600,
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/ReviewedCaseEditor2026.tsx",
+      "id": 65200,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "./pr-2026-residence-construction-cost": 68600,
+        "./pr-2026-ira-prior-home": 68400,
+        "./pr-2026-capital-residence-reinvestment": 68200,
+        "./pr-2026-ira-home-capital": 68100,
+        "./pr-2026-capital-residence-no-reinvestment": 68000,
+        "./pr-2026-capital-principal-residence": 67900,
+        "./pr-2026-capital-investment-land": 67800,
+        "./pr-2026-ira-conversion-withholding": 67401,
+        "./pr-2026-ira-conversions": 67302,
+        "./pr-2026-ira-bank-election": 67200,
+        "./pr-2026-ira-ordinary-withdrawals": 66200,
+        "./pr-2026-capital-carryovers": 67000,
+        "react": 13,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../../core/money": 814,
+        "../../core/errors": 799,
+        "../tax/domain": 901,
+        "./pr-2026-case-templates": 65201,
+        "./pr-2026-ira-import": 65202,
+        "./pr-2026-review-labels": 65205
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-case-templates.ts",
+      "id": 65201,
+      "imports": {
+        "./pr-2026-residence-construction-cost": 68600
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-review-labels.ts",
+      "id": 65205,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-home-funding.ts",
+      "id": 68500,
+      "imports": {
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-distribution-projection.ts",
+      "id": 67700,
+      "imports": {
+        "./pr-2026-ira-home-funding": 68500,
+        "./pr-2026-exact": 65204,
+        "./pr-2026-ira-prior-home": 68400,
+        "./pr-2026-ira-home-capital": 68100,
+        "./pr-2026-ira-bank-quarter-coordination": 67500,
+        "./pr-2026-ira-bank-exclusion": 66500,
+        "./pr-2026-ira-conversions": 67302,
+        "./pr-2026-ira-bank-coordination": 67400,
+        "./pr-2026-ira-home-deferrals": 66300,
+        "./pr-2026-ira-ordinary-withdrawals": 66200,
+        "./pr-2026-ira-qualified-withdrawals": 66100,
+        "./pr-2026-ira-rollovers": 66000
+      }
+    }
+  ],
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1571
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://hacienda.pr.gov/sites/default/files/individuos_2025_rev._20_jun_25_informativo.pdf",
+  "status": 200,
+  "contentType": "application/pdf",
+  "sha256": "c17c5ba0d8c0d2751ed3fe7bcb1b0ed10eb94cdf0129a28c6c056e8229b40761",
+  "bytes": 1405430,
+  "taxYear": 2025,
+  "use": "Historical contrast only; not2026 final form",
+  "matchesRepositoryAsset": true
+}

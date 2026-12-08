@@ -1,3 +1,4 @@
+import {residenceConstructionLineTemplate2026} from './pr-2026-residence-construction-cost';
 import type {Closure} from './engine';
 import type {TaxSnapshot} from '../tax/types';
 import type {ReviewedCase2026} from './pr-2026-reviewed-case';
@@ -27,6 +28,7 @@ export function optionalWorkingTemplate2026(key:string,status:'individual'|'join
  }
 }
 export function arrayRowTemplate2026(path:string,id:string){
+ if(path.endsWith('.constructionReview.costs'))return residenceConstructionLineTemplate2026(id);
  if(path==='capitalShort.carryoverReview.carryoverOrigins')return {id,ownerId:'',originYear:2025,documentId:'',documentVersion:0,certificateLineId:'',unusedAtStart2026:unconfirmedMoney(),ordinaryListedSecuritiesSevenYearRuleReviewed:false,filed2025ReturnAndCompleteInterveningUseReviewed:false,sameIndividualTaxpayerAndPrRuleReviewed:false,sameOrdinaryJointBalanceAndSpousesReviewed:false,noOtherClaimOrSpecialRegimeReviewed:false};
  if(path==='capitalShort.trades')return {id,capitalAssetKind:'listed-security',ownerId:'',assetRef:'',taxTreatment:'short-term',acquiredOn:'',soldOn:'',documentId:'',documentVersion:0,certificateLineId:'',grossProceeds:unconfirmedMoney(),adjustedBasis:unconfirmedMoney(),sellingExpenses:unconfirmedMoney(),certifiedWithheld:unconfirmedMoney(),ownershipAndMaritalPropertyReviewed:false,brokerDatesAdjustedBasisGrossAndFeesReviewed:false,noGiftInheritanceReorgOptionShortSaleRelatedPartyOrDecreeReviewed:false,existingIncomeBasis:'pending',existingIncomeMovementId:null,existingIncomeMovementVersion:0,noSeparateGainIncomeRecordedReviewed:false};
  if(path.startsWith('salaryBasisReview')&&path.endsWith('groups'))return {id,taxpayerId:'',statementId:'',statementVersion:0,documentId:'',documentVersion:0,ledgerBasis:'already-taxable',statementGrossBasis:'taxable-box11',taxYearBox11AndPayrollExclusionsReviewed:false,excludedPayrollNotDeductedAgainReviewed:false,box11TaxableSalary:unconfirmedMoney(),payrollExclusions:unconfirmedMoney(),movements:[]};
