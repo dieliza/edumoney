@@ -25,6 +25,7 @@ const date=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse
  * Preferential/final tax and early-distribution penalties are not ordinary credits.
  */
 export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:OrdinaryIraWithdrawal2026[],owners:readonly string[]=['a']){
+ const purposeTotals=new Map<string,{cost:bigint;used:bigint}>(),singleOwners=new Set<string>(),applications=new Set<string>();
  const adjustmentsUsed=new Set<string>(),views:NonNullable<TaxSnapshot['reviewedIraIncomeViews']>=[];
  const pending:string[]=[],ids=new Set<string>(),withdrawals=new Set<string>(),lines=new Set<string>(),incomes=new Set<string>(),births=new Map<string,string>();
  const additions:TaxSnapshot['movements']=[],entries:TaxSnapshot['entries']=[],assignments:ActivityAssignment[]=[];
@@ -49,6 +50,13 @@ export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:Ordi
   if(withheld>0n){const adjustments=source.ira?.withdrawalAdjustments?.filter(a=>a.id===r.withholdingAdjustmentId)??[],a=adjustments[0];if(r.ordinaryWithholdingNotPenaltyOrFinalTaxReviewed!==true||adjustments.length!==1||a.accountId!==w.accountId||a.date!==w.date||a.reversed!==false||a.amountCents!==-r.certifiedWithheld.cents||adjustmentsUsed.has(a.id)){pending.push('IRA-ordinary-withdrawal-withholding-adjustment');continue;}adjustmentsUsed.add(a.id);}
   const taxable=gross-basis;
   if(exception&&!verifyIraPenaltyException2026(source,r.penaltyExceptionReview,w.date,r.certifiedGross.cents)){pending.push('IRA-ordinary-withdrawal-penalty-exception-evidence');continue;}
+  if(exception){const e=r.penaltyExceptionReview!,kind=e.exceptionKind;
+   if(['mortgage-hardship','asume'].includes(kind)&&withheld!==0n){pending.push('IRA-ordinary-withdrawal-direct-payment-withholding');continue;}
+   if(['computer','renewable-energy','mortgage-hardship'].includes(kind)){const key=JSON.stringify([r.taxpayerId,kind]);if(singleOwners.has(key)){pending.push('IRA-ordinary-withdrawal-exception-repeated-application');continue;}singleOwners.add(key);}
+   if(kind==='asume'){const d=source.documents.find(d=>d.id===e.eligibilityDocumentId)!,key=/^[a-f0-9]{64}$/i.test(d.sha256)?d.sha256.toLowerCase():d.id;if(applications.has(key)){pending.push('IRA-ordinary-withdrawal-exception-repeated-application');continue;}applications.add(key);}
+   if(['university','severe-illness','computer','renewable-energy','residence-damage'].includes(kind)){const d=source.documents.find(d=>d.id===(kind==='residence-damage'?e.purposeDocumentId:e.detailDocumentId))!,key=/^[a-f0-9]{64}$/i.test(d.sha256)?d.sha256.toLowerCase():d.id,cost=money(e.certifiedEligiblePurposeCost!.cents),previous=purposeTotals.get(key);if(previous&&previous.cost!==cost){pending.push('IRA-ordinary-withdrawal-exception-purpose-total');continue;}purposeTotals.set(key,{cost,used:(previous?.used??0n)+gross});}
+  }
+
   if(early){
    const proof=p?source.documents.filter(d=>d.id===p.documentId&&!d.deletedAt):[],a=source.ira?.withdrawalAdjustments?.filter(a=>a.id===p?.adjustmentId)??[];
    if(!p||!p.certifiedPenalty.verified||p.noPenaltyExceptionAppliesReviewed!==true||p.penaltyRetainedAndRemittedByTrusteeReviewed!==true||p.notOrdinaryWithholdingCreditReviewed!==true||taxable%10n!==0n||penalty!==taxable/10n||proof.length!==1||proof[0].version!==p.documentVersion||!['received','corrected'].includes(proof[0].status)||source.documents.some(d=>d.supersedesId===p.documentId&&!d.deletedAt)||penalty>0n&&(a.length!==1||a[0].accountId!==w.accountId||a[0].date!==w.date||a[0].reversed!==false||a[0].amountCents!==-p.certifiedPenalty.cents||adjustmentsUsed.has(a[0].id))||penalty===0n&&p.adjustmentId!==''){pending.push('IRA-ordinary-withdrawal-early-penalty-reconciliation');continue;}
@@ -88,6 +96,7 @@ export function reconcileOrdinaryIraWithdrawals2026(source:TaxSnapshot,rows:Ordi
   if(statement.grossCents===null||statement.withheldCents===null||gross!==BigInt(statement.grossCents)||withheld!==BigInt(statement.withheldCents)||adjustment>gross||docs.length!==1||docs[0].version!==statement.documentVersion||source.documents.some(d=>d.supersedesId===statement.documentId&&!d.deletedAt)){pending.push('IRA-ordinary-withdrawal-statement-reconciliation');continue;}
   statementValues.set(statement.id,safe(gross-adjustment));
  }
+ for(const v of purposeTotals.values())if(v.used>v.cost)pending.push('IRA-ordinary-withdrawal-exception-purpose-total');
  const ok=!pending.length;
  return {ruleVersion:PR_2026_ORDINARY_IRA_WITHDRAWAL_RULES.id,pending:[...new Set(pending)],taxableWithdrawalCents:ok?safe(total):null,exemptBasisCents:ok?safe(exempt):null,withholdingCents:ok?safe(retained):null,paidEarlyPenaltyCents:ok?safe(penalties):null,assignments:ok?assignments:[],incomeOwners:ok?incomeOwners:[],
  source:ok&&rows.length&&source.ira?{...source,reviewedIraIncomeViews:[...(source.reviewedIraIncomeViews??[]),...views],movements:[...source.movements.map(m=>taxableValues.has(m.id)?{...m,grossCents:cents(taxableValues.get(m.id)!)}:m),...additions],statements:source.statements.map(s=>statementValues.has(s.id)?{...s,grossCents:statementValues.get(s.id)!}:s),entries:[...source.entries,...entries],ira:{...source.ira,withdrawals:source.ira.withdrawals.filter(w=>!withdrawals.has(w.id))}}:source};

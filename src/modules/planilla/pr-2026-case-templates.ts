@@ -76,6 +76,16 @@ export function iraPenaltyExceptionTemplate2026(exceptionKind='disability'){
  if(exceptionKind==='disability')return {...base,disabilityAuthority:'unverified',medicallyUnableSubstantialGainfulActivityReviewed:false,longIndefiniteDurationOrDeathReviewed:false};
  const detailed={...base,detailDocumentId:'',detailDocumentVersion:0};
  if(exceptionKind==='unemployment')return {...detailed,laborDepartmentCertificationReviewed:false,layoffOrEquivalentEvidenceReviewed:false,unemployedAndWithdrawalNecessaryReviewed:false};
+ if(exceptionKind==='mortgage-hardship'||exceptionKind==='asume'){
+  const direct={...detailed,paymentMovementId:'',paymentMovementVersion:0,directInstitutionPaymentToRequiredRecipientReviewed:false,balanceDocumentId:'',balanceDocumentVersion:0};
+  return exceptionKind==='asume'?{...direct,certifiedAccountBalanceBeforeWithdrawal:unconfirmedMoney(),accountBalanceAndDistributionSameAccountReviewed:false,supportDebtMonths:-1,certifiedSupportDebt:unconfirmedMoney(),asumeDebtCertificationReviewed:false}:{...direct,certifiedInstitutionBalanceBeforeWithdrawal:unconfirmedMoney(),principalResidenceUseReviewed:false,hardshipEvidenceDocumentId:'',hardshipEvidenceDocumentVersion:0,hardshipReason:'unverified',employmentOrIncomeReductionEvidenceReviewed:false,lenderImminentForeclosureOrDefaultReviewed:false,lenderBalanceMonthlyPaymentAndArrearsReviewed:false,laborDepartmentAndLayoffOrIncomeAffidavitAndSupportReviewed:false,singleInstitutionAllAccountsAndNoOtherApplicationsReviewed:false,refinancing:false,refinancingDocumentId:'',refinancingDocumentVersion:0};
+ }
  const purpose={...detailed,certifiedEligiblePurposeCost:unconfirmedMoney(),fullGrossAppliedToEligiblePurposeReviewed:false};
+ if(exceptionKind==='computer'||exceptionKind==='renewable-energy'){
+  const lookback={...purpose,lastQualifyingWithdrawalDate:null,certifiedNoOtherQualifyingWithdrawalInLookbackReviewed:false,allInstitutionsLookbackReviewed:false};
+  return exceptionKind==='computer'?{...lookback,familyRelationship:'consanguinity',relationshipDegree:-1,studentAtMostUniversityReviewed:false}:{...lookback,principalResidenceUseReviewed:false,renewableEnergyType:'unverified',noFossilFuelReviewed:false};
+ }
+ if(exceptionKind==='residence-damage')return {...purpose,principalResidenceUseReviewed:false,damageEventDate:'',officialFireOrCivilDefenseCauseReviewed:false,designatedAgencyLossCertificationReviewed:false,purposeDocumentId:'',purposeDocumentVersion:0};
+
  return exceptionKind==='university'?{...purpose,directDependentUniversityEnrollmentOrAcceptanceReviewed:false,itemizedTuitionHousingBooksRequiredEquipmentReviewed:false}:{...purpose,familyRelationship:'unverified',relationshipDegree:-1,physicianPrognosisDeathOrPermanentDisabilityReviewed:false,notarizedKinshipAndMedicalUseReviewed:false};
 }

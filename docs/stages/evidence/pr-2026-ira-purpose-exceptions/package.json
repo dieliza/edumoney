@@ -1,0 +1,53 @@
+{
+  "baseVersion": 206,
+  "buildName": "pr-2026-ira-purpose-exceptions-5a4dd55f9787",
+  "workerBytes": 26535215,
+  "compiled": [
+    {
+      "file": "src/modules/planilla/pr-2026-ira-penalty-exceptions.ts",
+      "id": 66400,
+      "imports": {
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-ira-ordinary-withdrawals.ts",
+      "id": 66200,
+      "imports": {
+        "./pr-2026-ira-penalty-exceptions": 66400,
+        "../../core/money": 814,
+        "./pr-2026-candidate": 65001,
+        "./pr-2026-exact": 65204
+      }
+    },
+    {
+      "file": "src/modules/planilla/ReviewedCaseEditor2026.tsx",
+      "id": 65200,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../../core/money": 814,
+        "../../core/errors": 799,
+        "../tax/domain": 901,
+        "./pr-2026-case-templates": 65201,
+        "./pr-2026-ira-import": 65202,
+        "./pr-2026-review-labels": 65205
+      }
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-case-templates.ts",
+      "id": 65201,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/planilla/pr-2026-review-labels.ts",
+      "id": 65205,
+      "imports": {}
+    }
+  ],
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1546
+}
