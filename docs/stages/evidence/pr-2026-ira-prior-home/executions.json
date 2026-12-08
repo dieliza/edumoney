@@ -1,7 +1,7 @@
 {
   "initialPriorHomeCases": 23,
   "initialPasses": 23,
-  "functionalExecutions": 76,
+  "functionalExecutions": 77,
   "limit": 100,
   "ciRuns": 0,
   "authenticatedTests": false,
@@ -13,13 +13,13 @@
   "reason": "Three fixture/assertion issues: audit uses before_json, injected derived flag throws, correct long-term enum.",
   "repeatPasses": 3,
   "regressionPasses": 34,
-  "passedExecutions": 73,
+  "passedExecutions": 74,
   "failedExecutions": 3,
   "packagingAttempts": 1,
   "artifact": 3,
   "package": 5,
-  "http": 0,
-  "conservativeUsed": 77,
+  "http": 1,
+  "conservativeUsed": 78,
   "typecheck": "passed",
   "directedEslint": "passed"
 }
