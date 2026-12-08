@@ -29,3 +29,7 @@ No se activa tasa final, conversión, sucesión/fideicomiso, beneficiario menor6
 Paquete `pr-2026-ira-inherited-ordinary-d49201f31268`: Worker26,893,459bytes, profundidad8; módulos ajenos y aliasSW conservados. TypeScript yESLint finales aprobaron. Artículo1081.02(a)(7)-1(b)(2) también presume elección por falta de distribución dentro del plazo: queda fuera de esta rama, pendiente de revisión específica, no ingreso omitido automáticamente.
 
 Aprobaron3 verificaciones del artefacto y4 escenarios empaquetados(cálculo, falta de certificación, menor60 pendiente, PDF no radicado). Consumo antes deHTTP81/100.
+
+## Publicación215 verificada
+
+Appb331ed0; Site8da3304009d63d89a52a32e540a0e377f51ca5b0. Versión215 appgver_207eb52458248191aa6dd0b1284d1211, despliegueappgdep_6b182dcd6d4881919e8553a993fa2ae0 succeeded. HTTP36/36 SHA/caché correctos, evidenciahttp.json; una ejecuciónHTTP. Bloque82/100. No declaración de cobertura completa ni radicación.
