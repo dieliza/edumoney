@@ -31,3 +31,7 @@ El importe interno certifiedEligiblePrSourceEarnings pasó a certifiedEligibleEa
 Interés bancarioB/E(exclusión100 y tasa/crédito), distribuciones mixtas, beneficiarios/menores60 y conversiones; CO/separada y otras coberturas enledger continúan siendo trabajo interno. Fuentes finales4822026/CT/redondeos/certificación se mantienen externos separados. Objetivo no completado por este bloque; continuar autónomamente sin otroprosigue.
 
 Paquete final pr-2026-ira-public-retiree-0dc6166cf5fa: Worker27,245,693bytes, profundidad8. Se materializó sin pérdida una cadena para mantenercap8; no se elevóguard32. Aprobaron3 comprobaciones del artefacto y4 empaquetadas, incluidoPDF no radicado;82/100 antes deHTTP. Módulos ajenos/SWalias preservados.
+
+## Publicación217 verificada
+
+Appf5643f5; Site80bf3fda25a948c3f467badf4940456ef5f5f554. Versión217 appgver_3bd8f75356208191880e232440f03a23. Despliegueappgdep_6b18367479c08191962919cb0952c6f7 succeeded. HTTP36/36 SHA/caché correctos, evidenciahttp.json. Una ejecuciónHTTP:83/100. NoQA autenticada/física, sin declarar cobertura completa ni radicación. Objetivo continúa.
