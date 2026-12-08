@@ -1,0 +1,34 @@
+{
+  "reviewedAt": "2026-12-08",
+  "sources": [
+    {
+      "url": "https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf",
+      "sha256": "2551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f",
+      "printedRevision": "2026-05-28",
+      "sections": [
+        "1034.01(d)(3)",
+        "1034.01(d)(5)",
+        "1034.01(d)(6)"
+      ],
+      "use": "current seven-year ordinary term and90% ceiling; admissible carryover treated as short-term"
+    },
+    {
+      "url": "https://hacienda.pr.gov/publicaciones/boletin-informativo-de-politica-contributiva-num-15-07",
+      "sha256Html": "eccf9765b5cfe6248c7ce453219c535682ee89bceb442cf68f26e571bd321ff1",
+      "publicationYear": 2015,
+      "use": "historical general allocation guidance: short first, then long; not a2026 form or2014 tax rate"
+    },
+    {
+      "url": "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf",
+      "sha256": "9afb0f5165dba2dc993571dd06db140745058d3849eb7bd0b4c70636b996ef69",
+      "taxYear": 2025,
+      "use": "corroboration of D line34 ceiling and origin/use records; no2026 line mapping"
+    }
+  ],
+  "researchLimits": [
+    "Google search returned JavaScript redirect, no substantive source used",
+    "DuckDuckGo required challenge, not bypassed",
+    "Used Hacienda own public search and primary documents instead",
+    "No contacts or submissions to Hacienda; no financial personal data sent"
+  ]
+}

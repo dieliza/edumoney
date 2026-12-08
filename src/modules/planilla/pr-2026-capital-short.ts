@@ -1,3 +1,4 @@
+import {prepareCapitalCarryovers2026,type CapitalCarryoverReview2026} from './pr-2026-capital-carryovers';
 import {netCurrentCapital2026} from './pr-2026-capital-current-net';
 import {cents} from '../../core/money';
 import type {TaxSnapshot} from '../tax/types';
@@ -6,11 +7,11 @@ import type {ActivityAssignment} from './pr-2026-annex-workpaper';
 import type {Married2026Facts} from './pr-2026-married';
 import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 import {money,safe} from './pr-2026-exact';
-export const PR_2026_CAPITAL_SHORT={id:'PR-2026-capital-short.4',year:2026,code:PR_2026_CANDIDATE.code,sections:'1023.02;1033.20;1034.01(a),(b);1034.02;1034.03',scope:'listed-securities-current-loss-net-and-limited-excess'} as const;
+export const PR_2026_CAPITAL_SHORT={id:'PR-2026-capital-short.5',year:2026,code:PR_2026_CANDIDATE.code,sections:'1023.02;1033.20;1034.01(a),(b);1034.02;1034.03',scope:'listed-securities-current-loss-and-individual-carryovers'} as const;
 export type CapitalShortTrade2026={id:string;ownerId:string;assetRef:string;taxTreatment?:'short-term'|'long-term-15-or-normal';acquiredOn:string;soldOn:string;documentId:string;documentVersion:number;certificateLineId:string;grossProceeds:ConfirmedMoney;adjustedBasis:ConfirmedMoney;sellingExpenses:ConfirmedMoney;certifiedWithheld:ConfirmedMoney;
  ownershipAndMaritalPropertyReviewed:boolean;brokerDatesAdjustedBasisGrossAndFeesReviewed:boolean;noGiftInheritanceReorgOptionShortSaleRelatedPartyOrDecreeReviewed:boolean;
  existingIncomeBasis:'sale-proceeds'|'gain-only'|'pending';existingIncomeMovementId:string|null;existingIncomeMovementVersion:number;noSeparateGainIncomeRecordedReviewed:boolean};
-export type CapitalShortReview2026={year:2026;currentYearLossNettingReviewed?:boolean;lossEligibilityAndNoWashSalesOrCarryoversReviewed?:boolean;completeAllDispositionsNoLossesCarryoversOrOtherCapitalCasesReviewed:boolean;listedInvestmentsOutsideRetirementAndBusinessReviewed:boolean;fullYearPrIndividualCashSalesUsdReviewed:boolean;trades:CapitalShortTrade2026[]};
+export type CapitalShortReview2026={year:2026;carryoverReview?:CapitalCarryoverReview2026;currentYearLossNettingReviewed?:boolean;lossEligibilityAndNoWashSalesOrCarryoversReviewed?:boolean;completeAllDispositionsNoLossesCarryoversOrOtherCapitalCasesReviewed:boolean;listedInvestmentsOutsideRetirementAndBusinessReviewed:boolean;fullYearPrIndividualCashSalesUsdReviewed:boolean;trades:CapitalShortTrade2026[]};
 const date=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 /** A tax-only bridge: sale proceeds are not profit, and a tax view never posts
  * another cash receipt. Losses and special bases remain explicit until
@@ -60,9 +61,13 @@ function reconcileCapitalTrades2026(source:TaxSnapshot,facts:CapitalShortReview2
 
 export function reconcileCapitalShort2026(source:TaxSnapshot,facts:CapitalShortReview2026|undefined,owners:readonly string[]=['a'],allowShared=false,splitSpouses=false){
  const detail=reconcileCapitalTrades2026(source,facts,owners,allowShared,splitSpouses);
- if(!facts?.currentYearLossNettingReviewed||detail.pending.length)return {...detail,netting:null};
+ if(facts?.carryoverReview?.carryoverOrigins.length&&!facts.currentYearLossNettingReviewed)return {...detail,pending:[...detail.pending,'capital-carry-current-year-review'],source,gainCents:null,longTermGainCents:null,netting:null,carryover:null};
+ if(!facts?.currentYearLossNettingReviewed||detail.pending.length)return {...detail,netting:null,carryover:null};
+ if(!facts.trades.length&&facts.carryoverReview?.carryoverOrigins.length){const carryover=prepareCapitalCarryovers2026(source,facts.carryoverReview,{aggregateId:null,netGainCents:0,longTermGainCents:0},owners);return {...detail,pending:carryover.pending,source:carryover.source,netting:null,carryover};}
  const net=netCurrentCapital2026(detail.source,detail.assignments.map(a=>a.movementId));
- if(net.pending.length||!net.aggregateId)return {...detail,pending:net.pending,source,gainCents:null,longTermGainCents:null,assignments:[],incomeOwners:[],netting:net};
+ if(net.pending.length||!net.aggregateId)return {...detail,pending:net.pending,source,gainCents:null,longTermGainCents:null,assignments:[],incomeOwners:[],netting:net,carryover:null};
+ const carryover=prepareCapitalCarryovers2026(net.source,facts.carryoverReview,{aggregateId:net.aggregateId,netGainCents:net.netGainCents!,longTermGainCents:net.longTermGainCents!},owners,detail.incomeOwners);
+ if(carryover.pending.length)return {...detail,pending:carryover.pending,source,gainCents:null,longTermGainCents:null,assignments:[],incomeOwners:[],netting:net,carryover};
  const first=detail.incomeOwners[0],id=net.aggregateId;
- return {...detail,source:net.source,gainCents:net.netGainCents,longTermGainCents:net.longTermGainCents,netting:net,assignments:[...detail.assignments,{movementId:id,movementVersion:1,activity:'ordinary-capital' as const}],incomeOwners:[...detail.incomeOwners.map(r=>({...r,taxableAgi:{cents:0,verified:true},taxYearNatureAndNoPreferentialRateReviewed:true,capitalPreferentialComparisonReviewed:false})),{...first,movementId:id,movementVersion:1,certificateLineId:'annual-capital-net:2026',ownerId:splitSpouses?null:owners[0],taxableAgi:{cents:net.netGainCents!,verified:true},taxYearNatureAndNoPreferentialRateReviewed:net.longTermGainCents===0,capitalPreferentialComparisonReviewed:net.longTermGainCents!==0}]};
+ return {...detail,source:carryover.source,gainCents:carryover.netGainCents,longTermGainCents:carryover.longTermGainCents,netting:net,carryover,assignments:[...detail.assignments,{movementId:id,movementVersion:1,activity:'ordinary-capital' as const}],incomeOwners:[...detail.incomeOwners.map(r=>({...r,taxableAgi:{cents:0,verified:true},taxYearNatureAndNoPreferentialRateReviewed:true,capitalPreferentialComparisonReviewed:false})),{...first,movementId:id,movementVersion:1,certificateLineId:'annual-capital-net:2026',ownerId:splitSpouses?null:owners[0],taxableAgi:{cents:carryover.netGainCents!,verified:true},taxYearNatureAndNoPreferentialRateReviewed:carryover.longTermGainCents===0,capitalPreferentialComparisonReviewed:carryover.longTermGainCents!==0}]};
 }
