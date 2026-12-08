@@ -1,3 +1,4 @@
+import type {IraPriorHomeReview2026} from './pr-2026-ira-prior-home';
 import {verifyIraHomeCapitalLink2026,type IraHomeCapitalContext2026,type IraHomeCapitalLink2026,type IraHomePropertyGainTreatment2026} from './pr-2026-ira-home-capital';
 import {verifyIraPenaltyAffidavit2026,type IraPenaltyAffidavit2026} from './pr-2026-ira-penalty-exceptions';
 import type {TaxSnapshot} from '../tax/types';
@@ -9,7 +10,7 @@ import {PR_2026_CANDIDATE} from './pr-2026-candidate';
 import {money,safe} from './pr-2026-exact';
 export const PR_2026_IRA_HOME_RULES={id:'PR-2026-IRA-first-home.6',year:2026,code:PR_2026_CANDIDATE.code,section:'1081.02(d)(6)',regulation:{url:'https://hacienda.pr.gov/sites/default/files/8299.pdf',article:'1081.02(d)-6',scope:'PR-first-principal-residence-purchase-or-construction'},maximumDaysToUse:15,treatment:'deferred-until-residence-disposition'} as const;
 export type IraHomeDisposition2026={propertyGainTreatment?:IraHomePropertyGainTreatment2026;propertyCapitalReview?:IraHomeCapitalLink2026;date:string;documentId:string;documentVersion:number;propertyTaxDocumentId:string;propertyTaxDocumentVersion:number;ordinaryIncomeRegardlessOfPropertyGainReviewed:boolean;propertyGainOrLossAndExemptionReviewed:boolean;certifiedTaxablePropertyGain:ConfirmedMoney;noSeparateDeferredIncomeRecordedReviewed:boolean};
-export type IraHomeDeferral2026={id:string;taxpayerId:string;propertyRef:string;withdrawalId:string;withdrawalVersion:number;
+export type IraHomeDeferral2026={deferralOrigin?:'current-year-withdrawal'|'certified-prior-year';priorYearReview?:IraPriorHomeReview2026;id:string;taxpayerId:string;propertyRef:string;withdrawalId:string;withdrawalVersion:number;
  birthDate?:string;penaltyAffidavit?:IraPenaltyAffidavit2026;purpose?:'purchase'|'construction';dispositionReview?:IraHomeDisposition2026;
  constructionContractDocumentId?:string;constructionContractDocumentVersion?:number;constructionPaymentDocumentId?:string;constructionPaymentDocumentVersion?:number;
  constructionContractCostsStagesSubmittedReviewed?:boolean;principalResidenceConstructionReviewed?:boolean;
@@ -21,7 +22,7 @@ export type IraHomeDeferral2026={id:string;taxpayerId:string;propertyRef:string;
  deedPricePortionAndIraAccountReferenceReviewed:boolean;fullProceedsUsedAndNoOtherIncomeRecordedReviewed:boolean;
  zeroExemptBasisAndNoConversionInheritanceOrOtherSpecialEventReviewed:boolean;noDispositionThroughTaxYearEndReviewed:boolean;
 };
-export type IraHomeObligation={originYear:number;id:string;taxpayerId:string;propertyRef:string;withdrawalId:string;withdrawalVersion:number;amountCents:number;grossCents?:number;exemptBasisCents?:number;purpose?:'purchase'|'construction';documentIds:string[];documentRefs:{id:string;version:number}[];reviewedRecognition?:{year:2026;date:string;amountCents:number;documentRefs:{id:string;version:number}[]};status:'review-required';reason:'prior-year-review'|'changed-or-removed-review'};
+export type IraHomeObligation={originKind?:'current-year-withdrawal'|'certified-prior-year';certificateLineId?:string;originYear:number;id:string;taxpayerId:string;propertyRef:string;withdrawalId:string;withdrawalVersion:number;amountCents:number;grossCents?:number;exemptBasisCents?:number;purpose?:'purchase'|'construction';documentIds:string[];documentRefs:{id:string;version:number}[];reviewedRecognition?:{year:2026;date:string;amountCents:number;documentRefs:{id:string;version:number}[]};status:'review-required';reason:'prior-year-review'|'changed-or-removed-review'};
 export type IraHomeHistory={obligations:IraHomeObligation[];problems:string[]};
 const date=(s:string)=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 /** Tax-only current-year deferral. Exempt basis never becomes a future tax liability.
@@ -36,6 +37,7 @@ export function reconcileIraHomeDeferrals2026(source:TaxSnapshot,rows:IraHomeDef
  if(source.year!==2026||rows.length&&!source.ira)pending.push('IRA-home-deferral-source');
  for(const r of rows){
   const purpose=r.purpose??'purchase';
+  if((r.deferralOrigin??'current-year-withdrawal')!=='current-year-withdrawal'||r.priorYearReview){pending.push('IRA-home-prior-origin-proof');continue;}
   if(!['purchase','construction'].includes(purpose)){pending.push('IRA-home-deferral-purpose');continue;}
   const construction=purpose==='construction';
   if(!r.id.trim()||ids.has(r.id)||used.has(r.withdrawalId)||!owners.includes(r.taxpayerId)||!r.propertyRef.trim()||!r.ownQualifiedPrDeductibleAccountReviewed||!r.noPriorOwnedPrincipalResidenceReviewed||!r.certifiedToTrusteeBeforeDistributionReviewed||!r.residenceLocatedInPrReviewed||!r.fullProceedsUsedAndNoOtherIncomeRecordedReviewed||!r.certifiedGross.verified||!r.certifiedExemptBasis.verified||!r.certifiedWithheld.verified||!r.certifiedHomeUse.verified||!r.certifiedDeedIraTotal.verified){pending.push('IRA-home-deferral-scope');continue;}

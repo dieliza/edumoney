@@ -1,3 +1,4 @@
+import {priorHomeObligationRecord2026} from './pr-2026-ira-prior-home';
 import type {SqlDb} from '../money/store';
 import type {IraHomeHistory,IraHomeObligation} from './pr-2026-ira-home-deferrals';
 /** Existing closure/audit tables retain potential obligations even after an edit.
@@ -17,6 +18,10 @@ export async function readIraHomeHistory(db:SqlDb,year:number):Promise<IraHomeHi
   if(!Array.isArray(reviews)){problems.push('IRA-home-history-invalid-review');return;}
   for(const raw of reviews){
    if(!object(raw)){problems.push('IRA-home-history-invalid-entry');continue;}
+   if(raw.deferralOrigin==='certified-prior-year'){
+    const parsed=priorHomeObligationRecord2026(raw);if(parsed.pending.length||!parsed.obligation){problems.push(...parsed.pending);continue;}const item=parsed.obligation,key=JSON.stringify(['prior-document',item.originYear,raw.documentId,item.certificateLineId]);if(active)current.add(key);const previous=obligations.get(key);if(previous&&(previous.taxpayerId!==item.taxpayerId||previous.propertyRef!==item.propertyRef||previous.amountCents!==item.amountCents||item.documentRefs.some(d=>!previous.documentRefs.some(p=>p.id===d.id&&p.version===d.version)))){conflicts.add(key);problems.push('IRA-home-history-conflicting-review');}
+    const sale=raw.dispositionReview;if(active&&raw.noDispositionThroughTaxYearEndReviewed===false&&object(sale)&&typeof sale.date==='string'&&/^2026-\d{2}-\d{2}$/.test(sale.date)&&sale.ordinaryIncomeRegardlessOfPropertyGainReviewed===true&&sale.noSeparateDeferredIncomeRecordedReviewed===true&&typeof sale.documentId==='string'&&typeof sale.documentVersion==='number'&&typeof sale.propertyTaxDocumentId==='string'&&typeof sale.propertyTaxDocumentVersion==='number')item.reviewedRecognition={year:2026,date:sale.date,amountCents:item.amountCents,documentRefs:[{id:sale.documentId,version:sale.documentVersion},{id:sale.propertyTaxDocumentId,version:sale.propertyTaxDocumentVersion}]};if(!previous)obligations.set(key,item);continue;
+   }
    const r=raw,gross=r.certifiedGross,basis=r.certifiedExemptBasis;
    if(!confirmed(gross)||gross.cents===0)continue;
    if(!confirmed(basis)||basis.cents>gross.cents||(basis.cents>0&&(r.distributionBasisAllocationReviewed!==true||!confirmed(r.certifiedTaxable)||r.certifiedTaxable.cents!==gross.cents-basis.cents))){problems.push('IRA-home-history-unverified-basis');continue;}
