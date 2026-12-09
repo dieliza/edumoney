@@ -1,0 +1,4 @@
+Configuración nativa: SQLCipher y exclusiones de respaldo verificadas para iOS y Android.
+Avisos locales: registro remoto desactivado; permisos de calendario y alarmas exactas bloqueados en la configuración.
+Captura local: permisos presentes, OCR incluido y dictado sin fallback remoto.
+Respaldo: derivación nativa PBKDF2-SHA256 de 600000 iteraciones.

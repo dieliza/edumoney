@@ -1,3 +1,4 @@
+import {NotificationResponseHost} from '../ui/NotificationResponseHost';
 import {AutoSyncHost} from '../ui/AutoSyncHost';
 import {SaveToast} from '../ui/SaveToast';
 import {AnthropicConnectionHost} from '../modules/documents/AnthropicConnectionHost';
@@ -10,7 +11,7 @@ import { StorageGate } from '../ui/StorageGate';
 
 function ThemedNavigator() {
   const { name } = useTheme();
-  return <Stack screenOptions={{ headerShown: false, animation: 'none', statusBarStyle: name === 'dark' ? 'light' : 'dark' }} />;
+  return <><NotificationResponseHost/><Stack screenOptions={{ headerShown: false, animation: 'none', statusBarStyle: name === 'dark' ? 'light' : 'dark' }} /></>;
 }
 export default function RootLayout() {
   return <SafeAreaProvider><ThemeProvider><StorageGate>

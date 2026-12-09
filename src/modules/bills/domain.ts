@@ -44,5 +44,6 @@ export function reminderPlan(bills: Bill[], now: Date, limit=48) {
   const date=new Date(`${day}T09:00:00`);
   return date.getTime()>now.getTime() ? [{id:`edumoney-bill:${b.id}`, at:date.getTime()}] : [];
  }).sort((a,b)=>a.at-b.at || a.id.localeCompare(b.id));
- return { reminders:eligible.slice(0,limit), deferred:Math.max(0,eligible.length-limit) };
+ const seen=new Set<string>();const unique=eligible.filter(n=>{if(seen.has(n.id))return false;seen.add(n.id);return true;});
+ return { reminders:unique.slice(0,limit), deferred:Math.max(0,unique.length-limit) };
 }

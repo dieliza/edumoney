@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-notification-adapter.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  18:11:04
+   Duration  299ms (transform 72%, import 18%, tests 7%, worker 3%)
+

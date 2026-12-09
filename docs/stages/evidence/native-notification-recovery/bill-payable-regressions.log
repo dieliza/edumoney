@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/bills.test.ts tests/payable-schedule-store.test.ts -t planifica|reconcilia|permiso denegado|recurs on payment|deletes an unpaid series|deleting an already paid invoice|keeps a partially paid|rejects stale deletion
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  2 passed (2)
+      Tests  8 passed | 18 skipped (26)
+   Start at  18:10:04
+   Duration  638ms (tests 48%, import 28%, transform 22%, worker 3%)
+

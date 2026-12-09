@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/auto-sync-controller.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  18:12:19
+   Duration  161ms (import 32%, transform 28%, tests 26%, worker 14%, environment 1%)
+

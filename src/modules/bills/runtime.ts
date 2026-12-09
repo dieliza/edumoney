@@ -10,9 +10,9 @@ let queue:Promise<unknown>=Promise.resolve();
 export function refreshBills(){
  const next=queue.then(async()=>{
   const store=await getBillsStore();await store.materialize(localToday());const data=await store.snapshot();
-  let reminderMessage:string;
-  try{const enabled=await billReminderPreferences.enabled();reminderMessage=await syncReminders(enabled?[...data.bills,...await businessInvoiceReminderBills()]:[]);if(!enabled)reminderMessage='Avisos de facturas desactivados en este dispositivo. Tus vencimientos y pagos se conservan.';}catch{reminderMessage='No se pudieron actualizar los avisos. Revisa permisos y vuelve a intentarlo; los datos financieros están conservados.';}
-  return {store,data,reminderMessage};
+  let reminderMessage:string,remindersPending=false;
+  try{const enabled=await billReminderPreferences.enabled();reminderMessage=await syncReminders(enabled?[...data.bills,...await businessInvoiceReminderBills()]:[]);if(!enabled)reminderMessage='Avisos de facturas desactivados en este dispositivo. Tus vencimientos y pagos se conservan.';}catch{remindersPending=true;reminderMessage='No se pudieron actualizar los avisos. Revisa permisos y vuelve a intentarlo; los datos financieros están conservados.';}
+  return {store,data,reminderMessage,remindersPending};
  });queue=next.catch(()=>undefined);return next;
 }
 

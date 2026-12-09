@@ -1,0 +1,16 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-reminder-refresh.test.ts tests/native-reminder-recovery.test.ts tests/native-notification-response.test.ts tests/native-reminder-permission.test.ts tests/bill-reminder-settings.test.ts tests/payable-schedule.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Start at  18:09:04
+   Duration  1.07s (transform 37%, tests 31%, import 25%, worker 7%)
+
+    Isolate  6 workers spawned · ~108ms startup each (spawn + environment, per file)
+             at least ~541ms faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,16 @@
+[
+  {
+    "platform": "ios",
+    "artifact": "JavaScript only, not an installable signed binary",
+    "bytes": 4201303,
+    "sha256": "b0367a63715c8b81f7964c553e0fef8bd66da187f181fa28a27156f976a0cf69",
+    "nativeNotificationAPIsAndRetryControllerPresent": true
+  },
+  {
+    "platform": "android",
+    "artifact": "JavaScript only, not an installable signed binary",
+    "bytes": 4196855,
+    "sha256": "0f62890b79ac19ad653bdf9bdcd59600fcada29e7b32af3fc8ba776c96b696e0",
+    "nativeNotificationAPIsAndRetryControllerPresent": true
+  }
+]

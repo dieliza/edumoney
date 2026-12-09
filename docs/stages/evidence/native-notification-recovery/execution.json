@@ -1,0 +1,27 @@
+{
+  "limit": 100,
+  "executedTests": 54,
+  "passedTests": 54,
+  "skippedByFilter": 20,
+  "breakdown": {
+    "initialDirected": 35,
+    "billAndPayableRegressions": 8,
+    "nativeSDKAdapter": 2,
+    "provisionalAuthorization": 1,
+    "syncControllerRegressions": 8
+  },
+  "javascriptBuildScenarios": 4,
+  "nativeConfigScenarios": 1,
+  "bundleContentCheckScenarios": 3,
+  "conservativeTotalIncludingSkipped": 82,
+  "physicalDeviceTests": false,
+  "newRemoteServicesActivated": false,
+  "pushCredentialsConfigured": false,
+  "signedBinaryGenerated": false,
+  "realMessagesSent": false,
+  "webProductionUpdated": false,
+  "webVersionRetained": 245,
+  "officialNotificationDocumentation": "https://docs.expo.dev/versions/v58.0.0/sdk/notifications/index.html",
+  "bundleContentCheckNote": "Initial assertion expected the literal 300000; inspection confirmed minification to the equivalent 3e5. Corrected artifact check passed. No application code change or build retry required.",
+  "realFinancialRecordsChanged": false
+}
