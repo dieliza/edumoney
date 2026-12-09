@@ -1,0 +1,13 @@
+import {beforeEach,expect,it,vi} from 'vitest';
+import {setNativeSyncAutomatic} from '../src/native/syncPreferences';
+const state=vi.hoisted(()=>({settings:undefined as Record<string,unknown>|undefined,status:vi.fn()}));
+vi.mock('../src/web/syncSettings',()=>({updateWebSettings:async(change:(value:typeof state.settings)=>typeof state.settings)=>{const next=change(structuredClone(state.settings));if(next!==undefined)state.settings=next;}}));
+vi.mock('../src/web/autoSyncStatus',()=>({updateAutoSync:state.status}));
+const code='EDUMONEY1.'+'a'.repeat(64)+'.'+'b'.repeat(64);
+beforeEach(()=>{state.settings={code,mode:'account',accountId:'FICTICIO',automatic:true,baseHash:'hash',etag:'"v1"',previousCode:'previous',lastConfirmedAt:123};vi.clearAllMocks();});
+it('pauses without losing recovery code, revision, account binding or confirmation',async()=>{const before=structuredClone(state.settings);await setNativeSyncAutomatic(false);expect(state.settings).toEqual({...before,automatic:false});expect(state.status).toHaveBeenCalledWith(expect.objectContaining({state:'waiting',message:expect.stringContaining('pausa')}));});
+it('resumes the same link rather than creating a replacement backup',async()=>{state.settings!.automatic=false;const before=structuredClone(state.settings);await setNativeSyncAutomatic(true);expect(state.settings).toEqual({...before,automatic:true});});
+it('preserves explicit manual link mode when resuming',async()=>{state.settings!.mode='manual';await setNativeSyncAutomatic(true);expect(state.settings!.mode).toBe('manual');expect(state.settings!.code).toBe(code);});
+it('never enables synchronization without a reviewed or existing private link',async()=>{state.settings={automatic:false};await expect(setNativeSyncAutomatic(true)).rejects.toThrow('primero');expect(state.settings).toEqual({automatic:false});expect(state.status).not.toHaveBeenCalled();});
+it('does not rewrite a damaged private link',async()=>{state.settings!.code='damaged';await expect(setNativeSyncAutomatic(false)).rejects.toThrow('Código');expect(state.settings!.automatic).toBe(true);expect(state.status).not.toHaveBeenCalled();});
+it('can retain a previous opt-out even when no link exists',async()=>{state.settings=undefined;await setNativeSyncAutomatic(false);expect(state.settings).toEqual({automatic:false});});

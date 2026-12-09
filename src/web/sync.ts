@@ -61,6 +61,8 @@ async function performSync(options:SyncOptions): Promise<{ message: string; conf
 export async function reviewRecovery(code:string):Promise<SyncConflict>{
   const keys=parsePairingCode(code),currentCode=(await syncSettings())?.code??null;
   const response=await syncRequest({headers:{Authorization:`Bearer ${keys.access}`},cache:'no-store'});
+  if(response.status===404)throw Error('No hay una copia guardada en ese código. Sincroniza primero el dispositivo de origen y vuelve a revisarlo.');
+  if(response.status===410)throw Error('Ese enlace fue eliminado. Conserva tus registros y crea un enlace nuevo desde el dispositivo que tenga la copia.');
   if(!response.ok)throw syncHttpFailure(response.status);
   const remoteTag=syncResponseRevision(response);if(!remoteTag)throw new SyncFailure('version');
   const remote:unknown=JSON.parse(await decryptBackup(await response.text(),keys.encryption));validatePayload(remote);

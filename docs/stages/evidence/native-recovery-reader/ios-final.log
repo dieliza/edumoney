@@ -1,0 +1,9 @@
+Using src/app as the root directory for Expo Router.
+Starting Metro Bundler
+
+| (node:20438) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+iOS Bundled 3915ms index.ts (2109 modules)
+Writing bundle output to: /dev/shm/edumoney-native-beta/ios-recovery-final.js
+Copying 26 asset files
+Done writing bundle output

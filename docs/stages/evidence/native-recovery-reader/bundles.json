@@ -1,0 +1,16 @@
+[
+  {
+    "platform": "ios",
+    "artifact": "JavaScript only; not a signed installable binary",
+    "bytes": 4197974,
+    "sha256": "9835ad67403d4613c411f6b53d5b1ac29c9e04d361ba381f7a794a069d8c290d",
+    "reviewBeforeRelinkAndReaderValidationPresent": true
+  },
+  {
+    "platform": "android",
+    "artifact": "JavaScript only; not a signed installable binary",
+    "bytes": 4193527,
+    "sha256": "84553ba20ed29b5f9f3788eddc748250988e646312207755e05c6b1d4691d18a",
+    "reviewBeforeRelinkAndReaderValidationPresent": true
+  }
+]

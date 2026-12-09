@@ -7,6 +7,7 @@ assert.match(read('src/ui/StorageGate.tsx'),/<RequiredAccountGate>/);assert.matc
 assert.match(read('src/modules/documents/sharedReader.ts'),/await nativeReaderAuthorization\(\)/);assert.match(read('src/modules/documents/sharedReader.ts'),/\.\.\.authorization/);
 assert.match(read('src/native/accountSession.ts'),/WHEN_UNLOCKED_THIS_DEVICE_ONLY/);assert.match(read('src/native/accountSession.ts'),/previous&&previous!==value.id/);
 for(const pattern of ['credentials.json','*.p12','*.keystore','*.jks'])assert(read('.gitignore').includes(pattern)&&read('.easignore').includes(pattern));
+assert.match(read('src/web/NativeSyncScreen.tsx'),/reviewRecovery\(code\)/);assert.doesNotMatch(read('src/web/NativeSyncScreen.tsx'),/connectCode|disconnectSync/);assert.match(read('src/native/syncPreferences.ts'),/\.\.\.current,automatic:enabled/);
 console.log('PASS native account gate, protected reader, owner binding and beta build profiles');
 console.log('NOT CERTIFIED: developer accounts, EAS project linkage, distribution signatures, compiled binaries, physical devices, push APNs/FCM, purchases/restore and store review.');
 console.log('Native incoming sync remains explicit while native form/draft tracking is unavailable. No push credentials or remote builds were activated.');

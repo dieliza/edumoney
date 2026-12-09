@@ -1,0 +1,30 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-sync-preferences.test.ts tests/document-received-reading.test.ts tests/http-json-timeout.test.ts tests/native-shared-reader.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+ ❯ tests/native-shared-reader.test.ts (3 tests | 1 failed) 31ms
+   × sends the bearer token and only the document image, preserving manual review 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/native-shared-reader.test.ts > sends the bearer token and only the document image, preserving manual review
+Error: No se pudo validar el desglose recibido. Tus datos se conservan; repite la foto o completa los campos manualmente.
+ ❯ receivedReading src/modules/documents/ai/receivedReading.ts:12:14
+
+ ❯ Module.readSharedImage src/modules/documents/sharedReader.ts:15:16
+ ❯ tests/native-shared-reader.test.ts:9:418
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 26 passed (27)
+   Start at  17:48:54
+   Duration  957ms (transform 44%, import 31%, tests 20%, worker 4%)
+
+    Isolate  4 workers spawned · ~126ms startup each (spawn + environment, per file)
+             at least ~378ms faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,7 @@
+import {afterEach,expect,it,vi} from 'vitest';
+import {fetchJsonWithTimeout} from '../src/core/http';
+afterEach(()=>{vi.unstubAllGlobals();vi.useRealTimers();});
+it('returns status and parsed JSON without hiding authorization failures',async()=>{vi.stubGlobal('fetch',async()=>Response.json({message:'Access denied'},{status:401}));const result=await fetchJsonWithTimeout('https://ficticio.test');expect(result.response.status).toBe(401);expect(result.data).toEqual({message:'Access denied'});});
+it('bounds a stalled body after successful response headers and aborts the request',async()=>{vi.useFakeTimers();let signal:AbortSignal;vi.stubGlobal('fetch',async(_u:string,options:RequestInit)=>{signal=options.signal as AbortSignal;return {json:()=>new Promise(()=>{})};});const pending=fetchJsonWithTimeout('https://ficticio.test',{},20);const failed=expect(pending).rejects.toThrow('tardó demasiado');await vi.advanceTimersByTimeAsync(21);await failed;expect(signal!.aborted).toBe(true);expect(vi.getTimerCount()).toBe(0);});
+it('clears the deadline on invalid JSON so a late timer does not remain active',async()=>{vi.useFakeTimers();vi.stubGlobal('fetch',async()=>new Response('not-json'));await expect(fetchJsonWithTimeout('https://ficticio.test',{},20)).rejects.toThrow();expect(vi.getTimerCount()).toBe(0);});
+it('clears the deadline after a successful read',async()=>{vi.useFakeTimers();vi.stubGlobal('fetch',async()=>Response.json({ok:true}));expect((await fetchJsonWithTimeout('https://ficticio.test')).data).toEqual({ok:true});expect(vi.getTimerCount()).toBe(0);});

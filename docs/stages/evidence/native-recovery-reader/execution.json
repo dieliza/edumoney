@@ -1,0 +1,23 @@
+{
+  "limit": 100,
+  "vitestCasesIncludingRepeats": 36,
+  "distinctValidatedCases": 33,
+  "initialFixtureFailure": 1,
+  "unresolvedFailures": 0,
+  "breakdown": {
+    "initialDirectedRun": 27,
+    "readerFinalRun": 6,
+    "unavailableRecoveryRun": 3
+  },
+  "javascriptBuildScenarios": 4,
+  "betaConfigurationScenarios": 1,
+  "bundleContentCheckScenarios": 1,
+  "conservativeFunctionalTotal": 42,
+  "webProductionUpdated": false,
+  "webVersionRetained": 245,
+  "userDataReadOrReplaced": false,
+  "storeBinaryGenerated": false,
+  "storeSubmission": false,
+  "paidCalls": 0,
+  "automaticConflictResolution": false
+}
