@@ -1,0 +1,57 @@
+{
+  "scope": "invoice items and calendar; single release over242",
+  "caseLimit": 100,
+  "runs": [
+    {
+      "cases": 19,
+      "passed": 19,
+      "scope": "item math and13payables regressions"
+    },
+    {
+      "cases": 12,
+      "passed": 10,
+      "failed": 2,
+      "scope": "form and store; fixtures corrected: asynchronous close assertion and duplicate certificate reference"
+    },
+    {
+      "cases": 6,
+      "passed": 6,
+      "scope": "selected corrected and calendar scenarios"
+    },
+    {
+      "cases": 1,
+      "passed": 1,
+      "scope": "final one-off calendar metadata"
+    },
+    {
+      "cases": 1,
+      "passed": 1,
+      "scope": "published baseline identity"
+    },
+    {
+      "cases": 1,
+      "passed": 1,
+      "scope": "package integrity, unchanged unrelated factories and server"
+    },
+    {
+      "cases": 9,
+      "passed": 9,
+      "scope": "final packaged SQL, existing workflows and new UI"
+    },
+    {
+      "cases": 3,
+      "passed": 3,
+      "scope": "required dashboard, reader and PWA artifact checks"
+    }
+  ],
+  "executedBeforePublication": 52,
+  "reservedPublicationChecks": 2,
+  "upperBoundAfterDelivery": 54,
+  "typeScript": "pass",
+  "directedESLint": "pass",
+  "browserAuthenticatedAndPhysicalDevices": "not tested: no designated empty account or browser/device control",
+  "fullSuiteAndCI": "not run",
+  "build": "invoice-items-calendar-8dcf8ced5a9e",
+  "workerBytes": 29192742,
+  "deltaDepth": 8
+}

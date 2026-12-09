@@ -1,0 +1,92 @@
+[
+  {
+    "id": 70100,
+    "file": "src/modules/business/payables/items.ts",
+    "imports": {
+      "../../../core/errors": 799,
+      "../../../core/money": 814,
+      "../../money/domain": 813
+    }
+  },
+  {
+    "id": 70005,
+    "file": "src/modules/business/payables/InvoiceForm.tsx",
+    "imports": {
+      "react/jsx-runtime": 7,
+      "react": 13,
+      "../../../ui/components": 796,
+      "../../money/fields": 797,
+      "../../../ui/DateField": 853,
+      "../../../core/id": 803,
+      "../../../core/money": 814,
+      "../../../core/errors": 799,
+      "../../money/domain": 813,
+      "../../documents/ReceiptPhotoButtons": 948,
+      "../../documents/capture": 906,
+      "../../documents/localStore": 835,
+      "../../documents/domain": 905,
+      "../obligations/catalog": 909,
+      "./items": 70100
+    }
+  },
+  {
+    "id": 70002,
+    "file": "src/modules/business/payables/domain.ts",
+    "imports": {
+      "./items": 70100,
+      "../../../core/errors": 799,
+      "../../money/domain": 813
+    }
+  },
+  {
+    "id": 70001,
+    "file": "src/modules/business/payables/store.ts",
+    "imports": {
+      "../../bills/domain": 850,
+      "../../../core/errors": 799,
+      "../../../core/money": 814,
+      "../../money/domain": 813,
+      "../../money/repository": 816,
+      "../../tax/guideStore": 1116,
+      "../obligations/validation": 1198,
+      "./domain": 70002
+    }
+  },
+  {
+    "id": 70004,
+    "file": "src/modules/business/payables/Screen.tsx",
+    "imports": {
+      "react/jsx-runtime": 7,
+      "react": 13,
+      "expo-router": 790,
+      "../../../ui/components": 796,
+      "../../money/fields": 797,
+      "../../../ui/DateField": 853,
+      "../../../core/id": 803,
+      "../../../core/money": 814,
+      "../../../core/errors": 799,
+      "../../money/domain": 813,
+      "../../money/localStore": 798,
+      "../../../storage/changeEvents": 871,
+      "../store": 800,
+      "../obligations/store": 912,
+      "../obligations/Forms": 911,
+      "./store": 70001,
+      "./items": 70100,
+      "./domain": 70002,
+      "./InvoiceForm": 70005,
+      "./PaymentForm": 70006,
+      "./report": 70007,
+      "../export": 897
+    }
+  },
+  {
+    "id": 70007,
+    "file": "src/modules/business/payables/report.ts",
+    "imports": {
+      "./items": 70100,
+      "../../tax/domain": 901,
+      "./domain": 70002
+    }
+  }
+]

@@ -1,0 +1,14 @@
+# Facturas: artículos y calendario
+
+Entrega sobre EduMoney Web242. Cambios limitados a Cuentas por pagar; se conservan libro, balances, IRA, nómina, lector protegido, configuraciones generales y demás pantallas.
+
+- Selector vertical con Servicios, Bienes y Materiales. Cada artículo tiene una clasificación y un importe; descripción opcional, añadir/eliminar artículos y suma automática. Bienes y Materiales conservan etiquetas distintas y se acumulan en el componente contable de bienes existente, sin convertirlos en servicios sujetos a retención.
+- El detalle se conserva al editar, en el historial, respaldos y CSV para el contable. Facturas anteriores sin artículos se convierten a líneas sin perder sus importes ni clasificación original. No se duplican gastos, pagos ni documentos al sumar artículos.
+- No se muestran botones Limpiar importe en el formulario de factura; se reutiliza la presentación compacta del componente monetario existente, sin modificarlo globalmente.
+- Se retiran la pregunta y el selector de confirmación del historial anual y el selector Sin relevo. No se certifican pagos anteriores por omisión: el importe anterior opcional conserva el dato explícito; si se desconoce, el cálculo sigue pendiente. Se conservan certificados ya vinculados. Si hay un único documento vigente del proveedor, la retención lo utiliza y conserva su identidad y contenido en el cálculo; documentos superpuestos requieren revisión en lugar de elegir arbitrariamente.
+- La frecuencia conserva Una sola vez, Semanal y Mensual; el intervalo en días queda explícito y editable. Elegir en calendario usa el selector de fecha existente y permite pago único o recurrente, con intervalo en días, semanas o meses y fin opcional. Cambiar fecha/frecuencia reajusta el cursor de esa serie; las facturas previstas anteriores conservan su historial. Programar fechas no envía dinero ni confirma pagos.
+- Las fotos usan el mismo lector de EduMoney. Si identifica artículos, muestra sus descripciones/importes para que el usuario elija la clasificación. No adivina Servicios/Bienes/Materiales ni registra pagos al leer.
+
+Validación: pruebas dirigidas de importes exactos, compatibilidad anterior, UI, fotografía, calendario, abonos, certificados, respaldo y exportación; TypeScript y ESLint; comprobación del artefacto empaquetado y recursos publicados. El registro de ejecución incluye repeticiones y permanece bajo100casos. No se ejecuta suite general ni CI. No se dispone de navegador controlable, cuenta vacía designada ni dispositivos físicos: no se presentan como probados.
+
+Cierre previo a publicación:52casos ejecutados, incluidas repeticiones e instrumentación corregida. Las9comprobaciones finales del paquete y3obligatorias del dashboard/lector/PWA aprobaron. TypeScript y ESLint aprobados. Build invoice-items-calendar-8dcf8ced5a9e,29,192,742bytes; se conserva la profundidad máxima8 y los módulos financieros/servidor ajenos al cambio.
