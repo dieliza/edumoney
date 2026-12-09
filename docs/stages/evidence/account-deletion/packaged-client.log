@@ -1,0 +1,4 @@
+PASS integrated Web request uses the verified account and exact confirmation contract
+PASS integrated client cannot report an unsupported completed state
+PASS offline-only identity never submits a privacy request
+PASS existing privacy and owner surfaces are connected without replacing financial modules

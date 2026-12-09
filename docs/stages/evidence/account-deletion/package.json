@@ -1,0 +1,60 @@
+{
+  "baseVersion": 245,
+  "buildName": "account-deletion-e219c629d380",
+  "workerBytes": 29214062,
+  "compiled": [
+    {
+      "file": "src/modules/privacy/AccountDeletion.tsx",
+      "id": 70400,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "./deletionApi": 70402
+      }
+    },
+    {
+      "file": "src/modules/privacy/deletionTransport.ts",
+      "id": 70401,
+      "imports": {
+        "../../core/http": 70406
+      }
+    },
+    {
+      "file": "src/modules/privacy/deletionApi.web.ts",
+      "id": 70402,
+      "imports": {
+        "../../web/accountService": 32010,
+        "./deletionTransport": 70401
+      }
+    },
+    {
+      "file": "src/modules/privacy/DeletionOwnerPanel.web.tsx",
+      "id": 70404,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "../../web/accountService": 32010,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "./deletionTransport": 70401
+      }
+    },
+    {
+      "file": "src/core/http.ts",
+      "id": 70406,
+      "imports": {}
+    }
+  ],
+  "preservation": {
+    "existingPrivacySectionReused": true,
+    "existingOwnerPanelPreserved": true,
+    "noFinancialModuleReplaced": true,
+    "noNewAdminRoles": true,
+    "serverWorkerModulesUnchanged": true
+  },
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1598
+}

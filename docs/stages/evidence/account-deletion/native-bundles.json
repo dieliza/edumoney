@@ -1,0 +1,16 @@
+[
+  {
+    "platform": "ios",
+    "artifact": "JavaScript only, not a signed installable binary",
+    "bytes": 4210830,
+    "sha256": "43f8358f203eb8cebc2de8b0d7cb2a06521c1a8623716719c4d9625db492f024",
+    "accountDeletionRequestPresent": true
+  },
+  {
+    "platform": "android",
+    "artifact": "JavaScript only, not a signed installable binary",
+    "bytes": 4206382,
+    "sha256": "e6002fd7d099c47b7158584feb39990db93548ca2ec517ad8d694b202ddfb9c2",
+    "accountDeletionRequestPresent": true
+  }
+]

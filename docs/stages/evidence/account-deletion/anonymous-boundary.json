@@ -1,0 +1,6 @@
+{
+  "endpoint": "https://kvjrxcvxwoezajarvtgb.supabase.co/functions/v1/edumoney-account-deletion",
+  "anonymousStatus": 401,
+  "passed": true,
+  "realUserRequestsSubmitted": false
+}

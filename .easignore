@@ -70,3 +70,7 @@ credentials.json
 *.mobileprovision
 *.keystore
 *.jks
+
+# Server-only privacy requests and public Web information are not native build inputs.
+supabase/
+web-public/

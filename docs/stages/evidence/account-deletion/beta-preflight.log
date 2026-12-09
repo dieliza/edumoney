@@ -1,0 +1,4 @@
+Account deletion: request/review only; actual erasure and retention policy are not certified.
+PASS native account gate, protected reader, owner binding and beta build profiles
+NOT CERTIFIED: developer accounts, EAS project linkage, distribution signatures, compiled binaries, physical devices, push APNs/FCM, purchases/restore and store review.
+Native incoming sync remains explicit while native form/draft tracking is unavailable. No push credentials or remote builds were activated.

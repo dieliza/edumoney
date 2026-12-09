@@ -63,3 +63,6 @@ credentials.json
 *.mobileprovision
 *.keystore
 *.jks
+
+# Local Supabase CLI state
+supabase/.temp/

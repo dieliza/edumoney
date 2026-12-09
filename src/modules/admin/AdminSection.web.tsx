@@ -1,3 +1,4 @@
+import {DeletionOwnerPanel} from '../privacy/DeletionOwnerPanel';
 import {TaxRulesAdmin} from '../jurisdiction/TaxRulesAdmin';
 import {useRef,useState} from 'react';
 import {useTheme} from '../../design/ThemeProvider';
@@ -25,5 +26,5 @@ export function AdminSection(){
  {data?.users.map(user=><article key={user.id} style={{padding:14,border:`1px solid ${colors.line}`,borderRadius:14,color:colors.text,background:colors.surface,marginTop:10}}><strong style={{overflowWrap:'anywhere'}}>{user.email}</strong><p>{user.isAdmin?'Administrador · ':''}{user.status==='suspended'?'Suspendido':user.confirmed?'Correo confirmado':'Pendiente de verificación'}</p><p style={{fontSize:14,color:colors.muted}}>Alta: {user.createdAt?.slice(0,10)??'—'} · Último acceso: {user.lastSignInAt?.slice(0,10)??'—'}</p>
  <div style={{display:'flex',flexWrap:'wrap',gap:8}}><button type="button" disabled={busy} style={button} onClick={()=>action(user,user.confirmed?'reset':'verify')}>{user.confirmed?'Enviar recuperación':'Reenviar verificación'}</button>{!user.isAdmin&&user.id!==actor.id?<><button type="button" disabled={busy} style={button} onClick={()=>user.status==='suspended'?action(user,'reactivate'):setConfirm({user,action:'suspend'})}>{user.status==='suspended'?'Reactivar':'Suspender'}</button><button type="button" disabled={busy} style={{...button,color:'#B22442'}} onClick={()=>{setConfirm({user,action:'delete'});setEmail('');}}>Eliminar</button></>:<span style={{padding:10}}>Cuenta protegida</span>}</div></article>)}
  {data?<div style={{display:'flex',gap:10,marginTop:12}}><button type="button" disabled={busy||data.page<=1} style={button} onClick={()=>void act(()=>load(data.page-1))}>Anterior</button><span style={{padding:10,color:colors.text}}>Página {data.page}</span><button type="button" disabled={busy||!data.hasMore} style={button} onClick={()=>void act(()=>load(data.page+1))}>Siguiente</button></div>:null}
- </Sheet>:null}</>;
+ </Sheet>:null}<DeletionOwnerPanel/></>;
 }

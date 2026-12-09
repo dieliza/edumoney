@@ -1,0 +1,3 @@
+import {accountIdentity,receiptReaderAuthorization} from '../../web/accountService';
+import {deletionTransport} from './deletionTransport';
+export async function deletionApi(confirmation?:string){const identity=accountIdentity();if(!identity||identity.localOnly)throw Error('Entra con tu correo y contraseña para administrar tu cuenta.');const headers=await receiptReaderAuthorization();if(accountIdentity()?.id!==identity.id)throw Error('La sesión cambió.');const value=await deletionTransport(headers,confirmation===undefined?undefined:{confirmation,acknowledged:true});if(accountIdentity()?.id!==identity.id)throw Error('La sesión cambió.');return value;}

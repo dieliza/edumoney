@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/account-deletion-public-theme.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  22:37:18
+   Duration  256ms (transform 53%, import 21%, tests 18%, worker 7%)
+

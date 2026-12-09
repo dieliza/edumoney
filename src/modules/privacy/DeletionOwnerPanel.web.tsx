@@ -1,0 +1,11 @@
+import {useRef,useState} from 'react';
+import {accountIdentity,receiptReaderAuthorization} from '../../web/accountService';
+import {ActionButton,Body,Card} from '../../ui/components';
+import {ErrorNotice} from '../money/fields';
+import {deletionTransport,type OwnerDeletionRequest} from './deletionTransport';
+export function DeletionOwnerPanel(){const actor=accountIdentity(),[rows,setRows]=useState<OwnerDeletionRequest[]>([]),[loaded,setLoaded]=useState(false),[page,setPage]=useState(1),[more,setMore]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false),lock=useRef(false);
+ if(!actor?.admin||actor.localOnly)return null;
+ async function load(next=page){const result=await deletionTransport(await receiptReaderAuthorization(),undefined,'?view=owner&page='+next);setRows(result.requests??[]);setPage(next);setMore(result.hasMore===true);setLoaded(true);}
+ async function act(task:()=>Promise<void>){if(lock.current)return;lock.current=true;setBusy(true);setError('');try{await task();}catch(e){setError(e instanceof Error?e.message:'No se pudo consultar la solicitud.');}finally{lock.current=false;setBusy(false);}}
+ return <Card><Body style={{fontWeight:'700'}}>Solicitudes de eliminación de cuenta</Body><Body>Solo el propietario puede revisarlas. Marcar En revisión no elimina cuentas, no borra respaldos y no acredita una eliminación completa.</Body><ErrorNotice message={error}/>{!busy?<ActionButton title="Consultar solicitudes de eliminación" secondary onPress={()=>void act(()=>load(1))}/>:<Body>Consultando…</Body>}{loaded&&!rows.length?<Body>No hay solicitudes en esta página.</Body>:null}{rows.map(r=><Card key={r.id}><Body>Referencia: {r.id}</Body><Body>Cuenta: {r.userId}</Body><Body>Estado: {r.status==='pending'?'Pendiente':'En revisión'} · {r.requestedAt.slice(0,10)}</Body>{r.status==='pending'&&!busy?<ActionButton title="Marcar solicitud en revisión" secondary onPress={()=>void act(async()=>{await deletionTransport(await receiptReaderAuthorization(),{action:'review',requestId:r.id});await load();})}/>:null}</Card>)}{loaded&&!busy?<>{page>1?<ActionButton title="Solicitudes anteriores" secondary onPress={()=>void act(()=>load(page-1))}/>:null}{more?<ActionButton title="Más solicitudes" secondary onPress={()=>void act(()=>load(page+1))}/>:null}</>:null}</Card>;
+}

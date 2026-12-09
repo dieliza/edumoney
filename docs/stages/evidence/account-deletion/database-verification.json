@@ -1,0 +1,14 @@
+{
+  "projectRef": "kvjrxcvxwoezajarvtgb",
+  "migrationVersion": "20261209222751",
+  "rlsEnabled": true,
+  "ownRowsVisibleInRolledBackTest": 1,
+  "otherRowsVisibleInRolledBackTest": 0,
+  "clientCanInsert": false,
+  "clientCanUpdate": false,
+  "anonymousCanRead": false,
+  "savedRequestsAfterRollback": 0,
+  "realUserRequestsSubmitted": 0,
+  "existingSecurityWarning": "auth_leaked_password_protection disabled; no new RLS finding",
+  "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection"
+}

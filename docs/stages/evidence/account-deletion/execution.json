@@ -1,0 +1,24 @@
+{
+  "limit": 100,
+  "vitestCasesIncludingRepeats": 41,
+  "breakdown": {
+    "initial": 22,
+    "clientAndSessionFinal": 14,
+    "publicTheme": 5
+  },
+  "integratedWebClientCases": 4,
+  "requiredArtifactCasesIncludingRepeatedBuild": 6,
+  "nativeJavaScriptBuildScenarios": 2,
+  "databaseSecurityScenarios": 3,
+  "liveAnonymousBoundaryScenarios": 1,
+  "nativeBinarySigned": false,
+  "realUserDataDeleted": false,
+  "realDeletionRequestsSubmitted": 0,
+  "easAuthenticatedInThisEnvironment": false,
+  "newAdminRoles": 0,
+  "fullErasureImplemented": false,
+  "sourceReferenceNativeFunctionVersion": 1,
+  "initialTypecheckErrorsCorrected": true,
+  "unresolvedTypecheckErrors": 0,
+  "conservativeTotalIncludingPackagingAndResearchPreparations": 80
+}
