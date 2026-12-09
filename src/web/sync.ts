@@ -3,6 +3,7 @@ import {updateAutoSync} from './autoSyncStatus';
 import {syncResponseRevision,normalizeSyncRevision} from './syncRevision';
 import {SyncFailure,syncHttpFailure} from './syncErrors';
 import {fetchWithTimeout} from '../core/http';
+import {deriveAccountPairingCode} from './accountPairing';
 import {sha256} from '@noble/hashes/sha2.js';
 import {bytesToHex,utf8ToBytes} from '@noble/hashes/utils.js';
 import {syncRandom,syncEndpoint} from './syncRuntime';
@@ -104,13 +105,7 @@ export async function deleteRemoteCopy(confirmation: string) {
 export async function ensureAutomaticSync(){let enabled=true;await updateWebSettings<SyncSettings>(value=>{if(value?.automatic===false){enabled=false;return undefined;}if(value?.code)return undefined;return {code:newPairingCode(),automatic:true};});return enabled;}
 
 /** Verified account workspace secret; never derive access from email or password alone. */
-export async function accountPairingCode(accountId:string,key:string){
- if(!accountId||accountId.length>200||!/^[a-f0-9]{64}$/.test(key))throw Error('No se pudo verificar el enlace de cuenta.');
- const bytes=new Uint8Array(32);for(let i=0;i<32;i++)bytes[i]=parseInt(key.slice(i*2,i*2+2),16);
- const signing=await crypto.subtle.importKey('raw',bytes,{name:'HMAC',hash:'SHA-256'},false,['sign']);
- const derive=async(label:string)=>bytesToHex(new Uint8Array(await crypto.subtle.sign('HMAC',signing,new TextEncoder().encode('edumoney-account-sync-v1:'+accountId+':'+label))));
- const [access,encryption]=await Promise.all([derive('access'),derive('encryption')]);return `EDUMONEY1.${access}.${encryption}`;
-}
+export const accountPairingCode=deriveAccountPairingCode;
 export function configureAccountSync(accountId:string,key:string,fresh=false):Promise<void>{
  const operation=operations.then(async()=>{const code=await accountPairingCode(accountId,key),current=await syncSettings();if(current?.automatic===false||current?.mode==='manual'||current?.code===code)return;
  const baseHash=fresh?await digest(await new BackupStore(await getMoneyStore()).snapshot()):undefined;

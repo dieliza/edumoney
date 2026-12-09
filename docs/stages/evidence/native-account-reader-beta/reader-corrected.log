@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-shared-reader.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:37:19
+   Duration  305ms (tests 41%, transform 37%, import 17%, worker 4%)
+

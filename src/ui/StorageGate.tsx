@@ -1,9 +1,11 @@
+import {RequiredAccountGate} from './RequiredAccountGate';
 import { fixed } from '../design/tokens';
 import { useEffect, useState, type PropsWithChildren } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { prepareStorage } from './storageStatus';
 import { useTheme } from '../design/ThemeProvider';
-export function StorageGate({ children }: PropsWithChildren) {
+export function StorageGate({children}:PropsWithChildren){return <RequiredAccountGate><NativeStorageGate>{children}</NativeStorageGate></RequiredAccountGate>;}
+function NativeStorageGate({ children }: PropsWithChildren) {
   const { name, colors } = useTheme();
   const [state, setState] = useState<'opening' | 'ready' | 'error'>('opening');
   useEffect(() => {

@@ -1,3 +1,4 @@
-/** La instalación nativa no tiene un cierre de sesión autenticado equivalente. */
-export const canCloseSection=false;
-export function closeSection():never{throw Error('Esta instalación requiere un mecanismo de cierre seguro nativo antes de ofrecer esta opción.');}
+import {lockNativeAccount} from '../native/accountSession';
+export const canCloseSection=true;
+/** Clear the in-memory account session and unmount protected screens; retain database and owner. */
+export function closeSection(){lockNativeAccount();}

@@ -1,0 +1,10 @@
+import {beforeEach,expect,it,vi} from 'vitest';
+import {readSharedImage} from '../src/modules/documents/sharedReader';
+const state=vi.hoisted(()=>({authorize:vi.fn(),fetch:vi.fn()}));
+vi.mock('../src/native/accountSession',()=>({nativeReaderAuthorization:state.authorize}));
+vi.mock('../src/core/http',()=>({fetchWithTimeout:state.fetch}));
+const image={base64:'FICTICIO',mime:'image/jpeg' as const};
+beforeEach(()=>vi.resetAllMocks());
+it('never sends a photo without an authenticated native account',async()=>{state.authorize.mockRejectedValue(Error('Inicia sesión'));await expect(readSharedImage(image)).rejects.toThrow('Inicia sesión');expect(state.fetch).not.toHaveBeenCalled();});
+it('sends the bearer token and only the document image, preserving manual review',async()=>{state.authorize.mockResolvedValue({Authorization:'Bearer FICTICIO'});state.fetch.mockResolvedValue(Response.json({reading:{document_type:'receipt',currency:'USD',merchant:'FICTICIO',date:'2026-12-09',total_paid_cents:1500,gross_cents:null,net_cents:null,deductions:[],earnings:[],warnings:[]}}));const result=await readSharedImage(image);expect(state.fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer FICTICIO');expect(JSON.parse(state.fetch.mock.calls[0][1].body)).toEqual({image});expect(result.warning).toContain('Revisa');});
+it('keeps errors actionable when the protected server refuses a read',async()=>{state.authorize.mockResolvedValue({Authorization:'Bearer FICTICIO'});state.fetch.mockResolvedValue(Response.json({message:'Vuelve a entrar.'},{status:401}));await expect(readSharedImage(image)).rejects.toThrow('Vuelve a entrar');});

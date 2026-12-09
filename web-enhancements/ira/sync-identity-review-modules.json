@@ -19,7 +19,15 @@
       "../modules/money/localStore": 798,
       "../modules/backup/store": 887,
       "../modules/backup/cryptoCore": 888,
-      "./syncSettings": 1166
+      "./syncSettings": 1166,
+      "./accountPairing": 70302
+    }
+  },
+  {
+    "file": "src/web/accountPairing.ts",
+    "id": 70302,
+    "imports": {
+      "@noble/hashes/utils.js": 1157
     }
   }
 ]

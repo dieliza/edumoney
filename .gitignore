@@ -56,3 +56,10 @@ playwright-report/
 test-results/
 
 dist-web/
+
+# Store signing credentials are supplied out of band.
+credentials.json
+*.p12
+*.mobileprovision
+*.keystore
+*.jks

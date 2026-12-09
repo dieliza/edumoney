@@ -1,0 +1,27 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-account-client.test.ts tests/native-account-binding.test.ts tests/native-shared-reader.test.ts tests/account-live-sync.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+ ❯ tests/native-shared-reader.test.ts (3 tests | 1 failed) 32ms
+   × sends the bearer token and only the document image, preserving manual review 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/native-shared-reader.test.ts > sends the bearer token and only the document image, preserving manual review
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ anthropicText src/modules/documents/ai/types.ts:7:278
+
+ ❯ Module.readSharedImage src/modules/documents/sharedReader.ts:8:756
+ ❯ tests/native-shared-reader.test.ts:9:294
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 22 passed (23)
+   Start at  15:36:30
+   Duration  9.33s (tests 98%, transform 1%, import 1%)
+

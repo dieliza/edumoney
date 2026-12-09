@@ -1,0 +1,9 @@
+Using src/app as the root directory for Expo Router.
+Starting Metro Bundler
+
+| (node:19242) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Android Bundled 4286ms index.ts (2104 modules)
+Writing bundle output to: /dev/shm/edumoney-native-beta/android-delivery.js
+Copying 32 asset files
+Done writing bundle output

@@ -1,0 +1,16 @@
+[
+  {
+    "platform": "ios",
+    "artifact": "JavaScript only, not an installable binary",
+    "bytes": 4193993,
+    "sha256": "e277f13144d0980212dffcac0618917a1063bd0d4d571981db3bed8cc681b0b1",
+    "containsNativeAccountGateAndOwnerBinding": true
+  },
+  {
+    "platform": "android",
+    "artifact": "JavaScript only, not an installable binary",
+    "bytes": 4189546,
+    "sha256": "77f1cd9ba7e2064f5fdf9d5b03983c2f4b8295b9124a0935fb0dec52573bb266",
+    "containsNativeAccountGateAndOwnerBinding": true
+  }
+]

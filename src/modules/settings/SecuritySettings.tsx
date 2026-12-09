@@ -1,4 +1,3 @@
-import { Body } from '../../ui/components';
-export function SecuritySettings() {
-  return <Body>Esta instalación protege la base con una clave del almacén seguro del dispositivo. No usa la contraseña local del navegador. Protege el acceso con el bloqueo de tu dispositivo y conserva un respaldo cifrado antes de cambiar de equipo o reinstalar.</Body>;
-}
+import {ActionButton,Body} from '../../ui/components';
+import {lockNativeAccount} from '../../native/accountSession';
+export function SecuritySettings(){return <><Body>El acceso se verifica por cuenta. Cerrar sesión elimina los tokens de la memoria, conserva los datos cifrados y solicita acceso de nuevo. Para recuperar o cambiar tu contraseña utiliza el enlace de recuperación desde la pantalla de entrada.</Body><ActionButton title="Cerrar sesión" secondary onPress={lockNativeAccount}/></>;}

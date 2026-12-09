@@ -1,0 +1,12 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const read=p=>readFileSync(p,'utf8'),config=JSON.parse(read('app.json')).expo,eas=JSON.parse(read('eas.json'));
+assert.equal(config.ios.bundleIdentifier,'com.edumoney.app');assert.equal(config.android.package,'com.edumoney.app');
+assert.equal(eas.cli.appVersionSource,'remote');assert.equal(eas.build.production.autoIncrement,true);assert.equal(eas.build.production.credentialsSource,'remote');assert.equal(eas.build.beta.extends,'production');assert.equal(eas.build.beta.distribution,'store');assert.equal(eas.build.production.android.buildType,'app-bundle');assert.equal(eas.submit.beta.android.track,'internal');
+assert.match(read('src/ui/StorageGate.tsx'),/<RequiredAccountGate>/);assert.match(read('src/ui/closeSection.ts'),/lockNativeAccount/);
+assert.match(read('src/modules/documents/sharedReader.ts'),/await nativeReaderAuthorization\(\)/);assert.match(read('src/modules/documents/sharedReader.ts'),/\.\.\.authorization/);
+assert.match(read('src/native/accountSession.ts'),/WHEN_UNLOCKED_THIS_DEVICE_ONLY/);assert.match(read('src/native/accountSession.ts'),/previous&&previous!==value.id/);
+for(const pattern of ['credentials.json','*.p12','*.keystore','*.jks'])assert(read('.gitignore').includes(pattern)&&read('.easignore').includes(pattern));
+console.log('PASS native account gate, protected reader, owner binding and beta build profiles');
+console.log('NOT CERTIFIED: developer accounts, EAS project linkage, distribution signatures, compiled binaries, physical devices, push APNs/FCM, purchases/restore and store review.');
+console.log('Native incoming sync remains explicit while native form/draft tracking is unavailable. No push credentials or remote builds were activated.');

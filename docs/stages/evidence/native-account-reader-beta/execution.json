@@ -1,0 +1,27 @@
+{
+  "blockLimit": 100,
+  "vitestCasesIncludingRepeats": 46,
+  "initialTestFixtureFailures": 1,
+  "unresolvedTestFailures": 0,
+  "breakdown": {
+    "initialFourFiles": 23,
+    "correctedReader": 3,
+    "initialPairing": 2,
+    "finalClientAndPairing": 17,
+    "webSyncRegressionAfterRefactor": 1
+  },
+  "nativeConfigurationScenarios": 3,
+  "javascriptBuildScenarios": 5,
+  "publicConfigurationCompatibilityChecks": 1,
+  "conservativeTotal": 59,
+  "physicalDeviceTests": false,
+  "authenticatedRealAccountTests": false,
+  "paidCalls": 0,
+  "remoteBuildsStarted": 0,
+  "storeSubmissions": 0,
+  "productionWebUpdated": false,
+  "productionWebVersionRetained": 245,
+  "futureWebCompilerChecks": 1,
+  "bundleContentChecksIncludingInitialMountFailure": 3,
+  "bundleContentReadRetryNote": "First read-only /dev/shm sandbox did not expose the RAM artifacts. Retried with the existing write mount; bundle content checks passed."
+}

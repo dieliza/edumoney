@@ -1,0 +1,12 @@
+{
+  "sdk": 58,
+  "reviewed": [
+    "https://docs.expo.dev/versions/v58.0.0/",
+    "https://docs.expo.dev/versions/v58.0.0/sdk/securestore/index.html",
+    "https://docs.expo.dev/llms.txt",
+    "https://docs.expo.dev/eas/json/",
+    "https://docs.expo.dev/app-signing/local-credentials/",
+    "https://docs.expo.dev/build-reference/app-versions/"
+  ],
+  "retrievalNotes": "SDK overview reused the previously fetched successful page; several .md URLs returned 403 and corresponding HTML pages succeeded."
+}

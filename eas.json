@@ -1,6 +1,6 @@
 {
   "cli": {
-    "appVersionSource": "local"
+    "appVersionSource": "remote"
   },
   "build": {
     "simulator": {
@@ -27,7 +27,21 @@
       },
       "ios": {
         "simulator": false
-      }
+      },
+      "autoIncrement": true,
+      "credentialsSource": "remote"
+    },
+    "beta": {
+      "extends": "production",
+      "distribution": "store"
+    }
+  },
+  "submit": {
+    "beta": {
+      "android": {
+        "track": "internal"
+      },
+      "ios": {}
     }
   }
 }
