@@ -1,0 +1,16 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-access-core.test.ts tests/native-access-server.test.ts tests/native-access-adapter.test.ts tests/native-account-binding.test.ts tests/native-shared-reader.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  5 passed (5)
+      Tests  33 passed (33)
+   Start at  18:20:49
+   Duration  1.17s (tests 51%, transform 26%, import 17%, worker 5%)
+
+    Isolate  5 workers spawned · ~127ms startup each (spawn + environment, per file)
+             at least ~507ms faster with isolate: false — reuses workers across files instead of one per file
+

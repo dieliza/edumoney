@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-access-server.test.ts -t paused
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 2 skipped (3)
+   Start at  18:22:10
+   Duration  267ms (tests 44%, transform 35%, import 17%, worker 5%)
+
