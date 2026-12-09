@@ -1,0 +1,4 @@
+PASS packaged reordered copies compare equal without transfer
+PASS packaged divergent copies preserved and explained
+PASS packaged explicit recovery retains opt-out and changes link only after confirmation
+PASS public recovery UI and semantic success status retained

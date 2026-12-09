@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "testCasesIncludingRepeats": 32,
+  "limit": 100,
+  "breakdown": {
+    "initialDirectedSuite": 16,
+    "initialLinkGuards": 2,
+    "twoDeviceEncryptedIntegration": 1,
+    "finalLinkAndRecoveryGuards": 5,
+    "packagedClient": 4,
+    "webArtifact": 3,
+    "nativeConfiguration": 1
+  },
+  "officialSourcesFetched": 8,
+  "productionBaselineVerified": 244,
+  "physicalDeviceTests": false,
+  "authenticatedUserDataAccessed": false,
+  "automationPreferenceChanged": false,
+  "realConflictsAutomaticallyResolved": false
+}

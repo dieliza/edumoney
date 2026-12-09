@@ -1,0 +1,80 @@
+[
+  {
+    "name": "apple-testflight",
+    "url": "https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/",
+    "status": 200,
+    "evidence": [
+      "href\"); accountLink.style.cursor = \"default\"; } } })(); TestFlight overview - Test a beta version - App Store Connect - Help - Apple Developer '> '> '> '> '> '> '> '> ' /> ' /> // Execute immediately to avoid UI flash (function () { // Prevent React dev mode from running this multiple times if (window.__didRunColorThemeScript) { return",
+      "er Forums Feedback Assistant Contact Us Featured Account Help App Review Guidelines App Review Help App Store Connect Help Upcoming Requirements Agreements and Guidelines System Status Quick Links Events News Forums Sample Code Videos &nbsp; --> /* RSID: */ var s_account=\"awdappledeveloper\" s_sections = [ { \"pattern\": \"^/documentation\"",
+      "/ var s_code=s.t();if(s_code)document.write(s_code) Search Search Reset Release notes Release notes App Store Connect sections Get started App Store Connect workflow Get started App Store Connect for iPhone and iPad Get started App Store Connect API Get started Overview of accounts and roles Manage your team Add and edit users Manage y",
+      "rite(s_code) Search Search Reset Release notes Release notes App Store Connect sections Get started App Store Connect workflow Get started App Store Connect for iPhone and iPad Get started App Store Connect API Get started Overview of accounts and roles Manage your team Add and edit users Manage your team Edit access to apps Manage you",
+      "e notes Release notes App Store Connect sections Get started App Store Connect workflow Get started App Store Connect for iPhone and iPad Get started App Store Connect API Get started Overview of accounts and roles Manage your team Add and edit users Manage your team Edit access to apps Manage your team View and edit your profile Manag",
+      "et started App Store Connect workflow Get started App Store Connect for iPhone and iPad Get started App Store Connect API Get started Overview of accounts and roles Manage your team Add and edit users Manage your team Edit access to apps Manage your team View and edit your profile Manage your team Manage webhooks Manage your team Set u",
+      "ation Reference > Reporting No results If you have any questions about membership, your account, or App Store Connect, please review developer support. App Store Connect Help App Store Connect / Test a beta version / TestFlight overview Filter \u2318K Release notes Get started App Store Connect sections App Store Connect workflow App Store ",
+      "ny questions about membership, your account, or App Store Connect, please review developer support. App Store Connect Help App Store Connect / Test a beta version / TestFlight overview Filter \u2318K Release notes Get started App Store Connect sections App Store Connect workflow App Store Connect for iPhone and iPad App Store Connect API Ma"
+    ]
+  },
+  {
+    "name": "apple-requirements",
+    "url": "https://developer.apple.com/news/upcoming-requirements/",
+    "status": 200,
+    "evidence": [
+      "er Forums Feedback Assistant Contact Us Featured Account Help App Review Guidelines App Review Help App Store Connect Help Upcoming Requirements Agreements and Guidelines System Status Quick Links Events News Forums Sample Code Videos &nbsp; --> /* RSID: */ var s_account=\"awdappledeveloper\" s_sections = [ { \"pattern\": \"^/documentation\"",
+      "ents Contact Us Upcoming Requirements iOS and iPadOS minimum system requirements Since September 9, 2026 iOS and iPadOS apps uploaded to App&nbsp;Store&nbsp;Connect must target iOS 13 or later. Learn about submitting apps SDK minimum requirements Since April 28, 2026 Apps uploaded to App&nbsp;Store&nbsp;Connect must be bui",
+      "bsp;Connect must target iOS 13 or later. Learn about submitting apps SDK minimum requirements Since April 28, 2026 Apps uploaded to App&nbsp;Store&nbsp;Connect must be built with Xcode 26 or later using an SDK for iOS 26 , iPadOS 26 , tvOS 26 , visionOS 26 , or watchOS 26 . Learn about submitting apps Age Rating Updates Since",
+      "t must target iOS 13 or later. Learn about submitting apps SDK minimum requirements Since April 28, 2026 Apps uploaded to App&nbsp;Store&nbsp;Connect must be built with Xcode 26 or later using an SDK for iOS 26 , iPadOS 26 , tvOS 26 , visionOS 26 , or watchOS 26 . Learn about submitting apps Age Rating Updates Since Januar",
+      "m requirements Since April 28, 2026 Apps uploaded to App&nbsp;Store&nbsp;Connect must be built with Xcode 26 or later using an SDK for iOS 26 , iPadOS 26 , tvOS 26 , visionOS 26 , or watchOS 26 . Learn about submitting apps Age Rating Updates Since January 31, 2026 Ratings for all apps and games on the App&nbsp;Store have been",
+      "26 , visionOS 26 , or watchOS 26 . Learn about submitting apps Age Rating Updates Since January 31, 2026 Ratings for all apps and games on the App&nbsp;Store have been automatically updated to align with our new age rating system and will be reflected on Apple devices running a minimum of iOS&nbsp;26, iPadOS&nbsp;26, macOS",
+      "nbsp;26. Provide responses to the updated age rating questions for each of your apps by January 31, 2026, to avoid an interruption when submitting your app updates in App&nbsp;Store&nbsp;Connect. You can view the age rating for each of your apps under the updated system and respond to the new questions in the App Informati",
+      " USERTrust RSA Certification Authority certificate . Quarantine attribute in macOS apps uploaded to App Store Connect Since February 18, 2025 macOS apps distributed on TestFlight and the App Store shouldn\u2019t include the quarantine extended file attribute com.apple.quarantine. Starting February 18, you must remove this attribute from all"
+    ]
+  },
+  {
+    "name": "android-release",
+    "url": "https://developer.android.com/studio/publish",
+    "status": 200,
+    "evidence": [
+      "All Play libraries \u2935\ufe0f Tools &amp; resources Tools for publishing, promoting, and managing your app. Android App Bundles Brand & marketing Play Console APIs \u2197\ufe0f Blog the Android Developer&#39;s Blog Read the latest Explore the authors \u2192 Explore categories Product News Stay in the loop with the latest updates, feature releases, and behind-",
+      "ferrer Google Play services \u2197\ufe0f Google Play SDK index \u2197\ufe0f All Play libraries \u2935\ufe0f Tools &amp; resources Android App Bundles Brand &amp; marketing Play Console APIs \u2197\ufe0f the Android Developer&#39;s Blog Read the latest Explore the authors \u2192 Explore categories Product News Community How-tos Case Studies Events &amp; Programs Documentation Andro",
+      "t based on your preferences. Important: From August 2021, new apps are required to publish with the Android App Bundle on Google Play. New apps larger than 200 MB are now supported by either Play Feature Delivery or Play Asset Delivery . From June 2023, new and existing TV apps are required to be published as App Bundles . Publishing is",
+      "a and OpenJDK are trademarks or registered trademarks of Oracle and/or its affiliates. Last updated 2026-11-24 UTC. [[[\"Easy to understand\",\"easyToUnderstand\",\"thumb-up\"],[\"Solved my problem\",\"solvedMyProblem\",\"thumb-up\"],[\"Other\",\"otherUp\",\"thumb-up\"]],[[\"Missing the information I need\",\"missingTheInformationINeed\",\"thumb",
+      "s / code issue\",\"samplesCodeIssue\",\"thumb-down\"],[\"Other\",\"otherDown\",\"thumb-down\"]],[\"Last updated 2026-11-24 UTC.\"],[],[]] X Follow @AndroidDev on X YouTube Check out Android Developers on YouTube LinkedIn Connect with the Android Developers community on LinkedIn More Android Android Android for Enterprise Security Sourc"
+    ]
+  },
+  {
+    "name": "google-testing",
+    "url": "https://support.google.com/googleplay/android-developer/answer/11926878?hl=es",
+    "status": 200,
+    "evidence": [
+      "quisitos del nivel de API de destino para aplicaciones de Google Play A partir del 31 de agosto del 2026: Las aplicaciones nuevas y las actualizaciones de aplicaciones deber\u00e1n orientarse a Android 16 (nivel 36 de la API) o a una versi\u00f3n posterior para poder enviarse a Google Play, excepto las aplicaciones para Wear OS y An",
+      "el de API de destino de tus aplicaciones. Podr\u00e1s solicitar una pr\u00f3rroga hasta el 1 de noviembre del 2026 si necesitas m\u00e1s tiempo para actualizar tu aplicaci\u00f3n. En los pr\u00f3ximos meses, podr\u00e1s acceder a los formularios de pr\u00f3rroga de tu aplicaci\u00f3n en Play Console. Cada nueva versi\u00f3n de Android introduce cambios que mejoran la",
+      "licaciones nuevas Actualizaciones de aplicaciones Android 16 (nivel 36 de la API)* 31 de agosto del 2026 31 de agosto del 2026 Android 15 (nivel 35 de la API) 31 de agosto del 2025 31 de agosto del 2025 * Los desarrolladores podr\u00e1n solicitar una pr\u00f3rroga para extender el plazo hasta el 1 de noviembre del 2026. Nota: Si nec",
+      "alizaciones de aplicaciones Android 16 (nivel 36 de la API)* 31 de agosto del 2026 31 de agosto del 2026 Android 15 (nivel 35 de la API) 31 de agosto del 2025 31 de agosto del 2025 * Los desarrolladores podr\u00e1n solicitar una pr\u00f3rroga para extender el plazo hasta el 1 de noviembre del 2026. Nota: Si necesitas ayuda t\u00e9cnica s",
+      "os desarrolladores podr\u00e1n solicitar una pr\u00f3rroga para extender el plazo hasta el 1 de noviembre del 2026. Nota: Si necesitas ayuda t\u00e9cnica sobre c\u00f3mo cambiar el nivel de API de destino de tu aplicaci\u00f3n para cumplir estos requisitos, consulta la gu\u00eda de migraci\u00f3n . Requisitos de las aplicaciones para Wear OS Versi\u00f3n del SO ",
+      "lizaciones de aplicaciones Android 15 (nivel 35 de la API) o versiones posteriores 31 de agosto del 2026 31 de agosto del 2026 Android 14 (nivel 34 de la API) o versiones posteriores 31 de agosto del 2025 31 de agosto del 2025 Requisitos de las aplicaciones de Android TV Versi\u00f3n del SO Android (nivel de API) \u00bfCu\u00e1ndo finali",
+      "ones Android 15 (nivel 35 de la API) o versiones posteriores 31 de agosto del 2026 31 de agosto del 2026 Android 14 (nivel 34 de la API) o versiones posteriores 31 de agosto del 2025 31 de agosto del 2025 Requisitos de las aplicaciones de Android TV Versi\u00f3n del SO Android (nivel de API) \u00bfCu\u00e1ndo finaliza el plazo para orien",
+      "lizaciones de aplicaciones Android 15 (nivel 35 de la API) o versiones posteriores 31 de agosto del 2026 31 de agosto del 2026 Android 14 (nivel 34 de la API) o versiones posteriores 31 de agosto del 2025 31 de agosto del 2025 Requisitos de las aplicaciones de Android XR Versi\u00f3n del SO Android (nivel de API) \u00bfCu\u00e1ndo finali"
+    ]
+  },
+  {
+    "name": "expo-build",
+    "url": "https://docs.expo.dev/build/introduction/",
+    "status": 200,
+    "evidence": [
+      " hosted service for building app binaries for your Expo and React Native projects.\",\"dateModified\":\"2026-11-02T00:00:00Z\",\"image\":\"https://og.expo.dev/?theme=docs&title=Expo%20Build&description=Expo%20Build%20is%20a%20hosted%20service%20for%20building%20app%20binaries%20for%20your%20Expo%20and%20React%20Native%20projects.\"",
+      "our feedback Ask a question on the forums Edit this page View llms.txt Last updated on November 02, 2026 Sign up for the Expo Newsletter Sign up Unsubscribe at any time. Read our privacy policy . Your Privacy Choices On this page Quick start Expo Skills for AI agents Key features When to use Expo Build Frequently asked que",
+      " Docs Discord and forums Newsletter {\"props\":{\"pageProps\":{\"meta\":{\"modificationDate\":\"November 02, 2026\",\"title\":\"Expo Build\",\"sidebar_title\":\"Introduction\",\"description\":\"Expo Build is a hosted service for building app binaries for your Expo and React Native projects.\"},\"headings\":[{\"depth\":2,\"type\":\"text\",\"title\":\"Quick"
+    ]
+  },
+  {
+    "name": "expo-sdk58",
+    "url": "https://docs.expo.dev/versions/v58.0.0/",
+    "status": 200,
+    "evidence": [
+      "d system functionality in your Expo and React Native apps using Expo SDK packages.\",\"dateModified\":\"2026-09-17T00:00:00Z\",\"image\":\"https://og.expo.dev/?theme=docs&title=Expo%20SDK%20reference&description=Access%20device%20and%20system%20functionality%20in%20your%20Expo%20and%20React%20Native%20apps%20using%20Expo%20SDK%20p",
+      "ge versions include -canary in the name, along with the date and commit hash, such as 58.0.0-canary-20260909-ea7a89a . To install the latest canary release: Terminal npm yarn pnpm bun Copy # Install the alpha version of expo and its related packages - npm install expo@canary &amp;&amp; npx expo install --fix # Install the ",
+      "ur feedback Ask a question on the forums Edit this page View llms.txt Last updated on September 17, 2026 Sign up for the Expo Newsletter Sign up Unsubscribe at any time. Read our privacy policy . Your Privacy Choices Hide navigation Search or Ask AI \u2318 K Home Guides Expo Services Reference Learn Reference version Configurat",
+      "Docs Discord and forums Newsletter {\"props\":{\"pageProps\":{\"meta\":{\"modificationDate\":\"September 17, 2026\",\"title\":\"Expo SDK reference\",\"description\":\"Access device and system functionality in your Expo and React Native apps using Expo SDK packages.\",\"hideTOC\":true},\"headings\":[{\"depth\":2,\"type\":\"text\",\"title\":\"All Expo SDK"
+    ]
+  }
+]

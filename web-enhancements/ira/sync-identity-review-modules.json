@@ -1,0 +1,25 @@
+[
+  {
+    "file": "src/web/syncIdentity.ts",
+    "id": 70300,
+    "imports": {}
+  },
+  {
+    "file": "src/web/sync.ts",
+    "id": 70301,
+    "imports": {
+      "./syncIdentity": 70300,
+      "./autoSyncStatus": 873,
+      "./syncRevision": 1164,
+      "./syncErrors": 874,
+      "../core/http": 1163,
+      "@noble/hashes/sha2.js": 1154,
+      "@noble/hashes/utils.js": 1157,
+      "./syncRuntime": 1165,
+      "../modules/money/localStore": 798,
+      "../modules/backup/store": 887,
+      "../modules/backup/cryptoCore": 888,
+      "./syncSettings": 1166
+    }
+  }
+]
