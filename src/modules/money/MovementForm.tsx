@@ -1,3 +1,5 @@
+import {ExpenseGuideFields} from '../tax/ExpenseGuideFields';
+import {emptyExpenseAnswers,type ExpenseAnswers} from '../tax/expenseGuide';
 import {WithoutMeaningHelp} from '../../ui/MeaningHelp';
 import {createIncomeMethod,customIncomeMethods,isCustomIncomePayment,paymentMethodLabel,type IncomeMethod,type IncomePaymentMethod} from './incomePaymentMethods';
 import {useTheme} from '../../design/ThemeProvider';
@@ -55,6 +57,7 @@ function MovementFormContent({ initial, kind, categories, store, close, saved, d
     const [incomeType, setIncomeType] = useState(initial?.incomeType ?? 'manual');
     const [cadence, setCadence] = useState<'weekly' | 'monthly'>('monthly');
     const [interval, setInterval] = useState('1');
+    const [expenseAnswers,setExpenseAnswers]=useState<ExpenseAnswers>(()=>({...emptyExpenseAnswers(),use:commercial?'business' as const:'personal' as const,paid:'yes' as const}));
     const [tax] = useState(initial?.taxReview ? 'yes' : 'no');
     const [use] = useState(initial?.useKind ?? 'unknown');
     const [historyPane,setHistoryPane]=useState<TransactionHistoryKind|null>(initialHistory??null);
@@ -65,6 +68,8 @@ function MovementFormContent({ initial, kind, categories, store, close, saved, d
     const [error, setError] = useState('');
     const [duplicate, setDuplicate] = useState(false);
     const [showOptions,setShowOptions]=useState(Boolean(initial&&(initial.kind==='income'||initial.useKind==='business')));
+    const [guidanceLoaded,setGuidanceLoaded]=useState(!initial||initial.kind!=='expense');
+    useEffect(()=>{if(!initial||initial.kind!=='expense')return;let live=true;void store.expenseGuide(initial.id,Number(initial.date.slice(0,4))).then(g=>{if(live){if(g&&g.sourceVersion===initial.version)setExpenseAnswers(g.guidance.answers);setGuidanceLoaded(true);}}).catch(()=>{if(live)setGuidanceLoaded(true);});return()=>{live=false;};},[initial,store]);
     useEffect(()=>{if(!commercial)return;let live=true;void store.read(db=>db.getAllAsync<{id:string;name:string}>("SELECT id,legal_name AS name FROM business_holders WHERE legal_form IN ('individual','llc') ORDER BY rowid")).then(rows=>{if(live){setHolders(rows);if(rows.length===1)setHolderId(rows[0].id);}}).catch(()=>{if(live)setError('No pudimos cargar tus negocios. Vuelve a abrir el formulario.');});return()=>{live=false;};},[commercial,store]);
     useEffect(()=>{if(type!=='income')return;let live=true;void customIncomeMethods(store).then(rows=>{if(live)setCustomMethods(rows);}).catch(()=>{if(live)setError('No pudimos cargar tus métodos de pago.');});return()=>{live=false;};},[store,type]);
     async function submit(allowDuplicate = false) {
@@ -84,11 +89,11 @@ function MovementFormContent({ initial, kind, categories, store, close, saved, d
                     throw new UserInputError('El intervalo debe ser un número entero.');
                 schedule = { id: scheduleId, description: m.description, amountCents: m.amountCents, categoryId: m.categoryId, paymentMethod: m.paymentMethod, cadence, intervalCount: Number(interval), anchorDate: date, nextDate: date, active: true };
             }
-            if(initial&&commercial)await store.saveCommercial(m,holderId,allowDuplicate);
+            if(initial&&commercial)await store.saveCommercial(m,holderId,allowDuplicate,type==='expense'?expenseAnswers:undefined);
             else if (initial)
-                await (documentReview?store.edit(m,undefined,allowDuplicate,documentReview):store.editFromHistory(m,allowDuplicate));
+                await (documentReview?store.edit(m,undefined,allowDuplicate,documentReview,type==='expense'?expenseAnswers:undefined):store.editFromHistory(m,allowDuplicate,type==='expense'?expenseAnswers:undefined));
             else
-                await saveAccountMovement(store,m,account,holderId,allowDuplicate,schedule);
+                await saveAccountMovement(store,m,account,holderId,allowDuplicate,schedule,type==='expense'?expenseAnswers:undefined);
             announceSaved();await saved();
             if(afterSave)afterSave();else close();
         }
@@ -150,6 +155,7 @@ function MovementFormContent({ initial, kind, categories, store, close, saved, d
    {initial?<Text style={styles.text}>Original: {formatMoney(initial.amountCents)} · {initial.date}. La versión anterior se conserva en el historial cifrado.</Text>:null}
    <TransactionError message={error}/>
    {!busy&&duplicate?<><Text style={styles.text}>Si son dos operaciones distintas, puedes conservar ambas. Comprueba el historial antes de confirmar.</Text><TransactionLink title="Guardar como operación distinta" onPress={()=>void submit(true)}/></>:null}
+   {type==='expense'&&guidanceLoaded?<ExpenseGuideFields year={Number(date.slice(0,4))} text={description||categoryName} value={expenseAnswers} onChange={setExpenseAnswers}/>:null}
    {!deleting?<TransactionSaveButton title={saveTitle} busy={busy} onPress={()=>{setDuplicate(false);void submit();}}/>:null}
    {documentReview&&onDeleteDocument?<TransactionLink title="Eliminar escaneo" testID="movement-delete-scan" disabled={busy} onPress={onDeleteDocument}/>:null}
    {initial&&!documentReview?<Pressable testID="movement-delete" accessibilityRole="button" accessibilityLabel={deleting?'Eliminando transacción':'Eliminar transacción'} accessibilityState={{disabled:busy,busy:deleting}} disabled={busy} onPress={()=>void remove()} style={{minHeight:48,padding:12,borderWidth:1,borderColor:tc.error,borderRadius:12,alignItems:'center',justifyContent:'center',opacity:busy?0.6:1}}><Text style={{color:tc.error,fontWeight:'700',fontSize:16}}>{deleting?'Eliminando…':'🗑 Eliminar transacción'}</Text></Pressable>:null}

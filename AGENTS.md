@@ -84,3 +84,13 @@ Por instrucción del propietario, completar actualmente solo la planilla de Puer
 
 ## Eventos contributivos históricos
 Por instrucción del propietario del8 de diciembre de2026, no ampliar módulos de eventos especiales anteriores a2025 (por ejemploCOVID2020) sin consultarlo. Continuar autónomamente con el trabajo contributivo aplicable desde2025, conservando la trazabilidad, bases y arrastres existentes que siguen siendo pertinentes al cálculo actual. No se elimina información histórica.
+
+## Cambio de alcance del propietario —9 de diciembre de2026
+
+Se suspende completar la preparación de planillas en EduMoney. El objetivo nuevo es separar ese trabajo a un repositorio Planillas, preservando el código y los datos, y conservar todas las funciones financieras existentes, IRA, nómina, obligaciones, documentos e informes para el contable. No confundir esa separación con borrar registros o retirar cálculos financieros compartidos.
+
+El propietario autoriza una guía de gastos personales y comerciales mediante preguntas para orientar sobre posible deducibilidad. Esta autorización sustituye, para esa guía, la prohibición anterior de preguntas contributivas personales; no autoriza volver a preparar o radicar planillas dentro de EduMoney.
+
+Cuentas por pagar de negocio debe reutilizar lo existente e incluir captura de factura, proveedor, fechas, recurrencia y retenciones según reglas verificadas de Puerto Rico. Las reglas propias por negocio/jurisdicción serán editables y se aplicarán automáticamente a operaciones futuras, con historial y vigencia; no recalcular silenciosamente pagos anteriores ni presentar parámetros del usuario como reglas oficiales verificadas. No asumir una tasa universal.
+
+Configuración concentra preferencias generales de funcionamiento, activación/desactivación y notificaciones. Por corrección expresa del propietario, crear/editar proveedor, factura, sus condiciones y recurrencia, así como pausar/reanudar su serie, permanecen en Facturas: no mover esos formularios ni controles operativos a Configuración. No añadir pantallas administrativas vacías ni botones duplicados.

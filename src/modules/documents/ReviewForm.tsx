@@ -1,3 +1,5 @@
+import {ExpenseGuideFields} from '../tax/ExpenseGuideFields';
+import {emptyExpenseAnswers,type ExpenseAnswers} from '../tax/expenseGuide';
 import {useCaptureAccount} from './CaptureAccount';
 import {recognizedPayment} from './paymentRecognition';
 import {captureSourceLabel,captureCategory} from './capturePolicy';
@@ -16,7 +18,7 @@ import { userMessage,UserInputError } from '../../core/errors';
 import { parseAmount } from '../../core/money';
 import { ActionButton,Body } from '../../ui/components';
 import { Choices,Field,ErrorNotice,Sheet } from '../money/fields';
-import { formatMoney, validDate } from '../money/domain';
+import { localToday,formatMoney, validDate } from '../money/domain';
 import type {PaymentMethod} from '../money/types';
 import type { DocumentStore } from './store';
 import { DuplicateDocumentError } from './store';
@@ -25,6 +27,7 @@ import type { DocumentsSnapshot,ImageData,RecordKind,Source,StoredDocument } fro
 export interface ReviewDraft {entryKind?:EntryDirection;structured?:import('./ai/types').AnthropicReading;source:Source;text:string;image:ImageData|null;warning:string;needsAmountReview?:boolean;parent?:StoredDocument}
 export function ReviewForm({retake,processing=false,analysisError='',initial,data,store,saved,close,openExisting}:{retake?:(source:'camera'|'library',file?:File)=>void;processing?:boolean;analysisError?:string;initial:ReviewDraft;data:DocumentsSnapshot;store:DocumentStore;saved():Promise<void>;close():void;openExisting(id:string):void}){
  const captureAccount=useCaptureAccount();
+ const [expenseAnswers,setExpenseAnswers]=useState<ExpenseAnswers>(()=>({...emptyExpenseAnswers(),use:captureAccount.account==='business'?'business' as const:'personal' as const,paid:'yes' as const}));
  const [retaking,setRetaking]=useState(false);
  const proposal=initial.structured?anthropicProposal(initial.structured):initial.source==='voice'?proposeVoice(initial.text):proposeFields(initial.text);const parent=initial.parent;
  const linkedKind=parent?data.movements.find(m=>m.id===parent.movementId)?.kind:undefined;
@@ -57,9 +60,10 @@ export function ReviewForm({retake,processing=false,analysisError='',initial,dat
  if((initial.image||financial)&&!amount.trim())throw new UserInputError('Escribe el importe antes de guardar.');
  if(date&&!validDate(date))throw new UserInputError('Elige una fecha válida en el calendario.');
  const m=data.movements.find(m=>m.id===targetId),b=data.bills.find(b=>b.id===targetId);
- await store.save({...(!parent?captureAccount.confirmed():{}),...(initial.structured?{reading:reviewedReading(initial.structured,description,date.trim()||null,enteredCents,details)}:{}),...(kind==='paid_income'&&initial.structured?{incomeStatement:anthropicStatement(initial.structured,enteredCents!,description.trim(),structuredIds)}:{}),id,kind,source:initial.source,description,date:date.trim()||null,amountCents:amount.trim()?parseAmount(amount.trim()):null,notes,rawText:keepText==='yes'?text:null,image:initial.image,keepImage:false,movementId:kind==='attachment'&&targetType==='movement'?targetId||null:null,billId:kind==='attachment'&&targetType==='bill'?targetId||null:null,expectedMovementVersion:m?.version??null,expectedBillVersion:b?.version??null,categoryId:financial?inferredCategory?.id??null:null,paymentMethod:kind==='paid_income'||kind==='paid_expense'?effectiveMethod||null:null,supersedesId:parent?.id??null,expectedDocumentVersion:parent?.version??null,confirmSimilar:similar===reviewKey,reviewed:true});
+ await store.save({...kind==='paid_expense'?{expenseAnswers}:{},...(!parent?captureAccount.confirmed():{}),...(initial.structured?{reading:reviewedReading(initial.structured,description,date.trim()||null,enteredCents,details)}:{}),...(kind==='paid_income'&&initial.structured?{incomeStatement:anthropicStatement(initial.structured,enteredCents!,description.trim(),structuredIds)}:{}),id,kind,source:initial.source,description,date:date.trim()||null,amountCents:amount.trim()?parseAmount(amount.trim()):null,notes,rawText:keepText==='yes'?text:null,image:initial.image,keepImage:false,movementId:kind==='attachment'&&targetType==='movement'?targetId||null:null,billId:kind==='attachment'&&targetType==='bill'?targetId||null:null,expectedMovementVersion:m?.version??null,expectedBillVersion:b?.version??null,categoryId:financial?inferredCategory?.id??null:null,paymentMethod:kind==='paid_income'||kind==='paid_expense'?effectiveMethod||null:null,supersedesId:parent?.id??null,expectedDocumentVersion:parent?.version??null,confirmSimilar:similar===reviewKey,reviewed:true});
  committed=true;announceSaved();close();await saved();
  }catch(e){if(!committed){setError(userMessage(e));if(e instanceof DuplicateDocumentError)setDuplicate(e.documentId);}}finally{working.current=false;setBusy(false);}}
+ const guide=kind==='paid_expense'?<ExpenseGuideFields year={Number((date||localToday()).slice(0,4))} text={description} value={expenseAnswers} onChange={setExpenseAnswers}/>:null;
  return <Sheet title={parent?'Corregir comprobante':'Revisar antes de guardar'} close={close} busy={busy||processing} headerAction={<><ErrorNotice message={error}/>{!busy&&!processing?<ActionButton title="Guardar" testID="document-save" onPress={()=>void submit()}/>:null}</>}>
  {!parent?captureAccount.selector:null}
  {!parent?<Choices<EntryDirection|''> required={financial} label="Tipo de transacción" presentation="tabs" value={direction} options={[[ 'expense','↓ Gasto'],['income','↑ Ingreso']]} onChange={value=>{if(value)changeDirection(value);}}/>:null}
@@ -90,5 +94,5 @@ export function ReviewForm({retake,processing=false,analysisError='',initial,dat
  <Body>Al guardar confirmas que revisaste la foto, el total, la fecha y el tipo de registro. Los duplicados se comprueban automáticamente.</Body>
  {same?<ActionButton title="Ver recibo similar ya guardado" secondary onPress={()=>openExisting(same.id)}/>:null}
  {duplicate?<ActionButton title="Abrir comprobante ya existente" secondary onPress={()=>openExisting(duplicate)}/>:null}
- </Sheet>;
+ {guide}</Sheet>;
 }

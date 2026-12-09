@@ -78,7 +78,7 @@ export class DocumentStore {
  if(!p.confirmSimilar&&await db.getFirstAsync('SELECT id FROM movements WHERE deleted_at IS NULL AND kind=? AND date=? AND amount_cents=?',kind,p.date,p.amountCents))throw new UserInputError('Hay una transacción similar. Revisa si debes adjuntar al existente o confirma que es otro distinto.');
  await new MovementRepository(db).create(m);
  if(p.businessHolderId)await linkCaptureCommercial(db,m,p.businessHolderId);
- if(kind==='expense'&&p.context==='business')await recordExpenseGuide(db,m,p.expenseAnswers);
+ if(kind==='expense'&&(p.context==='business'||p.expenseAnswers))await recordExpenseGuide(db,m,p.expenseAnswers);
  }else if(p.kind==='pending_bill'){
  const b={id:links.billId!,provider:p.description.trim()||'Proveedor por confirmar',amountCents:cents(p.amountCents!),dueDate:p.date!,categoryId:p.categoryId,paymentKind:'expense' as const,reminderDays:null};validateBill(b);
  if(p.categoryId){const c=await db.getFirstAsync<{kind:string;archived:number}>('SELECT kind,archived FROM categories WHERE id=?',p.categoryId);if(!c||c.archived||c.kind!=='expense')throw new UserInputError('Selecciona una categoría activa de gasto.');}

@@ -1,0 +1,15 @@
+import {refreshBills,setBillRemindersEnabled} from '../src/modules/bills/runtime';
+import {beforeEach,it,expect,vi} from 'vitest';
+import {createReminderPreferences} from '../src/modules/bills/reminderPreferences';
+vi.mock('../src/modules/business/payables/reminders',()=>({businessInvoiceReminderBills:async()=>[]}));
+const port=vi.hoisted(()=>({value:null as string|null,read:vi.fn(),write:vi.fn(),sync:vi.fn(),snapshot:vi.fn(),materialize:vi.fn()}));
+vi.mock('@react-native-async-storage/async-storage',()=>({default:{getItem:()=>port.read(),setItem:(_k:string,v:string)=>port.write(v)}}));
+vi.mock('../src/modules/bills/localStore',()=>({getBillsStore:async()=>({materialize:port.materialize,snapshot:port.snapshot})}));
+vi.mock('../src/modules/bills/services',()=>({syncReminders:port.sync}));
+beforeEach(()=>{vi.clearAllMocks();port.value=null;port.read.mockImplementation(async()=>port.value);port.write.mockImplementation(async(v:string)=>{port.value=v;});port.snapshot.mockResolvedValue({bills:[{id:'bill'}],series:[],payments:[],movements:[]});port.materialize.mockResolvedValue(undefined);port.sync.mockResolvedValue('ok');});
+it('preserves the previous reminder behavior when no device preference exists',async()=>{const p=createReminderPreferences({getItem:async()=>null,setItem:async()=>undefined});expect(await p.enabled()).toBe(true);});
+it('persists disable and reenable across preference readers without financial records',async()=>{const storage={getItem:async()=>port.value,setItem:async(_k:string,v:string)=>{port.value=v;}},p=createReminderPreferences(storage);await p.setEnabled(false);expect(await createReminderPreferences(storage).enabled()).toBe(false);await p.setEnabled(true);expect(await createReminderPreferences(storage).enabled()).toBe(true);});
+it('does not interpret corrupt preferences as permission to schedule',async()=>{const p=createReminderPreferences({getItem:async()=>'{corrupt}',setItem:async()=>undefined});await expect(p.enabled()).rejects.toThrow();});
+it('does not cancel reminders if saving the device preference fails',async()=>{port.write.mockRejectedValueOnce(new Error('storage'));await expect(setBillRemindersEnabled(false)).rejects.toThrow('storage');expect(port.sync).not.toHaveBeenCalled();expect(port.value).toBeNull();});
+it('serializes disabling behind an older refresh and keeps later refreshes disabled',async()=>{let release!:(v:string|null)=>void;port.read.mockImplementationOnce(()=>new Promise<string|null>(resolve=>{release=resolve;}));const old=refreshBills();await vi.waitFor(()=>expect(port.read).toHaveBeenCalledOnce());const off=setBillRemindersEnabled(false);release('enabled');await old;await off;await refreshBills();expect(port.sync.mock.calls.map(c=>c[0])).toEqual([[{id:'bill'}],[],[]]);expect(port.materialize).toHaveBeenCalledTimes(2);expect(port.value).toBe('disabled');});
+it('reenables existing bill reminders without recreating or paying bills',async()=>{port.value='disabled';await setBillRemindersEnabled(true);expect(port.sync).toHaveBeenCalledWith([{id:'bill'}]);expect(port.materialize).not.toHaveBeenCalled();expect(port.value).toBe('enabled');});

@@ -1,0 +1,650 @@
+{
+  "baseVersion": 241,
+  "buildName": "edumoney-business-workflow-5c8cbf770d3e",
+  "workerBytes": 28148388,
+  "compiled": [
+    {
+      "file": "src/modules/bills/BillsScreen.tsx",
+      "id": 849,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../../ui/MonthPicker": 32013,
+        "../goals/GoalCalendar": 39000,
+        "react": 13,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "expo-router": 790,
+        "../../core/errors": 799,
+        "../../ui/components": 796,
+        "../../design/ThemeProvider": 792,
+        "../money/domain": 813,
+        "../money/fields": 797,
+        "./BillForm": 1152,
+        "./PaymentForm": 1153,
+        "./domain": 850,
+        "./runtime": 828,
+        "./services": 1144
+      }
+    },
+    {
+      "file": "src/modules/bills/runtime.ts",
+      "id": 828,
+      "imports": {
+        "../business/payables/reminders": 70000,
+        "@react-native-async-storage/async-storage": 1054,
+        "./reminderPreferences": 70003,
+        "../money/domain": 813,
+        "./localStore": 1117,
+        "./services": 1144
+      }
+    },
+    {
+      "file": "src/modules/business/payables/reminders.ts",
+      "id": 70000,
+      "imports": {
+        "../../../core/money": 814,
+        "../../money/localStore": 798,
+        "./store": 70001,
+        "./domain": 70002
+      }
+    },
+    {
+      "file": "src/modules/business/payables/store.ts",
+      "id": 70001,
+      "imports": {
+        "../../bills/domain": 850,
+        "../../../core/errors": 799,
+        "../../../core/money": 814,
+        "../../money/domain": 813,
+        "../../money/repository": 816,
+        "../../tax/guideStore": 1116,
+        "../obligations/validation": 1198,
+        "./domain": 70002
+      }
+    },
+    {
+      "file": "src/modules/business/payables/domain.ts",
+      "id": 70002,
+      "imports": {
+        "../../../core/errors": 799,
+        "../../money/domain": 813
+      }
+    },
+    {
+      "file": "src/modules/bills/reminderPreferences.ts",
+      "id": 70003,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/business/BusinessScreen.tsx",
+      "id": 794,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../../design/ThemeProvider": 792,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "react": 13,
+        "expo-router": 790,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../money/localStore": 798,
+        "../../storage/changeEvents": 871,
+        "../../core/errors": 799,
+        "./store": 800,
+        "./HolderForm": 795,
+        "./domain": 801
+      }
+    },
+    {
+      "file": "src/modules/business/obligations/RecordForm.tsx",
+      "id": 922,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../../../ui/saveFeedback": 802,
+        "react": 13,
+        "../../../core/id": 803,
+        "../../../core/errors": 799,
+        "../../money/domain": 813,
+        "../../../core/money": 814,
+        "../../../ui/components": 796,
+        "../../money/fields": 797,
+        "../BusinessFieldHelp": 64018
+      }
+    },
+    {
+      "file": "src/modules/business/obligations/Screen.tsx",
+      "id": 908,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../payables/Screen": 70004,
+        "react": 13,
+        "expo-router": 790,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "../../../core/errors": 799,
+        "../../../ui/components": 796,
+        "../../money/fields": 797,
+        "../../money/domain": 813,
+        "../BusinessFieldHelp": 64018,
+        "../../money/localStore": 798,
+        "./catalog": 909,
+        "./domain": 910,
+        "./Forms": 911,
+        "./store": 912,
+        "./help": 64001
+      }
+    },
+    {
+      "file": "src/modules/business/payables/Screen.tsx",
+      "id": 70004,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "expo-router": 790,
+        "../../../ui/components": 796,
+        "../../money/fields": 797,
+        "../../../ui/DateField": 853,
+        "../../../core/id": 803,
+        "../../../core/money": 814,
+        "../../../core/errors": 799,
+        "../../money/domain": 813,
+        "../../money/localStore": 798,
+        "../../../storage/changeEvents": 871,
+        "../store": 800,
+        "../obligations/store": 912,
+        "../obligations/Forms": 911,
+        "./store": 70001,
+        "./domain": 70002,
+        "./InvoiceForm": 70005,
+        "./PaymentForm": 70006,
+        "./report": 70007,
+        "../export": 897
+      }
+    },
+    {
+      "file": "src/modules/business/payables/InvoiceForm.tsx",
+      "id": 70005,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "../../../ui/components": 796,
+        "../../money/fields": 797,
+        "../../../ui/DateField": 853,
+        "../../../core/id": 803,
+        "../../../core/money": 814,
+        "../../../core/errors": 799,
+        "../../money/domain": 813,
+        "../../documents/ReceiptPhotoButtons": 948,
+        "../../documents/capture": 906,
+        "../../documents/localStore": 835,
+        "../../documents/domain": 905,
+        "../obligations/catalog": 909
+      }
+    },
+    {
+      "file": "src/modules/business/payables/PaymentForm.tsx",
+      "id": 70006,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "../../../ui/components": 796,
+        "../../money/fields": 797,
+        "../../../ui/DateField": 853,
+        "../../money/domain": 813,
+        "../../../core/money": 814,
+        "../../../core/id": 803,
+        "../../../core/errors": 799
+      }
+    },
+    {
+      "file": "src/modules/business/payables/report.ts",
+      "id": 70007,
+      "imports": {
+        "../../tax/domain": 901,
+        "./domain": 70002
+      }
+    },
+    {
+      "file": "src/modules/business/obligations/domain.ts",
+      "id": 910,
+      "imports": {
+        "../../../core/money": 814,
+        "../../../core/errors": 799,
+        "../../money/domain": 813,
+        "./catalog": 909
+      }
+    },
+    {
+      "file": "src/modules/documents/ReviewForm.tsx",
+      "id": 952,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../tax/ExpenseGuideFields": 992,
+        "../tax/expenseGuide": 996,
+        "./CaptureAccount": 21006,
+        "./paymentRecognition": 957,
+        "./capturePolicy": 953,
+        "../money/entryContext": 958,
+        "./reviewContext": 70008,
+        "../../ui/saveFeedback": 802,
+        "./ReceiptPhotoButtons": 948,
+        "../../ui/PhotoAnalysis": 955,
+        "./ai/details": 903,
+        "./ai/types": 902,
+        "../../ui/DateField": 853,
+        "react": 13,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "../../core/id": 803,
+        "../../core/errors": 799,
+        "../../core/money": 814,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../money/domain": 813,
+        "./store": 959,
+        "./domain": 905
+      }
+    },
+    {
+      "file": "src/modules/documents/reviewContext.ts",
+      "id": 70008,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/documents/store.ts",
+      "id": 959,
+      "imports": {
+        "./linkCaptureCommercial": 21022,
+        "../tax/expenseGuide": 996,
+        "../tax/guideStore": 1116,
+        "./ai/details": 903,
+        "../income/store": 965,
+        "../income/domain": 967,
+        "../../core/errors": 799,
+        "../../core/money": 814,
+        "../money/domain": 813,
+        "../bills/domain": 850,
+        "../money/repository": 816,
+        "../money/store": 815,
+        "./domain": 905
+      }
+    },
+    {
+      "file": "src/modules/goals/GoalCalendarTools.web.tsx",
+      "id": 39002,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "expo-router": 790,
+        "../../ui/components": 796,
+        "../../web/files": 889,
+        "../money/domain": 813,
+        "./calendar": 39001,
+        "./reminders": 39003
+      }
+    },
+    {
+      "file": "src/modules/money/MovementForm.tsx",
+      "id": 831,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../tax/ExpenseGuideFields": 992,
+        "../tax/expenseGuide": 996,
+        "../../ui/MeaningHelp": 20014,
+        "./incomePaymentMethods": 20006,
+        "../../design/ThemeProvider": 792,
+        "../../ui/transactionFormStyle": 20001,
+        "./TransactionFormUI": 20000,
+        "./saveAccountMovement": 20005,
+        "./accountScope": 20004,
+        "../documents/paymentRecognition": 957,
+        "./entryContext": 958,
+        "../../ui/saveFeedback": 802,
+        "./TransactionHistory": 1145,
+        "expo-router": 790,
+        "../../ui/DateField": 853,
+        "./CategoryPicker": 1147,
+        "../../core/errors": 799,
+        "react": 13,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "../../core/id": 803,
+        "../../core/money": 814,
+        "../../ui/components": 796,
+        "./domain": 813,
+        "./fields": 797,
+        "./store": 815,
+        "./types": 830
+      }
+    },
+    {
+      "file": "src/modules/money/saveAccountMovement.ts",
+      "id": 20005,
+      "imports": {}
+    },
+    {
+      "file": "src/modules/money/store.ts",
+      "id": 815,
+      "imports": {
+        "./scopedMovements": 21008,
+        "../tax/guideStore": 1116,
+        "../../storage/changeEvents": 871,
+        "../../core/errors": 799,
+        "./repository": 816,
+        "../../core/money": 814,
+        "./domain": 813
+      }
+    },
+    {
+      "file": "src/modules/planilla/PlanillaScreen.tsx",
+      "id": 971,
+      "imports": {
+        "../tax/TaxRoute": 989
+      }
+    },
+    {
+      "file": "src/modules/settings/SettingsScreen.tsx",
+      "id": 982,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "./GeneralNotificationSettings": 70009,
+        "./PayablesSettings": 70010,
+        "./ExpenseGuidanceSettings": 70011,
+        "./BillNotificationSettings": 70013,
+        "../commerce/PlansScreen": 62007,
+        "../admin/AdminSection": 32012,
+        "../../ui/SceneThemeChoice": 32001,
+        "../profile/ProfileName": 21012,
+        "../documents/useReaderOwner": 980,
+        "../documents/readerSetup": 956,
+        "react": 13,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "../../web/recoveryContact": 878,
+        "expo-router": 790,
+        "../../ui/buildVersion": 879,
+        "../../ui/restart": 983,
+        "../../design/ThemeProvider": 792,
+        "../../ui/components": 796,
+        "../../ui/NavigationRail": 812,
+        "../money/fields": 797,
+        "./IdleSettings": 984,
+        "./SecuritySettings": 985,
+        "./BiometricSettings": 986,
+        "../documents/ReceiptReaderSettings": 981
+      }
+    },
+    {
+      "file": "src/modules/settings/GeneralNotificationSettings.tsx",
+      "id": 70009,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../notifications/service": 1115,
+        "../notifications/events": 1113,
+        "../goals/GoalCalendarTools": 39002,
+        "../../core/errors": 799
+      }
+    },
+    {
+      "file": "src/modules/settings/PayablesSettings.tsx",
+      "id": 70010,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../money/localStore": 798,
+        "../../core/errors": 799,
+        "../business/store": 800,
+        "../business/payables/store": 70001,
+        "../business/payables/domain": 70002,
+        "../business/obligations/RecordForm": 922
+      }
+    },
+    {
+      "file": "src/modules/settings/ExpenseGuidanceSettings.tsx",
+      "id": 70011,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../../core/errors": 799,
+        "../tax/guidanceSettings": 70012
+      }
+    },
+    {
+      "file": "src/modules/tax/guidanceSettings.ts",
+      "id": 70012,
+      "imports": {
+        "@react-native-async-storage/async-storage": 1054,
+        "../../core/errors": 799
+      }
+    },
+    {
+      "file": "src/modules/settings/BillNotificationSettings.tsx",
+      "id": 70013,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../../core/errors": 799,
+        "../bills/runtime": 828,
+        "../bills/services": 1144
+      }
+    },
+    {
+      "file": "src/modules/tax/ExpenseGuideFields.tsx",
+      "id": 992,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "expo-router": 790,
+        "./guidanceSettings": 70012,
+        "react": 13,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "./expenseGuide": 996
+      }
+    },
+    {
+      "file": "src/modules/tax/TaxScreen.web.tsx",
+      "id": 990,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../ira/IRATaxPanel": 60011,
+        "./TaxGuidePanel": 991,
+        "react": 13,
+        "expo-router": 790,
+        "../../ui/components": 796,
+        "../money/fields": 797,
+        "../../core/errors": 799,
+        "./localStore": 993,
+        "./types": 898,
+        "./domain": 901,
+        "./TaxForms": 994,
+        "./export": 995
+      }
+    },
+    {
+      "file": "src/modules/tax/expenseGuide.ts",
+      "id": 996,
+      "imports": {
+        "../../core/errors": 799
+      }
+    },
+    {
+      "file": "src/ui/NotificationBell.tsx",
+      "id": 1110,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "../modules/notifications/refresh": 1111,
+        "../modules/notifications/attention": 1112,
+        "../modules/notifications/events": 1113,
+        "react": 13,
+        "react-native": {
+          "View": 110,
+          "Text": 189,
+          "Pressable": 246,
+          "ActivityIndicator": 229,
+          "useWindowDimensions": 270,
+          "Modal": 239,
+          "ScrollView": 134,
+          "TextInput": 256,
+          "KeyboardAvoidingView": 238,
+          "Keyboard": 219,
+          "Platform": 105,
+          "StyleSheet": 29,
+          "AppState": 214,
+          "Image": 179,
+          "Linking": 222
+        },
+        "expo-router": 790,
+        "@expo/vector-icons/Ionicons": 791,
+        "../design/ThemeProvider": 792,
+        "./CloseButton": 1114,
+        "../modules/notifications/service": 1115
+      }
+    }
+  ],
+  "preservation": {
+    "ledgerMethods": [
+      "create",
+      "saveCommercial",
+      "guardLinks"
+    ],
+    "settingsExistingControlsPreserved": true,
+    "existingPushMoved": true,
+    "billOperationalControlsPreserved": true
+  },
+  "relocated": [
+    795,
+    948,
+    949,
+    950,
+    992,
+    953,
+    989,
+    990,
+    991,
+    993,
+    994,
+    995,
+    983,
+    984,
+    985,
+    986
+  ],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1560
+}

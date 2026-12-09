@@ -41,6 +41,7 @@ export default function BusinessScreen() {
    <View style={{flexDirection:'row',flexWrap:'wrap',gap:12,flexBasis:'100%'}}>
     <DashboardAction canvas={canvas} iconColor={canvas?'#B7FFE8':undefined} title="Transacciones y recibos" accessibilityLabel={`Transacciones y recibos: ${h.legalName}`} icon="receipt" onPress={()=>router.push({pathname:'/business-ledger',params:{holderId:h.id}})}/>
     <DashboardAction canvas={canvas} iconColor={canvas?'#FFD5E4':undefined} title="Nómina" accessibilityLabel={`Nómina: ${h.legalName}`} icon="people" tone="coral" onPress={()=>router.push({pathname:'/business-payroll',params:{holderId:h.id}})}/>
+    <DashboardAction canvas={canvas} iconColor={canvas?'#B7FFE8':undefined} title="Cuentas por pagar" icon="documents" onPress={()=>router.push({pathname:'/business-obligations',params:{holderId:h.id,section:'payables'}})}/>
    </View>
    <ActionButton title={expanded===h.id?'Cerrar documentos y herramientas':'Documentos y herramientas'} secondary onPress={()=>setExpanded(expanded===h.id?null:h.id)}/>
    {expanded===h.id?<View style={{gap:8}}>

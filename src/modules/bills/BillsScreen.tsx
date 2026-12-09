@@ -12,19 +12,19 @@ import { BillForm } from './BillForm';
 import { PaymentForm } from './PaymentForm';
 import { billStatus, cadenceLabels, outstanding, shiftDays } from './domain';
 import { refreshBills } from './runtime';
-import { calendarCopy, enableReminders } from './services';
+import { calendarCopy } from './services';
 import type { BillsStore } from './store';
 import type { Bill, BillPayment, BillSnapshot } from './types';
 const empty:BillSnapshot={bills:[],series:[],payments:[],categories:[],movements:[]};
 export default function BillsScreen({embedded=false}:{embedded?:boolean}={}){
  const {scope,billId,view}=useLocalSearchParams<{scope?:string;billId?:string;view?:string}>();const searched=useRef('');const debtOnly=scope==='debts';
  const {colors}=useTheme();const focused=useIsFocused();
- const [store,setStore]=useState<BillsStore|null>(null);const [data,setData]=useState(empty);const [reminders,setReminders]=useState('Comprobando avisos locales…');
+ const [store,setStore]=useState<BillsStore|null>(null);const [data,setData]=useState(empty);
  const [error,setError]=useState('');const [notice,setNotice]=useState('');const [busy,setBusy]=useState(false);
  const [tab,setTab]=useState(view==='calendar'?'calendar':'upcoming');const [month,setMonth]=useState(localToday().slice(0,7));const [limit,setLimit]=useState(50);const [showVoided,setShowVoided]=useState(false);
  const [form,setForm]=useState<Bill|true|null>(null);const [pay,setPay]=useState<Bill|null>(null);const [detailId,setDetailId]=useState<string|null>(null);const [reason,setReason]=useState('');
  const [revisions,setRevisions]=useState<{reason:string;recordedAt:string;beforeJson:string}[]>([]);
- const load=useCallback(async()=>{const result=await refreshBills();setStore(result.store);setData(result.data);setReminders(result.reminderMessage);},[]);
+ const load=useCallback(async()=>{const result=await refreshBills();setStore(result.store);setData(result.data);},[]);
  useEffect(()=>{if(!focused)return;let active=true;const refresh=()=>{void load().catch(()=>{if(active)setError('No pudimos cargar las facturas cifradas. Vuelve a abrir esta sección.');});};refresh();const subscription=AppState.addEventListener('change',s=>{if(s==='active')refresh();});return()=>{active=false;subscription.remove();};},[focused,load]);
  async function action(task:()=>Promise<unknown>,message:string){if(busy)return;setBusy(true);setError('');try{await task();await load();if(message)setNotice(message);}catch(e){setError(userMessage(e));}finally{setBusy(false);}}
  useEffect(()=>{if(focused&&billId&&searched.current!==billId&&data.bills.some(b=>b.id===billId)){searched.current=billId;setDetailId(billId);setReason('');setRevisions([]);}},[focused,billId,data.bills]);
@@ -45,8 +45,7 @@ export default function BillsScreen({embedded=false}:{embedded?:boolean}={}){
   {rows.slice(0,limit).map((b,index)=><View key={b.id} style={{gap:12}}>{tab==='calendar'&&(index===0||rows[index-1].dueDate!==b.dueDate)?<SectionHeading title={b.dueDate}/>:null}{row(b)}</View>)}
   {store&&!rows.length?<Card row><Body>{tab==='paid'?'Aún no hay facturas completamente pagadas.':tab==='calendar'?'Sin facturas para este mes.':showVoided?'No hay facturas anuladas.':'No hay facturas pendientes.'}</Body></Card>:null}
   {rows.length>limit?<ActionButton title="Mostrar más facturas" secondary onPress={()=>setLimit(limit+50)}/>:null}
-  <SectionHeading title="Recordatorios locales"/><Card row><Body>{reminders}</Body><Body muted>No incluyen proveedor ni importe. Se revisan al abrir la app y al volver a ella. Para recibir avisos elige los días de anticipación dentro de cada factura. No se envían a servidores.</Body>{!busy?<><ActionButton title="Activar avisos locales" secondary onPress={()=>void action(async()=>{const granted=await enableReminders();if(!granted)setNotice('Permiso no concedido. Puedes habilitarlo en los ajustes del dispositivo.');},'')}/><ActionButton title="Revisar avisos y próximas fechas" secondary onPress={()=>void action(async()=>undefined,'Fechas y avisos revisados.')}/></>:null}</Card>
-  {!debtOnly?<SectionHeading title="Series recurrentes"/>:null}{pendingGeneration?<Card row><Body>Quedan vencimientos por preparar. Pulsa Revisar avisos y próximas fechas para continuar el lote; no se descartan fechas atrasadas.</Body></Card>:null}
+  {!debtOnly?<SectionHeading title="Series recurrentes"/>:null}{pendingGeneration?<Card row><Body>Quedan vencimientos por preparar. Abre Configuración → Notificaciones para revisar las próximas fechas; no se descartan fechas atrasadas.</Body></Card>:null}
   {debtOnly?null:!data.series.length?<Card row><Body>Puedes elegir frecuencia al añadir una factura.</Body></Card>:data.series.map(s=><Card row key={s.id}><Body style={{fontWeight:'700'}}>{s.provider}</Body><Body>{formatMoney(s.amountCents)} · Cada {s.intervalCount} {cadenceLabels[s.cadence].toLocaleLowerCase('es')} · {s.active?'Activa':'En pausa o terminada'}</Body><Body muted>Próxima fecha por generar: {s.nextDate}{s.endDate?` · Última: ${s.endDate}`:''}. Pausar conserva las facturas ya generadas; puedes anular su pendiente individualmente.</Body>{!busy&&store?<ActionButton title={`${s.active?'Pausar':'Reanudar'} serie: ${s.provider}`} secondary onPress={()=>void action(()=>store.toggleSeries(s.id,!s.active),'Serie actualizada; las facturas existentes se conservan.')}/>:null}</Card>)}
   {form&&store?<BillForm initial={form===true?undefined:form} categories={data.categories} store={store} saved={async()=>{await load();setNotice('Factura guardada. Guardar o editar no confirma pagos nuevos.');}} close={()=>setForm(null)}/>:null}
   {pay&&store?<PaymentForm bill={pay} store={store} movements={data.movements} saved={async()=>{await load();setNotice('Pago vinculado. Consulta el pendiente y el estado de avisos.');}} close={()=>setPay(null)}/>:null}

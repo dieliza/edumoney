@@ -1,0 +1,16 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/expense-guide.test.ts tests/expense-guide-storage.test.ts tests/bill-reminder-settings.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  3 passed (3)
+      Tests  21 passed (21)
+   Start at  13:05:01
+   Duration  1.54s (transform 47%, tests 37%, import 14%, worker 1%)
+
+    Isolate  3 workers spawned · ~160ms startup each (spawn + environment, per file)
+             at least ~321ms faster with isolate: false — reuses workers across files instead of one per file
+

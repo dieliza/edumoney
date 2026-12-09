@@ -1,0 +1,90 @@
+{
+  "scope": "single consolidated release",
+  "limit": 100,
+  "runs": [
+    {
+      "suite": "initial reminder queue/preferences and six bill regressions",
+      "executed": 12,
+      "passed": 12
+    },
+    {
+      "suite": "initial business-payables core",
+      "executed": 6,
+      "passed": 6
+    },
+    {
+      "suite": "expense guide + storage + reminder preferences",
+      "executed": 21,
+      "passed": 21
+    },
+    {
+      "suite": "extended business payables + notification controls",
+      "executed": 14,
+      "passed": 14
+    },
+    {
+      "suite": "2026 guidance + personal photo privacy",
+      "executed": 6,
+      "passed": 4,
+      "failed": 2,
+      "reason": "New tests omitted explicit medical topic; no keyword assumption intended"
+    },
+    {
+      "suite": "corrected new test facts (two selected)",
+      "executed": 2,
+      "passed": 2
+    }
+  ],
+  "executedBeforeArtifact": 61,
+  "packagingIntegrityCheck": 1,
+  "reservedArtifactCases": 9,
+  "reservedOfficialSources": 2,
+  "browserAuthenticated": "not available: no designated empty account",
+  "physicalDevices": "not tested",
+  "generalSuiteAndCI": "not run",
+  "finalStatus": "passed-directed-and-packaged-checks",
+  "typeScript": "pass",
+  "directedESLint": "pass",
+  "packagingChecks": 3,
+  "requiredArtifactExecutions": [
+    {
+      "executed": 3,
+      "passed": 3
+    },
+    {
+      "executed": 3,
+      "passed": 3
+    }
+  ],
+  "additionalArtifactExecutions": [
+    {
+      "executed": 1,
+      "passed": 0,
+      "instrumentationCorrection": "Compared actual preserved exports rather than obsolete exported-name assumption"
+    },
+    {
+      "executed": 2,
+      "passed": 1,
+      "instrumentationCorrection": "Fictitious holder fixture lacked required updated_at"
+    },
+    {
+      "executed": 5,
+      "passed": 4,
+      "instrumentationCorrection": "Mock route needed its ES-module marker"
+    },
+    {
+      "executed": 6,
+      "passed": 6
+    }
+  ],
+  "finishedRecurrenceRegression": {
+    "executed": 1,
+    "passed": 1
+  },
+  "officialSourceChecks": 2,
+  "independentRepositoryIntegrity": "pass",
+  "countBeforePublicationDelivery": 88,
+  "reservedPublicationChecks": 2,
+  "conservativeMaximumForThisDelivery": 95,
+  "browser": "not executed: managed browser control unavailable; no authenticated empty test account"
+}

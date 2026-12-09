@@ -68,7 +68,7 @@ export function evaluateWithholding(p:ContractorPayment,records:SavedPayment[],p
  let rateBps:number|null=null;
  if(p.scope==='excluded')rateBps=0;
  else if((p.scope==='ordinary'&&provider&&['individual','corporation','pass_through'].includes(provider.classification))||p.scope==='statutory_exempt')rateBps=reliefFor(p,reliefs,pending);
- if(p.date.slice(0,4)!=='2026'||p.date>VERIFIED_ON)pending.push('Revalidar vigencia para la fecha: el formulario y catálogo revisados corresponden a 2026.');
+ if(p.date.slice(0,4)!=='2026')pending.push('Revalidar vigencia para la fecha: el formulario y catálogo revisados corresponden a 2026.');
  const taxableCents=p.servicesCents===null||before===null?null:Math.max(0,currentTotal!-50000)-Math.max(0,before-50000);
  const expectedWithheldCents=rateBps===null?null:rateBps===0?0:taxableCents===null?null:percentOf(taxableCents,rateBps);
  const difference=p.actualWithheldCents===null||expectedWithheldCents===null?null:cents(p.actualWithheldCents-expectedWithheldCents);

@@ -104,11 +104,11 @@ export class MoneyStore {
             else if (m.scheduleId || m.incomeType === 'recurring')
                 throw new UserInputError('Confirma los ingresos recurrentes desde su fecha prevista.');
             await this.insert(m);
-            if(m.kind==='expense'&&(m.useKind==='business'||m.useKind==='mixed'))await recordExpenseGuide(this.db,m,expenseAnswers??{use:m.useKind,topic:'unknown',paid:'unknown',reimbursed:'unknown',eligible:'unknown',purpose:'',businessPercent:'',personalOnly:'unknown'});
+            if(m.kind==='expense'&&(expenseAnswers||m.useKind==='business'||m.useKind==='mixed'))await recordExpenseGuide(this.db,m,expenseAnswers??{use:m.useKind,topic:'unknown',paid:'unknown',reimbursed:'unknown',eligible:'unknown',purpose:'',businessPercent:'',personalOnly:'unknown'});
         });
     }
     /** Atomic commercial capture using existing movement, holder, project and ledger tables. */
-    async saveCommercial(input:LedgerMovement,holderId:string,allowDuplicate=false){
+    async saveCommercial(input:LedgerMovement,holderId:string,allowDuplicate=false,expenseAnswers?:ExpenseAnswers){
         if(input.kind!=='income'&&input.kind!=='expense')throw new UserInputError('Comercial corresponde a un gasto o ingreso.');
         if(input.scheduleId||input.incomeType==='recurring')throw new UserInputError('Los cobros programados conservan su registro original. Registra el comercial como cobro recibido.');
         const m={...input,useKind:'business' as const};
@@ -123,7 +123,7 @@ export class MoneyStore {
             await this.validateCategory(m);
             if(previous){await this.guardLinks(previous.id);await this.revision(readMovement(previous),'edit','Clasificación comercial confirmada');await this.db.runAsync('UPDATE movements SET kind=?,amount_cents=?,date=?,description=?,category_id=?,payment_method=?,use_kind=?,updated_at=?,version=version+1 WHERE id=?',m.kind,m.amountCents,m.date,m.description.trim(),m.categoryId,m.paymentMethod,'business',new Date().toISOString(),m.id);}
             else await this.insert(m);
-            if(m.kind==='expense')await recordExpenseGuide(this.db,{...m,version:previous?previous.version+1:m.version},{use:'business',topic:'unknown',paid:'unknown',reimbursed:'unknown',eligible:'unknown',purpose:'',businessPercent:'',personalOnly:'unknown'});
+            if(m.kind==='expense')await recordExpenseGuide(this.db,{...m,version:previous?previous.version+1:m.version},expenseAnswers??{use:'business',topic:'unknown',paid:'unknown',reimbursed:'unknown',eligible:'unknown',purpose:'',businessPercent:'',personalOnly:'unknown'});
             const projectId=`commercial-general:${holderId}`,entryId=`commercial-entry:${m.id}`,version=previous?previous.version+1:m.version;
             const project=await this.db.getFirstAsync<{id:string}>("SELECT id FROM business_projects WHERE holder_id=? AND (id=? OR lower(trim(name))='actividad comercial') ORDER BY rowid LIMIT 1",holderId,projectId);
             if(!project)await this.db.runAsync('INSERT INTO business_projects(id,holder_id,dba_id,name) VALUES(?,?,NULL,?)',projectId,holderId,'Actividad comercial');
@@ -138,6 +138,8 @@ export class MoneyStore {
         return readMovement(m);
     }
     private async guardLinks(id: string, allowDocuments = false) {
+        if(id.startsWith('payable:')||id.startsWith('payable-remit:'))throw new UserInputError('Corrige este pago desde Cuentas por pagar para conservar factura, retención e historial.');
+
         const linked = await this.db.getFirstAsync<{
             n: number;
         }>(`SELECT (

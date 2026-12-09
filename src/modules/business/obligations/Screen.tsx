@@ -1,3 +1,4 @@
+import PayablesScreen from '../payables/Screen';
 import { useCallback,useEffect,useState } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import { Linking } from 'react-native';
@@ -13,7 +14,8 @@ import { Forms,show,type Editor } from './Forms';
 import { BusinessObligationStore } from './store';
 import { obligationHelpSources,obligationsHelp } from './help';
 import type { ObligationsSnapshot,SUTOffer } from './types';
-export default function ObligationsScreen(){
+export default function ObligationsScreen(){const p=useLocalSearchParams<{section?:string;holderId?:string}>();return p.section==='payables'?<PayablesScreen initialHolderId={p.holderId}/>:<OriginalObligationsScreen/>;}
+function OriginalObligationsScreen(){
  const params=useLocalSearchParams<{holderId:string}>();
  const [holderId,setHolderId]=useState(params.holderId??''),[flow,setFlow]=useState<'ivu'|'contractors'>('ivu'),[providerId,setProviderId]=useState('');
  const [data,setData]=useState<ObligationsSnapshot>(),[store,setStore]=useState<BusinessObligationStore>(),[error,setError]=useState(''),[editor,setEditor]=useState<Editor>(),[offer,setOffer]=useState<SUTOffer>(),[sources,setSources]=useState(false);

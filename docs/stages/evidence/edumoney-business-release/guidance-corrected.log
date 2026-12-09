@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/business-guidance-2026.test.ts -t uses the current|keeps user jurisdiction
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 2 skipped (4)
+   Start at  13:16:43
+   Duration  508ms (transform 67%, worker 16%, import 13%, tests 4%)
+

@@ -1,0 +1,18 @@
+[
+  {
+    "name": "services2026",
+    "url": "https://hacienda.pr.gov/sites/default/files/documentos/480.6sp_2026_informativo.pdf",
+    "status": 200,
+    "sha256": "e9e089e21c90694944a7da18147fa315a6f19f21781e41a771782f620cbcb6b0",
+    "bytes": 542432,
+    "checkedOn": "2026-12-09"
+  },
+  {
+    "name": "code2026",
+    "url": "https://hacienda.pr.gov/sites/default/files/codigo_de_rentas_internas_2011_segun_enmendado_28.08.2026.pdf",
+    "status": 200,
+    "sha256": "2551d6c4e94648cac7a1e53e21c1ac20c949dbf362a23b4855049c1560fe686f",
+    "bytes": 9237051,
+    "checkedOn": "2026-12-09"
+  }
+]

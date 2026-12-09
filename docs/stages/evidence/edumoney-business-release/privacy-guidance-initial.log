@@ -1,0 +1,41 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/business-guidance-2026.test.ts tests/data-only-capture.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+ ❯ tests/business-guidance-2026.test.ts (4 tests | 2 failed) 31ms
+   × uses the current PR Code for educational guidance without computing a deduction 6ms
+   × keeps user jurisdiction settings distinct from an official rule 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/business-guidance-2026.test.ts > uses the current PR Code for educational guidance without computing a deduction
+AssertionError: expected 'pending' to be 'potential' // Object.is equality
+
+Expected: "potential"
+Received: "pending"
+
+ ❯ tests/business-guidance-2026.test.ts:5:244
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/business-guidance-2026.test.ts > keeps user jurisdiction settings distinct from an official rule
+AssertionError: expected 'Pendiente de aclarar' to contain 'configuración'
+
+Expected: "configuración"
+Received: "Pendiente de aclarar"
+
+ ❯ tests/business-guidance-2026.test.ts:6:410
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 4 passed (6)
+   Start at  13:16:12
+   Duration  683ms (transform 51%, import 24%, tests 22%, worker 3%)
+
