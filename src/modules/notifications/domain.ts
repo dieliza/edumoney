@@ -3,7 +3,7 @@ import {minimumRemaining} from '../debts/domain';
 import type {Bill} from '../bills/types';
 import type {Debt} from '../debts/types';
 import type {IncomeSchedule} from '../money/types';
-export type InboxNotice={id:string;title:string;body:string;date:string;route:'/bills'|'/debts'|'/money'|'/progress'|'/documents'|'/dictations';params?:{source:'voice';dictation:string}|{tab:'scheduled'}};
+export type InboxNotice={id:string;title:string;body:string;date:string;route:'/bills'|'/debts'|'/money'|'/progress'|'/documents'|'/dictations'|'/business-obligations';params?:{source:'voice';dictation:string}|{tab:'scheduled'}|{section:'payables';holderId:string;invoiceId?:string}};
 export type InboxSources={bills:Bill[];debts:Debt[];schedules:IncomeSchedule[];awards:{id:string;title:string;basis:string;earnedAt:string}[];voiceDrafts?:{id:string;text:string;date:string;kind:'income'|'expense'|null;categoryName:string|null}[]};
 /** Solo proyecta avisos de registros existentes; nunca confirma ni duplica operaciones. */
 export function inboxNotices(data:InboxSources,today:string):InboxNotice[]{const items:InboxNotice[]=[];const represented=new Set<string>();

@@ -14,7 +14,7 @@ import { Forms,show,type Editor } from './Forms';
 import { BusinessObligationStore } from './store';
 import { obligationHelpSources,obligationsHelp } from './help';
 import type { ObligationsSnapshot,SUTOffer } from './types';
-export default function ObligationsScreen(){const p=useLocalSearchParams<{section?:string;holderId?:string}>();return p.section==='payables'?<PayablesScreen initialHolderId={p.holderId}/>:<OriginalObligationsScreen/>;}
+export default function ObligationsScreen(){const p=useLocalSearchParams<{section?:string;holderId?:string;invoiceId?:string}>();return p.section==='payables'?<PayablesScreen key={(p.holderId??'')+':'+(p.invoiceId??'')} initialHolderId={p.holderId}/>:<OriginalObligationsScreen/>;}
 function OriginalObligationsScreen(){
  const params=useLocalSearchParams<{holderId:string}>();
  const [holderId,setHolderId]=useState(params.holderId??''),[flow,setFlow]=useState<'ivu'|'contractors'>('ivu'),[providerId,setProviderId]=useState('');

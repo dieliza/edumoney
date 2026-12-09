@@ -1,3 +1,4 @@
+import {PayablesCalendar} from '../business/payables/PayablesCalendar';
 import {MonthPicker} from '../../ui/MonthPicker';
 import {GoalCalendar} from '../goals/GoalCalendar';
 import { useCallback, useEffect, useState, useRef } from 'react';
@@ -40,7 +41,7 @@ export default function BillsScreen({embedded=false}:{embedded?:boolean}={}){
   <Choices presentation="tabs" label="Vista de facturas" value={tab} options={[[ 'upcoming','Próximas'],['paid','Pagadas'],['calendar','Calendario']]} onChange={v=>{setTab(v);setLimit(50);}}/>
   {!store?<ActivityIndicator color={colors.accent} accessibilityLabel="Cargando facturas"/>:null}
   {tab==='calendar'?<><MonthPicker value={month} onChange={setMonth}/><Body muted>Agenda mensual por vencimiento. Incluye facturas pendientes, pagadas y anuladas; un atraso conserva su fecha original.</Body>{!validMonth(month)?<ErrorNotice message="Selecciona un mes válido en el calendario."/>:null}</>:null}
-  {!debtOnly&&(tab==='calendar'||tab==='upcoming')?<GoalCalendar month={tab==='calendar'?month:undefined} upcoming={tab==='upcoming'}/>:null}
+  {!debtOnly&&(tab==='calendar'||tab==='upcoming')?<><PayablesCalendar month={tab==='calendar'?month:undefined} upcoming={tab==='upcoming'}/><GoalCalendar month={tab==='calendar'?month:undefined} upcoming={tab==='upcoming'}/></>:null}
   {tab==='upcoming'?<><Card row><Body>Una factura programada no es un pago. Los atrasos conservan su vencimiento hasta que registres un cambio con motivo.</Body></Card><ActionButton title={showVoided?'Ver facturas pendientes':'Ver historial de anuladas'} secondary onPress={()=>{setShowVoided(!showVoided);setLimit(50);}}/></>:null}
   {rows.slice(0,limit).map((b,index)=><View key={b.id} style={{gap:12}}>{tab==='calendar'&&(index===0||rows[index-1].dueDate!==b.dueDate)?<SectionHeading title={b.dueDate}/>:null}{row(b)}</View>)}
   {store&&!rows.length?<Card row><Body>{tab==='paid'?'Aún no hay facturas completamente pagadas.':tab==='calendar'?'Sin facturas para este mes.':showVoided?'No hay facturas anuladas.':'No hay facturas pendientes.'}</Body></Card>:null}

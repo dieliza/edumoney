@@ -1,0 +1,60 @@
+{
+  "caseLimit": 100,
+  "runs": [
+    {
+      "cases": 31,
+      "passed": 31,
+      "scope": "schedule math, current form, core payments and item regressions"
+    },
+    {
+      "cases": 5,
+      "passed": 5,
+      "scope": "payment/due offsets, deletion, retained payments, partial forecast and retry"
+    },
+    {
+      "cases": 2,
+      "passed": 2,
+      "scope": "separate date fields and deletion confirmation UI"
+    },
+    {
+      "cases": 2,
+      "passed": 2,
+      "scope": "actual push client merge, hashing, cancellation and unchanged permission/alert paths"
+    },
+    {
+      "cases": 1,
+      "passed": 1,
+      "scope": "overdue warning when payment is scheduled late"
+    },
+    {
+      "cases": 2,
+      "passed": 2,
+      "scope": "package integrity including corrected refresh bridge; unrelated factories/server preserved"
+    },
+    {
+      "cases": 10,
+      "passed": 10,
+      "scope": "final packaged SQL, UI, schedules, cancellation, calendar and push wiring"
+    },
+    {
+      "cases": 3,
+      "passed": 3,
+      "scope": "required artifact dashboard, protected reader and PWA"
+    },
+    {
+      "cases": 2,
+      "passed": 2,
+      "scope": "existing push service health and published243HTML baseline"
+    }
+  ],
+  "executedBeforePublication": 58,
+  "reservedPublicationChecks": 2,
+  "deliveryUpperBound": 60,
+  "typeScript": "pass",
+  "directedESLint": "pass",
+  "build": "payable-payment-reminders-49820e833613",
+  "workerBytes": 29201905,
+  "realPushSent": false,
+  "physicalDevicesAndAuthenticatedBrowser": "not tested; no designated empty account or device/browser control",
+  "fullSuiteOrCI": "not run"
+}

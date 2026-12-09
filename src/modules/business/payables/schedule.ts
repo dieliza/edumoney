@@ -1,0 +1,13 @@
+import {shiftDays} from '../../bills/domain';
+import {validDate} from '../../money/domain';
+import type {InboxNotice} from '../../notifications/domain';
+import type {PayableInvoice} from './domain';
+import type {PayablePayment} from './store';
+export const paymentDate=(i:PayableInvoice)=>i.payOn??i.dueOn;
+export function dateOffset(from:string,to:string){return Math.round((Date.parse(to+'T12:00:00Z')-Date.parse(from+'T12:00:00Z'))/86400000);}
+export const occurrenceDueDate=(i:PayableInvoice,payOn:string)=>shiftDays(payOn,dateOffset(paymentDate(i),i.dueOn));
+export function invoicePending(i:PayableInvoice,payments:PayablePayment[]){return !i.voided&&!i.deletedAt&&payments.filter(p=>!p.reversed&&p.holderId===i.holderId&&p.invoiceId===i.id).reduce((n,p)=>n+p.grossCents,0)<i.servicesCents+i.goodsCents+i.taxCents+i.reimbursedCents;}
+export function invoiceReminderDates(i:PayableInvoice){const pay=paymentDate(i);if(!validDate(pay))return[];const values=[{kind:'before',date:shiftDays(pay,-3)},{kind:'payment',date:pay},{kind:'followup',date:shiftDays(pay,1)},{kind:'due',date:i.dueOn}];return values.filter((v,index)=>values.findIndex(other=>other.date===v.date)===index).sort((a,b)=>a.date.localeCompare(b.date));}
+export type PayablesData={invoices:PayableInvoice[];payments:PayablePayment[];providers:{id:string;name:string}[]};
+export function payablePushPlan(data:PayablesData,now:Date){return data.invoices.filter(i=>invoicePending(i,data.payments)).flatMap(i=>invoiceReminderDates(i).map(e=>({id:'business-payable:'+i.holderId+':'+i.id+':'+e.kind+':'+e.date,at:new Date(e.date+'T09:00:00').getTime()}))).filter(e=>e.at>now.getTime()&&e.at<=now.getTime()+90*86400000).sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id));}
+export function payableInboxNotices(data:PayablesData,today:string):InboxNotice[]{return data.invoices.filter(i=>invoicePending(i,data.payments)).flatMap(i=>{const stage=invoiceReminderDates(i).filter(e=>e.date<=today).at(-1);if(!stage)return[];const overdue=i.dueOn<today;const name=data.providers.find(p=>p.id===i.providerId)?.name??'Proveedor';return [{id:'payable:'+i.holderId+':'+i.id+':'+stage.kind+':'+stage.date,title:overdue?'Factura vencida · pago sin confirmar':stage.kind==='before'?'Próximo pago programado':stage.kind==='payment'?'Pago programado para hoy':'Pago sin confirmar',body:`${name} · Pago programado: ${paymentDate(i)}. Vencimiento: ${i.dueOn}. ${stage.kind==='before'&&!overdue?'Revisa la factura antes de pagar.':'Si ya hiciste el pago, pulsa «Ya pagué» y confirma sus datos para marcarlo como realizado.'}`,date:stage.date,route:'/business-obligations' as const,params:{section:'payables' as const,holderId:i.holderId,invoiceId:i.id}}];});}
