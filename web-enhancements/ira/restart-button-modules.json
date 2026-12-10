@@ -1,0 +1,4 @@
+[
+ {"file":"src/ui/restart.web.ts","id":983,"imports":{}},
+ {"file":"src/ui/RestartAppControl.tsx","id":70500,"imports":{"react/jsx-runtime":7,"react":13,"./components":796,"./restart":983}}
+]

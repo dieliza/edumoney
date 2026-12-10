@@ -1,0 +1,31 @@
+{
+  "baseVersion": 246,
+  "buildName": "restart-button-3adedc603894",
+  "workerBytes": 29220537,
+  "compiled": [
+    {
+      "file": "src/ui/restart.web.ts",
+      "id": 983,
+      "imports": {}
+    },
+    {
+      "file": "src/ui/RestartAppControl.tsx",
+      "id": 70500,
+      "imports": {
+        "react/jsx-runtime": 7,
+        "react": 13,
+        "./components": 796,
+        "./restart": 983
+      }
+    }
+  ],
+  "preservation": {
+    "singleVisibleRestartControl": true,
+    "otherDataActionsPreserved": true,
+    "financialFormulasUnchanged": true,
+    "noStorageCleared": true
+  },
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1603
+}

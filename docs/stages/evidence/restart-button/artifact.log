@@ -1,0 +1,7 @@
+
+> edumoney@1.0.0 verify:web:artifact
+> node scripts/verify-web-release.cjs /workspace/sites/edumoney-ira
+
+PASS packaged dashboard mount, incoming commit and cleanup
+PASS packaged dashboard read failures handled
+PASS protected reader gate, current client and coherent offline assets

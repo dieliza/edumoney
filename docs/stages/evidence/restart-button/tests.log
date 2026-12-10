@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/restart-app.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:48:21
+   Duration  231ms (transform 63%, import 17%, tests 15%, worker 5%)
+

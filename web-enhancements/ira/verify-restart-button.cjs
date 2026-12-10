@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),vm=require('node:vm');
+(async()=>{
+ const graph=require('../funds-trial/host-graph.cjs')(process.argv[2]),cleanups=[],states=[],replaces=[],timers=new Set();
+ const sandbox={URL,window:{location:{href:'https://edumoney.test/settings',pathname:'/settings',search:'',hash:'',replace:url=>replaces.push(url),reload:()=>assert.fail('Should open entry from settings')}},setTimeout:(f,ms)=>{const id=setTimeout(f,ms);timers.add(id);return id;},clearTimeout:id=>{clearTimeout(id);timers.delete(id);}};
+ const ui=Object.fromEntries(['ActionButton','Body','Card'].map(name=>[name,name])),jsx={jsx:(type,props)=>({type,props}),jsxs:(type,props)=>({type,props})},react={useRef:value=>({current:value}),useState:value=>[value,next=>states.push(next)],useEffect:effect=>cleanups.push(effect())},cache=new Map([[7,jsx],[13,react],[796,ui]]);
+ function req(id){if(cache.has(id))return cache.get(id);const exports={};cache.set(id,exports);vm.runInNewContext('('+graph.defs.get(id).factory+')',sandbox)(sandbox,req,null,null,{exports},exports,[]);return exports;}
+ try{
+  const node=req(70500).RestartAppControl(),children=node.props.children.flat(Infinity).filter(Boolean),button=children.find(child=>child.type==='ActionButton');assert.equal(button.props.title,'Reiniciar EduMoney');button.props.onPress();button.props.onPress();await new Promise(resolve=>setTimeout(resolve,170));assert.deepEqual(replaces,['https://edumoney.test/']);assert(states.includes(true),'Visible busy state');assert(!graph.defs.get(982).factory.includes("title:'Reiniciar app'"),'Hidden duplicate removed');assert(graph.defs.get(982).factory.includes('70500).RestartAppControl'),'New control wired into Settings');assert(graph.defs.get(982).factory.includes('Respaldo'),'Backup retained');console.log('PASS packaged Settings restart wiring, visible feedback and double-press protection (1 scenario)');
+ }finally{for(const cleanup of cleanups)cleanup?.();for(const timer of timers)clearTimeout(timer);}
+})().catch(error=>{console.error(error);process.exitCode=1;});

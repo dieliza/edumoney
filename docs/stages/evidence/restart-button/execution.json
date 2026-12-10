@@ -1,0 +1,21 @@
+{
+  "baseVersion": 246,
+  "passed": true,
+  "finalDirectedTests": 6,
+  "testExecutionsIncludingRepeats": 18,
+  "artifactChecksIncludingRepeatedBaseline": 6,
+  "wiringScenariosIncludingAssertionCorrection": 2,
+  "nativeJsCompiles": 2,
+  "conservativeCasesTotal": 28,
+  "limit": 100,
+  "lint": "passed",
+  "typecheck": "passed",
+  "physicalDeviceTests": false,
+  "authenticatedBrowserTests": false,
+  "financialDataDeleted": false,
+  "notes": [
+    "The lint resolver auto-merged Web/native test imports; corrected the test aliasing and reran six cases.",
+    "The first wiring assertion used a literal accent absent from minified source; corrected assertion without changing application and reran.",
+    "Final required artifact verification ran after packaging completed."
+  ]
+}
