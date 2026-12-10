@@ -8,6 +8,8 @@ export async function handleSync(request, env) {
   if (!env.BUCKET) return reply('Sincronización no configurada.', 503);
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(match[1]))), b => b.toString(16).padStart(2, '0')).join('');
   const key = `encrypted-sync/${hash}`;
+  const revoked='revoked-sync/v1/'+hash;
+  if(await env.BUCKET.get(revoked))return reply('Este enlace fue revocado al eliminar la cuenta.',410);
   if (request.method === 'GET') {
     const object = await env.BUCKET.get(key); if (!object) return reply('No hay copia sincronizada.', 404);
     if (object.customMetadata?.deleted === '1') return reply('Este enlace fue eliminado. Crea otro enlace para sincronizar.', 410);
@@ -35,6 +37,7 @@ export async function handleSync(request, env) {
   let payload; try { payload = JSON.parse(new TextDecoder().decode(bytes)); } catch { return reply('Formato cifrado no válido.', 400); }
   if (!payload || typeof payload !== 'object' || Array.isArray(payload) || Object.keys(payload).sort().join(',') !== ['format','version','cipher','kdf','iterations','salt','iv','ciphertext'].sort().join(',') || payload.format !== 'EduMoney-encrypted-backup' || payload.version !== 1 || payload.cipher !== 'AES-256-GCM' || payload.kdf !== 'PBKDF2-SHA256' || payload.iterations !== 600000 || !/^[a-f0-9]{32}$/.test(payload.salt) || !/^[a-f0-9]{24}$/.test(payload.iv) || typeof payload.ciphertext !== 'string' || (payload.ciphertext.length<32||/[^a-f0-9]/.test(payload.ciphertext)) || payload.ciphertext.length % 2) return reply('Solo se aceptan copias cifradas de EduMoney.', 400);
   const result = await env.BUCKET.put(key, bytes, { onlyIf, httpMetadata: { contentType: 'application/json' } });
+  if(await env.BUCKET.get(revoked)){await env.BUCKET.put(key,'',{customMetadata:{deleted:'1'}});return reply('Este enlace fue revocado al eliminar la cuenta.',410);}
   return result ? replyWithTag(result.httpEtag) : reply('Otro dispositivo cambió la copia. Sincroniza y revisa los cambios.', 412);
 }
 function replyWithTag(etag) { return new Response(null, { status: 204, headers: { ETag: etag, 'X-EduMoney-Sync-Version':etag, 'Cache-Control': 'no-store, no-transform' } }); }

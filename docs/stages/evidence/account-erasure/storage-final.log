@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/account-erasure-storage.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  10:19:29
+   Duration  406ms (tests 45%, transform 43%, import 9%, worker 3%)
+

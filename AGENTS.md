@@ -98,3 +98,7 @@ Configuración concentra preferencias generales de funcionamiento, activación/d
 ## Continuidad del trabajo y repositorio autorizado — 9 de diciembre de 2026
 
 Después de solicitar autorización para subir el bloque nativo y guardar en adelante el código y las pruebas en el mismo repositorio, el propietario indicó: «Cuando termines este paso que estás dando ahora, tienes mi autorización para continuar al próximo paso. No tienes que preguntarme». Continuar con los trabajos encargados y guardar su código y evidencia de pruebas en el repositorio existente dieliza/edumoney, sin volver a pedir aprobación por cada bloque. Mantener los límites de pruebas y verificar el contenido antes de subir. Esta continuidad no autoriza publicar credenciales o datos financieros reales, efectuar cobros reales, crear permisos adicionales ni sustituye la configuración de cuentas/firma de las tiendas.
+
+## Alcance comercial actualizado —10 de diciembre de2026
+
+El propietario descartó trabajar planes de pago y su verificación en esta preparación. No volver a proponer integración de compras como requisito de este bloque ni modificar cobros/derechos históricos. EduMoney conserva orientación para clasificar gastos, sin preparar ni radicar planillas. Revisar evidencia existente antes de repetir pruebas o compilaciones; avanzar solo con pendientes no cubiertos o comprobaciones necesarias por un cambio nuevo.

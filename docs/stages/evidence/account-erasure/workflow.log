@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/account-deletion-handler.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  10:11:27
+   Duration  341ms (tests 54%, transform 34%, import 10%, worker 2%)
+

@@ -1,6 +1,6 @@
 const {Buffer}=require('node:buffer');
 const fs=require('fs'),z=require('zlib'),ts=require('typescript'),assert=require('assert/strict');
-module.exports=function(site){
+module.exports=function(site,options={}){
  const worker=fs.readFileSync(site+'/worker/index.js','utf8'),start=worker.indexOf('const ROUTES=')+13;
  let depth=0,q=false,e=false,end=start;
  for(;end<worker.length;end++){const c=worker[end];if(q){if(e)e=false;else if(c==='\\')e=true;else if(c==='"')q=false;}else if(c==='"')q=true;else if(c==='{')depth++;else if(c==='}'&&!--depth){end++;break;}}
@@ -16,6 +16,7 @@ module.exports=function(site){
  const entryAssets=[...html.matchAll(/src="([^"?]+\.js)/g)].map(m=>m[1]).filter(u=>routes[u]&&u.startsWith('/_expo/'));
  const active=new Set(entryAssets),candidates=Object.keys(routes).filter(u=>u.startsWith('/_expo/')&&u.endsWith('.js'));
  for(const u of active){const text=read(u);for(const v of candidates)if(text.includes(v)||text.includes(v.split('/').pop()))active.add(v);}
+ if(options.staticOnly)return {worker,content,routes,html,read,active,entryAssets};
  const defs=new Map(),byAsset=new Map();
  for(const u of active){const text=read(u),sf=ts.createSourceFile(u,text,99,true),ids=[];
   for(const st of sf.statements){const c=st.expression;if(!c||!ts.isCallExpression(c)||c.expression.getText(sf)!=='__d')continue;

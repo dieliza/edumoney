@@ -14,14 +14,17 @@ export async function emailWorkspaceKey(request, env, config, fetchUser = fetch)
   let access;
   try{access=await fetchUser(config.url+'/rest/v1/edumoney_account_access?user_id=eq.'+user.id+'&select=status',{headers:{Authorization:auth,apikey:config.publishableKey},signal:AbortSignal.timeout(10000)});if(!access.ok)return reply('',503);const rows=await access.json();if(!Array.isArray(rows))return reply('',503);if(rows.some(row=>row.status!=='active'))return reply('',403);}catch{return reply('',503);}
   if (!env.BUCKET) return reply('', 503);
+  const erased='erased-accounts/v1/'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(user.id))),b=>b.toString(16).padStart(2,'0')).join('');
+  if(await env.BUCKET.get(erased))return reply('',403);
   const path = 'email-entry-keys/v1/' + user.id;
   let stored = await env.BUCKET.get(path);
   if (!stored) {
     const key = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2,'0')).join('');
-    if (await env.BUCKET.put(path, key, {onlyIf:{etagDoesNotMatch:'*'}})) return reply(key, 200);
+    if (await env.BUCKET.put(path, key, {onlyIf:{etagDoesNotMatch:'*'}})){if(await env.BUCKET.get(erased)){await env.BUCKET.delete(path);return reply('',403);}return reply(key, 200);}
     stored = await env.BUCKET.get(path);
   }
   if (!stored) return reply('', 503);
   const key = await stored.text();
+  if(await env.BUCKET.get(erased))return reply('',403);
   return /^[a-f0-9]{64}$/.test(key) ? reply(key, 200) : reply('', 503);
 }

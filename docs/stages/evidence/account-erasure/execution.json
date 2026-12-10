@@ -1,0 +1,28 @@
+{
+  "baseVersion": 247,
+  "vitestExecutionsIncludingRepeats": 76,
+  "distinctVitestCases": 53,
+  "finalArtifactScenariosPassed": 3,
+  "packagedScenariosPassed": 3,
+  "conservativeBlockCaseBudget": 99,
+  "limit": 100,
+  "skippedFilteredCasesNotApproved": true,
+  "realAccountsErased": 0,
+  "realFinancialRecordsChanged": false,
+  "paidCalls": 0,
+  "nativeBuildsRepeated": 0,
+  "migration": "20261210101453_account_erasure_execution",
+  "databaseFictitiousInsertRolledBack": true,
+  "securityAdvisorNewWarnings": false,
+  "existingWarning": "Leaked Password Protection Disabled",
+  "limits": [
+    "Scoped server erasure only; unlinked/local copies and final retention policy not completed.",
+    "No physical-device or authenticated real-account tests."
+  ],
+  "corrections": [
+    "Fetch fixture types corrected.",
+    "Server import moved below the static delta header to preserve artifact decoding.",
+    "Removed duplicated template placeholder from public page; final page has one valid theme script.",
+    "Verifier fixture syntax corrected."
+  ]
+}

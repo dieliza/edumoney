@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/account-deletion-client.test.ts -t scoped server erasure lifecycle
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 11 skipped (13)
+   Start at  10:18:01
+   Duration  340ms (transform 50%, tests 34%, import 13%, worker 3%)
+

@@ -1,0 +1,2 @@
+PASS packaged endpoint rejects unauthenticated access and executes only owner-scoped fictitious erasure (2 scenarios)
+PASS public theme and current owner/client lifecycle integration (1 scenario)

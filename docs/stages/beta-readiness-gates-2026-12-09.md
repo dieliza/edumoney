@@ -9,11 +9,11 @@
 - Consulta nativa del acceso comprado en el backend existente, con reembolsos y protección ante cambios de sesión. No es compra/restauración de tienda.
 - Solicitud de eliminación y revisión por el propietario, con tabla aislada por usuario y endpoint autenticado. No es borrado completo.
 
-## No habilitar compras ni presentar la app como lista hasta completar
+## Pendientes de lanzamiento — alcance actualizado el10 de diciembre
 
 1. Vincular el proyecto EAS y las cuentas del propietario de Apple Developer, App Store Connect y Play Console; comprobar firma y números únicos sobre los IPA/AAB finales. Nunca subir claves/certificados al repositorio o al chat.
-2. Configurar los productos reales y la integración/validación de transacciones de Apple/Google, compras pendientes, canceladas, restauración, reembolsos y revocación. No derivar acceso de un indicador local ni de regresar de una pantalla de pago. Los precios Web de pago único existentes no son un catálogo aprobado de tiendas.
-3. Completar eliminación efectiva de datos, conservación y comunicaciones. pending/reviewing no cumplen por sí solos el resultado de borrado. No ejecutar pruebas destructivas sobre cuentas reales.
+2. Por instrucción del propietario, no trabajar planes de pago ni su verificación en esta preparación. No borrar registros comerciales históricos ni imponer límites nuevos.
+3. El nuevo flujo programa eliminación efectiva de Auth y copia vinculada del servidor, con revocación, confirmación del propietario y reintentos. Véase account-erasure-2026-12-10.md. El alcance no incluye copias locales, exportaciones o enlaces manuales independientes; terminar política de conservación y comunicaciones antes de certificar privacidad. No ejecutar pruebas destructivas sobre cuentas reales.
 4. Completar datos legales, soporte, privacidad y formularios de las tiendas con hechos verificados; no indicar que no se recoge ningún dato solo porque la base principal es local.
 5. Si se ofrecen push nativas, configurar APNs/FCM y probarlas. Los avisos locales actuales no equivalen a push remotas. No solicitar permisos o tokens al abrir sin una acción o preferencia válida.
 6. Verificar recorrido autenticado en una cuenta vacía designada en iPhone, iPad y Android: instalación, cuenta, cámara/talonario/factura, pago/edición/eliminación, recibos, sincronización/recuperación, bloqueo, aviso, interrupción y actualización. No presentar dimensiones emuladas o Metro como prueba de equipo físico.

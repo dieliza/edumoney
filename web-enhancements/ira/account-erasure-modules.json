@@ -1,0 +1,32 @@
+[
+  {
+    "file": "src/modules/privacy/AccountDeletion.tsx",
+    "id": 70400,
+    "imports": {
+      "react/jsx-runtime": 7,
+      "react": 13,
+      "../../ui/components": 796,
+      "../money/fields": 797,
+      "./deletionApi": 70402
+    }
+  },
+  {
+    "file": "src/modules/privacy/deletionTransport.ts",
+    "id": 70401,
+    "imports": {
+      "../../core/http": 70406
+    }
+  },
+  {
+    "file": "src/modules/privacy/DeletionOwnerPanel.web.tsx",
+    "id": 70404,
+    "imports": {
+      "react/jsx-runtime": 7,
+      "react": 13,
+      "../../web/accountService": 32010,
+      "../../ui/components": 796,
+      "../money/fields": 797,
+      "./deletionTransport": 70401
+    }
+  }
+]
