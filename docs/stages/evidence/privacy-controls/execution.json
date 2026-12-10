@@ -2,11 +2,11 @@
   "baseVersion": 248,
   "vitestExecutionsIncludingRepeats": 78,
   "distinctVitestCases": 77,
-  "artifactScenariosIncludingRepeatedChecks": 12,
+  "artifactScenariosIncludingRepeatedChecks": 15,
   "packagedScenarios": 5,
   "databaseRollbackScenario": 1,
-  "casesBeforeDelivery": 96,
-  "deliveryCasesReserved": 3,
+  "casesBeforeDelivery": 99,
+  "deliveryCasesReserved": 1,
   "maximumCases": 100,
   "nativeJsBuilds": 2,
   "physicalDeviceTests": false,
@@ -18,5 +18,10 @@
     "Owner must privately complete authenticator enrollment.",
     "Offline/unverified or old independent links remain unassociated until identified; external exports must be removed at their destinations.",
     "30-day deadline is an owner-operated commitment; incomplete requests are never automatically deleted by receipt cleanup."
+  ],
+  "notes": [
+    "Build integrity checks and the two native compilations are recorded separately from functional test cases.",
+    "The final publication scenario checks resources and anonymous access together.",
+    "Restored the erasure import before publication and added a dependency-graph build guard."
   ]
 }

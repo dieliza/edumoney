@@ -1,0 +1,19 @@
+{
+  "workerFiles": [
+    "index.js",
+    "http-security.js",
+    "backup-registry.js",
+    "account-erasure.js",
+    "tax-rules.js",
+    "email-entry.js",
+    "content.js",
+    "content-account-selection.js",
+    "owner-assurance.js",
+    "owner-security.js",
+    "content-0.js",
+    "content-1.js",
+    "content-prefixes.js"
+  ],
+  "archiveFilesIncludingHosting": 14,
+  "allErasureDependenciesIncluded": true
+}
