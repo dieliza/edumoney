@@ -24,3 +24,4 @@ export function taxRuleRequest(body:{jurisdiction:string;year:number}):Promise<u
 export function receiptReaderAuthorization():Promise<{Authorization:string}>;
 
 export function commerceRequest(path:'access'|'checkout'|'restore',body?:object):Promise<{plan?:string;url?:string;purchases?:{plan:string;status:string;amount:number;sessionId:string}[]}>;
+export function ownerMfaCommand(action:'status'|'enroll'|'verify'|'cancel',params?:{id?:string;code?:string}):Promise<{factors?:{id:string;status:string}[];aal?:string;id?:string;secret?:string;verified?:boolean;cancelled?:boolean}>;

@@ -102,3 +102,7 @@ Después de solicitar autorización para subir el bloque nativo y guardar en ade
 ## Alcance comercial actualizado —10 de diciembre de2026
 
 El propietario descartó trabajar planes de pago y su verificación en esta preparación. No volver a proponer integración de compras como requisito de este bloque ni modificar cobros/derechos históricos. EduMoney conserva orientación para clasificar gastos, sin preparar ni radicar planillas. Revisar evidencia existente antes de repetir pruebas o compilaciones; avanzar solo con pendientes no cubiertos o comprobaciones necesarias por un cambio nuevo.
+
+## Política aprobada de privacidad —10 de diciembre de2026
+
+Solicitudes confirmadas: plazo operativo máximo30días, con ejecución explícita del propietario. Constancias mínimas de borrado completado:12meses calendario y depuración diaria privada; no purgar solicitudes incompletas ni datos financieros con ese job. Identificar por cuenta los nuevos respaldos del servidor y permitir registrar/eliminar copias antiguas con su código; no atribuir ni borrar enlaces desconocidos por aproximación. Exportaciones externas y copias desconectadas se eliminan desde sus destinos. Mantener revocación criptográfica para no reactivar enlaces antiguos. No contratar Pro ni afirmar que se activó la protección oficial de contraseñas en el plan Free. El alta del autenticador del propietario es privada y requiere que él la complete desde Configuración, nunca compartiendo el secreto en el chat.

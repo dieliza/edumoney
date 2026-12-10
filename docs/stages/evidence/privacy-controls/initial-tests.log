@@ -1,0 +1,16 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/privacy-retention-registry.test.ts tests/owner-mfa-policy.test.ts tests/account-erasure-storage.test.ts tests/account-deletion-handler.test.ts tests/account-deletion-client.test.ts tests/web-sync-server.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  6 passed (6)
+      Tests  72 passed (72)
+   Start at  12:21:12
+   Duration  1.59s (tests 74%, transform 15%, import 9%, worker 2%)
+
+    Isolate  6 workers spawned · ~106ms startup each (spawn + environment, per file)
+             at least ~531ms faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/owner-mfa-boundary.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:39:26
+   Duration  436ms (import 38%, transform 33%, tests 26%, worker 3%)
+

@@ -157,3 +157,15 @@ export async function commerceRequest(path,body){
  if(!['access','checkout','restore'].includes(path))throw Error('Solicitud comercial no válida.');
  const headers=await receiptReaderAuthorization(),r=await accountResponse('/api/commerce/'+path,{method:body?'POST':'GET',headers:{...headers,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'},async response=>({ok:response.ok,data:await response.json()}));const data=r.data;if(!r.ok)throw Error(data.error==='sales_pending'?'Las ventas todavía no están activadas.':data.error==='already_owned'?'Esta cuenta ya tiene ese acceso.':'No pudimos confirmar la compra. Revisa antes de intentar de nuevo.');return data;
 }
+
+/** Owner-only TOTP setup and per-session verification. The secret is never persisted by EduMoney. */
+export async function ownerMfaCommand(action,params={}){return exclusiveAccount(async()=>{
+ const before=identity?.id;if(!before||localOnly)throw Error('Inicia sesión con conexión.');const user=await verified();if(user.id!==before||user.app_metadata?.edumoney_admin!==true)throw Error('Acceso exclusivo del propietario.');const auth=(await client()).auth;
+ let result;
+ if(action==='status'){const data=await checked(auth.mfa.listFactors()),assurance=await checked(auth.mfa.getAuthenticatorAssuranceLevel());result={factors:(data.all??data.totp??[]).filter(f=>f.factor_type==='totp').map(f=>({id:f.id,status:f.status})),aal:assurance.currentLevel};}
+ else if(action==='enroll'){const current=await checked(auth.mfa.listFactors());if(current.totp?.some(f=>f.status==='verified'))throw Error('Ya tienes un autenticador verificado. Verifica esta sesión.');const data=await checked(auth.mfa.enroll({factorType:'totp',friendlyName:'EduMoney propietario'}));result={id:data.id,secret:data.totp.secret};}
+ else if(action==='verify'){if(!/^[a-f0-9-]{36}$/i.test(params.id??'')||!/^\d{6}$/.test(params.code??''))throw Error('Escribe los seis dígitos del autenticador.');const challenge=await checked(auth.mfa.challenge({factorId:params.id}));await checked(auth.mfa.verify({factorId:params.id,challengeId:challenge.id,code:params.code}));result={verified:true};}
+ else if(action==='cancel'){const current=await checked(auth.mfa.listFactors());if(!current.all?.some(f=>f.id===params.id&&f.status==='unverified'))throw Error('Solo se puede cancelar una configuración sin verificar.');await checked(auth.mfa.unenroll({factorId:params.id}));result={cancelled:true};}
+ else throw Error('Acción no válida.');
+ if(identity?.id!==before||localOnly)throw Error('La sesión cambió.');return result;
+});}

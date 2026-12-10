@@ -1,3 +1,4 @@
+import {eraseRegisteredBackup} from './backup-registry.mjs';
 const MAX = 16 * 1024 * 1024;
 const reply = (message, status) => new Response(JSON.stringify({ message }), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 export async function handleSync(request, env) {
@@ -27,6 +28,7 @@ export async function handleSync(request, env) {
   if (request.method === 'DELETE') {
     if (!ifMatch) return reply('Se requiere la versión actual.', 428);
     const result = await env.BUCKET.put(key, '', { onlyIf, customMetadata: { deleted: '1' } });
+    if(result){const owner=await env.BUCKET.get('backup-owners/v1/'+hash);if(owner)await eraseRegisteredBackup(env.BUCKET,(await owner.json()).subject,hash);}
     return result ? new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } }) : reply('La copia cambió. Vuelve a revisarla.', 412);
   }
   if (Number(request.headers.get('Content-Length')) > MAX) return reply('Copia demasiado grande.', 413);

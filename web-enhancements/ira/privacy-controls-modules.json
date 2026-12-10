@@ -1,0 +1,102 @@
+[
+  {
+    "file": "src/modules/privacy/AccountDeletion.tsx",
+    "id": 70400,
+    "imports": {
+      "react/jsx-runtime": 7,
+      "react": 13,
+      "../../ui/components": 796,
+      "../money/fields": 797,
+      "./deletionApi": 70402
+    }
+  },
+  {
+    "file": "src/modules/privacy/deletionTransport.ts",
+    "id": 70401,
+    "imports": {
+      "../../core/http": 70406,
+      "./retentionPolicy": 71003
+    }
+  },
+  {
+    "file": "src/modules/privacy/DeletionOwnerPanel.web.tsx",
+    "id": 70404,
+    "imports": {
+      "react/jsx-runtime": 7,
+      "react": 13,
+      "../../web/accountService": 32010,
+      "../../ui/components": 796,
+      "../money/fields": 797,
+      "./deletionTransport": 70401
+    }
+  },
+  {
+    "file": "src/web/sync.ts",
+    "id": 70301,
+    "imports": {
+      "./syncIdentity": 70300,
+      "./autoSyncStatus": 873,
+      "./syncRevision": 1164,
+      "./syncErrors": 874,
+      "../core/http": 1163,
+      "@noble/hashes/sha2.js": 1154,
+      "@noble/hashes/utils.js": 1157,
+      "./syncRuntime": 1165,
+      "../modules/money/localStore": 798,
+      "../modules/backup/store": 887,
+      "../modules/backup/cryptoCore": 888,
+      "./syncSettings": 1166,
+      "./accountPairing": 70302,
+      "../modules/privacy/backupRegistryApi": 71001
+    }
+  },
+  {
+    "file": "src/modules/privacy/IndependentBackups.tsx",
+    "id": 71000,
+    "imports": {
+      "react/jsx-runtime": 7,
+      "react": 13,
+      "../../ui/components": 796,
+      "../money/fields": 797,
+      "./backupRegistryApi": 71001
+    }
+  },
+  {
+    "file": "src/modules/privacy/backupRegistryApi.web.ts",
+    "id": 71001,
+    "imports": {
+      "../../web/accountService": 32010,
+      "./backupRegistryTransport": 71002
+    }
+  },
+  {
+    "file": "src/modules/privacy/backupRegistryTransport.ts",
+    "id": 71002,
+    "imports": {
+      "../../core/http": 70406
+    }
+  },
+  {
+    "file": "src/modules/privacy/retentionPolicy.ts",
+    "id": 71003,
+    "imports": {
+      "../../../supabase/functions/edumoney-account-deletion/policy.js": 71004
+    }
+  },
+  {
+    "file": "supabase/functions/edumoney-account-deletion/policy.js",
+    "id": 71004,
+    "imports": {}
+  },
+  {
+    "file": "src/modules/privacy/OwnerMfaControls.web.tsx",
+    "id": 71005,
+    "imports": {
+      "react/jsx-runtime": 7,
+      "react": 13,
+      "../../web/accountService": 32010,
+      "../../ui/components": 796,
+      "../money/fields": 797
+    }
+  }
+]

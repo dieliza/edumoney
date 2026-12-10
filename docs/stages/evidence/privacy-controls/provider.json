@@ -1,0 +1,11 @@
+{
+  "project": "kvjrxcvxwoezajarvtgb",
+  "organization": "EduMoney",
+  "plan": "free",
+  "officialLeakedPasswordProtection": "requires Pro or higher",
+  "publishedStartingPriceUSDPerMonth": 25,
+  "pricingSource": "https://supabase.com/pricing",
+  "passwordSource": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+  "planChanged": false,
+  "verifiedDate": "2026-12-10"
+}

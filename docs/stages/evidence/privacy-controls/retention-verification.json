@@ -1,0 +1,13 @@
+{
+  "migration": "20261210123255_privacy_receipt_retention",
+  "schedule": "17 12 * * *",
+  "job": "edumoney-expire-deletion-receipts",
+  "active": true,
+  "privateSchema": "edumoney_internal",
+  "anonymousExecution": false,
+  "authenticatedExecution": false,
+  "expiredFictitiousReceiptRemoved": true,
+  "pendingFictitiousRequestPreserved": true,
+  "fictitiousChangesRolledBack": true,
+  "ownerControlsErasure": true
+}

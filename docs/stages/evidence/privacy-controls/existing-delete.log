@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/privacy-retention-registry.test.ts -t existing sync delete action
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 14 skipped (16)
+   Start at  12:42:02
+   Duration  265ms (transform 46%, tests 34%, import 17%, worker 3%)
+

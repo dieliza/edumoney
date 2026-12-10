@@ -1,0 +1,4 @@
+PASS packaged synchronization registers ownership before upload and aborts an unregistered upload (2 scenarios)
+PASS current account SDK is reused for owner MFA without automatic enrollment (1 scenario)
+PASS single Settings controls and approved public retention policy (1 scenario)
+PASS real packaged workspace/registry routes associate a new fictitious account backup without financial data (1 scenario)

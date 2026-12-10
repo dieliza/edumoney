@@ -1,3 +1,4 @@
+import {registerAccountBackup,workspaceBackupAccess} from '../../web-server/backup-registry.mjs';
 export async function emailWorkspaceKey(request, env, config, fetchUser = fetch) {
   const headers = {'Cache-Control':'no-store', 'Content-Type':'text/plain','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
   const reply = (body, status) => new Response(body, {status, headers});
@@ -20,11 +21,12 @@ export async function emailWorkspaceKey(request, env, config, fetchUser = fetch)
   let stored = await env.BUCKET.get(path);
   if (!stored) {
     const key = Array.from(crypto.getRandomValues(new Uint8Array(32)), b => b.toString(16).padStart(2,'0')).join('');
-    if (await env.BUCKET.put(path, key, {onlyIf:{etagDoesNotMatch:'*'}})){if(await env.BUCKET.get(erased)){await env.BUCKET.delete(path);return reply('',403);}return reply(key, 200);}
+    if (await env.BUCKET.put(path, key, {onlyIf:{etagDoesNotMatch:'*'}})){if(await env.BUCKET.get(erased)){await env.BUCKET.delete(path);return reply('',403);}await registerAccountBackup(env.BUCKET,user.id,await workspaceBackupAccess(user.id,key));return reply(key, 200);}
     stored = await env.BUCKET.get(path);
   }
   if (!stored) return reply('', 503);
   const key = await stored.text();
   if(await env.BUCKET.get(erased))return reply('',403);
-  return /^[a-f0-9]{64}$/.test(key) ? reply(key, 200) : reply('', 503);
+  if(!/^[a-f0-9]{64}$/.test(key))return reply('',503);
+  await registerAccountBackup(env.BUCKET,user.id,await workspaceBackupAccess(user.id,key));return reply(key,200);
 }

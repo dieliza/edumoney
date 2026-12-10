@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/privacy-retention-registry.test.ts -t oversized streamed|erases the selected copy
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 15 skipped (17)
+   Start at  12:43:17
+   Duration  308ms (transform 49%, tests 33%, import 14%, worker 4%)
+

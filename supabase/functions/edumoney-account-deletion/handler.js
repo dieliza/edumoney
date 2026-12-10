@@ -1,7 +1,9 @@
+import {ownerAssuranceSatisfied} from '../_shared/owner-assurance.js';
+import {deletionDueAt,receiptExpiresAt} from './policy.js';
 const ORIGIN='https://edumoney-web.diegoluissantospabon.chatgpt.site';
 const TENANT='https://kvjrxcvxwoezajarvtgb.supabase.co';
 const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(v);
-const safe=row=>row?{id:row.request_id,status:row.status,requestedAt:row.requested_at,reviewedAt:row.reviewed_at}:null;
+const safe=row=>row?{id:row.request_id,status:row.status,requestedAt:row.requested_at,reviewedAt:row.reviewed_at,dueAt:deletionDueAt(row.requested_at),receiptExpiresAt:receiptExpiresAt(row.erasure_completed_at)}:null;
 async function body(request){const reader=request.body?.getReader();if(!reader)return null;const chunks=[];let size=0;for(;;){const r=await reader.read();if(r.done)break;size+=r.value.length;if(size>2048){await reader.cancel();throw Error('size');}chunks.push(r.value);}const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}return JSON.parse(new TextDecoder().decode(bytes));}
 /** Requests plus explicit owner execution. No client can select a target account. */
 export async function handleDeletionRequest(request,env,fetcher=fetch){
@@ -17,7 +19,8 @@ export async function handleDeletionRequest(request,env,fetcher=fetch){
   const verified=await fetcher(TENANT+'/auth/v1/user',{headers:{apikey:env.SUPABASE_ANON_KEY??secret,Authorization:token},signal:AbortSignal.timeout(15000)});if(!verified.ok)return reply(401,{error:'signin_required'});const caller=await verified.json(),id=caller?.id;if(!uuid(id))return reply(401,{error:'signin_required'});
   const fresh=await api('/auth/v1/admin/users/'+id),user=fresh?.user??fresh;if(user?.id!==id||!user.email_confirmed_at||user.deleted_at||(user.banned_until&&Date.parse(user.banned_until)>Date.now()))return reply(401,{error:'signin_required'});
   const owner=user.app_metadata?.edumoney_admin===true;
-  const root='/rest/v1/edumoney_account_deletion_requests',columns='user_id,request_id,status,requested_at,reviewed_at,reviewed_by';
+  if(owner&&!ownerAssuranceSatisfied(user,token))return reply(403,{error:'mfa_required'});
+  const root='/rest/v1/edumoney_account_deletion_requests',columns='user_id,request_id,status,requested_at,reviewed_at,reviewed_by,erasure_completed_at';
   async function mine(){const rows=await api(root+'?user_id=eq.'+id+'&select='+columns);if(!Array.isArray(rows))throw Error('backend');return rows[0]??null;}
   if(request.method==='GET'){
    const url=new URL(request.url);if(url.searchParams.get('view')==='owner'){

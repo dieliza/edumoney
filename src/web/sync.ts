@@ -1,3 +1,4 @@
+import {registerCurrentBackup} from '../modules/privacy/backupRegistryApi';
 import {canonicalSyncTables} from './syncIdentity';
 import {updateAutoSync} from './autoSyncStatus';
 import {syncResponseRevision,normalizeSyncRevision} from './syncRevision';
@@ -31,6 +32,7 @@ async function upload(local: BackupPayload, settings: SyncSettings, remoteTag?: 
   const body = await encryptBackup(JSON.stringify(local), keys.encryption, async n => syncRandom(n));
   if (body.length > 16 * 1024 * 1024) throw new SyncFailure('size');
   const active=await syncSettings();if(active?.code!==settings.code||automatic&&active.automatic===false)throw Error('El enlace cambió. No se enviaron los datos.');
+  await registerCurrentBackup(keys.access);
   const response = await syncRequest( { method: 'PUT', headers: { Authorization: `Bearer ${keys.access}`, 'Content-Type': 'application/json', ...(remoteTag ? { 'If-Match': normalizeSyncRevision(remoteTag)! } : { 'If-None-Match': '*' }) }, body, cache: 'no-store',keepalive:body.length<60000 });
   if (!response.ok) throw syncHttpFailure(response.status);
   const confirmedTag=syncResponseRevision(response);if(!confirmedTag)throw new SyncFailure('version');

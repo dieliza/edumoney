@@ -1,3 +1,4 @@
+import {ownerAssuranceSatisfied} from '../_shared/owner-assurance.js';
 const ORIGIN='https://edumoney-web.diegoluissantospabon.chatgpt.site';
 const validId=id=>typeof id==='string'&&/^[a-f0-9]{8}-[a-f0-9-]{27}$/.test(id);
 export async function handleAdmin(request,env,fetcher=fetch){
@@ -14,6 +15,7 @@ export async function handleAdmin(request,env,fetcher=fetch){
   const verified=await fetcher(url+'/auth/v1/user',{headers:{apikey:env.SUPABASE_ANON_KEY??secret,Authorization:token},signal:AbortSignal.timeout(15000)});if(!verified.ok)return reply(401,{error:'La sesión no es válida.'});const raw=await verified.json(),user=raw.user??raw;if(!validId(user.id))return reply(401,{error:'La sesión no es válida.'});
   const fresh=await api('/auth/v1/admin/users/'+user.id);const actor=fresh.data?.user??fresh.data;
   if(!fresh.ok||actor?.id!==user.id||actor.app_metadata?.edumoney_admin!==true||!actor.email_confirmed_at||actor.deleted_at||(actor.banned_until&&new Date(actor.banned_until)>new Date())||await state(user.id)!=='active')return reply(403,{error:'Acceso reservado a la cuenta administradora.'});
+  if(!ownerAssuranceSatisfied(actor,token))return reply(403,{error:'Verifica tu segundo factor en Configuración → Acceso y contraseñas.'});
   const text=await request.text();if(text.length>4096)return reply(413,{error:'Solicitud demasiado grande.'});let body;try{body=JSON.parse(text);}catch{return reply(400,{error:'Solicitud no válida.'});}
   if(body.action==='list'){
    const page=Number(body.page??1);if(!Number.isInteger(page)||page<1||page>100000)return reply(400,{error:'Página no válida.'});
