@@ -1,0 +1,14 @@
+{
+  "baseVersion": 250,
+  "buildName": "login-sync-call-fix-695bb3deb925",
+  "workerBytes": 30284899,
+  "compiled": [],
+  "preservation": {
+    "deferredSyncLookup": true,
+    "financialFactoriesPreserved": true,
+    "noAccountDataChanges": true
+  },
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1612
+}
