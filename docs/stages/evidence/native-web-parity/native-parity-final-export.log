@@ -1,0 +1,62 @@
+Using src/app as the root directory for Expo Router.
+Starting Metro Bundler
+
+| (node:8637) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:8637) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Web Bundling failed 57250ms index.ts (1587 modules)
+Unable to resolve "/account/config.mjs" from "src/web/accountService.js"
+[0m [90m  9 |[39m [36mconst[39m bytes[33m=[39ms[33m=>[39m[33mUint8Array[39m[33m.[39m[36mfrom[39m(atob(s)[33m,[39mc[33m=>[39mc[33m.[39mcharCodeAt([35m0[39m))[33m;[39m
+ [90m 10 |[39m [36masync[39m [36mfunction[39m client(){
+[31m[1m>[22m[39m[90m 11 |[39m  [36mif[39m([33m![39mclientPromise)clientPromise[33m=[39m([36masync[39m()[33m=>[39m{[36mconst[39m configPath[33m=[39m[32m'/account/config.mjs'[39m[33m,[39msdkPath[33m=[39m[32m'/account/supabase-sdk.mjs'[39m[33m;[39m[36mconst[39m {[36mdefault[39m[33m:[39mc}[33m=[39m[36mawait[39m [36mimport[39m(configPath)[33m;[39m[36mif[39m(c[33m.[39menabled[33m!==[39m[36mtrue[39m[33m||[39mc[33m.[39mprojectRef[33m!==[39m[32m'kvjrxcvxwoezajarvtgb'[39m[33m||[39mc[33m.[39murl[33m!==[39m[32m'https://kvjrxcvxwoezajarvtgb.supabase.co'[39m)[36mthrow[39m [33mError[39m([32m'El acceso de cuentas todavía no está disponible. Conserva tus datos.'[39m)[33m;[39m[36mconst[39m {createClient}[33m=[39m[36mawait[39m [36mimport[39m(sdkPath)[33m;[39m[36mreturn[39m createClient(c[33m.[39murl[33m,[39mc[33m.[39mpublishableKey[33m,[39m{auth[33m:[39m{persistSession[33m:[39m[36mfalse[39m[33m,[39mautoRefreshToken[33m:[39m[36mtrue[39m[33m,[39mdetectSessionInUrl[33m:[39m[36mfalse[39m[33m,[39mstorageKey[33m:[39m[32m'edumoney-required-account-memory'[39m}})[33m;[39m})()[33m;[39m[36mreturn[39m clientPromise[33m;[39m
+ [90m    |[39m                                                               [31m[1m^[22m[39m
+ [90m 12 |[39m }
+ [90m 13 |[39m [36masync[39m [36mfunction[39m checked(promise){[36mconst[39m result[33m=[39m[36mawait[39m promise[33m;[39m[36mif[39m(result[33m.[39merror)[36mthrow[39m [33mError[39m([32m'No se pudo completar. Revisa el correo, la contraseña y la conexión.'[39m)[33m;[39m[36mreturn[39m result[33m.[39mdata[33m;[39m}
+ [90m 14 |[39m [36masync[39m [36mfunction[39m verified(token){[36mconst[39m data[33m=[39m[36mawait[39m checked(([36mawait[39m client())[33m.[39mauth[33m.[39mgetUser(token))[33m;[39m[36mif[39m([33m![39mdata[33m?[39m[33m.[39muser[33m?[39m[33m.[39mid[33m||[39m[33m![39mdata[33m.[39muser[33m.[39memail_confirmed_at)[36mthrow[39m [33mError[39m([32m'Confirma primero tu correo electrónico.'[39m)[33m;[39m[36mreturn[39m data[33m.[39muser[33m;[39m}[0m
+
+Import stack:
+
+ src/web/accountService.js
+ | import "/account/config.mjs"
+
+ src/modules/commerce/PlansScreen.web.tsx
+ | import "../../web/accountService"
+
+ src/modules/settings/SettingsScreen.tsx
+ | import "../commerce/PlansScreen"
+
+ src/app/settings.tsx
+ | import "../modules/settings/SettingsScreen"
+
+ src/app (require.context)
+
+
+Error: Unable to resolve module /account/config.mjs from /workspace/edumoney/src/web/accountService.js:
+
+None of these files exist:
+  * ../../account/config.mjs(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css)
+  * ../../account/config.mjs
+[0m [90m  9 |[39m [36mconst[39m bytes[33m=[39ms[33m=>[39m[33mUint8Array[39m[33m.[39m[36mfrom[39m(atob(s)[33m,[39mc[33m=>[39mc[33m.[39mcharCodeAt([35m0[39m))[33m;[39m
+ [90m 10 |[39m [36masync[39m [36mfunction[39m client(){
+[31m[1m>[22m[39m[90m 11 |[39m  [36mif[39m([33m![39mclientPromise)clientPromise[33m=[39m([36masync[39m()[33m=>[39m{[36mconst[39m configPath[33m=[39m[32m'/account/config.mjs'[39m[33m,[39msdkPath[33m=[39m[32m'/account/supabase-sdk.mjs'[39m[33m;[39m[36mconst[39m {[36mdefault[39m[33m:[39mc}[33m=[39m[36mawait[39m [36mimport[39m(configPath)[33m;[39m[36mif[39m(c[33m.[39menabled[33m!==[39m[36mtrue[39m[33m||[39mc[33m.[39mprojectRef[33m!==[39m[32m'kvjrxcvxwoezajarvtgb'[39m[33m||[39mc[33m.[39murl[33m!==[39m[32m'https://kvjrxcvxwoezajarvtgb.supabase.co'[39m)[36mthrow[39m [33mError[39m([32m'El acceso de cuentas todavía no está disponible. Conserva tus datos.'[39m)[33m;[39m[36mconst[39m {createClient}[33m=[39m[36mawait[39m [36mimport[39m(sdkPath)[33m;[39m[36mreturn[39m createClient(c[33m.[39murl[33m,[39mc[33m.[39mpublishableKey[33m,[39m{auth[33m:[39m{persistSession[33m:[39m[36mfalse[39m[33m,[39mautoRefreshToken[33m:[39m[36mtrue[39m[33m,[39mdetectSessionInUrl[33m:[39m[36mfalse[39m[33m,[39mstorageKey[33m:[39m[32m'edumoney-required-account-memory'[39m}})[33m;[39m})()[33m;[39m[36mreturn[39m clientPromise[33m;[39m
+ [90m    |[39m                                                               [31m[1m^[22m[39m
+ [90m 12 |[39m }
+ [90m 13 |[39m [36masync[39m [36mfunction[39m checked(promise){[36mconst[39m result[33m=[39m[36mawait[39m promise[33m;[39m[36mif[39m(result[33m.[39merror)[36mthrow[39m [33mError[39m([32m'No se pudo completar. Revisa el correo, la contraseña y la conexión.'[39m)[33m;[39m[36mreturn[39m result[33m.[39mdata[33m;[39m}
+ [90m 14 |[39m [36masync[39m [36mfunction[39m verified(token){[36mconst[39m data[33m=[39m[36mawait[39m checked(([36mawait[39m client())[33m.[39mauth[33m.[39mgetUser(token))[33m;[39m[36mif[39m([33m![39mdata[33m?[39m[33m.[39muser[33m?[39m[33m.[39mid[33m||[39m[33m![39mdata[33m.[39muser[33m.[39memail_confirmed_at)[36mthrow[39m [33mError[39m([32m'Confirma primero tu correo electrónico.'[39m)[33m;[39m[36mreturn[39m data[33m.[39muser[33m;[39m}[0m
+
+Import stack:
+
+ src/web/accountService.js
+ | import "/account/config.mjs"
+
+ src/modules/commerce/PlansScreen.web.tsx
+ | import "../../web/accountService"
+
+ src/modules/settings/SettingsScreen.tsx
+ | import "../commerce/PlansScreen"
+
+ src/app/settings.tsx
+ | import "../modules/settings/SettingsScreen"
+
+ src/app (require.context)

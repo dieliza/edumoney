@@ -114,3 +114,8 @@ Antes de publicar JavaScript, comprobar también el arranque completo del artefa
 ## Autorización expresa y cambios limitados —12 de diciembre de2026
 
 Por instrucción del propietario, no realizar cambios ni tomar iniciativas de modificación sin una solicitud o autorización expresa. Las autorizaciones anteriores para continuar autónomamente no autorizan cambios adicionales. Limitar cada trabajo a los elementos solicitados; conservar los demás accesos, diseño, datos y funciones. No sustituir secciones del dashboard ni agregar o retirar botones por iniciativa propia.
+
+## Paridad Web, iOS y Android —12 de diciembre de2026
+
+Por autorización expresa del propietario, las funciones activas de EduMoney Web deben tener un equivalente funcional en iOS y Android y reutilizar datos, esquemas y lógica financiera. Una nueva función no se considera entregada en todas las plataformas por tener un botón, un archivo vacío o una compilación solo Web. Revisar variantes .web/.native y documentar comprobaciones reales y límites del sistema operativo. No cambiar fórmulas, reactivar Planillas, añadir compras ni conceder permisos administrativos para simular paridad. Los permisos del sistema, biometría y credenciales privadas se configuran por dispositivo y no se incluyen en sincronización.
+La recepción automática nativa debe respetar las superficies editables y comprobar su cancelación también dentro de la transacción de restauración. Conservar el veto transaccional, validación del esquema, integridad financiera y revisión explícita de conflictos. El acceso local por biometría o contraseña previamente verificada no concede una sesión de servidor ni permisos de propietario.

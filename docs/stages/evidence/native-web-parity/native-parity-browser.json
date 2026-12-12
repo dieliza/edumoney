@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "cases": 1,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "publicAccessVisible": true,
+  "javascriptErrors": [],
+  "realAccountLogin": false,
+  "physicalDevice": false
+}

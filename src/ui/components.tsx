@@ -6,7 +6,7 @@ import {RecordSurface} from './RecordSurface';
 import { fixed } from '../design/tokens';
 import { useIsFocused, router } from 'expo-router';
 import {useState,useSyncExternalStore, type ComponentProps, type PropsWithChildren } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, KeyboardAvoidingView, Keyboard, Platform, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
+import { Image,Pressable, ScrollView, StyleSheet, Text, View, KeyboardAvoidingView, Keyboard, Platform, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
@@ -76,7 +76,7 @@ export function Waves() {
   </View>;
 }
 export function Screen({ children, title, subtitle, welcome = false, demo = true, keyboardForm = false, back = !welcome, beforeBack, dashboard = false,chartMonth }: PropsWithChildren<{ title: string; subtitle?: string; dashboard?: boolean; chartMonth?: string; welcome?: boolean; demo?: boolean; keyboardForm?: boolean; back?: boolean; beforeBack?:()=>void }>) {
-  const { name, colors, notice } = useTheme();
+  const { name, colors, notice,preference } = useTheme();
   const { width } = useWindowDimensions();
   const focused = useIsFocused();
   if (!focused) return null;
@@ -84,6 +84,7 @@ export function Screen({ children, title, subtitle, welcome = false, demo = true
   return <LinearGradient testID={`theme-${name}`} colors={colors.gradient} style={{ flex: 1 }}>
     <StatusBar style={name === 'dark' ? 'light' : 'dark'} />
     <Waves />
+    {Platform.OS!=='web'&&preference==='crash-boat'?<Image source={require('../../assets/themes/crash-boat-720.webp')} resizeMode="cover" pointerEvents="none" importantForAccessibility="no-hide-descendants" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}/>:null}
     <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1 }}>
       <View style={{width:'100%',position:'relative'}}>
       {back&&!dashboard?<View style={{position:'absolute',left:width>1040?(width-1040)/2+8:8,top:8,zIndex:2}}><ArrowBack beforeBack={beforeBack} color={headerInk} fallback={title==='Mi dinero'?'/':'/money'}/></View>:null}

@@ -1,0 +1,10 @@
+import {expect,it,vi} from 'vitest';
+import {createHash} from 'node:crypto';
+import {getOrCreateEducationDevice,ownerDeviceAccess,ownerFetch,adminAction} from '../src/native/ownerTransport';
+const h=vi.hoisted(()=>({stored:null as string|null,fetch:vi.fn(async()=>new Response('',{status:403}))}));
+vi.mock('expo-secure-store',()=>({WHEN_UNLOCKED_THIS_DEVICE_ONLY:6,getItemAsync:async()=>h.stored,setItemAsync:async(_k:string,v:string)=>{h.stored=v;}}));
+vi.mock('../src/web/syncRuntime.native',()=>({syncRandom:(n:number)=>new Uint8Array(n).fill(4)}));
+vi.mock('../src/core/http',()=>({fetchWithTimeout:h.fetch}));
+vi.mock('../src/native/accountSession',()=>({nativeAccountIdentity:()=>null,nativeAccountContext:()=>undefined,nativeAccountAuthorization:vi.fn()}));
+it('keeps a stable private device token and displays only its public fingerprint',async()=>{const token=await getOrCreateEducationDevice(),device=await ownerDeviceAccess();expect(token).toHaveLength(64);expect(await getOrCreateEducationDevice()).toBe(token);expect(device.id).toBe(createHash('sha256').update(token).digest('hex'));expect(device.id).not.toBe(token);});
+it('does not grant administration, retry a refusal or send secrets to arbitrary origins',async()=>{const device=await ownerDeviceAccess();expect((await ownerFetch('/api/education/admin',{headers:device.headers})).status).toBe(403);expect(h.fetch).toHaveBeenCalledOnce();expect(()=>ownerFetch('https://untrusted.example/')).toThrow('Ruta');await expect(adminAction('delete')).rejects.toThrow('propietario');expect(h.fetch).toHaveBeenCalledOnce();});

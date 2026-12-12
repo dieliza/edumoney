@@ -1,0 +1,15 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-bank-files.test.ts tests/native-sync-safety.test.ts tests/banking.test.ts tests/banking-reports.test.ts tests/backup-native.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  5 passed (5)
+      Tests  30 passed (30)
+   Start at  20:14:24
+   Duration  1.74s (tests 56%, import 25%, transform 17%, worker 2%)
+
+    Isolate  5 workers spawned · ~127ms startup each (spawn + environment, per file)
+             at least ~510ms faster with isolate: false — reuses workers across files instead of one per file

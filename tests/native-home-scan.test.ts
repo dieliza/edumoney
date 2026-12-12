@@ -1,0 +1,18 @@
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {beforeEach,expect,it,vi} from 'vitest';
+import {HomeScanButton} from '../src/ui/HomeScanButton';
+const h=vi.hoisted(()=>({design:'futuristic',button:undefined as undefined|{disabled:boolean;onPress():void},alert:vi.fn(),capture:vi.fn(async()=>null),push:vi.fn()}));
+vi.mock('react-native',()=>({Alert:{alert:h.alert}}));
+vi.mock('expo-router',()=>({router:{push:h.push}}));
+vi.mock('../src/design/dashboard/preference',()=>({useDashboardDesign:()=>({design:h.design})}));
+vi.mock('../src/modules/documents/capture',()=>({captureImage:h.capture}));
+vi.mock('../src/modules/documents/localStore',()=>({getDocumentStore:async()=>({snapshot:async()=>({}),findImageDuplicate:async()=>null})}));
+vi.mock('../src/modules/documents/ReviewForm',()=>({ReviewForm:()=>null}));
+vi.mock('../src/modules/money/fields',()=>({Sheet:()=>null,ErrorNotice:()=>null}));
+vi.mock('../src/ui/PhotoAnalysis',()=>({PhotoAnalysis:()=>null}));
+vi.mock('../src/ui/components',()=>({ActionButton:()=>null,Body:()=>null}));
+vi.mock('../src/ui/NeonActionButton',()=>({NeonActionButton:(p:{disabled:boolean;onPress():void})=>{h.button=p;return createElement('button');}}));
+beforeEach(()=>{h.design='futuristic';vi.clearAllMocks();});
+it('opens the native photo picker directly from the futuristic dashboard without navigating',async()=>{const legacy=vi.fn(),before=vi.fn();renderToStaticMarkup(createElement(HomeScanButton,{onLegacy:legacy,beforeOpen:before,saved:async()=>{}}));h.button!.onPress();expect(before).toHaveBeenCalledOnce();const options=h.alert.mock.calls[0][2] as {text:string;onPress?:()=>void}[];options.find(v=>v.text==='Fotos')!.onPress!();await vi.waitFor(()=>expect(h.capture).toHaveBeenCalledWith('library'));expect(legacy).not.toHaveBeenCalled();expect(h.push).not.toHaveBeenCalled();});
+it('keeps the existing original-dashboard action and honors the futuristic disabled state',()=>{renderToStaticMarkup(createElement(HomeScanButton,{onLegacy:vi.fn(),beforeOpen:vi.fn(),saved:async()=>{},disabled:true}));expect(h.button!.disabled).toBe(true);h.design='original';const legacy=vi.fn();renderToStaticMarkup(createElement(HomeScanButton,{onLegacy:legacy,beforeOpen:vi.fn(),saved:async()=>{}}));h.button!.onPress();expect(legacy).toHaveBeenCalledOnce();expect(h.alert).not.toHaveBeenCalled();});

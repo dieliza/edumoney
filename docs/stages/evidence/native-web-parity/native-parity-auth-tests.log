@@ -1,0 +1,15 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-account-client.test.ts tests/native-owner-client.test.ts tests/native-offline-grant.test.ts tests/native-account-binding.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  4 passed (4)
+      Tests  30 passed (30)
+   Start at  20:36:14
+   Duration  1.08s (tests 69%, transform 14%, import 13%, worker 3%)
+
+    Isolate  4 workers spawned · ~140ms startup each (spawn + environment, per file)
+             at least ~420ms faster with isolate: false — reuses workers across files instead of one per file

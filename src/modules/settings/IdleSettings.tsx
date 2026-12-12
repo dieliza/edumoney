@@ -1,2 +1,5 @@
-import {Body} from '../../ui/components';
-export function IdleSettings(){return <Body>Tras 15 minutos en segundo plano, la app vuelve a pedir acceso. Protege también el dispositivo con su bloqueo del sistema.</Body>;}
+import {useEffect,useState} from 'react';
+import {Body,Card} from '../../ui/components';
+import {Choices,ErrorNotice} from '../money/fields';
+import {loadNativeIdleMinutes,setNativeIdleMinutes} from '../../native/idlePreferences';
+export function IdleSettings(){const[value,setValue]=useState('15'),[error,setError]=useState('');useEffect(()=>{let live=true;void loadNativeIdleMinutes().then(v=>{if(live)setValue(String(v));});return()=>{live=false;};},[]);return <Card><Body style={{fontWeight:'700'}}>Bloqueo por inactividad</Body><Choices label="Tiempo sin interacción" value={value} options={[["0","Solo bloqueo manual"],["5","Después de 5 minutos"],["15","Después de 15 minutos"]]} onChange={v=>{void setNativeIdleMinutes(Number(v)).then(()=>{setValue(v);setError('');}).catch(()=>setError('No se pudo guardar el tiempo. Se conserva el ajuste anterior.'));}}/><Body muted>Se configura por dispositivo. Al bloquear se solicita tu contraseña o la biometría que hayas activado. Guarda los formularios antes de dejar la app.</Body><ErrorNotice message={error}/></Card>;}

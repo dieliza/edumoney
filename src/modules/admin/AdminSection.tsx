@@ -1,1 +1,33 @@
-export function AdminSection(){return null;}
+import {NativeControls as B} from '../../ui/NativeSemanticControls';
+import {DeletionOwnerPanel} from '../privacy/DeletionOwnerPanel';
+import {TaxRulesAdmin} from '../jurisdiction/TaxRulesAdmin';
+import {useRef,useState} from 'react';
+import {useTheme} from '../../design/ThemeProvider';
+import {nativeAccountIdentity as accountIdentity} from '../../native/accountSession';
+import {adminAction} from '../../native/ownerTransport';
+import type {AdminResult,ManagedUser} from '../../web/accountService';
+import {Sheet} from '../money/fields';
+export function AdminSection(){
+ const {colors}=useTheme();const [open,setOpen]=useState(false),[data,setData]=useState<AdminResult|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');
+ const [confirm,setConfirm]=useState<{user:ManagedUser;action:'delete'|'suspend'}|null>(null),[email,setEmail]=useState('');const lock=useRef(false);const actor=accountIdentity();
+ if(!actor?.admin||actor.localOnly)return null;
+ async function act(task:()=>Promise<void>){if(lock.current)return;lock.current=true;setBusy(true);setError('');setMessage('');try{await task();}catch(e){setError(e instanceof Error?e.message:'No pudimos completar la administración.');}finally{lock.current=false;setBusy(false);}}
+ async function load(page=1){setData(await adminAction('list',{page}));}
+ function show(){setOpen(true);void act(()=>load());}
+ function action(user:ManagedUser,type:string){void act(async()=>{const result=await adminAction(type,{userId:user.id,...(type==='delete'?{confirmEmail:email}:{})});setMessage(result.message??'Operación completada.');setConfirm(null);setEmail('');await load(data?.page??1);});}
+ const button={minHeight:44,padding:'10px 14px',border:`1px solid ${colors.line}`,borderRadius:10,font:'inherit',fontWeight:700,color:colors.primary,background:colors.surfaceAlt,cursor:'pointer'};
+ return <><TaxRulesAdmin/><B.section style={{background:colors.surface,color:colors.text,border:`1px solid ${colors.line}`,padding:16,borderRadius:18}}><B.h2 style={{fontSize:21,margin:'0 0 10px'}}>Administración</B.h2><B.p style={{lineHeight:1.5}}>Usuarios, recuperación de credenciales y control del acceso a EduMoney.</B.p><B.button type="button" style={button} onClick={show}>Administrar usuarios</B.button></B.section>
+ {open?<Sheet title="Administración de usuarios" busy={busy} close={()=>{if(!busy)setOpen(false);}}>
+ <B.p style={{color:colors.text,lineHeight:1.5}}>Solo tu cuenta administradora tiene acceso a esta sección. Las contraseñas actuales nunca se muestran.</B.p>
+ {error?<B.p role="alert" style={{color:'#B22442'}}>{error}</B.p>:null}{message?<B.p role="status" aria-live="polite" style={{color:colors.text}}>{message}</B.p>:null}
+ {data?<B.div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:10,color:colors.text}}>{[['Usuarios',data.counts.total],['Activos',data.counts.active],['Pendientes',data.counts.pending],['Suspendidos',data.counts.suspended]].map(([name,n])=><B.div key={name} style={{padding:12,background:colors.surfaceAlt,borderRadius:12}}><B.strong>{n}</B.strong><B.div>{name}</B.div></B.div>)}</B.div>:null}
+ <B.p style={{color:colors.text,lineHeight:1.5}}>Enlace de registro: <B.a href="/account/access" style={{color:colors.primary,overflowWrap:'anywhere'}}>Crear cuenta EduMoney</B.a></B.p>
+ {busy?<B.p role="status" style={{color:colors.text}}>Procesando…</B.p>:null}
+ {confirm?<B.section style={{padding:14,border:'2px solid #B22442',borderRadius:12,color:colors.text}}><B.h3>{confirm.action==='delete'?'Eliminar cuenta':'Suspender cuenta'}</B.h3><B.p style={{overflowWrap:'anywhere'}}>{confirm.user.email}</B.p><B.p style={{lineHeight:1.5}}>{confirm.action==='delete'?'La eliminación de la cuenta es irreversible. Retira el acceso en línea; no borra automáticamente las copias locales guardadas en dispositivos.':'Suspender impide el acceso de cuenta en línea y revoca sus sesiones. Sus registros no se borran.'}</B.p>
+ {confirm.action==='delete'?<B.label>Escribe el correo para confirmar<B.input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="off" maxLength={254} style={{display:'block',boxSizing:'border-box',width:'100%',minHeight:46,background:colors.surface,color:colors.text,border:`1px solid ${colors.line}`,borderRadius:8,padding:10,font:'inherit'}}/></B.label>:null}
+ <B.div style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:12}}><B.button type="button" disabled={busy||(confirm.action==='delete'&&email.trim().toLowerCase()!==confirm.user.email.toLowerCase())} style={{...button,color:'#B22442'}} onClick={()=>action(confirm.user,confirm.action)}>Confirmar {confirm.action==='delete'?'eliminación':'suspensión'}</B.button><B.button type="button" disabled={busy} style={button} onClick={()=>{setConfirm(null);setEmail('');}}>Cancelar</B.button></B.div></B.section>:null}
+ {data?.users.map(user=><B.article key={user.id} style={{padding:14,border:`1px solid ${colors.line}`,borderRadius:14,color:colors.text,background:colors.surface,marginTop:10}}><B.strong style={{overflowWrap:'anywhere'}}>{user.email}</B.strong><B.p>{user.isAdmin?'Administrador · ':''}{user.status==='suspended'?'Suspendido':user.confirmed?'Correo confirmado':'Pendiente de verificación'}</B.p><B.p style={{fontSize:14,color:colors.muted}}>Alta: {user.createdAt?.slice(0,10)??'—'} · Último acceso: {user.lastSignInAt?.slice(0,10)??'—'}</B.p>
+ <B.div style={{display:'flex',flexWrap:'wrap',gap:8}}><B.button type="button" disabled={busy} style={button} onClick={()=>action(user,user.confirmed?'reset':'verify')}>{user.confirmed?'Enviar recuperación':'Reenviar verificación'}</B.button>{!user.isAdmin&&user.id!==actor.id?<><B.button type="button" disabled={busy} style={button} onClick={()=>user.status==='suspended'?action(user,'reactivate'):setConfirm({user,action:'suspend'})}>{user.status==='suspended'?'Reactivar':'Suspender'}</B.button><B.button type="button" disabled={busy} style={{...button,color:'#B22442'}} onClick={()=>{setConfirm({user,action:'delete'});setEmail('');}}>Eliminar</B.button></>:<B.span style={{padding:10}}>Cuenta protegida</B.span>}</B.div></B.article>)}
+ {data?<B.div style={{display:'flex',gap:10,marginTop:12}}><B.button type="button" disabled={busy||data.page<=1} style={button} onClick={()=>void act(()=>load(data.page-1))}>Anterior</B.button><B.span style={{padding:10,color:colors.text}}>Página {data.page}</B.span><B.button type="button" disabled={busy||!data.hasMore} style={button} onClick={()=>void act(()=>load(data.page+1))}>Siguiente</B.button></B.div>:null}
+ </Sheet>:null}<DeletionOwnerPanel/></>;
+}

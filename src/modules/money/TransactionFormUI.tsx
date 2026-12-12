@@ -1,3 +1,4 @@
+import {useNativeDraftProtection} from '../../ui/useNativeDraftProtection';
 import {useTheme} from '../../design/ThemeProvider';
 import {useState,useSyncExternalStore,type PropsWithChildren} from 'react';
 import {ActivityIndicator,Keyboard,KeyboardAvoidingView,Modal,Platform,Pressable,ScrollView,StyleSheet,Text,View} from 'react-native';
@@ -8,7 +9,7 @@ import {beginSaveAction,getSaveNotice,serverSaveNotice,subscribeSaveNotice} from
 import {transactionFormColors,type TransactionFormColors} from '../../ui/transactionFormStyle';
 import {TransactionFormWebStyles} from './TransactionFormWebStyles';
 
-export function TransactionSheet({title,close,busy,children}:PropsWithChildren<{title:string;close():void;busy:boolean}>){
+export function TransactionSheet({title,close,busy,children}:PropsWithChildren<{title:string;close():void;busy:boolean}>){useNativeDraftProtection();
  const {name}=useTheme(),styles=sheetStyles[name==='dark'?'dark':'light'];
  const viewport=useSheetViewport(),insets=useSafeAreaInsets();
  return <Modal transparent animationType="none" onRequestClose={()=>{if(!busy)close();}}><KeyboardAvoidingView enabled={Platform.OS!=='web'} behavior={Platform.OS==='ios'?'padding':'height'} style={[styles.backdrop,{paddingTop:Math.max(8,insets.top),paddingBottom:Math.max(8,insets.bottom)},Platform.OS==='web'&&viewport?{position:'absolute',top:viewport.top,height:viewport.height,left:0,right:0,flex:undefined}:undefined]}>

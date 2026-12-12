@@ -1,0 +1,15 @@
+import {readFileSync} from 'node:fs';
+import {createElement,type ReactNode} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import ts from 'typescript';
+import {expect,it,vi} from 'vitest';
+import {NativeBudget} from '../src/modules/budget/NativeBudgetElements';
+const h=vi.hoisted(()=>({selection:undefined as undefined|{onChange(v:string):void},input:undefined as undefined|{onChangeText(v:string):void}}));
+vi.mock('react-native',()=>({View:({children}:{children:ReactNode})=>createElement('div',null,children),Text:({children}:{children:ReactNode})=>createElement('span',null,children),Pressable:({children}:{children:ReactNode})=>createElement('button',null,children),Switch:()=>null,TextInput:(p:{onChangeText(v:string):void})=>{h.input=p;return createElement('input');}}));
+vi.mock('../src/design/ThemeProvider',()=>({useTheme:()=>({colors:{text:'#123456',line:'#CCC',surfaceAlt:'#FFF',primary:'#086'}})}));
+vi.mock('../src/ui/useNativeDraftProtection',()=>({useNativeDraftProtection:()=>{}}));
+vi.mock('../src/ui/DateField',()=>({DateField:()=>null}));
+vi.mock('../src/ui/MonthPicker',()=>({MonthPicker:()=>null}));
+vi.mock('../src/ui/SelectControl',()=>({SelectControl:(p:{onChange(v:string):void})=>{h.selection=p;return createElement('select');}}));
+it('native category selectors and money fields send the same typed values to the existing budget logic',()=>{const select=vi.fn(),input=vi.fn();renderToStaticMarkup(createElement(NativeBudget.select,{value:'a',onChange:select},createElement(NativeBudget.option,{value:'a'},'A'),createElement(NativeBudget.option,{value:'b'},'B')));h.selection!.onChange('b');expect(select).toHaveBeenCalledWith({target:{value:'b',checked:false}});renderToStaticMarkup(createElement(NativeBudget.input,{value:'12.34',onChange:input}));h.input!.onChangeText('23.45');expect(input).toHaveBeenCalledWith({target:{value:'23.45',checked:false}});});
+it('native save/edit/copy/annual/recommendation operations preserve the web financial operations verbatim',()=>{for(const [file,names] of [['MonthlyBudgetCenter',['change','switchMonth','refreshHistory','persist','updateCategory','removeCategory','move']],['AnnualExpenses',['save']],['RecommendationEditor',['save']],['BudgetHistory',['remove']]] as const){const functions=(suffix:string)=>{const source=readFileSync(`src/modules/budget/${file}${suffix}.tsx`,'utf8'),ast=ts.createSourceFile('fixture.tsx',source,99,true,ts.ScriptKind.TSX),found=new Map<string,string>();function visit(n:ts.Node){if(ts.isFunctionDeclaration(n)&&n.name)found.set(n.name.text,n.getText(ast));ts.forEachChild(n,visit);}visit(ast);return found;};const native=functions(''),web=functions('.web');for(const name of names){expect(native.has(name)).toBe(true);expect(native.get(name)).toBe(web.get(name));}}});

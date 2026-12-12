@@ -1,0 +1,307 @@
+[
+  {
+    "web": "src/app/sync.web.tsx",
+    "native": "src/app/sync.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/admin/AdminSection.web.tsx",
+    "native": "src/modules/admin/AdminSection.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/banking/BankPanel.web.tsx",
+    "native": "src/modules/banking/BankPanel.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/budget/AnnualExpenses.web.tsx",
+    "native": "src/modules/budget/AnnualExpenses.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/budget/BudgetControls.web.tsx",
+    "native": "src/modules/budget/BudgetControls.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/budget/BudgetDetails.web.tsx",
+    "native": "src/modules/budget/BudgetDetails.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/budget/BudgetHistory.web.tsx",
+    "native": "src/modules/budget/BudgetHistory.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/budget/BudgetPie.web.tsx",
+    "native": "src/modules/budget/BudgetPie.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/budget/BudgetPresentation.web.tsx",
+    "native": "src/modules/budget/BudgetPresentation.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/budget/CategoryEditor.web.tsx",
+    "native": "src/modules/budget/CategoryEditor.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/budget/ContributionFields.web.tsx",
+    "native": "src/modules/budget/ContributionFields.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/budget/MonthlyBudgetCenter.web.tsx",
+    "native": "src/modules/budget/MonthlyBudgetCenter.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/budget/RecommendationEditor.web.tsx",
+    "native": "src/modules/budget/RecommendationEditor.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/business/BusinessExportForm.web.tsx",
+    "native": "src/modules/business/BusinessExportForm.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/business/BusinessFieldHelp.web.tsx",
+    "native": "src/modules/business/BusinessFieldHelp.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/commerce/PlansScreen.web.tsx",
+    "native": "src/modules/commerce/PlansScreen.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/documents/AnthropicConnectionHost.web.tsx",
+    "native": "src/modules/documents/AnthropicConnectionHost.tsx",
+    "status": "Adaptación de plataforma o flujo legado, no datos financieros"
+  },
+  {
+    "web": "src/modules/documents/AnthropicConsentHost.web.tsx",
+    "native": "src/modules/documents/AnthropicConsentHost.tsx",
+    "status": "Adaptación de plataforma o flujo legado, no datos financieros"
+  },
+  {
+    "web": "src/modules/documents/ApiKeyField.web.tsx",
+    "native": "src/modules/documents/ApiKeyField.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/documents/ReceiptPhotoButtons.web.tsx",
+    "native": "src/modules/documents/ReceiptPhotoButtons.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/documents/ReceiptReaderSettings.web.tsx",
+    "native": "src/modules/documents/ReceiptReaderSettings.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/documents/SharedReaderAdmin.web.tsx",
+    "native": "src/modules/documents/SharedReaderAdmin.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/documents/ai/preparePhoto.web.ts",
+    "native": "src/modules/documents/capture.native.ts",
+    "status": "Equivalente integrado en el flujo nativo; no requiere el mismo archivo"
+  },
+  {
+    "web": "src/modules/documents/ai/readPhoto.web.ts",
+    "native": "src/modules/documents/sharedReader.ts",
+    "status": "Equivalente integrado en el flujo nativo; no requiere el mismo archivo"
+  },
+  {
+    "web": "src/modules/documents/photo.web.ts",
+    "native": "src/modules/documents/capture.native.ts",
+    "status": "Equivalente integrado en el flujo nativo; no requiere el mismo archivo"
+  },
+  {
+    "web": "src/modules/documents/readerEndpoint.web.ts",
+    "native": "src/modules/documents/readerEndpoint.ts",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/documents/readerReady.web.ts",
+    "native": "src/modules/documents/readerReady.ts",
+    "status": "Adaptación de plataforma o flujo legado, no datos financieros"
+  },
+  {
+    "web": "src/modules/documents/sharedReader.web.ts",
+    "native": "src/modules/documents/sharedReader.ts",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/documents/useReaderOwner.web.ts",
+    "native": "src/modules/documents/useReaderOwner.ts",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/education/EducationAdminScreen.web.tsx",
+    "native": "src/modules/education/EducationAdminScreen.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/goals/GoalCalendarTools.web.tsx",
+    "native": "src/modules/goals/GoalCalendarTools.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/goals/GoalJourney.web.tsx",
+    "native": "src/modules/goals/GoalJourney.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/goals/GoalVictory.web.tsx",
+    "native": "src/modules/goals/GoalVictory.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/goals/reminders.web.ts",
+    "native": "src/modules/goals/reminders.ts",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/jurisdiction/TaxRulesAdmin.web.tsx",
+    "native": "src/modules/jurisdiction/TaxRulesAdmin.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/money/TransactionFormWebStyles.web.tsx",
+    "native": "src/modules/money/TransactionFormWebStyles.tsx",
+    "status": "Adaptación de plataforma o flujo legado, no datos financieros"
+  },
+  {
+    "web": "src/modules/notifications/scope.web.ts",
+    "native": "src/modules/notifications/scope.ts",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/privacy/DeletionOwnerPanel.web.tsx",
+    "native": "src/modules/privacy/DeletionOwnerPanel.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/privacy/OwnerMfaControls.web.tsx",
+    "native": "src/modules/privacy/OwnerMfaControls.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/privacy/backupRegistryApi.web.ts",
+    "native": "src/modules/privacy/backupRegistryApi.ts",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/privacy/deletionApi.web.ts",
+    "native": "src/modules/privacy/deletionApi.ts",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/settings/BiometricSettings.web.tsx",
+    "native": "src/modules/settings/BiometricSettings.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/settings/IdleSettings.web.tsx",
+    "native": "src/modules/settings/IdleSettings.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/settings/SecuritySettings.web.tsx",
+    "native": "src/modules/settings/SecuritySettings.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/modules/tax/TaxScreen.web.tsx",
+    "native": "src/modules/tax/TaxScreen.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/CloseButton.web.tsx",
+    "native": "src/ui/CloseButton.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/DateField.web.tsx",
+    "native": "src/ui/DateField.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/HoldToDictate.web.tsx",
+    "native": "src/ui/HoldToDictate.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/HomeScanButton.web.tsx",
+    "native": "src/ui/HomeScanButton.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/LoginPasswordField.web.tsx",
+    "native": "src/ui/RequiredAccountGate.tsx",
+    "status": "Equivalente integrado en el flujo nativo; no requiere el mismo archivo"
+  },
+  {
+    "web": "src/ui/MonthPicker.web.tsx",
+    "native": "src/ui/MonthPicker.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/RequiredAccountGate.web.tsx",
+    "native": "src/ui/RequiredAccountGate.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/SceneThemeChoice.web.tsx",
+    "native": "src/ui/SceneThemeChoice.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/SelectControl.web.tsx",
+    "native": "src/ui/SelectControl.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/StorageGate.web.tsx",
+    "native": "src/ui/StorageGate.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/WheelPicker.web.tsx",
+    "native": "src/ui/WheelPicker.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/closeSection.web.ts",
+    "native": "src/ui/closeSection.ts",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/dashboard/FuturisticFunds.web.tsx",
+    "native": "src/ui/dashboard/FuturisticFunds.tsx",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/restart.web.ts",
+    "native": "src/ui/restart.ts",
+    "status": "Existe contraparte nativa"
+  },
+  {
+    "web": "src/ui/syncExit.web.ts",
+    "native": "src/ui/syncExit.ts",
+    "status": "Adaptación de plataforma o flujo legado, no datos financieros"
+  },
+  {
+    "web": "src/ui/syncSafety.web.ts",
+    "native": "src/ui/syncSafety.ts",
+    "status": "Existe contraparte nativa"
+  }
+]

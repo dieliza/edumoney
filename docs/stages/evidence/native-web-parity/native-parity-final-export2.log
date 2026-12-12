@@ -1,0 +1,62 @@
+Using src/app as the root directory for Expo Router.
+Starting Metro Bundler
+
+| (node:8807) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:8807) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Web Bundling failed 60888ms index.ts (1587 modules)
+Unable to resolve "/account/email-entry.mjs" from "src/web/accountService.js"
+[0m [90m 90 |[39m }
+ [90m 91 |[39m [36mexport[39m [36mfunction[39m accountIdentity(){[36mreturn[39m identity[33m?[39m{[33m...[39midentity[33m,[39mlocalOnly}[33m:[39m[36mnull[39m[33m;[39m}
+[31m[1m>[22m[39m[90m 92 |[39m [36masync[39m [36mfunction[39m requestEmailAccountLinkFlow(email){email[33m=[39msafeEmail(email)[33m;[39m[36mif[39m([33m![39mvalidEmail(email))[36mthrow[39m [33mError[39m([32m'Escribe el correo de tu cuenta.'[39m)[33m;[39m[36mconst[39m entryPath[33m=[39m[32m'/account/email-entry.mjs'[39m[33m;[39m[36mconst[39m entry[33m=[39m[36mawait[39m [36mimport[39m(entryPath)[33m;[39m[36mawait[39m entry[33m.[39msend(email)[33m;[39m[36mreturn[39m [32m'Revisa tu correo y abre el enlace en este mismo navegador.'[39m[33m;[39m}
+ [90m    |[39m                                                                                                                                                                [31m[1m^[22m[39m
+ [90m 93 |[39m [36masync[39m [36mfunction[39m consumeEmailAccountEntryFlow(){
+ [90m 94 |[39m  [36mlet[39m raw[33m;[39m[36mtry[39m{raw[33m=[39msessionStorage[33m.[39mgetItem([32m'edu-email-once'[39m)[33m;[39msessionStorage[33m.[39mremoveItem([32m'edu-email-once'[39m)[33m;[39m}[36mcatch[39m{[36mreturn[39m [36mfalse[39m[33m;[39m}[36mif[39m([33m![39mraw[33m||[39mraw[33m.[39mlength[33m>[39m[35m4096[39m)[36mreturn[39m [36mfalse[39m[33m;[39m
+ [90m 95 |[39m  [36mlet[39m entry[33m;[39m[36mtry[39m{entry[33m=[39m[33mJSON[39m[33m.[39mparse(raw)[33m;[39m}[36mcatch[39m{[36mreturn[39m [36mfalse[39m[33m;[39m}[36mconst[39m binding[33m=[39m[36mawait[39m vault[33m.[39mreadWebAccountBinding()[33m;[39m[0m
+
+Import stack:
+
+ src/web/accountService.js
+ | import "/account/email-entry.mjs"
+
+ src/modules/commerce/PlansScreen.web.tsx
+ | import "../../web/accountService"
+
+ src/modules/settings/SettingsScreen.tsx
+ | import "../commerce/PlansScreen"
+
+ src/app/settings.tsx
+ | import "../modules/settings/SettingsScreen"
+
+ src/app (require.context)
+
+
+Error: Unable to resolve module /account/email-entry.mjs from /workspace/edumoney/src/web/accountService.js:
+
+None of these files exist:
+  * ../../account/email-entry.mjs(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css)
+  * ../../account/email-entry.mjs
+[0m [90m 90 |[39m }
+ [90m 91 |[39m [36mexport[39m [36mfunction[39m accountIdentity(){[36mreturn[39m identity[33m?[39m{[33m...[39midentity[33m,[39mlocalOnly}[33m:[39m[36mnull[39m[33m;[39m}
+[31m[1m>[22m[39m[90m 92 |[39m [36masync[39m [36mfunction[39m requestEmailAccountLinkFlow(email){email[33m=[39msafeEmail(email)[33m;[39m[36mif[39m([33m![39mvalidEmail(email))[36mthrow[39m [33mError[39m([32m'Escribe el correo de tu cuenta.'[39m)[33m;[39m[36mconst[39m entryPath[33m=[39m[32m'/account/email-entry.mjs'[39m[33m;[39m[36mconst[39m entry[33m=[39m[36mawait[39m [36mimport[39m(entryPath)[33m;[39m[36mawait[39m entry[33m.[39msend(email)[33m;[39m[36mreturn[39m [32m'Revisa tu correo y abre el enlace en este mismo navegador.'[39m[33m;[39m}
+ [90m    |[39m                                                                                                                                                                [31m[1m^[22m[39m
+ [90m 93 |[39m [36masync[39m [36mfunction[39m consumeEmailAccountEntryFlow(){
+ [90m 94 |[39m  [36mlet[39m raw[33m;[39m[36mtry[39m{raw[33m=[39msessionStorage[33m.[39mgetItem([32m'edu-email-once'[39m)[33m;[39msessionStorage[33m.[39mremoveItem([32m'edu-email-once'[39m)[33m;[39m}[36mcatch[39m{[36mreturn[39m [36mfalse[39m[33m;[39m}[36mif[39m([33m![39mraw[33m||[39mraw[33m.[39mlength[33m>[39m[35m4096[39m)[36mreturn[39m [36mfalse[39m[33m;[39m
+ [90m 95 |[39m  [36mlet[39m entry[33m;[39m[36mtry[39m{entry[33m=[39m[33mJSON[39m[33m.[39mparse(raw)[33m;[39m}[36mcatch[39m{[36mreturn[39m [36mfalse[39m[33m;[39m}[36mconst[39m binding[33m=[39m[36mawait[39m vault[33m.[39mreadWebAccountBinding()[33m;[39m[0m
+
+Import stack:
+
+ src/web/accountService.js
+ | import "/account/email-entry.mjs"
+
+ src/modules/commerce/PlansScreen.web.tsx
+ | import "../../web/accountService"
+
+ src/modules/settings/SettingsScreen.tsx
+ | import "../commerce/PlansScreen"
+
+ src/app/settings.tsx
+ | import "../modules/settings/SettingsScreen"
+
+ src/app (require.context)

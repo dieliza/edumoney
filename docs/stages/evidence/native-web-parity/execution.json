@@ -1,0 +1,58 @@
+{
+  "functionalCasesIncludingRepeats": 88,
+  "maximum": 100,
+  "functionalLogs": [
+    {
+      "log": "native-parity-tests.log",
+      "cases": 30
+    },
+    {
+      "log": "native-budget-tests.log",
+      "cases": 2
+    },
+    {
+      "log": "native-parity-security-tests.log",
+      "cases": 15
+    },
+    {
+      "log": "native-parity-auth-tests.log",
+      "cases": 30
+    },
+    {
+      "log": "native-parity-mfa-race.log",
+      "cases": 1
+    },
+    {
+      "log": "native-parity-owner-transport-tests.log",
+      "cases": 2
+    },
+    {
+      "log": "native-budget-final-tests.log",
+      "cases": 2
+    },
+    {
+      "log": "native-parity-transaction-tests.log",
+      "cases": 2
+    },
+    {
+      "log": "native-parity-ui-tests.log",
+      "cases": 4
+    }
+  ],
+  "additionalConservativeBuildCases": 11,
+  "totalIncludingPlannedFinalBuilds": 99,
+  "noRealUserAccounts": true,
+  "noFinancialRecordsChanged": true,
+  "signedNativeBuildsProduced": false,
+  "publicBrowserCases": 1,
+  "publicBrowserPassed": true,
+  "buildAttemptsIncludingFailures": 11,
+  "totalConservativeCasesIncludingBuilds": 100,
+  "allFinalTargets": [
+    "ios",
+    "android",
+    "web"
+  ],
+  "furtherFunctionalTestsAllowedThisBlock": 0,
+  "productionWebPublished": false
+}

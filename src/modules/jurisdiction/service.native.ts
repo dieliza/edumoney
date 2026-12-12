@@ -1,5 +1,7 @@
+import {ACCOUNT_ORIGIN} from '../../native/accountClient';
+import {nativeAccountAuthorization,nativeAccountContext} from '../../native/accountSession';
+import {fetchJsonWithTimeout,fetchWithTimeout} from '../../core/http';
 import type {VerifiedRule} from './domain';
-const origin='https://edumoney-web.diegoluissantospabon.chatgpt.site';
-export async function rules(jurisdiction:string,year:number):Promise<VerifiedRule|undefined>{const r=await fetch(origin+'/api/tax-rules/rules?jurisdiction='+encodeURIComponent(jurisdiction)+'&year='+year);if(!r.ok)throw Error('Reglas pendientes de validación.');const data=await r.json();return data.status==='approved'?data:undefined;}
-/** Native local accounts have no online JWT; never bypass the server's authentication. */
-export async function activateResearch(_jurisdiction:string,_year:number):Promise<unknown>{throw Error('La residencia quedó guardada en este dispositivo. Para activar una jurisdicción nueva, entra con tu cuenta en EduMoney Web. Las reglas verificadas se pueden consultar aquí.');}
+export async function rules(jurisdiction:string,year:number):Promise<VerifiedRule|undefined>{const r=await fetchWithTimeout(ACCOUNT_ORIGIN+'/api/tax-rules/rules?jurisdiction='+encodeURIComponent(jurisdiction)+'&year='+year,{cache:'no-store'},25000);if(!r.ok)throw Error('Reglas pendientes de validación.');const data=await r.json();return data.status==='approved'?data:undefined;}
+/** Same authenticated, on-demand research and monthly server cache as Web. */
+export async function activateResearch(jurisdiction:string,year:number):Promise<unknown>{const before=nativeAccountContext();if(!before)throw Error('Entra con correo y contraseña para solicitar la investigación.');const headers=await nativeAccountAuthorization();if(nativeAccountContext()?.revision!==before.revision)throw Error('La sesión cambió.');const result=await fetchJsonWithTimeout(ACCOUNT_ORIGIN+'/api/tax-rules/research',{method:'POST',headers:{...headers,Origin:ACCOUNT_ORIGIN,'Content-Type':'application/json'},body:JSON.stringify({jurisdiction,year}),cache:'no-store'},110000);if(nativeAccountContext()?.revision!==before.revision)throw Error('La sesión cambió.');if(!result.response.ok)throw Error('La investigación está pendiente. Reintenta cuando haya conexión.');return result.data;}

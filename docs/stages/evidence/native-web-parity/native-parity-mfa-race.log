@@ -1,0 +1,12 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-owner-client.test.ts -t logout during MFA challenge
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 5 skipped (6)
+   Start at  20:41:04
+   Duration  372ms (tests 62%, transform 23%, import 13%, worker 3%)

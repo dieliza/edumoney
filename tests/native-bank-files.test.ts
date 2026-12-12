@@ -1,0 +1,12 @@
+import {beforeEach,expect,it,vi} from 'vitest';
+import {pickFile,download} from '../src/modules/banking/io.native';
+const h=vi.hoisted(()=>({cancel:false,size:50,deleted:[] as string[],copied:[] as string[],shared:vi.fn(),text:'Date,Description,Amount\n2026-12-12,FICTICIO,-1.00',available:true}));
+vi.mock('../src/core/id',()=>({newId:()=> 'fixture'}));
+vi.mock('expo-document-picker',()=>({getDocumentAsync:async()=>h.cancel?{canceled:true}:{canceled:false,assets:[{uri:'provider://original.csv'}]}}));
+vi.mock('expo-file-system',()=>({Paths:{cache:'cache://'},Directory:class{uri:string;exists=true;constructor(_root:unknown,name:string){this.uri='cache://'+name;}create(){}delete(){h.deleted.push(this.uri);}},File:class{uri:string;exists=true;size=h.size;constructor(root:string|{uri:string},name?:string){this.uri=typeof root==='string'?root:root.uri+'/'+name;}copy(f:{uri:string}){h.copied.push(f.uri);}async text(){return h.text;}write(){} }}));
+vi.mock('expo-sharing',()=>({isAvailableAsync:async()=>h.available,shareAsync:async(...args:unknown[])=>{h.shared(...args);}}));
+beforeEach(()=>{h.cancel=false;h.size=50;h.deleted=[];h.copied=[];h.available=true;h.shared.mockClear();});
+it('reads a staged CSV, preserves the original and cleans only its own directory',async()=>{const f=await pickFile('csv');expect(await f!.text()).toBe(h.text);expect(h.copied).toHaveLength(1);expect(h.deleted).toEqual(['cache://edumoney-bank-import-fixture']);});
+it('cancel is harmless and an oversized file never gets imported',async()=>{h.cancel=true;expect(await pickFile('csv')).toBeNull();expect(h.deleted).toEqual([]);h.cancel=false;h.size=3*1024*1024;await expect(pickFile('csv')).rejects.toThrow('2 MB');expect(h.copied).toHaveLength(0);});
+it('shares an actual binary export and removes only its temporary file directory',async()=>{await download(new Uint8Array([1,2]),'EduMoney-test.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');expect(h.shared).toHaveBeenCalledOnce();expect(h.deleted).toEqual(['cache://edumoney-bank-export-fixture']);});
+it('unavailable sharing and unsafe names never produce a file',async()=>{h.available=false;await expect(download(new Uint8Array(),'report.pdf','application/pdf')).rejects.toThrow('compartir');await expect(download(new Uint8Array(),'../bad.pdf','application/pdf')).rejects.toThrow('Nombre');expect(h.shared).not.toHaveBeenCalled();expect(h.deleted).toEqual([]);});

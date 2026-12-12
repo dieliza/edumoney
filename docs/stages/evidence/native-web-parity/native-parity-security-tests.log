@@ -1,0 +1,15 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-biometric-grant.test.ts tests/native-idle-preferences.test.ts tests/native-account-binding.test.ts tests/native-budget-parity.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  4 passed (4)
+      Tests  15 passed (15)
+   Start at  20:22:19
+   Duration  1.13s (import 42%, transform 37%, tests 19%, worker 2%)
+
+    Isolate  4 workers spawned · ~93ms startup each (spawn + environment, per file)
+             at least ~279ms faster with isolate: false — reuses workers across files instead of one per file

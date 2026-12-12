@@ -1,0 +1,11 @@
+import {DatabaseSync} from 'node:sqlite';
+import {randomUUID} from 'node:crypto';
+import {expect,it,vi} from 'vitest';
+import {migrate} from '../src/storage/migrate';
+import {MoneyStore,type SqlDb} from '../src/modules/money/store';
+import {BankStore} from '../src/modules/banking/store';
+import {BackupStore} from '../src/modules/backup/store';
+vi.mock('../src/core/id',()=>({newId:()=>randomUUID()}));
+async function fixture(){const db=new DatabaseSync(':memory:');const sql:SqlDb={execAsync:async s=>{db.exec(s);},runAsync:async(s,...p)=>({changes:Number(db.prepare(s).run(...p).changes)}),getAllAsync:async<T>(s:string,...p:(string|number|null)[])=>db.prepare(s).all(...p) as T[],getFirstAsync:async<T>(s:string,...p:(string|number|null)[])=>db.prepare(s).get(...p) as T??null};await migrate(sql);const ledger=new MoneyStore(sql),bank=new BankStore(ledger),backup=new BackupStore(ledger);await bank.import('personal','FICTICIA',[{line:2,date:'2026-12-12',description:'Ingreso ficticio',signedCents:10000,reference:'FICTICIO'}]);const row=(await bank.load('personal')).rows[0];await bank.post(row.id,'personal',true);return {db,ledger,bank,backup};}
+it('an editable surface opened while waiting for storage cancels before replacing data',async()=>{const s=await fixture();try{const before=await s.backup.snapshot();await expect(s.backup.restore(before,'RESTAURAR',JSON.stringify(before.tables),()=>false)).rejects.toMatchObject({code:'SYNC_RECEIVE_DEFERRED'});expect((await s.backup.snapshot()).tables).toEqual(before.tables);}finally{s.db.close();}});
+it('opening a form during receive rolls back the whole snapshot, including financial rows and bank matches',async()=>{const s=await fixture();try{const before=await s.backup.snapshot();await s.bank.import('personal','OTRA FICTICIA',[{line:2,date:'2026-12-12',description:'Gasto ficticio',signedCents:-2000,reference:'OTRO'}]);const remote=await s.backup.snapshot();await s.backup.restore(before,'RESTAURAR');let calls=0;await expect(s.backup.restore(remote,'RESTAURAR',JSON.stringify(before.tables),()=>++calls===1)).rejects.toMatchObject({code:'SYNC_RECEIVE_DEFERRED'});expect(calls).toBe(2);expect((await s.backup.snapshot()).tables).toEqual(before.tables);expect((await s.ledger.snapshot()).movements).toHaveLength(1);expect((await s.bank.load('personal')).statements).toHaveLength(1);}finally{s.db.close();}});

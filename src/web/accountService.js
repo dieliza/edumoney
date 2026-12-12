@@ -8,7 +8,7 @@ const validEmail=email=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&email.length<=
 const base64=raw=>btoa(String.fromCharCode(...new Uint8Array(raw)));
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function client(){
- if(!clientPromise)clientPromise=(async()=>{const configPath='/account/config.mjs',sdkPath='/account/supabase-sdk.mjs';const {default:c}=await import(configPath);if(c.enabled!==true||c.projectRef!=='kvjrxcvxwoezajarvtgb'||c.url!=='https://kvjrxcvxwoezajarvtgb.supabase.co')throw Error('El acceso de cuentas todavía no está disponible. Conserva tus datos.');const {createClient}=await import(sdkPath);return createClient(c.url,c.publishableKey,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'edumoney-required-account-memory'}});})();return clientPromise;
+ if(!clientPromise)clientPromise=(async()=>{const configPath='/account/config.mjs',sdkPath='/account/supabase-sdk.mjs';const {default:c}=await import(/* @metro-ignore */ configPath);if(c.enabled!==true||c.projectRef!=='kvjrxcvxwoezajarvtgb'||c.url!=='https://kvjrxcvxwoezajarvtgb.supabase.co')throw Error('El acceso de cuentas todavía no está disponible. Conserva tus datos.');const {createClient}=await import(/* @metro-ignore */ sdkPath);return createClient(c.url,c.publishableKey,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'edumoney-required-account-memory'}});})();return clientPromise;
 }
 async function checked(promise){const result=await promise;if(result.error)throw Error('No se pudo completar. Revisa el correo, la contraseña y la conexión.');return result.data;}
 async function verified(token){const data=await checked((await client()).auth.getUser(token));if(!data?.user?.id||!data.user.email_confirmed_at)throw Error('Confirma primero tu correo electrónico.');return data.user;}
@@ -89,7 +89,7 @@ async function changeAccountPasswordFlow(current,password,repeat){
  const user=await verified();await checked((await client()).auth.updateUser({password}));try{await enroll(user,key,password);}catch{throw Error('La contraseña de cuenta cambió. Conéctate e inicia sesión con la nueva para completar el acceso sin conexión; tus registros se conservan.');}localOnly=false;
 }
 export function accountIdentity(){return identity?{...identity,localOnly}:null;}
-async function requestEmailAccountLinkFlow(email){email=safeEmail(email);if(!validEmail(email))throw Error('Escribe el correo de tu cuenta.');const entryPath='/account/email-entry.mjs';const entry=await import(entryPath);await entry.send(email);return 'Revisa tu correo y abre el enlace en este mismo navegador.';}
+async function requestEmailAccountLinkFlow(email){email=safeEmail(email);if(!validEmail(email))throw Error('Escribe el correo de tu cuenta.');const entryPath='/account/email-entry.mjs';const entry=await import(/* @metro-ignore */ entryPath);await entry.send(email);return 'Revisa tu correo y abre el enlace en este mismo navegador.';}
 async function consumeEmailAccountEntryFlow(){
  let raw;try{raw=sessionStorage.getItem('edu-email-once');sessionStorage.removeItem('edu-email-once');}catch{return false;}if(!raw||raw.length>4096)return false;
  let entry;try{entry=JSON.parse(raw);}catch{return false;}const binding=await vault.readWebAccountBinding();

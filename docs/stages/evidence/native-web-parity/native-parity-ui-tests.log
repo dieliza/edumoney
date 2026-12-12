@@ -1,0 +1,12 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-home-scan.test.ts tests/native-jurisdiction-research.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  20:56:21
+   Duration  548ms (transform 35%, import 32%, tests 30%, worker 4%)

@@ -1,0 +1,12 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-owner-transport.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:41:05
+   Duration  316ms (transform 50%, import 26%, tests 21%, worker 4%)

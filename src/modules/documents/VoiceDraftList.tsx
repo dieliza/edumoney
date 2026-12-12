@@ -1,3 +1,4 @@
+import {useNativeDraftProtection} from '../../ui/useNativeDraftProtection';
 import {useCaptureAccount} from './CaptureAccount';
 import {announceSaved} from '../../ui/saveFeedback';
 import {notifyInboxChanged} from '../notifications/events';
@@ -16,7 +17,7 @@ import type {DocumentStore} from './store';
 import type {DocumentsSnapshot,StoredDocument} from './types';
 import {newId} from '../../core/id';
 import {userMessage} from '../../core/errors';
-export function VoiceDraftList({store,data,reload,initialId}:{initialId?:string;store:DocumentStore;data:DocumentsSnapshot;reload():Promise<void>}){
+export function VoiceDraftList({store,data,reload,initialId}:{initialId?:string;store:DocumentStore;data:DocumentsSnapshot;reload():Promise<void>}){useNativeDraftProtection();
  const captureAccount=useCaptureAccount();
  const {name,colors}=useTheme(),ink=name==='dark'?'#F4FAFC':colors.text,accent=name==='dark'?'#FFE18B':'#72500C';
  const pendingText=(d:StoredDocument)=>{const separator=d.notes.indexOf('\n\n');return separator>=0?d.notes.slice(separator+2).trim()||d.description:d.description;};

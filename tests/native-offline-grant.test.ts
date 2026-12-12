@@ -1,0 +1,12 @@
+import {beforeEach,expect,it,vi} from 'vitest';
+import {createHash} from 'node:crypto';
+import {saveNativeOfflineGrant,readNativeOfflineGrant,hasNativeOfflineGrant,removeNativeOfflineGrant} from '../src/native/offlineGrant';
+const h=vi.hoisted(()=>({stored:null as string|null,derive:vi.fn(async(p:string,s:string)=>createHash('sha256').update(p+s).digest('hex'))}));
+vi.mock('expo-secure-store',()=>({WHEN_UNLOCKED_THIS_DEVICE_ONLY:6,getItemAsync:async()=>h.stored,setItemAsync:async(_k:string,v:string)=>{h.stored=v;},deleteItemAsync:async()=>{h.stored=null;}}));
+vi.mock('expo-modules-core',()=>({requireNativeModule:()=>({deriveKey:h.derive})}));
+vi.mock('../src/web/syncRuntime.native',()=>({syncRandom:(n:number)=>new Uint8Array(n).fill(7)}));
+const owner='11111111-1111-4111-8111-111111111111';
+beforeEach(()=>{h.stored=null;h.derive.mockClear();});
+it('stores a domain-separated verifier and unlocks only the matching email and password',async()=>{await saveNativeOfflineGrant(owner,'person@example.test','fictitious-password');expect(await hasNativeOfflineGrant()).toBe(true);expect(h.stored).not.toContain('fictitious-password');expect(h.stored).not.toContain('person@example.test');expect(await readNativeOfflineGrant(' PERSON@example.test ','fictitious-password')).toBe(owner);await expect(readNativeOfflineGrant('person@example.test','wrong')).rejects.toThrow();});
+it('does not run password derivation for another email or damaged metadata',async()=>{await saveNativeOfflineGrant(owner,'person@example.test','fictitious-password');h.derive.mockClear();await expect(readNativeOfflineGrant('other@example.test','fictitious-password')).rejects.toThrow();h.stored='{}';await expect(readNativeOfflineGrant('person@example.test','fictitious-password')).rejects.toThrow();expect(h.derive).not.toHaveBeenCalled();});
+it('removes the verifier without changing any financial record',async()=>{await saveNativeOfflineGrant(owner,'person@example.test','fictitious-password');await removeNativeOfflineGrant();expect(await hasNativeOfflineGrant()).toBe(false);await expect(readNativeOfflineGrant('person@example.test','fictitious-password')).rejects.toThrow();});

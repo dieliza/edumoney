@@ -1,0 +1,12 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/native-budget-parity.test.ts
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:15:26
+   Duration  902ms (import 56%, transform 32%, tests 11%, worker 1%)
