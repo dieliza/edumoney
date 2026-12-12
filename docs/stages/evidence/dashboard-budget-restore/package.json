@@ -1,0 +1,15 @@
+{
+  "baseVersion": 251,
+  "buildName": "dashboard-budget-restore-45739c93fb81",
+  "workerBytes": 30286515,
+  "compiled": [],
+  "preservation": {
+    "onlyFundsSummaryChanged": true,
+    "financialFormulasPreserved": true,
+    "budgetAccessKept": true,
+    "goalsDashboardTileRemoved": true
+  },
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1612
+}

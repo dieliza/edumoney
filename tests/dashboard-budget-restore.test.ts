@@ -1,0 +1,13 @@
+import {createElement,type ReactNode} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {expect,it,vi} from 'vitest';
+import {FundsSummary} from '../src/ui/FundsSummary';
+const h=vi.hoisted(()=>({design:'original'}));
+vi.mock('../src/design/dashboard/preference',()=>({useDashboardDesign:()=>({design:h.design})}));
+vi.mock('../src/ui/dashboard/FuturisticFunds',()=>({FuturisticFunds:({items}:{items:{kind:string;title:string;value:number}[]})=>createElement('div',null,...items.map(i=>createElement('button',{'data-testid':'home-fund-'+i.kind,key:i.kind},i.title+' '+i.value)))}));
+vi.mock('react-native',()=>({useWindowDimensions:()=>({width:390}),View:({children}:{children:ReactNode})=>createElement('div',null,children),Pressable:({children,testID}:{children:ReactNode;testID:string})=>createElement('button',{'data-testid':testID},children)}));
+vi.mock('expo-linear-gradient',()=>({LinearGradient:({children}:{children:ReactNode})=>createElement('div',null,children)}));
+vi.mock('expo-router',()=>({router:{push:vi.fn()}}));
+vi.mock('../src/ui/components',()=>({Body:({children}:{children:ReactNode})=>createElement('span',null,children)}));
+vi.mock('../src/ui/MeaningHelp',()=>({MeaningHelp:()=>null}));
+for(const design of ['original','futuristic'])it('conserva un presupuesto, IRA y otros fondos sin la tarjeta Mis metas: '+design,()=>{h.design=design;const html=renderToStaticMarkup(createElement(FundsSummary,{scope:'personal',asOf:'2026-12-12',summary:{available:10000,total:15000,cash:0,savings:1000,emergency:1000,budget:2000,ira:1000,funds:[],scope:'personal',asOf:'2026-12-12'}}));expect((html.match(/data-testid="home-fund-budget"/g)??[])).toHaveLength(1);expect(html).toContain('Presupuesto mensual');expect(html).toContain('home-fund-ira');expect(html).toContain('home-fund-cash');expect(html).toContain('home-fund-savings');expect(html).toContain('home-fund-emergency');expect(html).not.toContain('home-fund-goals');});

@@ -1,0 +1,13 @@
+
+> edumoney@1.0.0 test
+> vitest run tests/funds-ui.test.ts -t presenta la tarjeta aprobada|el total muestra las metas
+
+
+ RUN  v5.1.0 /workspace/edumoney
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 4 skipped (6)
+   Start at  19:21:04
+   Duration  410ms (transform 60%, import 31%, tests 7%, worker 2%)
+

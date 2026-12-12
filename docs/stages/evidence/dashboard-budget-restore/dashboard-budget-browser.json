@@ -1,0 +1,22 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "loginVisible": true,
+    "formsWork": true,
+    "browserHmacMatches": true,
+    "javascriptErrors": []
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "loginVisible": true,
+    "formsWork": true,
+    "browserHmacMatches": true,
+    "javascriptErrors": []
+  }
+]

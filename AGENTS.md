@@ -110,3 +110,7 @@ Solicitudes confirmadas: plazo operativo máximo30días, con ejecución explíci
 ## Arranque JavaScript completo —12 de diciembre de2026
 
 Antes de publicar JavaScript, comprobar también el arranque completo del artefacto en un navegador sin autenticar cuando esté disponible. Las pruebas de fábricas aisladas y HTTP no sustituyen resolver todas las dependencias del paquete:70302 faltó en249 y produjo pantalla blanca. Mantener assert-module-dependencies, la validación de mapas de verify:web:artifact y check-web-startup. No usar contraseñas reales para suplir una cuenta de prueba designada ni borrar almacenamiento para resolver una actualización de código.
+
+## Autorización expresa y cambios limitados —12 de diciembre de2026
+
+Por instrucción del propietario, no realizar cambios ni tomar iniciativas de modificación sin una solicitud o autorización expresa. Las autorizaciones anteriores para continuar autónomamente no autorizan cambios adicionales. Limitar cada trabajo a los elementos solicitados; conservar los demás accesos, diseño, datos y funciones. No sustituir secciones del dashboard ni agregar o retirar botones por iniciativa propia.
