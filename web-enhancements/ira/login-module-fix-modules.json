@@ -1,0 +1,9 @@
+[
+  {
+    "file": "src/web/accountPairing.ts",
+    "id": 70302,
+    "imports": {
+      "@noble/hashes/utils.js": 1157
+    }
+  }
+]

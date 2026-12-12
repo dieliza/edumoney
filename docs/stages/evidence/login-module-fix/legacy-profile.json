@@ -1,0 +1,8 @@
+{
+  "errors": [
+    "Requiring unknown module \"70302\"."
+  ],
+  "serviceWorker": true,
+  "sentinelSaved": true,
+  "profile": "/dev/shm/edumoney-access-legacy-profile"
+}

@@ -1,0 +1,22 @@
+{
+  "baseVersion": 249,
+  "buildName": "login-module-fix-6cb8f6887e3d",
+  "workerBytes": 29246322,
+  "compiled": [
+    {
+      "file": "src/web/accountPairing.ts",
+      "id": 70302,
+      "imports": {
+        "@noble/hashes/utils.js": 1157
+      }
+    }
+  ],
+  "preservation": {
+    "financialFactoriesPreserved": true,
+    "accountSettingsPreserved": true,
+    "onlyMissingModuleAdded": true
+  },
+  "relocated": [],
+  "historicalAssetsCompressed": 0,
+  "protectedModules": 1612
+}

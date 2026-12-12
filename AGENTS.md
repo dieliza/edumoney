@@ -106,3 +106,7 @@ El propietario descartó trabajar planes de pago y su verificación en esta prep
 ## Política aprobada de privacidad —10 de diciembre de2026
 
 Solicitudes confirmadas: plazo operativo máximo30días, con ejecución explícita del propietario. Constancias mínimas de borrado completado:12meses calendario y depuración diaria privada; no purgar solicitudes incompletas ni datos financieros con ese job. Identificar por cuenta los nuevos respaldos del servidor y permitir registrar/eliminar copias antiguas con su código; no atribuir ni borrar enlaces desconocidos por aproximación. Exportaciones externas y copias desconectadas se eliminan desde sus destinos. Mantener revocación criptográfica para no reactivar enlaces antiguos. No contratar Pro ni afirmar que se activó la protección oficial de contraseñas en el plan Free. El alta del autenticador del propietario es privada y requiere que él la complete desde Configuración, nunca compartiendo el secreto en el chat.
+
+## Arranque JavaScript completo —12 de diciembre de2026
+
+Antes de publicar JavaScript, comprobar también el arranque completo del artefacto en un navegador sin autenticar cuando esté disponible. Las pruebas de fábricas aisladas y HTTP no sustituyen resolver todas las dependencias del paquete:70302 faltó en249 y produjo pantalla blanca. Mantener assert-module-dependencies, la validación de mapas de verify:web:artifact y check-web-startup. No usar contraseñas reales para suplir una cuenta de prueba designada ni borrar almacenamiento para resolver una actualización de código.

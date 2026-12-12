@@ -1,0 +1,14 @@
+{
+  "baseVersion": 249,
+  "rootCause": "Declared dependency70302 was absent from the hosted bundle; the cold public page failed before login.",
+  "vitestExecutionsIncludingRepeatedGuardTests": 8,
+  "packagedArtifactScenariosIncludingRepeats": 7,
+  "prepublicationFixedChromiumScenarios": 2,
+  "realAccountsUsed": 0,
+  "physicalDevicesTested": false,
+  "maximumCases": 100,
+  "financialRecordsModified": false,
+  "oldPwaProfilePrepared": true,
+  "browserTlsNote": "Cloud proxy certificates required a test-only certificate flag for the persistent service-worker fixture. Production TLS configuration was not changed.",
+  "postpublicationChecks": "Cold public startup, artifact hashes and persistent fixture storage preservation remain to verify before closing."
+}
