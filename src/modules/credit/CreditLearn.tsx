@@ -67,7 +67,6 @@ export function CreditLearn({hasCard,initial,back,visitCards,save}:Props){
       style={{minHeight:44,justifyContent:'center'}}><Body style={{color:colors.primary,textDecorationLine:'underline',fontWeight:'600'}}>{name}</Body></Pressable>;
   }
   return <View style={{gap:14}}>
-    <Pressable accessibilityRole="button" onPress={back} style={{minHeight:44,justifyContent:'center'}}><Body style={{fontWeight:'700',color:colors.primary}}>Volver a Mi bienestar</Body></Pressable>
     <Body style={{fontSize:20,lineHeight:26,fontWeight:'800'}}>¿Qué quieres lograr?</Body>
     <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{option('build')}{option('review')}</View>
     {goal&&goal!=='build'?<>
@@ -100,6 +99,7 @@ export function CreditLearn({hasCard,initial,back,visitCards,save}:Props){
     <Body muted>Los balances, las fechas y el registro de pagos se manejan en Mis deudas.</Body>
     <ActionButton title="Ver tarjetas en Mis deudas" onPress={visitCards}/>
     {link('learn')}
+    <ActionButton title="Volver a Aprende" secondary onPress={back}/>
     {error?<View accessibilityRole="alert"><Body>{error}</Body></View>:null}
   </View>;
 }
