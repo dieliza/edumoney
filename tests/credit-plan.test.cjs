@@ -1,0 +1,26 @@
+// Run only this file with node --test tests/credit-plan.test.cjs from the source tree.
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript');
+const original=require.extensions['.ts'];
+require.extensions['.ts']=(module,file)=>module._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,file);
+const plan=require('../src/modules/credit/creditPlan.ts'),preferences=require('../src/modules/wellbeing/preferences.ts');
+if(original)require.extensions['.ts']=original;else delete require.extensions['.ts'];
+const today='2026-12-13',card={id:'a',kind:'credit_card',balanceCents:45000,closingDate:'2026-11-22',dueDate:'2026-12-17',minimumCents:3500,cyclePaidCents:1000};
+const details={limit:150000,total:36000,grace:'yes'},info=plan.serialize(card,today,details);
+const data={bills:[],payments:[],debts:[card]},invoice={debtId:'a',amountCents:3500,paidCents:1000,dueDate:card.dueDate};
+const cycle=(edits={},changes={},value=info)=>plan.analyze({...card,...edits},{...data,...changes},today,value);
+test('same statement only, later purchases excluded',()=>{const r=cycle();assert.deepEqual([r.minimum,r.pending,r.days,r.usage],[2500,35000,4,30]);});
+test('simulation cannot post payments or add the minimum twice',()=>{const r=cycle();assert.deepEqual(plan.simulate(r,2500),{minimum:0,statement:32500});assert.equal(r.paid,1000);});
+test('linked payment is counted once',()=>{assert.equal(cycle({},{bills:[invoice]}).paid,1000);});
+test('reversed or voided payment is ignored',()=>{assert.equal(cycle({cyclePaidCents:0},{bills:[{...invoice,voidedAt:today}],payments:[{...invoice,cycleDueDate:card.dueDate,date:'2027-01-15',reversedAt:today}]}).paid,0);});
+test('conflicting amounts suppress conclusions',()=>{const c=cycle({},{bills:[{...invoice,paidCents:500}]});assert(c.check);assert.equal(c.pending,null);});
+test('future payment is never treated as confirmed',()=>{assert(cycle({},{payments:[{debtId:'a',cycleDueDate:card.dueDate,date:'2026-12-15'}]}).check);});
+test('stale deadline invalidates statement and grace, keeps limit',()=>{const r=cycle({dueDate:'2027-01-17',cyclePaidCents:0});assert.deepEqual([r.pending,r.grace,r.limit],[null,'unknown',150000]);});
+test('missing fields never imply zero',()=>{const r=cycle({minimumCents:null,dueDate:null});assert.deepEqual([r.minimum,r.days,r.pending],[null,null,null]);});
+test('missing minimum with fully covered statement',()=>{assert.equal(cycle({minimumCents:null,cyclePaidCents:36000}).label,'Estado cubierto');});
+test('expired deadline does not assert delinquency',()=>{assert.equal(cycle({dueDate:'2026-12-12'}).label,'Fecha pasada · verifica');});
+test('leap day, year boundary, unknown date',()=>{assert.equal(plan.dates({dueDate:'2028-03-01'},'2028-02-28').days,2);assert.equal(plan.dates({dueDate:'2027-01-01'},'2026-12-31').days,1);assert.equal(plan.dateLabel('2026-02-29'),'Por confirmar');});
+test('saved total requires statement dates and original minimum',()=>{assert.throws(()=>plan.serialize({...card,closingDate:'2026-12-14'},today,details));assert.throws(()=>plan.serialize(card,today,{...details,total:1000}));assert.throws(()=>plan.serialize(card,today,{...details,limit:0}));});
+test('active cards only and by urgency',()=>{const a=plan.analyzeCards({...data,debts:[card,{...card,id:'b',dueDate:today},{...card,id:'c',kind:'auto_loan'},{...card,id:'d',archived:true}]},today,{[plan.keyFor(card)]:{value:info}});assert.deepEqual(a.map(x=>[x.d.id,x.total]),[['b',null],['a',36000]]);assert.deepEqual(plan.analyzeCards({...data,debts:[]},today,{}),[]);});
+test('zero, empty input, cents and invalid text',()=>{assert.equal(plan.amount('0'),0);assert.equal(plan.amount(''),null);assert.equal(plan.amount('12,30'),1230);assert.throws(()=>plan.amount('0.001'));assert.throws(()=>plan.amount('-1'));});
+test('invalid or unknown preferences cannot choose a route',()=>{assert.equal(plan.goalOf('__proto__'),null);assert.equal(plan.goalOf('build'),'build');assert.equal(plan.goalOf('errors'),'errors');assert.equal(cycle({},{},"{").pending,null);});
+test('one preference write only, outside transactions for money and debts',async()=>{const written=[];const ledger={transaction:async f=>f({runAsync:async(query,p,key,value)=>written.push([query,p,key,value])})};await preferences.saveChoice(ledger,'personal',plan.keyFor(card),{value:info});assert.equal(written.length,1);assert.match(written[0][0],/^INSERT INTO wellbeing_choices/);assert.equal(written[0][1],'personal');assert.equal(written[0][2],'credit.statement.a');assert.equal(JSON.parse(written[0][3]).value,info);});

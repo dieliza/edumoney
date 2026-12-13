@@ -1,3 +1,5 @@
+import {CardCycles} from '../credit/CardCycles';
+import {useAccountScope} from '../money/accountScope';
 import {DebtDeleteAction} from './DebtDeleteAction';
 import {DebtViewButtons} from './DebtViewButtons';
 import {ScheduledCollections} from './ScheduledCollections';
@@ -27,11 +29,19 @@ import { debtLabels, type Debt, type DebtPayment, type DebtSnapshot } from './ty
 const empty:DebtSnapshot={debts:[],payments:[],events:[],plans:[],movements:[],bills:[]};
 export default function DebtsScreen(){
  const {colors}=useTheme();
+ const personal=useAccountScope()==='personal';
  const focused=useIsFocused();const params=useLocalSearchParams<{debtId?:string;billId?:string;tab?:string}>();const handled=useRef('');
  const [schedules,setSchedules]=useState<IncomeSchedule[]>([]);
  const [ledger,setLedger]=useState<MoneyStore|null>(null),[categories,setCategories]=useState<Category[]>([]),[otherMovement,setOtherMovement]=useState(false);
- const [store,setStore]=useState<DebtStore|null>(null);const [data,setData]=useState(empty);const [tab,setTab]=useState((params.tab==='simulator'||params.tab==='tools')?'simulator':params.tab==='bills'?'bills':params.tab==='scheduled'?'scheduled':'debts');const [archived,setArchived]=useState(false);
+ const [store,setStore]=useState<DebtStore|null>(null);const [data,setData]=useState(empty);const [tab,setTab]=useState(personal&&params.tab==='credit'?'credit':(params.tab==='simulator'||params.tab==='tools')?'simulator':params.tab==='bills'?'bills':params.tab==='scheduled'?'scheduled':'debts');const [archived,setArchived]=useState(false);
  const [error,setError]=useState('');const [notice,setNotice]=useState('');const [busy,setBusy]=useState(false);const [form,setForm]=useState<Debt|true|null>(null);
+ useEffect(()=>{
+   if(focused&&params.tab==='credit'){
+     if(personal)setTab('credit');
+     router.setParams({tab:undefined});
+   }
+   if(!personal&&tab==='credit')setTab('debts');
+ },[focused,params.tab,personal,tab]);
  const [historyLimit,setHistoryLimit]=useState(50);
  const [detailId,setDetailId]=useState<string|null>(null);const [reason,setReason]=useState('');const [payment,setPayment]=useState<{debt:Debt;bill?:Bill}|null>(null);
  const load=useCallback(async()=>{
@@ -54,8 +64,11 @@ export default function DebtsScreen(){
  return <Screen back title="Mis deudas" demo={false} subtitle="Deudas registradas y alternativas para organizarlas.">
   {otherMovement&&ledger?<MovementForm kind="loan" allowedKinds={['loan','debt_payment']} categories={categories} store={ledger} close={()=>setOtherMovement(false)} saved={async()=>{await load();setNotice('Transacción guardada. Si corresponde a una deuda, revisa y vincula el pago desde su ficha.');}}/>:null}
   <ErrorNotice message={error}/>{notice?<Card row><Body>{notice}</Body></Card>:null}
+  {tab==='credit'?(personal&&ledger&&store?<CardCycles data={data} ledger={ledger} refresh={load} back={()=>setTab('debts')} edit={d=>setForm(d??true)} payment={debt=>setPayment({debt})} calendar={d=>router.push({pathname:'/bills',params:{view:'calendar',date:d.dueDate!,debtId:d.id}})}/>:null):<>
   <View style={{alignSelf:'flex-start'}}><ActionButton title="Añadir deuda" icon="add-outline" testID="add-debt" onPress={()=>setForm(true)}/></View>
+  {personal&&tab==='debts'?<ActionButton title="Corte y pago de tarjetas" secondary onPress={()=>setTab('credit')}/>:null}
   <DebtViewButtons value={tab} onChange={setTab}/>
+  </>}
   {tab==='scheduled'&&ledger?<ScheduledCollections store={ledger} schedules={schedules} saved={async()=>{await load();}}/>:null}
   {tab==='bills'?<BillsScreen embedded/>:null}
   {tab==='notices'?<><Card row><Body style={{fontWeight:'700'}}>Avisos de tus deudas</Body><Body>Revisa vencimientos, mínimos y datos pendientes. No son anuncios ni mensajes de cobro externos.</Body></Card>{active.map(d=><Card row key={d.id}><Body style={{fontWeight:'700'}}>{d.name}</Body>{debtWarnings(d,today).map(message=><Body key={message}>{message}</Body>)}{!debtWarnings(d,today).length?<Body>No hay advertencias con los datos registrados.</Body>:null}</Card>)}<ActionButton title="Facturas y recordatorios de deudas" icon="notifications-outline" onPress={()=>router.push({pathname:'/bills',params:{scope:'debts'}})}/></>:null}
@@ -97,3 +110,4 @@ function PaymentHistory({payment:p,debt,busy,reverse}:{payment:DebtPayment;debt:
   {p.reversedAt?<Body>Motivo: {p.reversalReason}</Body>:<><Body muted>{p.createdMovement?'Revertir retira la transacción creado aquí y revierte sus vínculos de factura.':'Revertir solo deshace esta asignación; la transacción preexistente se conserva.'} {p.balanceRevision===debt.balanceRevision?'Se devuelve al saldo lo que este pago descontó.':'Hay un saldo confirmado posterior: se conserva ese saldo al revertir.'} Escribe el motivo debajo antes de confirmar.</Body>{!busy?<ActionButton title={`Revertir pago de deuda de ${formatMoney(p.amountCents)}`} secondary onPress={reverse}/>:null}</>}
  </Card>;
 }
+

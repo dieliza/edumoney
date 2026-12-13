@@ -1,3 +1,4 @@
+import {schemaV25} from './schemaV25';
 import {schemaV24} from './schemaV24';
 import {schemaV23} from './schemaV23';
 import {schemaV22} from './schemaV22';
@@ -30,8 +31,8 @@ export interface MigrationDb {
 export async function migrate(db: MigrationDb): Promise<void> {
   await db.execAsync('PRAGMA foreign_keys = ON;');
   const version = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version;');
-  if (!version || version.user_version > 24) throw new Error('Versión de datos no compatible');
-  if (version.user_version === 24) return;
+  if (!version || version.user_version > 25) throw new Error('Versión de datos no compatible');
+  if (version.user_version === 25) return;
   await db.execAsync('BEGIN IMMEDIATE;');
   try {
     if (version.user_version === 0) await db.execAsync(schemaV1);
@@ -58,7 +59,8 @@ export async function migrate(db: MigrationDb): Promise<void> {
     if(version.user_version<22)await db.execAsync(schemaV22);
     if(version.user_version<23)await db.execAsync(schemaV23);
     if (version.user_version < 24) await db.execAsync(schemaV24);
-    await db.execAsync('PRAGMA user_version = 24;');
+    if(version.user_version<25)await db.execAsync(schemaV25);
+    await db.execAsync('PRAGMA user_version = 25;');
     await db.execAsync('COMMIT;');
   } catch (error) {
     await db.execAsync('ROLLBACK;');

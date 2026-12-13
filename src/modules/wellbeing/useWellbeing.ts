@@ -1,0 +1,23 @@
+import {useCallback,useEffect,useRef,useState} from 'react';
+import {AppState} from 'react-native';
+import {useIsFocused} from 'expo-router';
+import {getMoneyStore} from '../money/localStore';
+import {localToday} from '../money/domain';
+import {FundsStore} from '../funds/store';
+import {BillsStore} from '../bills/store';
+import {DebtStore} from '../debts/store';
+import {GoalStore} from '../goals/store';
+import {BudgetStore} from '../budget/store';
+import {onDataCommitted} from '../../storage/changeEvents';
+import {useAccountScope} from '../money/accountScope';
+import {adaptWellbeing} from './adapter';
+import {evaluateWellbeing,type Choice,type WellbeingResult} from './model';
+import {readChoices,saveChoice} from './preferences';
+import {wellbeingPushStatus} from './pushStatus';
+export function useWellbeing(){const focused=useIsFocused(),scope=useAccountScope(),profile='personal';const [value,setValue]=useState<{result:WellbeingResult;hidden:boolean;hasCard:boolean;creditGoal?:string}>(),[failed,setFailed]=useState(false),[pending,setPending]=useState(true);const generation=useRef(0),running=useRef(false),again=useRef(false),active=useRef(false);
+ const invalidate=useCallback(()=>{generation.current+=1;},[]);
+ const refresh=useCallback(async()=>{if(running.current){again.current=true;return;}running.current=true;setPending(true);try{do{again.current=false;const ticket=generation.current;try{const ledger=await getMoneyStore();const [money,funds,bills,debts,goals,budgets,choices,push]=await Promise.all([ledger.snapshot(true),new FundsStore(ledger).snapshot(),new BillsStore(ledger).snapshot(),new DebtStore(ledger).snapshot(),new GoalStore(ledger).snapshot(),new BudgetStore(ledger).history(profile),readChoices(ledger,profile),wellbeingPushStatus()]);if(active.current&&ticket===generation.current){setValue({result:evaluateWellbeing(adaptWellbeing({money,funds,bills,debts,goals,budgets,choices},localToday(),push)),hasCard:debts.debts.some(d=>d.kind==="credit_card"&&!d.archived),creditGoal:typeof choices["credit.goal"]?.value==="string"?choices["credit.goal"].value:undefined,hidden:choices.hideAmounts?.value===true});setFailed(false);setPending(false);}}catch{if(active.current&&ticket===generation.current){setFailed(true);setPending(false);}}}while(again.current&&active.current);}finally{running.current=false;}},[]);
+ useEffect(()=>{active.current=focused&&scope==='personal';invalidate();if(!active.current)return;void refresh();let day=localToday();const stop=onDataCommitted(()=>{invalidate();void refresh();});const sub=AppState.addEventListener('change',s=>{if(s==='active')void refresh();});const timer=setInterval(()=>{const next=localToday();if(next!==day){day=next;void refresh();}},15000);return()=>{active.current=false;invalidate();stop();sub.remove();clearInterval(timer);};},[focused,scope,refresh,invalidate]);
+ const choose=useCallback(async(key:string,choice:Choice)=>{if(key==='hideAmounts')setValue(v=>v?{...v,hidden:choice.value===true}:v);await saveChoice(await getMoneyStore(),profile,key,choice);await refresh();},[refresh]);
+ return {hasCard:value?.hasCard,creditGoal:value?.creditGoal,result:pending||failed?null:value?.result??null,hidden:value?.hidden??false,choose,error:failed};
+}

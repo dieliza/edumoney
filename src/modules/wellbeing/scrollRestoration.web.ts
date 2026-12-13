@@ -1,0 +1,2 @@
+/** Preserve both a document scroll and React Native Web's nested ScrollViews. */
+export function rememberWellbeingPosition(target:unknown){const positions:{node:Element;top:number;left:number}[]=[];let node=target instanceof Element?target.parentElement:null;while(node){positions.push({node,top:node.scrollTop,left:node.scrollLeft});node=node.parentElement;}const x=window.scrollX,y=window.scrollY;return ()=>{for(const p of positions){p.node.scrollTop=p.top;p.node.scrollLeft=p.left;}window.scrollTo(x,y);};}

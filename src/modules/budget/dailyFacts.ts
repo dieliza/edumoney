@@ -1,0 +1,4 @@
+import type {BudgetContext} from './types';
+import type {DailyFacts} from './daily';
+import {isCashFund} from '../funds/types';
+export function dailyFacts(context:Pick<BudgetContext,'today'|'money'|'bills'|'funds'>):DailyFacts{return{today:context.today,categories:context.money.categories,movements:context.money.movements,fixedCategoryIds:[...new Set([...context.bills.bills.filter(b=>!b.voidedAt&&b.dueDate.startsWith(context.today.slice(0,7))).flatMap(b=>b.categoryId?[b.categoryId]:[]),...context.bills.series.filter(s=>s.active).flatMap(s=>s.categoryId?[s.categoryId]:[])])],fixedMovementIds:context.bills.payments.filter(p=>!p.reversed).map(p=>p.movementId),reservedCategoryIds:context.funds.funds.filter(f=>f.scope==='personal'&&!f.archived&&!isCashFund(f)&&f.balanceCents>0).flatMap(f=>f.categoryId?[f.categoryId]:[]),reservedFundIds:context.funds.funds.filter(f=>f.scope==='personal'&&!f.archived&&!isCashFund(f)&&f.balanceCents>0).map(f=>f.id)};}
